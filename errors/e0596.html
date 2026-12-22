@@ -11,9 +11,7 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <script>
   (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
@@ -61,7 +59,7 @@
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تُعدَّل قيمة غير معلنة بـ <code>mut</code>.</p>
 </header>
 
-<p>الخطأ يبدو غريبًا لأنك تملك <code>s</code> فعلًا. لكن الـ <bdi>ownership</bdi> تعطي الحق في التصرّف، و<code>mut</code> تعطي الحق في التغيير. الحقّان منفصلان في Rust، وكلاهما مطلوب.</p>
+<p>الخطأ يبدو غريبًا لأنك تملك <code>s</code> فعلًا. لكن الـ <bdi>ownership</bdi> تعطي الحق في التصرّف، بينما <code>mut</code> يعطي الحق في التغيير. الحقّان منفصلان في Rust، وكلاهما مطلوب.</p>
 
 <ol class="steps">
   <li>
@@ -129,7 +127,7 @@ For more information about this error, try `rustc --explain E0596`.</pre>
 </p>
 <div class="note note--rule">
   <span class="note__label">الفرق</span>
-  <p><code>&amp;mut T</code> تعني «يمكنني التعديل من خلال هذا الـ <bdi>reference</bdi>». و<code>let mut x</code> تعني «يمكنني إعادة الإسناد إلى هذا المتغيّر أو أخذ <code>&amp;mut</code> منه». تحتاج الاثنين معًا لتعدّل عبر <code>reference</code>.</p>
+  <p><code>&amp;mut T</code> تعني «يمكنني التعديل من خلال هذا الـ <bdi>reference</bdi>». أما <code>let mut x</code> فتعني «يمكنني إعادة الإسناد إلى هذا المتغيّر أو أخذ <code>&amp;mut</code> منه». تحتاج الاثنين معًا لتعدّل عبر <code>reference</code>.</p>
 </div>
   </li>
 </ol>
@@ -148,7 +146,7 @@ For more information about this error, try `rustc --explain E0596`.</pre>
 <footer class="site-footer">
   <div class="site-footer__inner">
     <span>مرجع Rust بالعربية — نسخة قيد البناء، 19 فصلًا مكتملة.</span>
-    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>
 </footer>

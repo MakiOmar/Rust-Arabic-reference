@@ -608,7 +608,7 @@
 "x": "ماذا ستتعلّم: قرار واحد يتكرر مع كل نوع تكتبه. الـ struct يجمع بيانات لها معنى واحد، والـ field يملك قيمته كما يملكها المتغيّر. وكل method تقول بلسانها: أقرأ، أو أعدّل، أو أستهلك. سؤال: وكيف تختار؟ اسأل: هل أحتاج الكائن بعد هذه الـ method؟ "
 },
 {
-"t": "enum و match: قيمة من عدة احتمالات",
+"t": "enum، match: قيمة من عدة احتمالات",
 "u": "chapters/enums.html",
 "p": "chapters/enums.html",
 "s": "",
@@ -616,7 +616,7 @@
 "x": "الفصل 08 · من الكتاب الرسمي (فصل 6 في الكتاب) enum ، match: قيمة من عدة احتمالات الـ struct يقول: هذه كل الـ fields معًا. الـ enum (التعداد) يقول شيئًا آخر: واحدة فقط من هذه الاحتمالات. ومعها يأتي match (المطابقة) الذي يجبرك على تغطية كل اح"
 },
 {
-"t": "enum و match: قيمة من عدة احتمالات",
+"t": "enum، match: قيمة من عدة احتمالات",
 "u": "chapters/enums.html#why",
 "p": "chapters/enums.html",
 "s": "1. قيمة واحدة من عدة احتمالات",
@@ -624,7 +624,7 @@
 "x": "ماذا ستتعلّم: كيف تصف قيمة لها أشكال مختلفة في نوع واحد. رسالة في برنامج ليست شيئًا واحدًا: قد تكون خروجًا، أو حركة، أو نصًا، أو لونًا. الـ enum يجمع هذه الأشكال في نوع واحد، وكل شكل يسمى variant (صيغة). code/chapters/30-enum-basic.rs نسخ e"
 },
 {
-"t": "enum و match: قيمة من عدة احتمالات",
+"t": "enum، match: قيمة من عدة احتمالات",
 "u": "chapters/enums.html#match",
 "p": "chapters/enums.html",
 "s": "2. match: لكل حالة جواب",
@@ -632,7 +632,7 @@
 "x": "ماذا ستتعلّم: كيف تُغطّي كل الاحتمالات، ولماذا يرفض المترجم الناقص. الـ match يأخذ قيمة، ويقارنها بالـ patterns واحدًا واحدًا. والفرق عن سلسلة if : المترجم يتحقق أنك غطّيت كل شيء. code/chapters/31-match-basic.rs نسخ fn main() { for n in [0,"
 },
 {
-"t": "enum و match: قيمة من عدة احتمالات",
+"t": "enum، match: قيمة من عدة احتمالات",
 "u": "chapters/enums.html#option",
 "p": "chapters/enums.html",
 "s": "3. Option: عندما لا توجد قيمة",
@@ -640,7 +640,7 @@
 "x": "ماذا ستتعلّم: كيف تعبّر Rust عن الغياب بلا قيمة فارغة صامتة. في لغات أخرى تعود الدالة بـ null حين لا تجد شيئًا، وينسى المتصل أن يفحصه. Rust تجعل الغياب نوعًا: Option<T> ، وهو enum بصيغتين: Some(T)، None . code/chapters/32-option.rs نسخ fn m"
 },
 {
-"t": "enum و match: قيمة من عدة احتمالات",
+"t": "enum، match: قيمة من عدة احتمالات",
 "u": "chapters/enums.html#guards",
 "p": "chapters/enums.html",
 "s": "4. الحرّاس والـ patterns",
@@ -648,7 +648,7 @@
 "x": "ماذا ستتعلّم: كيف تضيف شرطًا إلى الـ pattern، وكيف تلتقط القيمة وتختبرها في سطر واحد. الـ pattern (النمط) قد يحمل شرطًا: if بعده يسمى حارسًا. @ تلتقط القيمة وتختبرها في الوقت نفسه. code/chapters/33-match-guards.rs نسخ enum Shape { Circle(f6"
 },
 {
-"t": "enum و match: قيمة من عدة احتمالات",
+"t": "enum، match: قيمة من عدة احتمالات",
 "u": "chapters/enums.html#methods",
 "p": "chapters/enums.html",
 "s": "5. method على enum",
@@ -656,7 +656,7 @@
 "x": "ماذا ستتعلّم: كيف يعطي الـ enum سلوكًا، وكيف يبقى الـ match داخل النوع. الـ enum يقبل impl كما يقبل الـ struct . وهذا يجعل الـ match في مكان واحد بدل أن يتكرر في كل مكان. code/chapters/34-enum-methods.rs نسخ #[derive(Debug, Clone, PartialEq"
 },
 {
-"t": "enum و match: قيمة من عدة احتمالات",
+"t": "enum، match: قيمة من عدة احتمالات",
 "u": "chapters/enums.html#exercises",
 "p": "chapters/enums.html",
 "s": "6. تمارين على سلّم واحد",
@@ -664,7 +664,7 @@
 "x": "ماذا ستتعلّم: ستة تمارين، من تغطية الحالات إلى بناء نوع بسلوكه. توقّع هذا الـ match يعمل أم يرفضه المترجم؟ match light { Light::Red => 1, Light::Green => 2 } اشرح لماذا يجعل إضافة variant جديد إلى enum قديم أخطاءً تظهر في أماكن لم تلمسها؟ أ"
 },
 {
-"t": "enum و match: قيمة من عدة احتمالات",
+"t": "enum، match: قيمة من عدة احتمالات",
 "u": "chapters/enums.html#summary",
 "p": "chapters/enums.html",
 "s": "7. خلاصة الفصل",
@@ -728,7 +728,7 @@
 "x": "ماذا ستتعلّم: ثلاث كلمات تحمل الفصل كله. الحزمة مشروع، والـ crate وحدة بناء، والـ module تقسيم داخلها. pub هو الباب، والمسار هو الطريق إليه. وفي الفصل القادم تتعلم أنواعًا تحفظ أكثر من قيمة واحدة: المجموعات. السابق enum، match التالي المجمو"
 },
 {
-"t": "المجموعات: Vec و String و HashMap",
+"t": "المجموعات: Vec، String، HashMap",
 "u": "chapters/collections.html",
 "p": "chapters/collections.html",
 "s": "",
@@ -736,7 +736,7 @@
 "x": "الفصل 10 · من الكتاب الرسمي (فصل 8 في الكتاب) المجموعات: Vec ، String ، HashMap كل ما حفظته حتى الآن قيمة واحدة في اسم واحد. في هذا الفصل تحفظ قائمة، ونصًا ينمو، وجدولًا يربط اسمًا بقيمة. وكل واحدة تعيد قواعد الـ ownership التي تعلّمتها، عل"
 },
 {
-"t": "المجموعات: Vec و String و HashMap",
+"t": "المجموعات: Vec، String، HashMap",
 "u": "chapters/collections.html#vec",
 "p": "chapters/collections.html",
 "s": "1. Vec: قائمة تنمو",
@@ -744,7 +744,7 @@
 "x": "ماذا ستتعلّم: كيف تخزّن عدة قيم في قائمة، وكيف تقرأ منها بأمان. الـ Vec قائمة مرتّبة من قيم من النوع نفسه. حجمها يتغيّر: تضيف وتحذف. وتنشئها بطريقتين: Vec::new() فارغة، أو vec![10, 20, 30] بقيمها. code/chapters/07-vec.rs نسخ fn main() { let"
 },
 {
-"t": "المجموعات: Vec و String و HashMap",
+"t": "المجموعات: Vec، String، HashMap",
 "u": "chapters/collections.html#string",
 "p": "chapters/collections.html",
 "s": "2. String: نص ينمو",
@@ -752,7 +752,7 @@
 "x": "ماذا ستتعلّم: كيف تنمّي نصًا، وكيف تجمع نصوصًا بلا نسخ زائد. رأيت &str في الفصل الثاني: نص ثابت. أما String فحجمها يتغيّر. code/chapters/07-string.rs نسخ fn main() { let mut text = String::from(\"hello\"); text.push_str(\" world\"); text.push('"
 },
 {
-"t": "المجموعات: Vec و String و HashMap",
+"t": "المجموعات: Vec، String، HashMap",
 "u": "chapters/collections.html#hashmap",
 "p": "chapters/collections.html",
 "s": "3. HashMap: اسم وقيمته",
@@ -760,7 +760,7 @@
 "x": "ماذا ستتعلّم: كيف تربط مفتاحًا بقيمة، وكيف تُدخل قيمة إن لم تكن موجودة. الـ HashMap جدول يربط مفتاحًا بقيمة. تبحث بالمفتاح فتجد القيمة. code/chapters/07-hashmap.rs نسخ use std::collections::HashMap; fn main() { let mut scores: HashMap<Strin"
 },
 {
-"t": "المجموعات: Vec و String و HashMap",
+"t": "المجموعات: Vec، String، HashMap",
 "u": "chapters/collections.html#error",
 "p": "chapters/collections.html",
 "s": "4. رسالة الخطأ: تعديل أثناء القراءة",
@@ -768,7 +768,7 @@
 "x": "ماذا ستتعلّم: كيف تظهر قاعدة الـ borrow داخل المجموعات. error[E0502]: cannot borrow `numbers` as mutable because it is also borrowed as immutable error[E0502] : cannot borrow `numbers` as mutable because it is also borrowed as immutable -->"
 },
 {
-"t": "المجموعات: Vec و String و HashMap",
+"t": "المجموعات: Vec، String، HashMap",
 "u": "chapters/collections.html#exercises",
 "p": "chapters/collections.html",
 "s": "5. تمارين على سلّم واحد",
@@ -776,7 +776,7 @@
 "x": "ماذا ستتعلّم: أربعة تمارين، من القراءة إلى بناء جدول كامل. توقّع ماذا يطبع let v = vec![1, 2]; println!(\"{:?}\", v.get(2)); اشرح لماذا يعيد get قيمة من نوع Option بينما [0] تعطي القيمة مباشرة؟ أصلح أصلح مثال التعديل أثناء القراءة بأقل تغيير."
 },
 {
-"t": "المجموعات: Vec و String و HashMap",
+"t": "المجموعات: Vec، String، HashMap",
 "u": "chapters/collections.html#summary",
 "p": "chapters/collections.html",
 "s": "6. خلاصة الفصل",
@@ -1208,7 +1208,7 @@
 "x": "ماذا ستتعلّم: ما بقي معك بعد أن يُنسى هذا البرنامج. البرنامج نفسه لن تستخدمه غدًا، لكن طريقته تبقى: مواصفات، ثم قطعة صغيرة تعمل، ثم تجميع. وكل ما استُخدم هنا سبق أن تعلّمته: Vec ، و Result ، و Option ، والـ lifetime ، والدوال. السابق الاختب"
 },
 {
-"t": "iterators و closures: حلقة مكتوبة في سطر",
+"t": "iterators، closures: حلقة مكتوبة في سطر",
 "u": "chapters/iterators.html",
 "p": "chapters/iterators.html",
 "s": "",
@@ -1216,7 +1216,7 @@
 "x": "الفصل 17 · من الكتاب الرسمي (فصل 13 في الكتاب) iterators، closures: حلقة مكتوبة في سطر الحلقة التي تجمع في قائمة تعمل، لكنها تستهلك خمسة أسطر لتفعل شيئًا واحدًا. هنا أداتان تعملان معًا: الـ closure (الدالة المُغلَقة) دالة بلا اسم تُكتب في م"
 },
 {
-"t": "iterators و closures: حلقة مكتوبة في سطر",
+"t": "iterators، closures: حلقة مكتوبة في سطر",
 "u": "chapters/iterators.html#problem",
 "p": "chapters/iterators.html",
 "s": "1. المشكلة: حلقة لشيء واحد",
@@ -1224,7 +1224,7 @@
 "x": "ماذا ستتعلّم: ما الذي يجعلك تحتاج أداة غير الحلقة. تريد أن تضاعف أعدادًا في قائمة. تكتب قائمة جديدة، ثم حلقة، ثم push ، ثم تُعيد النتيجة. أربعة أسطر لمعنى واحد: «ضاعف كل عنصر». والخطأ الشائع يقع في التفاصيل، لا في المعنى. ما تحتاجه أن تقول "
 },
 {
-"t": "iterators و closures: حلقة مكتوبة في سطر",
+"t": "iterators، closures: حلقة مكتوبة في سطر",
 "u": "chapters/iterators.html#closure",
 "p": "chapters/iterators.html",
 "s": "2. closure: دالة بلا اسم",
@@ -1232,7 +1232,7 @@
 "x": "ماذا ستتعلّم: كيف تكتب دالة قصيرة في مكانها، وكيف تأخذ ما حولها. الـ closure تُكتب بين خطّين عموديين، وتُسند إلى متغيّر كأنها قيمة. وما يميّزها عن الدالة العادية أنها ترى المتغيّرات المحيطة بها بلا أن تُمرَّر لها. code/chapters/90-closures."
 },
 {
-"t": "iterators و closures: حلقة مكتوبة في سطر",
+"t": "iterators، closures: حلقة مكتوبة في سطر",
 "u": "chapters/iterators.html#iterator",
 "p": "chapters/iterators.html",
 "s": "3. iterator: العناصر واحدًا واحدًا",
@@ -1240,7 +1240,7 @@
 "x": "ماذا ستتعلّم: كيف تطلب من مجموعة أن تعطيك عناصرها بالترتيب. iter() تعيد iterator: شيئًا يعرف كيف يعطيك العنصر التالي حتى ينتهي. وعليه دوال جاهزة: map تحوّل كل عنصر، و filter تُبقي بعضها، و sum تجمع. code/chapters/91-iterators.rs نسخ fn main"
 },
 {
-"t": "iterators و closures: حلقة مكتوبة في سطر",
+"t": "iterators، closures: حلقة مكتوبة في سطر",
 "u": "chapters/iterators.html#chain",
 "p": "chapters/iterators.html",
 "s": "4. السلسلة",
@@ -1248,7 +1248,7 @@
 "x": "ماذا ستتعلّم: كيف تُربط الخطوات، وكيف تحصل على رقم كل سطر. يمكن ربط ما تريد: enumerate يعطي الرقم مع العنصر، ثم filter ، ثم map . والقراءة من أعلى إلى أسفل: من المجموعة، إلى الترقيم، إلى التصفية، إلى الشكل النهائي. code/chapters/92-iterator"
 },
 {
-"t": "iterators و closures: حلقة مكتوبة في سطر",
+"t": "iterators، closures: حلقة مكتوبة في سطر",
 "u": "chapters/iterators.html#lazy",
 "p": "chapters/iterators.html",
 "s": "5. الكسل المقصود",
@@ -1256,7 +1256,7 @@
 "x": "ماذا ستتعلّم: لماذا لا يُحسب شيء قبل أن تطلبه. سلسلة الـ iterators لا تعمل عند كتابتها، بل عند طلب النتيجة. ولهذا يستطيع المترجم أن يحذف خطوات لم تُطلب، وأن يتوقف عند أول عنصر تحتاجه. code/chapters/93-lazy.rs نسخ fn main() { let numbers = ["
 },
 {
-"t": "iterators و closures: حلقة مكتوبة في سطر",
+"t": "iterators، closures: حلقة مكتوبة في سطر",
 "u": "chapters/iterators.html#exercises",
 "p": "chapters/iterators.html",
 "s": "6. تمارين على سلّم واحد",
@@ -1264,7 +1264,7 @@
 "x": "ماذا ستتعلّم: خمسة تمارين، من القراءة إلى سلسلة كاملة. توقّع ماذا تعيد numbers.iter().filter(|n| **n > 10).count() على [1, 12, 30] ؟ اشرح لماذا تحتاج collect بعد map ؟ أصلح سلسلة تُعيد أعدادًا بدل نصوص: أضف to_string في المكان الصحيح. عدّل "
 },
 {
-"t": "iterators و closures: حلقة مكتوبة في سطر",
+"t": "iterators، closures: حلقة مكتوبة في سطر",
 "u": "chapters/iterators.html#summary",
 "p": "chapters/iterators.html",
 "s": "7. خلاصة الفصل",

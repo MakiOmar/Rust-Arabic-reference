@@ -6,7 +6,7 @@
 /* ---------- tokens ---------- */
 :root {
   color-scheme: light;
-  --font-body: "Cairo", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
   --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --paper: #fbfaf7;
@@ -77,8 +77,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.95;
+  font-size: 1.1rem;
+  line-height: 1.9;
   font-weight: 400;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -184,7 +184,7 @@ main { min-width: 0; max-width: var(--measure); }
 .rail .rail__sub a.is-active { color: var(--accent-ink); }
 
 /* ---------- typography ---------- */
-h1, h2, h3, h4 { line-height: 1.5; letter-spacing: -.01em; font-weight: 600; color: var(--ink); }
+h1, h2, h3, h4 { line-height: 1.5; letter-spacing: normal; font-weight: 600; color: var(--ink); }
 h1 { font-size: clamp(1.85rem, 1.2rem + 2vw, 2.6rem); margin: 0 0 .75rem; line-height: 1.35; }
 h2 { font-size: clamp(1.35rem, 1.1rem + .9vw, 1.65rem); margin: 3.25rem 0 .9rem; padding-top: .25rem; }
 h3 { font-size: 1.15rem; margin: 2rem 0 .6rem; }
@@ -198,7 +198,7 @@ h2 .anchor, h3 .anchor {
 h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 
 p { margin: 0 0 1.05rem; }
-.lede { font-size: 1.15rem; color: var(--ink-2); line-height: 1.85; margin-bottom: 1.6rem; }
+.lede { font-size: 1.2rem; color: var(--ink-2); line-height: 1.8; margin-bottom: 1.6rem; }
 
 ul, ol { margin: 0 0 1.15rem; padding-inline-start: 1.4rem; }
 li { margin-bottom: .45rem; }
@@ -481,7 +481,7 @@ td code { white-space: nowrap; }
 }
 
 @media (max-width: 44rem) {
-  body { font-size: 1rem; line-height: 1.9; }
+  body { font-size: 1.03rem; line-height: 1.85; }
   .site-header__inner {
     padding: .45rem .9rem .5rem; gap: .15rem .5rem;
     grid-template-columns: 1fr auto;

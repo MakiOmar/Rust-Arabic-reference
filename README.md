@@ -139,7 +139,7 @@ top of the file are the two lists to edit.
 
 ## Sources and licence
 
-Typography: Cairo for Arabic, JetBrains Mono for code.
+Typography: IBM Plex Sans Arabic for Arabic, JetBrains Mono for code. Both faces are stored in `assets/fonts/` and served by the site itself; nothing is fetched at runtime.
 
 Prose and layout: original. Concepts and chapter order follow the official Rust
 Book and Rust by Example, both dual-licensed MIT / Apache-2.0 by the Rust
