@@ -69,6 +69,9 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/170-unsafe-raw.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/171-fn-pointer.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/172-closure-trait.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/180-thread-pool.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/181-request.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/182-server.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/20-struct-basic.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/21-struct-methods.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/22-struct-tuple.rs` | rustfmt + clippy + rustc + run | pass |
@@ -114,6 +117,8 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/exercises/ex23-async-result.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex24-unsafe.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex25-closures.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex26-pool.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex27-request.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex3-longest-word.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex4-cart.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex5-rectangle.rs` | rustfmt + clippy + rustc + run | pass |
@@ -164,4 +169,4 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0599-bad.rs` | must fail with E0599 | pass |
 | `code/errors/e0716-bad.rs` | must fail with E0716 | pass |
 
-Total: 155 files, 155 passing, 0 failing.
+Total: 160 files, 160 passing, 0 failing.

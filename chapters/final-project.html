@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المشروع الأخير: خادم ويب متعدد الـ threads | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل السابع والعشرون: خطة الخادم، والـ thread pool، وقراءة الـ request، والـ listener، والحدود التي يجب أن تضيفها قبل التشغيل، بمخرجات تشغيل حقيقية.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="المشروع الأخير: خادم ويب متعدد الـ threads | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل السابع والعشرون: خطة الخادم، والـ thread pool، وقراءة الـ request، والـ listener، والحدود التي يجب أن تضيفها قبل التشغيل، بمخرجات تشغيل حقيقية.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 27 · من الكتاب الرسمي (فصل 21 في الكتاب)</p>
+  <h1>المشروع الأخير: خادم ويب متعدد الـ threads</h1>
+  <p class="lede">
+    هذا الفصل يجمع ما تعلّمته كله في برنامج واحد: <code>TcpListener</code> يسمع، والـ <code>thread pool</code>
+    يوزّع العمل، والـ <code>request</code> يُقرأ ويُفهَم، والـ <code>response</code> يُكتب. وكل قطعة منه اختبرناها
+    وحدها في فصل سابق.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch21-00-final-project-a-web-server.html"><bdi>The Rust Programming Language — chapter 21</bdi></a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/std_misc.html"><bdi>Rust by Example — std misc</bdi></a></span>
+    <span>مستوى: متقدّم</span>
+    <span>قراءة: 35 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="plan">1. الخطة قبل الشيفرة<a class="anchor" href="#plan" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُقسَّم مشكلة كبيرة إلى قطع صغيرة قابلة للاختبار.</p>
+
+<p>الخادم أربع قطع: الـ <code>listener</code> يستقبل الاتصالات، والـ <code>pool</code> ينفّذ العمل، والـ <code>parser</code> يقرأ الطلب، والـ <code>response</code> يكتب الجواب.</p>
+<p>وكل قطعة منها تعمل وحدها، وهذا سبب تقسيمها: نختبر كل واحدة بلا شبكة ولا <code>threads</code>.</p>
+<p>وهذا هو الدرس الحقيقي في الفصل الأخير: البرمجة ليست كتابة كل شيء معًا، بل ترتيب قطع يُختبر كل منها.</p>
+
+<div class="note">
+  <span class="note__label">من درس سابق</span>
+  <p>
+    الـ <code>channel</code> من الفصل العشرين، والـ <code>Mutex</code> بعده، والـ <code>Box&lt;dyn FnOnce&gt;</code>
+    من الفصل الرابع والعشرين: هذه القطع الثلاث هي الـ <code>thread pool</code> نفسه.
+  </p>
+</div>
+
+<h2 id="pool">2. thread pool: عاملون ينتظرون عملًا<a class="anchor" href="#pool" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تبني مجموعة <code>threads</code> تستقبل مهامّ من قناة واحدة.</p>
+
+<p>بدل أن تنشئ <code>thread</code> لكل اتصال، تنشئ عددًا ثابتًا مرة واحدة، وتضع العمل في قناة.</p>
+<p>وكل عامل يأخذ مهمة من القناة حين يفرغ، ويعود لينتظر.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/180-thread-pool.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::sync::mpsc;
+use std::sync::{Arc, Mutex};
+use std::thread;
+
+type Job = Box&lt;dyn FnOnce() + Send + 'static&gt;;
+
+struct Pool {
+    sender: Option&lt;mpsc::Sender&lt;Job&gt;&gt;,
+    handles: Vec&lt;thread::JoinHandle&lt;()&gt;&gt;,
+}
+
+impl Pool {
+    fn new(size: usize) -&gt; Self {
+        let (sender, receiver) = mpsc::channel::&lt;Job&gt;();
+        let receiver = Arc::new(Mutex::new(receiver));
+        let mut handles = Vec::new();
+
+        for _ in 0..size {
+            let receiver = Arc::clone(&amp;receiver);
+            handles.push(thread::spawn(move || {
+                while let Ok(job) =
+                    receiver.lock().expect("poisoned").recv()
+                {
+                    job();
+                }
+            }));
+        }
+
+        Self {
+            sender: Some(sender),
+            handles,
+        }
+    }
+
+    fn run(&amp;self, job: Job) {
+        if let Some(sender) = &amp;self.sender {
+            sender.send(job).expect("pool is gone");
+        }
+    }
+}
+
+impl Drop for Pool {
+    fn drop(&amp;mut self) {
+        drop(self.sender.take());
+        for handle in self.handles.drain(..) {
+            handle.join().expect("worker panicked");
+        }
+    }
+}
+
+fn main() {
+    let results = Arc::new(Mutex::new(Vec::new()));
+    let pool = Pool::new(2);
+
+    for n in [3, 1, 2] {
+        let results = Arc::clone(&amp;results);
+        pool.run(Box::new(move || {
+            results.lock().expect("poisoned").push(n * n);
+        }));
+    }
+
+    drop(pool);
+
+    let mut values = results.lock().expect("poisoned").clone();
+    values.sort_unstable();
+    println!("squares: {values:?}");
+}</code></pre>
+  <div class="code__out">squares: [1, 4, 9]</div>
+</figure>
+
+<p>لاحظ <code>type Job = Box&lt;dyn FnOnce() + Send + 'static&gt;</code>: مهمة تُنفَّذ مرة واحدة، وتنتقل إلى خيط آخر، وتعيش ما شاءت.</p>
+<p>أما <code>Drop</code> ف على الـ <code>Pool</code> يغلق القناة أولًا ثم ينتظر العمال، وإلا لبقي برنامجك معلّقًا في نهايته.</p>
+
+<div class="predict" data-value="9">
+  <p class="q">توقّع: ما أكبر مربّع في المخرجات أعلاه؟</p>
+  <details>
+    <summary>3.</summary>
+    <p>لا. المخرجات مربّعات، و3 هو أحد الأرقام لا مربّعه.</p>
+  </details>
+  <details>
+    <summary>9.</summary>
+    <p>نعم، لأن أكبر رقم مُرسل هو 3، ومربّعه 9.</p>
+  </details>
+  <details>
+    <summary>لا يمكن معرفته، لأن ترتيب العمال غير ثابت.</summary>
+    <p>الترتيب غير ثابت، لكن المخرجات رُتّبت قبل الطباعة، فالقيمة ثابتة.</p>
+  </details>
+</div>
+
+<h2 id="request">3. request: نص يصل من الشبكة<a class="anchor" href="#request" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ أول سطر من طلب <bdi>HTTP</bdi> وتحوّله إلى بيانات.</p>
+
+<p>الطلب يصل نصًّا: سطر أول فيه ثلاثة أجزاء، ثم <bdi>headers</bdi>، ثم سطر فارغ.</p>
+<p>والسطر الأول وحده يكفي لتعرف ماذا يريد المتصل: <code>method</code> والـ <code>path</code>.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/181-request.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Request {
+    method: String,
+    path: String,
+}
+
+fn parse(raw: &amp;str) -&gt; Option&lt;Request&gt; {
+    let line = raw.lines().next()?;
+    let mut parts = line.split_whitespace();
+    let method = parts.next()?.to_string();
+    let path = parts.next()?.to_string();
+    let version = parts.next()?;
+    if !version.starts_with("HTTP/") {
+        return None;
+    }
+    Some(Request { method, path })
+}
+
+fn response(path: &amp;str) -&gt; String {
+    match path {
+        "/" =&gt; String::from("HTTP/1.1 200 OK\r\n\r\nhome"),
+        "/hello" =&gt; String::from("HTTP/1.1 200 OK\r\n\r\nhello"),
+        _ =&gt; String::from("HTTP/1.1 404 NOT FOUND\r\n\r\nmissing"),
+    }
+}
+
+fn main() {
+    let raw = "GET /hello HTTP/1.1\r\nHost: localhost\r\n\r\n";
+    match parse(raw) {
+        Some(request) =&gt; {
+            println!("{} {}", request.method, request.path);
+            let reply = response(&amp;request.path);
+            println!("{}", reply.lines().next().unwrap_or(""));
+        }
+        None =&gt; println!("bad request"),
+    }
+
+    println!("bad: {:?}", parse("nonsense").is_none());
+    let missing = response("/nope");
+    println!("404: {}", missing.lines().next().unwrap_or(""));
+}</code></pre>
+  <div class="code__out">GET /hello
+HTTP/1.1 200 OK
+bad: true
+404: HTTP/1.1 404 NOT FOUND</div>
+</figure>
+
+<p>الدالة تعيد <code>Option</code> لا <code>String</code>: الطلب قد يكون ناقصًا، والرفض جزء من العمل لا استثناء.</p>
+<p>أما <code>response</code> فتفصل بين الحالات بعلامة واحدة: <code>path</code> معروف أو لا.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>let line = raw.lines().next().unwrap();
+let method = line.split_whitespace().next().unwrap();</code></pre>
+  <p>يعمل على طلب صحيح، ويسقط على أول طلب مشوّه، لأن <code>unwrap</code> يقتل البرنامج بدل أن يردّ خطأً.</p>
+  <p>القاعدة: في الحدود الخارجية للبرنامج، لا <code>unwrap</code>. استعمل <code>Option</code> أو <code>Result</code>، وردّ <bdi>400</bdi>.</p>
+</div>
+
+<h2 id="server">4. listener مع accept: الباب الذي يُطرق<a class="anchor" href="#server" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تستقبل اتصالًا واحدًا وتكتب فيه، وكيف تختبر ذلك بلا خادم خارجي.</p>
+
+<p><code>TcpListener::bind</code> يحجز <code>address</code>، والـ <code>accept</code> ينتظر اتصالًا ويعيد <code>stream</code>.</p>
+<p>والاختبار هنا يفتح الاتصال من خيط آخر إلى الـ <code>address</code> نفسه، فيصير البرنامج مستقلًا بلا شبكة خارجية.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/182-server.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::io::{Read, Write};
+use std::net::{TcpListener, TcpStream};
+use std::thread;
+
+fn handle(mut stream: TcpStream) {
+    let mut buffer = [0; 256];
+    let read = stream.read(&amp;mut buffer).unwrap_or(0);
+    let request = String::from_utf8_lossy(&amp;buffer[..read]).to_string();
+    let first = request.lines().next().unwrap_or("").to_string();
+    let body = if first.starts_with("GET /hello ") {
+        "hello"
+    } else {
+        "home"
+    };
+    let reply = format!(
+        "HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n{body}",
+        body.len()
+    );
+    let _ = stream.write_all(reply.as_bytes());
+}
+
+fn main() {
+    let listener = TcpListener::bind("127.0.0.1:0").expect("bind");
+    let address = listener.local_addr().expect("address");
+    println!("listening on {}", address.ip());
+
+    let client = thread::spawn(move || {
+        let mut stream = TcpStream::connect(address).expect("connect");
+        stream
+            .write_all(b"GET /hello HTTP/1.1\r\n\r\n")
+            .expect("write");
+        let mut reply = String::new();
+        stream.read_to_string(&amp;mut reply).expect("read");
+        reply
+    });
+
+    if let Ok((stream, _)) = listener.accept() {
+        handle(stream);
+    }
+
+    let reply = client.join().expect("client");
+    println!("first line: {}", reply.lines().next().unwrap_or(""));
+    println!("body: {}", reply.split("\r\n\r\n").nth(1).unwrap_or(""));
+}</code></pre>
+  <div class="code__out">listening on 127.0.0.1
+first line: HTTP/1.1 200 OK
+body: hello</div>
+</figure>
+
+<p>لاحظ <code>127.0.0.1:0</code>: الـ <code>address</code> المحلي، والمنفذ صفر يعني «اختر منفذًا حرًّا». وهذا يجعل المثال يعمل في أي جهاز بلا تعارض.</p>
+<p>أما <code>read_to_string</code> عند المتصل يقرأ حتى يُغلق الخادم الاتصال، ولهذا انتهى البرنامج وحده.</p>
+
+<h2 id="loop">5. من اتصال واحد إلى خادم<a class="anchor" href="#loop" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يتحوّل المثال إلى خادم دائم، وما الذي يجب أن تضيفه قبل أن تشغّله.</p>
+
+<p>الخادم الحقيقي يستبدل الاتصال الواحد بحلقة: <code>for stream in listener.incoming()</code>، ويسلّم كل واحد إلى الـ <code>pool</code>.</p>
+<p>وحينها تحتاج ثلاثة أشياء لم تكن في المثال: حدًّا لحجم الطلب، ومهلة للاتصال البطيء، ومعالجة الخطأ بلا <code>panic</code>.</p>
+
+<div class="note">
+  <span class="note__label">حدود المثال</span>
+  <p>
+    لا تشغّل هذا الخادم على شبكة عامة. المثال يعلّم الشكل، لا الأمان: بلا حدّ للطلب يستطيع متصل واحد أن
+    يستهلك ذاكرتك، وبلا مهلة يستطيع أن يشغل عاملًا إلى الأبد.
+  </p>
+</div>
+
+<h2 id="exercises">6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة نوع إلى بناء خادم مصغّر.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>ماذا يحدث لو نسيت <code>drop(pool)</code> قبل قراءة النتائج؟</span></li>
+  <li><b>اشرح</b><span>لماذا تحتاج المهمة <code>Send + 'static</code> لتوضع في القناة؟</span></li>
+  <li><b>أصلح</b><span>هذا الـ <code>parser</code> يستعمل <code>unwrap</code> على طلب قد يكون ناقصًا. أصلحه.</span></li>
+  <li><b>عدّل</b><span>أضف إلى <code>response</code> مسارًا ثالثًا يعيد <bdi>HTTP</bdi> 500.</span></li>
+  <li><b>ابنِ</b><span>ابنِ <code>pool</code> بعاملين من صفر، ووزّع عليه أربع مهامّ، واجمع نتائجها في مجموع.</span></li>
+  <li><b>انقل</b><span>خذ <code>parser</code> من الدرس الثالث، وحوّله إلى دالة تعيد <code>Result</code> برسالة واضحة لكل خطأ.</span></li>
+</ol>
+
+<p>التمرين الثالث، بشيفرته الخاطئة:</p>
+
+<pre class="snippet"><code>fn parse(raw: &amp;str) -&gt; (String, String) {
+    let line = raw.lines().next().unwrap();        // panics on empty input
+    let mut parts = line.split_whitespace();
+    let method = parts.next().unwrap().to_string(); // panics on one word
+    let path = parts.next().unwrap().to_string();
+    (method, path)
+}</code></pre>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
+  <p>اسأل: من يرسل هذا النص؟ إن كان المتصل، فلا تثق بشكل الطلب.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p><code>unwrap</code> على <code>None</code> يوقف البرنامج. والحدود الخارجية تحتاج قيمة تُعيد الخطأ لا <code>panic</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>اجعل النوع <code>Result&lt;Request, String&gt;</code>، واستبدل كل <code>unwrap</code> بـ <code>ok_or_else</code> مع رسالة تقول ما الناقص.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الخامس: <code>pool</code> بعاملين</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex26-pool.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (sender, receiver) = mpsc::channel::&lt;i32&gt;();
+    let receiver = std::sync::Arc::new(std::sync::Mutex::new(receiver));
+
+    let mut handles = Vec::new();
+    for _ in 0..2 {
+        let receiver = std::sync::Arc::clone(&amp;receiver);
+        handles.push(thread::spawn(move || {
+            let mut total = 0;
+            while let Ok(n) = receiver.lock().expect("poisoned").recv()
+            {
+                total += n;
+            }
+            total
+        }));
+    }
+
+    for n in [1, 2, 3, 4] {
+        sender.send(n).expect("worker gone");
+    }
+    drop(sender);
+
+    let total: i32 = handles
+        .into_iter()
+        .map(|h| h.join().expect("worker panicked"))
+        .sum();
+    println!("total: {total}");
+}</code></pre>
+  <div class="code__out">total: 10</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السادس: <code>parser</code> يعيد <code>Result</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex27-request.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Request {
+    method: String,
+    path: String,
+}
+
+fn parse(raw: &amp;str) -&gt; Result&lt;Request, String&gt; {
+    let line =
+        raw.lines().next().ok_or_else(|| String::from("empty"))?;
+    let mut parts = line.split_whitespace();
+    let method =
+        parts.next().ok_or_else(|| String::from("no method"))?;
+    let path = parts.next().ok_or_else(|| String::from("no path"))?;
+    let version =
+        parts.next().ok_or_else(|| String::from("no version"))?;
+    if !version.starts_with("HTTP/") {
+        return Err(format!("bad version: {version}"));
+    }
+    Ok(Request {
+        method: method.to_string(),
+        path: path.to_string(),
+    })
+}
+
+fn main() {
+    let ok = "GET /hello HTTP/1.1\r\n\r\n";
+    match parse(ok) {
+        Ok(request) =&gt; println!("{} {}", request.method, request.path),
+        Err(error) =&gt; println!("error: {error}"),
+    }
+
+    for bad in ["", "GET", "GET /hello", "GET /hello SMTP/1.1"] {
+        match parse(bad) {
+            Ok(_) =&gt; println!("accepted: {bad:?}"),
+            Err(error) =&gt; println!("rejected: {error}"),
+        }
+    }
+}</code></pre>
+  <div class="code__out">GET /hello
+rejected: empty
+rejected: no path
+rejected: no version
+rejected: bad version: SMTP/1.1</div>
+</figure>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب خادمًا يستقبل اتصالين على <code>127.0.0.1:0</code>، ويسلّم كل واحد إلى <code>pool</code> بعاملين، ويردّ على الأول <code>hello</code> وعلى الثاني <code>home</code>. ثم اطبع ردّي المتصلين بعد إغلاق الـ <code>pool</code>.</p>
+  <p>إن احتجت أن تفتح الدرس الثاني لتعرف لماذا ينتظر <code>Drop</code> العمال، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما الذي جمعته في هذا المشروع، وما بقي خارج الكتاب.</p>
+
+<div class="two">
+  <div><b>listener</b><span>يستقبل الاتصالات، ويحوّل كل واحد إلى <code>stream</code>.</span></div>
+  <div><b>pool</b><span>عدد ثابت من العمال، وقناة واحدة للعمل.</span></div>
+  <div><b>parser</b><span>يحوّل نصًا خارجيًا إلى بيانات، ويعيد خطأً لا <code>panic</code>.</span></div>
+  <div><b>response</b><span>يكتب الحالة والجسم، ويغلق الاتصال.</span></div>
+</div>
+
+<p>والفكرة التي تجمعها: كل ما بنيته هنا قطعة صغيرة اختبرتها وحدها، ثم جمعتها. وهذا هو أسلوب Rust في المشاريع الكبيرة.</p>
+<p>وبقي خارج الكتاب: الحدود الآمنة للشبكة، والـ <code>async</code> مع مكتبة مثل <code>tokio</code>، وقواعد الأمان التي لا يتعلّمها أحد من مثال واحد.</p>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#plan"><span class="rail__n">1.</span><span class="rail__t">الخطة قبل الشيفرة</span></a></li>
+    <li><a href="#pool"><span class="rail__n">2.</span><span class="rail__t">thread pool: عاملون ينتظرون عملًا</span></a></li>
+    <li><a href="#request"><span class="rail__n">3.</span><span class="rail__t">request: نص يصل من الشبكة</span></a></li>
+    <li><a href="#server"><span class="rail__n">4.</span><span class="rail__t">listener مع accept: الباب الذي يُطرق</span></a></li>
+    <li><a href="#loop"><span class="rail__n">5.</span><span class="rail__t">من اتصال واحد إلى خادم</span></a></li>
+    <li><a href="#exercises"><span class="rail__n">6.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
+    <li><a href="#summary"><span class="rail__n">7.</span><span class="rail__t">خلاصة الفصل</span></a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
