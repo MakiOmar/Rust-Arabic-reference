@@ -206,6 +206,8 @@ For more information about this error, try `rustc --explain E0603`.</div>
   <li><b>اشرح</b><span>لماذا توجد الخصوصية أصلًا؟ ما الذي يمنعه وجودها؟</span></li>
   <li><b>أصلح</b><span>أصلح مثال الوحدة الخاصة بأقل تغيير ممكن.</span></li>
   <li><b>ابنِ</b><span>ابنِ وحدة <code>store</code> فيها وحدة <code>items</code> ودالة <code>count</code> تناديها.</span></li>
+  <li><b>انقل</b><span>ابنِ وحدة داخل وحدة، واستعمل <code>super</code> للوصول إلى الأب، وأعد التصدير بـ <code>pub use</code>.</span></li>
+  <li><b>انقل</b><span>قسّم برنامجًا صغيرًا إلى وحدتين: الـ <code>storage</code> والـ <code>logic</code>، واستورد منهما بـ <code>use</code>.</span></li>
 </ol>
 
 <details class="hint">
@@ -243,6 +245,83 @@ fn main() {
 }</code></pre>
   <div class="code__out">items = ["pen", "book"]
 count = 2</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السابع: <code>super</code> والـ <code>pub use</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex40-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>mod outer {
+    pub mod inner {
+        pub fn value() -&gt; i32 {
+            7
+        }
+
+        pub fn doubled() -&gt; i32 {
+            super::helper() * 2
+        }
+    }
+
+    fn helper() -&gt; i32 {
+        21
+    }
+
+    pub use inner::value;
+}
+
+use outer::inner::doubled;
+
+fn main() {
+    println!("value: {}", outer::value());
+    println!("doubled: {}", doubled());
+
+    use outer::inner;
+    println!("direct: {}", inner::value());
+}</code></pre>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين الثامن: تقسيم إلى وحدتين</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex41-crate.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>mod app {
+    pub mod storage {
+        pub struct Store {
+            pub items: Vec&lt;String&gt;,
+        }
+
+        impl Store {
+            pub fn new() -&gt; Self {
+                Self { items: Vec::new() }
+            }
+        }
+    }
+
+    pub mod logic {
+        use super::storage::Store;
+
+        pub fn add(store: &amp;mut Store, item: &amp;str) {
+            store.items.push(item.to_string());
+        }
+
+        pub fn count(store: &amp;Store) -&gt; usize {
+            store.items.len()
+        }
+    }
+}
+
+use app::logic::{add, count};
+use app::storage::Store;
+
+fn main() {
+    let mut store = Store::new();
+    add(&amp;mut store, "first");
+    add(&amp;mut store, "second");
+    println!("count: {}", count(&amp;store));
+    println!("items: {:?}", store.items);
+}</code></pre>
 </figure>
 </details>
 

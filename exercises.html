@@ -53,7 +53,7 @@
     مُتحقَّق منها، ومعه ما تطبعه فعلًا، لا ما يُفترض أن تطبعه.
   </p>
   <div class="meta">
-    <span>العدد: 39 تمرينًا</span>
+    <span>العدد: 44 تمرينًا</span>
     <span>الطريقة: كل ملف يُنسَّق ويُفحص ويُترجم ويُشغَّل قبل النشر</span>
   </div>
 </header>
@@ -421,7 +421,7 @@ open tasks: 1</div>
 </figure>
 
 <h2 id="modules">6. الحزم والوحدات<a class="anchor" href="#modules" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> 1 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/modules.html">الحزم والوحدات</a></p>
 <h3>حل التمرين الرابع: store</h3>
 <figure class="code">
@@ -444,6 +444,77 @@ fn main() {
 }</code></pre>
   <div class="code__out">items = ["pen", "book"]
 count = 2</div>
+</figure>
+<h3>حل التمرين السابع: super والـ pub use</h3>
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex40-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>mod outer {
+    pub mod inner {
+        pub fn value() -&gt; i32 {
+            7
+        }
+
+        pub fn doubled() -&gt; i32 {
+            super::helper() * 2
+        }
+    }
+
+    fn helper() -&gt; i32 {
+        21
+    }
+
+    pub use inner::value;
+}
+
+use outer::inner::doubled;
+
+fn main() {
+    println!("value: {}", outer::value());
+    println!("doubled: {}", doubled());
+
+    use outer::inner;
+    println!("direct: {}", inner::value());
+}</code></pre>
+</figure>
+<h3>حل التمرين الثامن: تقسيم إلى وحدتين</h3>
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex41-crate.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>mod app {
+    pub mod storage {
+        pub struct Store {
+            pub items: Vec&lt;String&gt;,
+        }
+
+        impl Store {
+            pub fn new() -&gt; Self {
+                Self { items: Vec::new() }
+            }
+        }
+    }
+
+    pub mod logic {
+        use super::storage::Store;
+
+        pub fn add(store: &amp;mut Store, item: &amp;str) {
+            store.items.push(item.to_string());
+        }
+
+        pub fn count(store: &amp;Store) -&gt; usize {
+            store.items.len()
+        }
+    }
+}
+
+use app::logic::{add, count};
+use app::storage::Store;
+
+fn main() {
+    let mut store = Store::new();
+    add(&amp;mut store, "first");
+    add(&amp;mut store, "second");
+    println!("count: {}", count(&amp;store));
+    println!("items: {:?}", store.items);
+}</code></pre>
 </figure>
 
 <h2 id="collections">7. المجموعات: <bdi>Vec</bdi>، <bdi>String</bdi>، HashMap<a class="anchor" href="#collections" aria-hidden="true">#</a></h2>
@@ -673,7 +744,7 @@ alpha length: 5</div>
 </figure>
 
 <h2 id="cargo">10. cargo: من ملف إلى مشروع<a class="anchor" href="#cargo" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> 5 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/cargo.html">cargo: من ملف إلى مشروع</a></p>
 <h3>حل التمرين الخامس: قراءة من stdin</h3>
 <figure class="code">
@@ -756,6 +827,48 @@ stdout: hello from a child process
 empty stderr: true
 false status: false</div>
 </figure>
+<h3>حل التمرين الثامن: متغيّرات البيئة</h3>
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex42-env.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::env;
+
+fn main() {
+    env::set_var("RUST_AR_DEMO", "on");
+    println!("value: {:?}", env::var("RUST_AR_DEMO"));
+
+    env::remove_var("RUST_AR_DEMO");
+    println!("after remove: {:?}", env::var("RUST_AR_DEMO").is_err());
+    println!("missing os: {}", env::var_os("RUST_AR_DEMO").is_none());
+
+    let args = env::args().count();
+    println!("args at least one: {}", args &gt;= 1);
+
+    let temp = env::temp_dir();
+    println!("temp is absolute: {}", temp.is_absolute());
+}</code></pre>
+</figure>
+<h3>حل التمرين التاسع: المسارات</h3>
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex43-paths.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::path::{Path, PathBuf};
+
+fn main() {
+    let mut path = PathBuf::from("/tmp");
+    path.push("reports");
+    path.push("march.txt");
+    println!("path: {}", path.display());
+
+    println!("file name: {:?}", path.file_name());
+    println!("stem: {:?}", path.file_stem());
+    println!("extension: {:?}", path.extension());
+    println!("parent: {:?}", path.parent());
+
+    let joined = Path::new("/tmp").join("a").join("b.txt");
+    println!("joined: {}", joined.display());
+    println!("absolute: {}", joined.is_absolute());
+    println!("ends with: {}", joined.ends_with("b.txt"));
+}</code></pre>
+</figure>
 
 <h2 id="smart-pointers">11. smart pointers: قيمة معها سلوك<a class="anchor" href="#smart-pointers" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
@@ -824,7 +937,7 @@ after: 2</div>
 </figure>
 
 <h2 id="concurrency">12. concurrency: خطوتان في الوقت نفسه<a class="anchor" href="#concurrency" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/concurrency.html">concurrency: خطوتان في الوقت نفسه</a></p>
 <h3>حل التمرين الخامس: نصفان في خيطين</h3>
 <figure class="code">
@@ -877,6 +990,29 @@ fn main() {
     println!("collected: {collected:?}");
 }</code></pre>
   <div class="code__out">collected: [10, 20, 30]</div>
+</figure>
+<h3>حل التمرين السابع: Duration والـ Instant</h3>
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex44-duration.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::thread;
+use std::time::{Duration, Instant};
+
+fn main() {
+    let short = Duration::from_millis(250);
+    let long = Duration::from_secs(1);
+    println!("sum ms: {}", (short + long).as_millis());
+    println!("longer: {}", long &gt; short);
+    println!("secs part: {}", long.as_secs());
+    println!("millis part: {}", long.subsec_millis());
+
+    let start = Instant::now();
+    thread::sleep(Duration::from_millis(10));
+    let elapsed = start.elapsed();
+    println!(
+        "waited at least 10ms: {}",
+        elapsed &gt;= Duration::from_millis(10)
+    );
+}</code></pre>
 </figure>
 
 <h2 id="patterns">13. patterns: تفكيك القيمة وقراءة شكلها<a class="anchor" href="#patterns" aria-hidden="true">#</a></h2>

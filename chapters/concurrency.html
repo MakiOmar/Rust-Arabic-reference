@@ -284,6 +284,7 @@ thread::spawn(move || *copy.borrow_mut() += 1);   // لا يعمل</code></pre>
   <li><b>عدّل</b><span>اجعل مثال الـ <code>channel</code> يرسل نصوصًا بدل أرقام، واطبعها كما وصلت.</span></li>
   <li><b>ابنِ</b><span>اقسم قائمة أرقام نصفين، واجمع كل نصف في <code>thread</code>، ثم اجمع النتيجتين.</span></li>
   <li><b>انقل</b><span>خذ عدّاد الـ <code>Mutex</code> واجعله يجمع نتائج الخيوط في <code>Vec</code>، ثم رتّبها قبل الطباعة.</span></li>
+  <li><b>انقل</b><span>اجمع <code>Duration</code>، وقس زمن <code>sleep</code> بـ <code>Instant</code>، وتحقّق أن الزمن مرّ فعلًا.</span></li>
 </ol>
 
 <p>التمرين الثالث، بشيفرته الخاطئة:</p>
@@ -366,6 +367,32 @@ fn main() {
     println!("collected: {collected:?}");
 }</code></pre>
   <div class="code__out">collected: [10, 20, 30]</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السابع: <code>Duration</code> والـ <code>Instant</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex44-duration.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::thread;
+use std::time::{Duration, Instant};
+
+fn main() {
+    let short = Duration::from_millis(250);
+    let long = Duration::from_secs(1);
+    println!("sum ms: {}", (short + long).as_millis());
+    println!("longer: {}", long &gt; short);
+    println!("secs part: {}", long.as_secs());
+    println!("millis part: {}", long.subsec_millis());
+
+    let start = Instant::now();
+    thread::sleep(Duration::from_millis(10));
+    let elapsed = start.elapsed();
+    println!(
+        "waited at least 10ms: {}",
+        elapsed &gt;= Duration::from_millis(10)
+    );
+}</code></pre>
 </figure>
 </details>
 

@@ -186,6 +186,8 @@ fn main() {
   <li><b>انقل</b><span>اقرأ أرقامًا من <code>stdin</code>، وتجاهل السطر غير الرقمي برسالة، واطبع المجموع.</span></li>
   <li><b>انقل</b><span>اكتب ملفًا في مجلد مؤقّت، واقرأه، واطبع عدد أسطره وحجمه، ثم احذفه.</span></li>
   <li><b>انقل</b><span>شغّل عملية خارجية بـ <code>std::process::Command</code>، واطبع حالتها ومخرجاتها.</span></li>
+  <li><b>انقل</b><span>اقرأ متغيّر بيئة بـ <code>env::var</code>، واحذفه، وتحقّق من غيابه بـ <code>var_os</code>.</span></li>
+  <li><b>انقل</b><span>ابنِ مسارًا بـ <code>PathBuf</code>، واطبع اسم الملف وامتداده وأباه بـ <code>display</code>.</span></li>
 </ol>
 
 <details class="hint">
@@ -288,6 +290,54 @@ fn main() {
 stdout: hello from a child process
 empty stderr: true
 false status: false</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين الثامن: متغيّرات البيئة</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex42-env.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::env;
+
+fn main() {
+    env::set_var("RUST_AR_DEMO", "on");
+    println!("value: {:?}", env::var("RUST_AR_DEMO"));
+
+    env::remove_var("RUST_AR_DEMO");
+    println!("after remove: {:?}", env::var("RUST_AR_DEMO").is_err());
+    println!("missing os: {}", env::var_os("RUST_AR_DEMO").is_none());
+
+    let args = env::args().count();
+    println!("args at least one: {}", args &gt;= 1);
+
+    let temp = env::temp_dir();
+    println!("temp is absolute: {}", temp.is_absolute());
+}</code></pre>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين التاسع: المسارات</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex43-paths.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::path::{Path, PathBuf};
+
+fn main() {
+    let mut path = PathBuf::from("/tmp");
+    path.push("reports");
+    path.push("march.txt");
+    println!("path: {}", path.display());
+
+    println!("file name: {:?}", path.file_name());
+    println!("stem: {:?}", path.file_stem());
+    println!("extension: {:?}", path.extension());
+    println!("parent: {:?}", path.parent());
+
+    let joined = Path::new("/tmp").join("a").join("b.txt");
+    println!("joined: {}", joined.display());
+    println!("absolute: {}", joined.is_absolute());
+    println!("ends with: {}", joined.ends_with("b.txt"));
+}</code></pre>
 </figure>
 </details>
 
