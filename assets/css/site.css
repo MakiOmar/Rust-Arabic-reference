@@ -174,11 +174,18 @@ main { min-width: 0; max-width: var(--measure); }
 .rail ol { list-style: none; margin: 0; padding: 0; }
 .rail li { margin: 0; }
 .rail a {
-  display: block; padding: .28rem .5rem; margin-inline-start: -.5rem;
+  display: flex;
+  gap: .4rem;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+  padding: .28rem .5rem; margin-inline-start: -.5rem;
   color: var(--ink-2); text-decoration: none; border-radius: var(--radius-sm);
   border-inline-start: 2px solid transparent;
 }
 .rail a:hover { color: var(--ink); background: var(--surface-2); }
+.rail__n { flex: 0 0 auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rail__t { min-width: 0; overflow-wrap: anywhere; }
+.rail a.is-active .rail__n { color: var(--accent-ink); }
 .rail a.is-active { color: var(--accent-ink); border-inline-start-color: var(--accent); background: var(--accent-soft); }
 .rail .rail__sub a { padding-inline-start: 1.15rem; font-size: .82rem; color: var(--muted); }
 .rail .rail__sub a.is-active { color: var(--accent-ink); }

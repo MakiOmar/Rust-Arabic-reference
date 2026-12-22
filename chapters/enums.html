@@ -200,7 +200,7 @@ For more information about this error, try `rustc --explain E0004`.</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تعبّر Rust عن الغياب بلا قيمة فارغة صامتة.</p>
 
 <p>في لغات أخرى تعود الدالة بـ <code>null</code> حين لا تجد شيئًا، وينسى المتصل أن يفحصه.</p>
-<p>Rust تجعل الغياب نوعًا: <code>Option&lt;T&gt;</code>، وهو <code>enum</code> بصيغتين: <code>Some(T)، <code>None</code>.</p>
+<p>Rust تجعل الغياب نوعًا: <code>Option&lt;T&gt;</code>، وهو <code>enum</code> بصيغتين: <code>Some(T)</code>، <code>None</code>.</p>
 
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/chapters/32-option.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -228,7 +228,7 @@ nothing to show
 len = 5</div>
 </figure>
 
-<p>المثال يوضّح ثلاث طرق للتعامل معه: <code>match</code> كامل، و <code>if let</code> حين يهمّك احتمال واحد، و <code>map، <code>unwrap_or</code> حين تريد قيمة بديلة.</p>
+<p>المثال يوضّح ثلاث طرق للتعامل معه: <code>match</code> كامل، و <code>if let</code> حين يهمّك احتمال واحد، و <code>map</code>، <code>unwrap_or</code> حين تريد قيمة بديلة.</p>
 
 <div class="predict">
   <p class="q">توقّع: ماذا يحدث لو نسيت حالة <code>None</code> في <code>match</code>؟</p>
@@ -307,8 +307,8 @@ fn area(shape: &amp;Shape) -&gt; f64 {
   <p>القاعدة: الخاص قبل العام، والحارس قبل الـ pattern الذي يغطيه.</p>
 </div>
 
-<h2 id="methods">5. method على enum<a class="anchor" href="#methods" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف يعطي الـ enum سلوكًا، وكيف يبقى الـ match داخل النوع.</p>
+<h2 id="methods">5. <bdi>method</bdi> على <bdi>enum</bdi><a class="anchor" href="#methods" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يعطي الـ <bdi>enum</bdi> سلوكًا، وكيف يبقى الـ match داخل النوع.</p>
 
 <p>الـ <code>enum</code> يقبل <code>impl</code> كما يقبل الـ <code>struct</code>.</p>
 <p>وهذا يجعل الـ <code>match</code> في مكان واحد بدل أن يتكرر في كل مكان.</p>
@@ -485,8 +485,8 @@ open tasks: 1</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> متى تختار <code>struct</code> ومتى تختار <code>enum</code>.</p>
 
 <div class="two">
-  <div><b>struct</b><span>كل الـ fields معًا في كل قيمة. مثل <code>User، <code>Rectangle</code>.</span></div>
-  <div><b>enum</b><span>واحد من عدة variants. مثل <code>Message، <code>Option</code>.</span></div>
+  <div><b><bdi>struct</bdi></b><span>كل الـ fields معًا في كل قيمة. مثل <code>User</code>، <code>Rectangle</code>.</span></div>
+  <div><b><bdi>enum</bdi></b><span>واحد من عدة variants. مثل <code>Message</code>، <code>Option</code>.</span></div>
 </div>
 
 <p>والـ <code>match</code> هو الذي يجعل الـ <code>enum</code> مفيدًا: يفرض عليك أن تقول ماذا يحدث في كل حالة.</p>
@@ -503,13 +503,13 @@ open tasks: 1</div>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>
   <ol>
-    <li><a href="#why">1. قيمة واحدة من عدة احتمالات</a></li>
-    <li><a href="#match">2. match: لكل حالة جواب</a></li>
-    <li><a href="#option">3. Option: عندما لا توجد قيمة</a></li>
-    <li><a href="#guards">4. الحرّاس والـ patterns</a></li>
-    <li><a href="#methods">5. method على enum</a></li>
-    <li><a href="#exercises">6. تمارين على سلّم واحد</a></li>
-    <li><a href="#summary">7. خلاصة الفصل</a></li>
+    <li><a href="#why"><span class="rail__n">1.</span><span class="rail__t">قيمة واحدة من عدة احتمالات</span></a></li>
+    <li><a href="#match"><span class="rail__n">2.</span><span class="rail__t">match: لكل حالة جواب</span></a></li>
+    <li><a href="#option"><span class="rail__n">3.</span><span class="rail__t">Option: عندما لا توجد قيمة</span></a></li>
+    <li><a href="#guards"><span class="rail__n">4.</span><span class="rail__t">الحرّاس والـ patterns</span></a></li>
+    <li><a href="#methods"><span class="rail__n">5.</span><span class="rail__t">method على enum</span></a></li>
+    <li><a href="#exercises"><span class="rail__n">6.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
+    <li><a href="#summary"><span class="rail__n">7.</span><span class="rail__t">خلاصة الفصل</span></a></li>
   </ol>
 </nav>
 </div>

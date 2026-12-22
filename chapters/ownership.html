@@ -942,7 +942,7 @@ fn main() {
   <li><b>اشرح</b><span>لماذا نجح التمرين الأول بينما رفض المترجم <code>let s2 = s1;</code> في الدرس الأول؟ اكتب السبب بجملتك.</span></li>
   <li><b>أصلح</b><span>هذه الدالة ترفض النص بعد ندائها. أصلحها بأقل تغيير ممكن.</span></li>
   <li><b>عدّل</b><span>اجعل <code>add_tag</code> ترفض الوسم المكرّر بدل أن تضيفه مرتين.</span></li>
-  <li><b>ابنِ</b><span>ابنِ <code>struct Cart</code> بوسمين: <code>add، <code>count</code>، واختر لكل واحدة ما تأخذه من الكائن.</span></li>
+  <li><b>ابنِ</b><span>ابنِ <code>struct Cart</code> بوسمين: <code>add</code>، <code>count</code>، واختر لكل واحدة ما تأخذه من الكائن.</span></li>
   <li><b>انقل</b><span>اكتب <code>longest_word</code> تعيد أطول كلمة كـ <code>&amp;str</code> مرتبط بالنص الأصلي، بلا نسخ.</span></li>
 </ol>
 
@@ -989,7 +989,7 @@ fn main() {
 
     println!("{tags:?}");
 }</code></pre>
-  <div class="code__out">["rust", "ownership", "borrow"]</div>
+  <div class="code__out">["rust", "<bdi>ownership</bdi>", "<bdi>borrow</bdi>"]</div>
 </figure>
 </details>
 
@@ -1045,11 +1045,11 @@ fn main() {
 
     println!("{}", longest_word(&amp;s));
 }</code></pre>
-  <div class="code__out">ownership</div>
+  <div class="code__out"><bdi>ownership</bdi></div>
 </figure>
 </details>
 
-<p><b>توقّع</b>، <b>اشرح</b> جوابهما في سطر: <code>i32</code> من نوع <code>Copy</code>، فالنسخ لا ينقل الـ <code>owner</code>؛ <code>String</code> يملك ذاكرة على الـ heap، فنسخه التافه يفتح باب التحرير المزدوج.</p>
+<p><b>توقّع</b>، <b>اشرح</b> جوابهما في سطر: <code>i32</code> من نوع <code>Copy</code>، فالنسخ لا ينقل الـ <code>owner</code>؛ <code>String</code> يملك ذاكرة على الـ <bdi>heap</bdi>، فنسخه التافه يفتح باب التحرير المزدوج.</p>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
@@ -1057,7 +1057,7 @@ fn main() {
   <p>إن احتجت أن تفتح الدرس لتعرف كيف، فالدرس لم يصل بعد. أعد قراءة الدرس الحادي عشر ثم عُد.</p>
 </div>
 
-<h2 id="summary">18. كيف تختار: move أم clone أم borrow؟<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<h2 id="summary">18. كيف تختار: <bdi>move</bdi> أم <bdi>clone</bdi> أم <bdi>borrow</bdi>؟<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> قرار واحد يتكرر في كل سطر، وقاعدة عملية تُغنيك عن حفظ جدول.</p>
 
 <p>السؤال الذي يتكرر في كل سطر تقريبًا: أنقل هذه القيمة، أم أنسخها، أم أستعيرها؟</p>
@@ -1068,11 +1068,11 @@ fn main() {
     <tr><th>الحالة</th><th>الاختيار</th><th>السبب</th></tr>
   </thead>
   <tbody>
-    <tr><td>الدالة تحتاج أن تقرأ فقط</td><td><code>&amp;T</code> أو <code>&amp;str</code></td><td>لا move، ولا clone، ولا تكلفة</td></tr>
-    <tr><td>الدالة تحتاج أن تعدّل</td><td><code>&amp;mut T</code></td><td>الـ ownership تبقى عند المتصل</td></tr>
-    <tr><td>الدالة تحتفظ بالقيمة أو تخزّنها</td><td><code>T</code> (move)</td><td>الـ ownership تنتقل مع المسؤولية</td></tr>
+    <tr><td>الدالة تحتاج أن تقرأ فقط</td><td><code>&amp;T</code> أو <code>&amp;str</code></td><td>لا <bdi>move</bdi>، ولا <bdi>clone</bdi>، ولا تكلفة</td></tr>
+    <tr><td>الدالة تحتاج أن تعدّل</td><td><code>&amp;mut T</code></td><td>الـ <bdi>ownership</bdi> تبقى عند المتصل</td></tr>
+    <tr><td>الدالة تحتفظ بالقيمة أو تخزّنها</td><td><code>T</code> (<bdi>move</bdi>)</td><td>الـ <bdi>ownership</bdi> تنتقل مع المسؤولية</td></tr>
     <tr><td>تحتاج نسختين مستقلتين</td><td><code>clone()</code></td><td>الثمن مكتوب في الكود، لا مخفي</td></tr>
-    <tr><td>النوع صغير و <code>Copy</code></td><td><code>Copy</code></td><td>لا ownership تُنقل أصلًا</td></tr>
+    <tr><td>النوع صغير و <code>Copy</code></td><td><code>Copy</code></td><td>لا <bdi>ownership</bdi> تُنقل أصلًا</td></tr>
   </tbody>
 </table>
 </div>
@@ -1103,24 +1103,24 @@ fn main() {
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>
   <ol>
-    <li><a href="#why">1. المشكلة في سطرين</a></li>
-    <li><a href="#trap">2. الطريق الذي يغرّك</a></li>
-    <li><a href="#err">3. صفحة الخطأ</a></li>
-    <li><a href="#idea">4. الفكرة كلها في سطر</a></li>
-    <li><a href="#stack">5. أين تعيش القيمة؟</a></li>
-    <li><a href="#string">6. أين تسكن حروف String؟</a></li>
-    <li><a href="#move">7. ماذا يحدث في move؟</a></li>
-    <li><a href="#scope">8. متى تموت القيمة؟</a></li>
-    <li><a href="#clone-copy">9. clone، Copy: متى تُنسخ القيمة فعلًا؟</a></li>
-    <li><a href="#functions">10. ماذا يحدث حين تمرّر القيمة إلى دالة؟</a></li>
-    <li><a href="#borrow">11. الـ borrow: كيف تقرأ قيمة دون أن تملكها</a></li>
-    <li><a href="#mut-borrow">12. لماذا reference واحد فقط في كل لحظة؟</a></li>
-    <li><a href="#dangling">13. لماذا لا تُعيد reference إلى متغيّر محلي؟</a></li>
-    <li><a href="#slices">14. الـ slice: قراءة جزء دون نسخ</a></li>
-    <li><a href="#struct">15. struct: من يملك الحقول؟</a></li>
-    <li><a href="#errors">16. الأخطاء التسعة التي ستصطدم بها هنا</a></li>
-    <li><a href="#exercises">17. تمارين على سلّم واحد</a></li>
-    <li><a href="#summary">18. كيف تختار: move أم clone أم borrow؟</a></li>
+    <li><a href="#why"><span class="rail__n">1.</span><span class="rail__t">المشكلة في سطرين</span></a></li>
+    <li><a href="#trap"><span class="rail__n">2.</span><span class="rail__t">الطريق الذي يغرّك</span></a></li>
+    <li><a href="#err"><span class="rail__n">3.</span><span class="rail__t">صفحة الخطأ</span></a></li>
+    <li><a href="#idea"><span class="rail__n">4.</span><span class="rail__t">الفكرة كلها في سطر</span></a></li>
+    <li><a href="#stack"><span class="rail__n">5.</span><span class="rail__t">أين تعيش القيمة؟</span></a></li>
+    <li><a href="#string"><span class="rail__n">6.</span><span class="rail__t">أين تسكن حروف String؟</span></a></li>
+    <li><a href="#move"><span class="rail__n">7.</span><span class="rail__t">ماذا يحدث في move؟</span></a></li>
+    <li><a href="#scope"><span class="rail__n">8.</span><span class="rail__t">متى تموت القيمة؟</span></a></li>
+    <li><a href="#clone-copy"><span class="rail__n">9.</span><span class="rail__t">clone، Copy: متى تُنسخ القيمة فعلًا؟</span></a></li>
+    <li><a href="#functions"><span class="rail__n">10.</span><span class="rail__t">ماذا يحدث حين تمرّر القيمة إلى دالة؟</span></a></li>
+    <li><a href="#borrow"><span class="rail__n">11.</span><span class="rail__t">الـ borrow: كيف تقرأ قيمة دون أن تملكها</span></a></li>
+    <li><a href="#mut-borrow"><span class="rail__n">12.</span><span class="rail__t">لماذا reference واحد فقط في كل لحظة؟</span></a></li>
+    <li><a href="#dangling"><span class="rail__n">13.</span><span class="rail__t">لماذا لا تُعيد reference إلى متغيّر محلي؟</span></a></li>
+    <li><a href="#slices"><span class="rail__n">14.</span><span class="rail__t">الـ slice: قراءة جزء دون نسخ</span></a></li>
+    <li><a href="#struct"><span class="rail__n">15.</span><span class="rail__t">struct: من يملك الحقول؟</span></a></li>
+    <li><a href="#errors"><span class="rail__n">16.</span><span class="rail__t">الأخطاء التسعة التي ستصطدم بها هنا</span></a></li>
+    <li><a href="#exercises"><span class="rail__n">17.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
+    <li><a href="#summary"><span class="rail__n">18.</span><span class="rail__t">كيف تختار: move أم clone أم borrow؟</span></a></li>
   </ol>
 </nav>
 </div>
