@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>generics: دالة واحدة تعمل على أنواع كثيرة | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الثاني عشر: معامل النوع في الدوال والـ structs والـ enums، والقيد، ولماذا لا ثمن للأداء.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="generics: دالة واحدة تعمل على أنواع كثيرة | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الثاني عشر: معامل النوع في الدوال والـ structs والـ enums، والقيد، ولماذا لا ثمن للأداء.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 12 · من الكتاب الرسمي (فصل 10 في الكتاب)</p>
+  <h1>generics: دالة واحدة تعمل على أنواع كثيرة</h1>
+  <p class="lede">
+    دالة تُعيد أول عنصر في قائمة أعداد، وأخرى تُعيد أول عنصر في قائمة نصوص. الجسم واحد، والنوع مختلف.
+    الـ generics (التعميم) تكتب الجسم مرة واحدة، وتترك النوع مفتوحًا، ويثبّته المترجم في كل استدعاء.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch10-01-syntax.html"><bdi>The Rust Programming Language — chapter 10.1</bdi></a></span>
+    <span>مستوى: أساسي</span>
+    <span>قراءة: 30 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="problem">1. المشكلة: جسم واحد مكرّر<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُدفع ثمن التكرار حين يُكتب لكل نوع على حدة.</p>
+
+<p>دالة «أول عنصر» لا يخصّها نوع بعينه: تأخذ قائمة، وتُعيد أول ما فيها.</p>
+<p>لكن التوقيع يذكر النوع، فتحتاج نسخة لـ <code>i32</code>، ونسخة لـ <code>&amp;str</code>، ونسخة لكل نوع جديد.</p>
+<p>ثلاث نسخ من جسم واحد تعني ثلاثة أماكن تُصلح فيها كل خطأ، وثلاثة أماكن تنساها.</p>
+
+<div class="predict">
+  <p class="q">توقّع: لو حذفت النوع من التوقيع وكتبت <code class="wrap">fn first&lt;T&gt;(list: &amp;[T]) -&gt; Option&lt;&amp;T&gt;</code>، هل يكفي؟</p>
+  <details>
+    <summary>يعمل، لأن Rust تسمح بأي شيء داخل الدالة.</summary>
+    <p>لا. Rust تسمح بما يعرف المترجم أنه صحيح، وهو لا يعرف عن <code>T</code> شيئًا بعد.</p>
+  </details>
+  <details>
+    <summary>يعمل، لأن الدالة لا تحتاج أن تعرف النوع أصلًا.</summary>
+    <p>هذه هي الحالة الوحيدة التي يعمل فيها: الدالة لا تفعل بـ <code>T</code> شيئًا يحتاج نوعًا معروفًا. وهذا ما سيحدث بعد قليل.</p>
+  </details>
+  <details>
+    <summary>لا، لأن كل دالة تحتاج نوعًا صريحًا.</summary>
+    <p>لا. النوع يمكن أن يكون معاملًا، وهو موضوع هذا الفصل.</p>
+  </details>
+</div>
+
+<h2 id="syntax">2. الشكل: زاوية بعد الاسم<a class="anchor" href="#syntax" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُعلن معامل نوع، وكيف تستخدمه في التوقيع والجسم.</p>
+
+<p>تُكتب الزاوية بعد اسم الدالة، وفيها اسم حرّ، وغالبًا <code>T</code>، وهو اختصار متعارف عليه لكلمة type.</p>
+<p>ثم تستخدم <code>T</code> كما تستخدم أي نوع: في المعاملات، وفي القيمة المُعادة.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/40-generic-first.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn first&lt;T&gt;(list: &amp;[T]) -&gt; Option&lt;&amp;T&gt; {
+    if list.is_empty() {
+        None
+    } else {
+        Some(&amp;list[0])
+    }
+}
+
+fn main() {
+    let numbers = [10, 20, 30];
+    let words = ["قلم", "ورقة"];
+    let empty: [i32; 0] = [];
+
+    println!("{:?}", first(&amp;numbers));
+    println!("{:?}", first(&amp;words));
+    println!("{:?}", first(&amp;empty));
+}</code></pre>
+  <div class="code__out">Some(10)
+Some("قلم")
+None</div>
+</figure>
+
+<p>ثلاث استدعاءات، وثلاثة أنواع: أعداد، ونصوص، وقائمة فارغة. والدالة واحدة.</p>
+<p>ولاحظ ما لم تفعله الدالة: لم تقارن، ولم تجمع، ولم تطبع. أخذت عنصرًا وأعادته.</p>
+<p>وهذا هو الحدّ: كل عملية تحتاج معرفة عن النوع، تحتاج أن تُذكر في الزاوية. وهو موضوع القسم الخامس.</p>
+
+<h2 id="struct">3. generic في <bdi>struct</bdi><a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يصير الـ field من نوع لم يُحدَّد بعد.</p>
+
+<p>النوع المفتوح لا يخصّ الدوال. يمكن أن يكون في <code>struct</code>، فيصير الـ field من النوع <code>T</code>.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/41-generic-struct.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Point&lt;T&gt; {
+    x: T,
+    y: T,
+}
+
+impl&lt;T&gt; Point&lt;T&gt; {
+    fn x(&amp;self) -&gt; &amp;T {
+        &amp;self.x
+    }
+}
+
+impl Point&lt;f64&gt; {
+    fn origin() -&gt; Point&lt;f64&gt; {
+        Point { x: 0.0, y: 0.0 }
+    }
+}
+
+fn main() {
+    let whole = Point { x: 5, y: 7 };
+    let fractional = Point { x: 1.5, y: 2.5 };
+    let zero = Point::origin();
+
+    println!("{} {}", whole.x(), fractional.x());
+    println!("{} {}", zero.x, zero.y);
+}</code></pre>
+  <div class="code__out">5 1.5
+0 0</div>
+</figure>
+
+<p>في المثال نوعان مختلفان: <code>Point&lt;i32&gt;</code> و<code>Point&lt;f64&gt;</code>، ولكل منهما قيمه.</p>
+<p>والـ <code>impl</code> الأول يعمل مع أي <code>T</code>، والثاني مكتوب لـ <code>f64</code> وحده، فلا يظهر إلا عليها.</p>
+
+<div class="two">
+  <div><b>impl&lt;T&gt; Point&lt;T&gt;</b><span>دوال تعمل مع كل نوع يُملأ في <code>T</code>.</span></div>
+  <div><b>impl Point&lt;f64&gt;</b><span>دوال خاصة بنوع واحد، ولا تظهر لغيره.</span></div>
+</div>
+
+<p>وهنا يظهر شيء لم يكن ممكنًا قبل هذا الفصل: نوعان مختلفان، ولهما الـ <code>method</code> نفسها بالاسم نفسه.</p>
+
+<h2 id="enum">4. generic في <bdi>enum</bdi><a class="anchor" href="#enum" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أن <code>Option</code> و<code>Result</code> لم تكونا استثناءً.</p>
+
+<p>الـ <code>enum</code> يقبل النوع المفتوح كذلك، وتحمل الـ variant القيمة من ذلك النوع.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/42-generic-enum.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>enum Maybe&lt;T&gt; {
+    Nothing,
+    Just(T),
+}
+
+fn main() {
+    let one: Maybe&lt;i32&gt; = Maybe::Just(7);
+    if let Maybe::Just(number) = one {
+        println!("القيمة {number}");
+    }
+
+    let nothing: Maybe&lt;i32&gt; = Maybe::Nothing;
+    if let Maybe::Just(number) = nothing {
+        println!("القيمة {number}");
+    } else {
+        println!("لا شيء");
+    }
+}</code></pre>
+  <div class="code__out">القيمة 7
+لا شيء</div>
+</figure>
+
+<p>قارن هذا بـ <code>Option&lt;T&gt;</code> الذي تستخدمه منذ الفصل الثامن: هو هذا بالضبط، <code>Some(T)</code> و<code>None</code>.</p>
+<p>و<code>Result&lt;T, E&gt;</code> فيه نوعان مفتوحان لا نوع واحد: نوع النجاح ونوع الخطأ.</p>
+
+<div class="predict">
+  <p class="q">توقّع: <code>enum Pair&lt;T&gt;</code> فيه <code>Same(T, T)</code> و<code>Left(T)</code>. هل يجوز أن يكون أحد الطرفين عددًا والآخر نصًّا داخل <code>Same</code>؟</p>
+  <details>
+    <summary>نعم، لأن <code>T</code> حرّ في كل موضع.</summary>
+    <p>لا. <code>T</code> اسم واحد، فحيثما ظهر في التعريف كان النوع نفسه.</p>
+  </details>
+  <details>
+    <summary>لا، لأن <code>T</code> في <code>Same</code> نوع واحد للطرفين.</summary>
+    <p>نعم. ولو أردت نوعين مختلفين لكتبت <code>Pair&lt;T, U&gt;</code>.</p>
+  </details>
+  <details>
+    <summary>يجوز، لكن المترجم يحوّل أحدهما تلقائيًا.</summary>
+    <p>لا يوجد تحويل تلقائي بين الأنواع في Rust.</p>
+  </details>
+</div>
+
+<h2 id="bound">5. الحدّ: ما لا يستطيع <code>T</code> فعله<a class="anchor" href="#bound" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يرفض المترجم عملية على <code>T</code>، وماذا يطلب منك.</p>
+
+<p>حاول أن تكتب دالة «الأكبر» بلا قيد، وستصطدم بأول حدّ حقيقي في الـ generics.</p>
+
+<div class="errbox">
+  <div class="head">error[E0369]: binary operation `&gt;` cannot be applied to type `&amp;T`</div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0369]</span>: binary operation `&gt;` cannot be applied to type `&amp;T`
+ --&gt; src/main.rs:4:17
+  |
+4 |         if item &gt; largest {
+  |            ---- ^ ------- &amp;T
+  |            |
+  |            &amp;T
+  |
+help: consider restricting type parameter `T` with <bdi>trait</bdi> `PartialOrd`
+  |
+1 | fn largest&lt;T: std::cmp::PartialOrd&gt;(list: &amp;[T]) -&gt; &amp;T {
+  |             ++++++++++++++++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0369`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس: <code>T</code> لا يعني «أي شيء يفعل أي شيء»، بل «أي شيء لم يُحدَّد بعد».</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd><code>&gt;</code> عملية تحتاج نوعًا يعرف كيف يُرتَّب، و<code>T</code> لم يُذكر عنه ذلك.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>في أول دالة عامة تُقارن أو تجمع أو تطبع قيمًا من نوع مفتوح.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>تكتب في الزاوية ما يلزم النوع أن يعرفه: <code>&lt;T: PartialOrd&gt;</code>. وهذا وعد اسمه <bdi>trait</bdi> bound (القيد على النوع)، وتفصيله في الفصل القادم.</dd>
+    </dl>
+  </div>
+</div>
+
+<p>لاحظ أن المترجم كتب لك الإصلاح في سطر <code>help</code>: أضف <code>PartialOrd</code> إلى الزاوية.</p>
+<p>و<code>PartialOrd</code> ليس كلمة سحرية: هو وعد بأن النوع يقبل الترتيب. ومن أين يأتي هذا الوعد، وكيف تعطيه لنوعك، هو الفصل القادم كله.</p>
+
+<h2 id="cost">6. الثمن: لا شيء في وقت التشغيل<a class="anchor" href="#cost" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يعمل الكود العام بسرعة الكود المكتوب لنوع واحد.</p>
+
+<p>السؤال الأول لكل من يسمع بالـ generics: كم تكلّف في السرعة؟ الجواب: لا شيء.</p>
+<p>المترجم يقرأ الاستدعاءات، ويعرف النوع في كل موضع، ويُنتج نسخة مخصّصة من الدالة لكل نوع.</p>
+<p>هذا العمل اسمه monomorphization، أي تحويل العام إلى خاص قبل التشغيل. والثمن يُدفع مرة عند البناء، لا في كل تشغيل.</p>
+
+<div class="two">
+  <div><b>وقت البناء</b><span>ينمو: نسخة لكل نوع تستخدمه فعلًا.</span></div>
+  <div><b>وقت التشغيل</b><span>لا يتغيّر: الكود المولَّد مكتوب لنوع معروف.</span></div>
+</div>
+
+<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من القراءة إلى كتابة نوع عام كامل.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>ما نوع <code>T</code> في الاستدعاء <code>first(&amp;["قلم", "ورقة"])</code>؟</span></li>
+  <li><b>اشرح</b><span>لماذا لا تحتاج <code>first</code> إلى قيد، بينما تحتاج «الأكبر» إليه؟</span></li>
+  <li><b>أصلح</b><span>أضف إلى <code>first</code> دالة <code>last</code> تعيد آخر عنصر، بلا قيد.</span></li>
+  <li><b>عدّل</b><span>اجعل <code>Point</code> يحمل نوعين: <code>Point&lt;T, U&gt;</code> بحقلين مختلفين.</span></li>
+  <li><b>ابنِ</b><span>اكتب <code>enum Maybe&lt;T&gt;</code> ودالة <code>unwrap_or</code> عليه تعيد القيمة أو بديلًا تعطيه لها.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: من أين يبدأ التمرين الخامس؟</summary>
+  <p>ابدأ من <code>match</code> على الصيغتين، فالـ <code>method</code> لا تحتاج إلا أن تقرأ الـ variant.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: التوقيع قبل الجسم</summary>
+  <p><code>fn unwrap_or(self, fallback: T) -&gt; T</code>، وتأخذ <code>self</code> نفسها لأنها تستهلك القيمة.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p><code>list.last()</code> يعيد <code>Option&lt;&amp;T&gt;</code> جاهزة، ولا يحتاج قيدًا. وإن كتبتها بنفسك فافحص الفراغ أولًا ثم استخدم <code>list.len() - 1</code>.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب <code>struct Stack&lt;T&gt;</code> فيه <code>Vec&lt;T&gt;</code>، ودالتين: <code>push</code> و<code>pop</code> تعيد <code>Option&lt;T&gt;</code>. ثم استخدمه مرة مع <code>i32</code> ومرة مع <code>String</code>، واشرح في تعليق لماذا لم تحتج إلى أي قيد.</p>
+  <p>وإن احتجت أن تعيد قراءة القسم الثاني لتعرف أين تُكتب الزاوية، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الجملة التي تحمل الفصل كله.</p>
+
+<p>الـ generics تكتب الجسم مرة، وتترك النوع معاملًا، ويثبّته المترجم في كل استدعاء. وما تحتاج النوع أن يعرفه يُكتب في الزاوية قيدًا.</p>
+<p>وفي الفصل القادم تتعلم ما هذا القيد بالضبط: الـ <bdi>trait</bdi>، وهو ما يجعل وعدًا كهذا ممكنًا.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="error-handling.html"><small>السابق</small><strong>معالجة الأخطاء</strong></a>
+  <a href="traits.html"><small>التالي</small><strong>الـ trait</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#problem">1. المشكلة: جسم واحد مكرّر</a></li>
+    <li><a href="#syntax">2. الشكل: زاوية بعد الاسم</a></li>
+    <li><a href="#struct">3. generic في struct</a></li>
+    <li><a href="#enum">4. generic في enum</a></li>
+    <li><a href="#bound">5. الحدّ: ما لا يستطيع T فعله</a></li>
+    <li><a href="#cost">6. الثمن: لا شيء في وقت التشغيل</a></li>
+    <li><a href="#exercises">7. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">8. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 15 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

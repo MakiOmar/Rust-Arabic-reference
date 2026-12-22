@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trait: ما يعد النوع بأنه يعرفه | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الثالث عشر: تعريف الـ trait وتنفيذه، والجسم الافتراضي، والقيد، ورسالة القيد الذي لم يتحقق.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="trait: ما يعد النوع بأنه يعرفه | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الثالث عشر: تعريف الـ trait وتنفيذه، والجسم الافتراضي، والقيد، ورسالة القيد الذي لم يتحقق.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 13 · من الكتاب الرسمي (فصل 10 في الكتاب)</p>
+  <h1><bdi>trait</bdi>: ما يعد النوع بأنه يعرفه</h1>
+  <p class="lede">
+    الـ generics تركت سؤالًا معلّقًا: من أين يأتي الوعد بأن النوع يقبل المقارنة أو الطبع؟ الجواب الـ <bdi>trait</bdi>
+    (السمة): قائمة أعمال يعد النوع بأنه يعرفها، يكتبها مرة، ويعطيها لكل نوع يريد، ويطلبها في الزاوية حين
+    يحتاجها.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch10-02-traits.html"><bdi>The Rust Programming Language — chapter 10.2</bdi></a></span>
+    <span>مستوى: أساسي</span>
+    <span>قراءة: 35 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="problem">1. المشكلة: نوعان لا تجمعهما صلة<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تكفي الـ structs وحدها لكتابة دالة تعمل على نوعين مختلفين.</p>
+
+<p>عندك <code>Article</code> وعندك <code>Tweet</code>. لا بينهما وراثة، ولا نوع أب، ولا شيء يجمعهما.</p>
+<p>وتحتاج دالة تعرض ملخّص أي منهما. لا يمكن أن تكتب <code>fn show(item: Article)</code> ثم تنسخها لـ <code>Tweet</code>.</p>
+<p>ما يجمعهما ليس نوعًا، بل عمل: كلاهما يعرف أن يلخّص نفسه. وهذا بالضبط ما تصفه الـ <bdi>trait</bdi>.</p>
+
+<h2 id="define">2. تعريف <bdi>trait</bdi><a class="anchor" href="#define" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب قائمة الأعمال التي يعد بها النوع.</p>
+
+<p>التعريف يشبه تعريف <code>struct</code> في الشكل، لكنه لا يحتوي بيانات، بل توقيعات دوال.</p>
+<p>كل توقيع ينتهي بفاصلة منقوطة، لأن الجسم يأتي عند النوع الذي ينفّذ، لا هنا.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/50-trait-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>trait Summary {
+    fn summarize(&amp;self) -&gt; String;
+}
+
+struct Article {
+    title: String,
+    author: String,
+}
+
+struct Tweet {
+    user: String,
+    body: String,
+}
+
+impl Summary for Article {
+    fn summarize(&amp;self) -&gt; String {
+        format!("{} ({})", self.title, self.author)
+    }
+}
+
+impl Summary for Tweet {
+    fn summarize(&amp;self) -&gt; String {
+        format!("{}: {}", self.user, self.body)
+    }
+}
+
+fn main() {
+    let article = Article {
+        title: String::from("كيف تعمل الملكية"),
+        author: String::from("سارة"),
+    };
+    let tweet = Tweet {
+        user: String::from("omar"),
+        body: String::from("أول trait"),
+    };
+
+    println!("{}", article.summarize());
+    println!("{}", tweet.summarize());
+}</code></pre>
+  <div class="code__out">كيف تعمل الملكية (سارة)
+omar: أول <bdi>trait</bdi></div>
+</figure>
+
+<p>اقرأ الـ <code>impl</code> الأولى: «لـ <code>Article</code>، أعِد <code>summarize</code> بهذا الجسم».</p>
+<p>والثانية تفعل الشيء نفسه لـ <code>Tweet</code> بجسم مختلف. النوعان لا يعرفان بعضهما، والـ <bdi>trait</bdi> هو اللغة المشتركة.</p>
+
+<div class="two">
+  <div><b><bdi>trait</bdi></b><span>قائمة الأعمال وأسماؤها وتوقيعاتها.</span></div>
+  <div><b>impl ... for ...</b><span>الجسم الذي يعطيه نوع معيّن لهذه الأعمال.</span></div>
+</div>
+
+<p>وإذا نسيت عملًا واحدًا من القائمة، رفض المترجم التنفيذ وقال لك أي عمل ناقص. الـ <bdi>trait</bdi> عقد، والعقد يُفحص.</p>
+
+<h2 id="default">3. جسم افتراضي<a class="anchor" href="#default" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تضع جسمًا في الـ <bdi>trait</bdi> نفسه، وتترك للنوع أن يبدّله أو يقبله.</p>
+
+<p>يمكن أن تحمل الـ <bdi>trait</bdi> جسمًا جاهزًا لدالة، فيأخذه كل نوع لم يكتبه.</p>
+<p>والنوع الذي يريد سلوكًا مختلفًا يكتب الدالة من جديد، فيغلب جسمه جسم الـ <bdi>trait</bdi>.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/51-trait-default.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>trait Summary {
+    fn headline(&amp;self) -&gt; String;
+
+    fn summarize(&amp;self) -&gt; String {
+        format!("اقرأ: {}", self.headline())
+    }
+}
+
+struct Article {
+    title: String,
+}
+
+struct Note {
+    body: String,
+}
+
+impl Summary for Article {
+    fn headline(&amp;self) -&gt; String {
+        self.title.clone()
+    }
+}
+
+impl Summary for Note {
+    fn headline(&amp;self) -&gt; String {
+        String::from("ملاحظة")
+    }
+
+    fn summarize(&amp;self) -&gt; String {
+        format!("{}: {}", self.headline(), self.body)
+    }
+}
+
+fn main() {
+    let article = Article {
+        title: String::from("الـ traits"),
+    };
+    let note = Note {
+        body: String::from("لا تنسَ التمرين"),
+    };
+
+    println!("{}", article.summarize());
+    println!("{}", note.summarize());
+}</code></pre>
+  <div class="code__out">اقرأ: الـ traits
+ملاحظة: لا تنسَ التمرين</div>
+</figure>
+
+<p><code>Article</code> أخذ <code>summarize</code> كما هي، و<code>Note</code> كتبها بنفسه.</p>
+<p>ولاحظ الشرط الخفي: الجسم الافتراضي يستدعي <code>headline</code>، فيجب أن ينفّذها النوع، وإلا لم يبقَ للافتراضي ما يبنى عليه.</p>
+
+<h2 id="bound">4. <bdi>trait</bdi> كقيد في التوقيع<a class="anchor" href="#bound" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الطريقتان اللتان تطلب بهما <bdi>trait</bdi> من نوع مفتوح.</p>
+
+<p>هنا يلتقي الفصلان: القيد الذي رآه المترجم في الفصل الماضي هو اسم <bdi>trait</bdi>.</p>
+<p>تكتبه بطريقتين، ومعناهما واحد: في الزاوية <code>&lt;T: Summary&gt;</code>، أو أمام المعامل <code>impl Summary</code>.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/52-trait-bound.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>trait Summary {
+    fn summarize(&amp;self) -&gt; String;
+}
+
+struct Article {
+    title: String,
+}
+
+impl Summary for Article {
+    fn summarize(&amp;self) -&gt; String {
+        self.title.clone()
+    }
+}
+
+fn notify&lt;T: Summary&gt;(item: &amp;T) {
+    println!("جديد: {}", item.summarize());
+}
+
+fn shout(item: impl Summary) {
+    println!("{}!", item.summarize());
+}
+
+fn notify_all&lt;T: Summary&gt;(items: &amp;[T]) {
+    for item in items {
+        notify(item);
+    }
+}
+
+fn main() {
+    let article = Article {
+        title: String::from("تقرير"),
+    };
+    let more = vec![
+        Article {
+            title: String::from("أول"),
+        },
+        Article {
+            title: String::from("ثانٍ"),
+        },
+    ];
+
+    notify(&amp;article);
+    shout(Article {
+        title: String::from("عاجل"),
+    });
+    notify_all(&amp;more);
+}</code></pre>
+  <div class="code__out">جديد: تقرير
+عاجل!
+جديد: أول
+جديد: ثانٍ</div>
+</figure>
+
+<div class="two">
+  <div><b>&lt;T: Summary&gt;</b><span>اسم للنوع، تستخدمه في التوقيع كله، وتستطيع أن تطلب أكثر من <bdi>trait</bdi> واحد.</span></div>
+  <div><b>impl Summary</b><span>أقصر، لكن النوع بلا اسم، فلا يمكن ذكره في مكان آخر من التوقيع.</span></div>
+</div>
+
+<p>والآن عُد إلى دالة «الأكبر» التي رفضها المترجم في الفصل الماضي، وقد صار إصلاحها سطرًا مفهومًا.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/53-trait-bound-largest.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn largest&lt;T: PartialOrd&gt;(list: &amp;[T]) -&gt; &amp;T {
+    let mut largest = &amp;list[0];
+    for item in list {
+        if item &gt; largest {
+            largest = item;
+        }
+    }
+    largest
+}
+
+fn main() {
+    let numbers = vec![34, 50, 25, 100, 65];
+    println!("أكبر عدد: {}", largest(&amp;numbers));
+
+    let words = vec![String::from("برتقال"), String::from("تفاح")];
+    println!("آخر كلمة: {}", largest(&amp;words));
+}</code></pre>
+  <div class="code__out">أكبر عدد: 100
+آخر كلمة: تفاح</div>
+</figure>
+
+<p><code>PartialOrd</code> ليس من كتابتك: هو <bdi>trait</bdi> في المكتبة القياسية يعد بأن النوع يقبل الترتيب.</p>
+<p>ولهذا عملت الدالة على الأعداد والنصوص معًا: كلاهما ينفّذ ذلك الوعد.</p>
+
+<h2 id="error">5. رسالة الخطأ: نوع لم يعد بشيء<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ رسالة قيد لم يتحقق، وكيف تُصلحها.</p>
+
+<p>مرّرت نوعًا إلى دالة تطلب <code>Summary</code>، والنوع لم ينفّذها. هذه الرسالة هي أشهر رسالة في Rust بعد رسائل <bdi>ownership</bdi>.</p>
+
+<div class="errbox">
+  <div class="head">error[E0277]: the <bdi>trait</bdi> bound `Note: Summary` is not satisfied</div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0277]</span>: the <bdi>trait</bdi> bound `Note: Summary` is not satisfied
+  --&gt; src/main.rs:17:12
+   |
+17 |     notify(&amp;note);
+   |     ------ ^^^^^ unsatisfied <bdi>trait</bdi> bound
+   |     |
+   |     required by a bound introduced by this call
+   |
+help: the <bdi>trait</bdi> `Summary` is not implemented for `Note`
+  --&gt; src/main.rs:5:1
+   |
+ 5 | <bdi>struct</bdi> Note {
+   | ^^^^^^^^^^^
+help: this <bdi>trait</bdi> has no implementations, consider adding one
+  --&gt; src/main.rs:1:1
+   |
+ 1 | <bdi>trait</bdi> Summary {
+   | ^^^^^^^^^^^^^
+note: required by a bound in `notify`
+  --&gt; src/main.rs:9:14
+   |
+ 9 | fn notify&lt;T: Summary&gt;(item: &amp;T) {
+   |              ^^^^^^^ required by this bound in `notify`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس: القيد وعد، والوعد لا يُفترض، بل يُكتب بـ <code>impl</code>.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>الدالة تقبل كل نوع ينفّذ <code>Summary</code>، و<code>Note</code> لم ينفّذها.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>حين تضيف <code>#[derive(...)]</code> أو تنفّذ <bdi>trait</bdi> ناقصًا، أو تمرّر نوعًا لم تفكر فيه.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>نفّذ الـ <bdi>trait</bdi> لـ <code>Note</code>، أو غيّر القيد في الدالة إن كان أوسع مما تحتاج فعلًا.</dd>
+    </dl>
+  </div>
+</div>
+
+<p>وفي الرسالة سطر يستحق القراءة: <code class="wrap">required by a bound in notify</code>. المترجم يخبرك أين كُتب الشرط، لا فقط أن الشرط خُرق.</p>
+
+<h2 id="scope">6. <bdi>trait</bdi> يجب أن يُستورد<a class="anchor" href="#scope" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> سببًا مفاجئًا لرسالة «الدالة غير موجودة».</p>
+
+<p>حين تنفّذ <bdi>trait</bdi> من وحدة أخرى، لا تكفي الـ <code>impl</code> لتستدعي دالتها: يجب أن تجلب الـ <bdi>trait</bdi> نفسه بـ <code>use</code>.</p>
+<p>بدون ذلك يبحث المترجم عن دالة عادية بالاسم، فلا يجدها، ويقول إنها غير موجودة مع أن التنفيذ موجود.</p>
+<p>وهذا هو معنى الخطأ <code>E0599</code>: <code class="wrap">items from traits can only be used if the trait is in scope</code>.</p>
+
+<div class="predict">
+  <p class="q">توقّع: نفّذت <code>Summary</code> لـ <code>Article</code> داخل وحدة، واستدعيت <code>a.summarize()</code> خارجها بلا <code>use</code>. ماذا يحدث؟</p>
+  <details>
+    <summary>يعمل، لأن التنفيذ موجود والـ <bdi>trait</bdi> معروف للمترجم.</summary>
+    <p>لا. المترجم يعرف التنفيذ، لكنه لا يبحث في الـ traits غير المستوردة عند استدعاء دالة بالاسم.</p>
+  </details>
+  <details>
+    <summary>رسالة أن الدالة غير موجودة، مع اقتراح استيراد الـ <bdi>trait</bdi>.</summary>
+    <p>نعم، وهذا ما تراه في <code>E0599</code>، وهو خطأ الاستيراد لا خطأ التنفيذ.</p>
+  </details>
+  <details>
+    <summary>ينهار البرنامج عند التشغيل.</summary>
+    <p>لا. المشكلة كلها في وقت البناء.</p>
+  </details>
+</div>
+
+<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من القراءة إلى عقد كامل بين نوعين.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>ماذا يطبع <code>Note</code> في مثال الجسم الافتراضي، ولماذا؟</span></li>
+  <li><b>اشرح</b><span>ما الفرق بين الـ <bdi>trait</bdi> والـ <code>struct</code> في سطر واحد؟</span></li>
+  <li><b>أصلح</b><span>أصلح مثال <code>E0277</code> بتنفيذ <code>Summary</code> لـ <code>Note</code>.</span></li>
+  <li><b>عدّل</b><span>أضف إلى <code>Summary</code> دالة افتراضية <code>is_long</code> تعيد <code>bool</code> بحسب طول الملخّص.</span></li>
+  <li><b>ابنِ</b><span>اكتب <bdi>trait</bdi> اسمه <code>Shape</code> فيه <code>area</code>، ونفّذه لمربع ودائرة، ثم دالة تقبل أي شكل وتطبع مساحته.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الخامس؟</summary>
+  <p>الدالة تحتاج نوعًا مفتوحًا مقيدًا بـ <code>Shape</code>، تمامًا كدالة <code>notify</code> أعلاه.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: من يعرف المساحة؟</summary>
+  <p>كل شكل يعرفها بنفسه، فالدالة العامة لا تحسب شيئًا: تستدعي <code>area</code> فقط.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الرابع</summary>
+  <p><code>fn is_long(&amp;self) -&gt; bool { self.summarize().len() &gt; 50 }</code>، والجسم الافتراضي يبني على <code>summarize</code> كما بنى <code>summarize</code> على <code>headline</code>.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب <bdi>trait</bdi> اسمه <code>Inventory</code> فيه <code>count</code> و<code>is_empty</code> بجسم افتراضي، ونفّذه لـ <code>struct Cart</code> و<code>struct Store</code>. ثم اكتب دالة عامة تطبع تقريرًا لأي نوع ينفّذ <code>Inventory</code>، واستدعها على النوعين.</p>
+  <p>وإن احتجت أن تعيد قراءة القسم الرابع لتعرف شكل القيد، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الجملة التي تحمل الفصل كله.</p>
+
+<p>الـ <bdi>trait</bdi> عقد أعمال: تكتبه مرة، وتعطيه لكل نوع يريد، وتطلبه قيدًا حيث تحتاجه. والقيد لا يُفترض، بل يُنفَّذ.</p>
+<p>وفي الفصل القادم يظهر سؤال أقدم من هذا كله: إلى متى يظل الـ <bdi>reference</bdi> صالحًا؟</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="generics.html"><small>السابق</small><strong>الـ generics</strong></a>
+  <a href="lifetimes.html"><small>التالي</small><strong>الـ lifetime</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#problem">1. المشكلة: نوعان لا تجمعهما صلة</a></li>
+    <li><a href="#define">2. تعريف trait</a></li>
+    <li><a href="#default">3. جسم افتراضي</a></li>
+    <li><a href="#bound">4. trait كقيد في التوقيع</a></li>
+    <li><a href="#error">5. رسالة الخطأ: نوع لم يعد بشيء</a></li>
+    <li><a href="#scope">6. trait يجب أن يُستورد</a></li>
+    <li><a href="#exercises">7. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">8. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 15 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

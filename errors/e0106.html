@@ -55,7 +55,7 @@
   <p class="lede">لأن الـ <code>reference</code> الوحيد المتاح يشير إلى بيانات تموت عند نهاية الدالة.</p>
   <div class="meta">
     <span>الرسالة: <code>missing lifetime specifier</code></span>
-    <span>القسم: <a href="../chapters/ownership.html#dangling">ownership · الـ reference المعلّق</a></span>
+    <span>القسم: <a href="../chapters/lifetimes.html#missing">lifetime · عمر ناقص في التوقيع</a></span>
   </div>
   <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>lifetime</code> (مدة الصلاحية)، الـ <code>reference</code> (المرجع)، <code>ownership</code> (الملكية)</p>
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يحتاج الـ <bdi>reference</bdi> إلى <code>lifetime</code> حين يخرج من دالة.</p>
@@ -152,7 +152,7 @@ fn main() {
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
   <a href="e0716.html"><small>الخطأ السابق</small><strong>E0716 · لماذا انتهى الـ <code>reference</code> قبل أن تستخدمه؟</strong></a>
-  <a href="e0382.html"><small>الخطأ التالي</small><strong>E0382 · لماذا لا تعمل <code>s</code> بعد <code>let t = s</code>؟</strong></a>
+  <a href="e0277.html"><small>الخطأ التالي</small><strong>E0277 · لماذا رُفض نوع لم ينفّذ الـ <code>trait</code>؟</strong></a>
 </nav>
 
 </main>
@@ -161,7 +161,7 @@ fn main() {
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة قيد البناء، 12 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 15 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

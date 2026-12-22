@@ -67,6 +67,9 @@ GLOSSARY = {
     "lifetime": ("مدة الصلاحية", "مؤنث"),
     "tuple": ("الصف", "مذكر"),
     "array": ("المصفوفة", "مؤنث"),
+    "generics": ("التعميم", "مذكر"),
+    "elision": ("الإغفال", "مذكر"),
+    "trait bound": ("القيد على النوع", "مذكر"),
 }
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

@@ -12,8 +12,10 @@ It is **not** a translation. The Arabic is written from scratch, every technical
 term stays in English, and every compiler error gets its own page: the code that
 was rejected, the real `rustc` message, what it means in Arabic, and the fix.
 
-Status: **v1 sample — the site shell plus one finished chapter (ownership)** and
-the nine compiler errors that belong to it. Everything else is still to come.
+Status: **building in order.** The beginner part, the ownership block, and the
+generic-typing block are written; the remaining chapters are added in batches.
+The counts on the site are derived at build time, never typed, so the home page
+and `VERIFICATION.md` are always the current state.
 
 ## The Arabic standard
 
@@ -33,17 +35,17 @@ editing a chapter. Two consequences worth knowing:
 ```
 index.html                 home / chapter list
 about.html                 how the site was built and verified
-chapters/ownership.html    the finished chapter
+chapters/*.html            one page per chapter, in reading order
 errors/index.html          index of compiler errors
-errors/e0382.html …        one page per error (9 pages)
+errors/e0382.html …        one page per error, generated from code + real rustc output
 assets/css/site.css        all styling, light + dark + print
 assets/js/site.js          theme, line numbers, copy, contents rail, search
 assets/search-index.json   generated search index (no server needed)
 code/chapters/*.rs         every sample shown in the chapter
-code/exercises/*.rs        the four exercise solutions
+code/exercises/*.rs        exercise solutions used by the chapters
 code/errors/*-bad.rs       the code each error page rejects
 code/errors/*-good.rs      the fix each error page recommends
-tools/verify-samples.sh    re-checks every code file
+tools/verify-samples.sh    re-checks every code file and rewrites VERIFICATION.md
 tools/audit-arabic.py      fails if Arabic prose stands in for an English term
 rustfmt.toml               max_width = 72, so samples fit the page column
 ```
@@ -96,8 +98,8 @@ that compilation fails **with the error code in the filename**. A sample that
 stops producing its error after a toolchain update fails the script instead of
 quietly going stale.
 
-Current result: 28 samples compile, lint clean and run; 9 samples fail with the
-expected error. See `VERIFICATION.md` for the per-file record.
+`VERIFICATION.md` is written by that script on every run: the per-file record,
+the toolchain versions, and the totals. It is the only place the numbers live.
 
 ## Check the Arabic
 

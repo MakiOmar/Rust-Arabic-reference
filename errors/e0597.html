@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E0597 — لماذا لا يبقى الـ <code>reference</code> بعد قيمته؟ | مرجع Rust بالعربية</title>
+<meta name="description" content="لأن القيمة حُرِّرت عند نهاية كتلتها، والـ <code>reference</code> إليها استُخدم بعد ذلك.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="E0597 — لماذا لا يبقى الـ <code>reference</code> بعد قيمته؟ | مرجع Rust بالعربية">
+<meta property="og:description" content="لأن القيمة حُرِّرت عند نهاية كتلتها، والـ <code>reference</code> إليها استُخدم بعد ذلك.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" aria-current="page">أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell shell--reading shell--wide">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">خطأ مترجم · E0597</p>
+  <div class="err-head">
+    <span class="err-code">E0597</span>
+    <h1>لماذا لا يبقى الـ <code>reference</code> بعد قيمته؟</h1>
+  </div>
+  <p class="lede">لأن القيمة حُرِّرت عند نهاية كتلتها، والـ <code>reference</code> إليها استُخدم بعد ذلك.</p>
+  <div class="meta">
+    <span>الرسالة: <code>`short` does not live long enough</code></span>
+    <span>القسم: <a href="../chapters/lifetimes.html#outlive">lifetime · قيمة لا تعيش بما يكفي</a></span>
+  </div>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>lifetime</code> (مدة الصلاحية)، الـ <code>reference</code> (المرجع)، <code>ownership</code> (الملكية)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يبقى الـ <bdi>reference</bdi> بعد القيمة التي يشير إليها.</p>
+</header>
+
+<p><p>
+  هذه الرسالة هي الصورة اليومية لقاعدة واحدة: لا يبقى <code>reference</code> بعد صاحبه. والمترجم لا
+  يقول «خطأ»، بل يرسم الخط الزمني: أين وُلدت القيمة، وأين حُرِّرت، وأين استُخدم الـ
+  <code>reference</code> بعدها.
+</p></p>
+
+<ol class="steps">
+  <li>
+    <h3>الشيفرة التي يرفضها المترجم</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0597-bad.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let kept;
+    {
+        let short = String::from("سطر");
+        kept = &amp;short;
+    }
+    println!("{}", kept);
+}</code></pre>
+</figure>
+  </li>
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0597]</span>: `short` does not live long enough
+ --&gt; src/main.rs:5:16
+  |
+4 |         let short = String::from("سطر");
+  |             ----- binding `short` declared here
+5 |         kept = &amp;short;
+  |                ^^^^^^ borrowed value does not live long enough
+6 |     }
+  |     - `short` dropped here while still borrowed
+7 |     println!("{}", kept);
+  |                    ---- borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0597`.</pre>
+</figure>
+  </li>
+  <li>
+    <h3>ما الذي يقوله المترجم</h3>
+    <p>
+  <code>short</code> متغيّر داخل كتلة داخلية، فيُحرَّر عند قوس الإغلاق. و<code>kept</code> معلن في
+  الكتلة الخارجية، فيعيش أطول. والإسناد <code>kept = &amp;short</code> يجعل الـ
+  <code>reference</code> في الخارج يشير إلى قيمة ماتت في الداخل.
+</p>
+<p>
+  الرسالة تسمّي ثلاثة مواضع بأسمائها: <code>binding short declared here</code>، و<code>dropped here
+  while still borrowed</code>، و<code>borrow later used here</code>. اقرأها بهذا الترتيب، فيصير
+  التعارض واضحًا.
+</p>
+  </li>
+  <li>
+    <h3>الإصلاح</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0597-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let kept;
+    {
+        let short = String::from("سطر");
+        kept = short;
+    }
+    println!("{}", kept);
+}</code></pre>
+  <div class="code__out">سطر</div>
+</figure>
+    <p>
+  الإصلاح أعلاه ينقل القيمة بدل أخذ <code>reference</code>: <code>kept = short</code> تُخرج
+  <code>String</code> من الكتلة، فتعيش حيث يعيش <code>kept</code>. ولا شيء يُحرَّر في الداخل.
+</p>
+<p>
+  والخيار الثاني أن تبقى القيمة نفسها في الخارج، فلا تحتاج إلى كتلة داخلية أصلًا. القاعدة في الحالتين
+  واحدة: العمر الأقصر هو الذي يحكم، فإما تُطيل عمر القيمة، أو تُقصّر عمر الـ <code>reference</code>.
+</p>
+  </li>
+</ol>
+
+
+
+<nav class="pager" aria-label="التنقل بين أخطاء المترجم">
+  <a href="e0596.html"><small>الخطأ السابق</small><strong>E0596 · لماذا يرفض التعديل على متغيّر بلا <code>mut</code>؟</strong></a>
+  <a href="e0716.html"><small>الخطأ التالي</small><strong>E0716 · لماذا انتهى الـ <code>reference</code> قبل أن تستخدمه؟</strong></a>
+</nav>
+
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 15 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

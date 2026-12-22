@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أخطاء المترجم مشروحة بالعربية | مرجع Rust بالعربية</title>
-<meta name="description" content="تسعة أخطاء من فصل الملكية: الشيفرة الخاطئة، رسالة rustc الحقيقية، المعنى بالعربية، والإصلاح.">
+<meta name="description" content="أخطاء المترجم مشروحة بالعربية: الشيفرة الخاطئة، ورسالة rustc الحقيقية، والمعنى، والإصلاح.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="أخطاء المترجم مشروحة بالعربية | مرجع Rust بالعربية">
-<meta property="og:description" content="تسعة أخطاء من فصل الملكية: الشيفرة الخاطئة، رسالة rustc الحقيقية، المعنى بالعربية، والإصلاح.">
+<meta property="og:description" content="أخطاء المترجم مشروحة بالعربية: الشيفرة الخاطئة، ورسالة rustc الحقيقية، والمعنى، والإصلاح.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -55,8 +55,8 @@
     المترجم بالفعل.
   </p>
   <div class="meta">
-    <span>9 خطأ</span>
-    <span>كلها من فصل <bdi>ownership</bdi></span>
+    <span>12 خطأً</span>
+    <span>مرتّبة برقم الخطأ لا بأهميته</span>
     <span>آخر تحقق: 22 ديسمبر 2026</span>
   </div>
 </header>
@@ -71,6 +71,16 @@
 <span class="card__kicker">E0106</span>
 <h3>لماذا لا تُعيد دالة <code>reference</code> إلى متغيّر محلي؟</h3>
 <p>لأن الـ <code>reference</code> الوحيد المتاح يشير إلى بيانات تموت عند نهاية الدالة.</p>
+</a>
+<a class="card" href="e0277.html">
+<span class="card__kicker">E0277</span>
+<h3>لماذا رُفض نوع لم ينفّذ الـ <code>trait</code>؟</h3>
+<p>لأن الدالة وعدت بقبول كل نوع ينفّذ <code>Summary</code>، والنوع الذي مررته لم ينفّذها.</p>
+</a>
+<a class="card" href="e0369.html">
+<span class="card__kicker">E0369</span>
+<h3>لماذا لا يستطيع المترجم أن يقارن <code>T</code>؟</h3>
+<p>لأن <code>T</code> نوع لم يُحدَّد بعد، والمقارنة عملية تحتاج نوعًا يعرف كيف يُرتَّب.</p>
 </a>
 <a class="card" href="e0382.html">
 <span class="card__kicker">E0382</span>
@@ -107,6 +117,11 @@
 <h3>لماذا يرفض التعديل على متغيّر بلا <code>mut</code>؟</h3>
 <p>الإذن بالتعديل يُعلَن عند التعريف، لا عند الاستخدام. والمترجم يرفض <code>&amp;mut</code> من شيء لم يُعلَن كذلك.</p>
 </a>
+<a class="card" href="e0597.html">
+<span class="card__kicker">E0597</span>
+<h3>لماذا لا يبقى الـ <code>reference</code> بعد قيمته؟</h3>
+<p>لأن القيمة حُرِّرت عند نهاية كتلتها، والـ <code>reference</code> إليها استُخدم بعد ذلك.</p>
+</a>
 <a class="card" href="e0716.html">
 <span class="card__kicker">E0716</span>
 <h3>لماذا انتهى الـ <code>reference</code> قبل أن تستخدمه؟</h3>
@@ -134,7 +149,7 @@
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة قيد البناء، 12 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 15 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

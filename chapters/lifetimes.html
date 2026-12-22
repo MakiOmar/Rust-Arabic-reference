@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lifetime: إلى متى يظل الـ reference صالحًا | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الرابع عشر: كتابة العمر في الدوال والـ structs، ومعنى 'a، و'static، وقواعد الإغفال.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="lifetime: إلى متى يظل الـ reference صالحًا | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الرابع عشر: كتابة العمر في الدوال والـ structs، ومعنى 'a، و'static، وقواعد الإغفال.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 14 · من الكتاب الرسمي (فصل 10 في الكتاب)</p>
+  <h1><bdi>lifetime</bdi>: إلى متى يظل الـ <bdi>reference</bdi> صالحًا</h1>
+  <p class="lede">
+    في فصل الـ <bdi>ownership</bdi> تعلّمت القاعدة: لا يعيش <bdi>reference</bdi> بعد صاحبه. وكان المترجم يطبّقها وحدها. هنا تصل
+    إلى الحالة التي لا يستطيع أن يقرّرها وحده، فيطلب منك أن تكتبها: الـ <bdi>lifetime</bdi> (مدة الصلاحية).
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch10-03-lifetime-syntax.html"><bdi>The Rust Programming Language — chapter 10.3</bdi></a></span>
+    <span>مستوى: متوسط</span>
+    <span>قراءة: 35 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="why">1. السؤال الذي لم يُطرح بعد<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> متى يعرف المترجم الجواب وحده، ومتى يحتاج أن تكتبه أنت.</p>
+
+<p>كل <bdi>reference</bdi> في برنامجك له عمر: يبدأ عند إنشائه، وينتهي عند آخر استخدام له.</p>
+<p>وفي معظم الكود لا تكتب شيئًا، لأن المترجم يرى صاحب القيمة ويرى الـ <bdi>reference</bdi>، فيقارن وحده.</p>
+<p>لكن حين تعيد <bdi>reference</bdi> من دالة تأخذ معاملين، يصير عندك مصدران محتملان، ولا يعرف المترجم إلى أيهما يربط النتيجة.</p>
+
+<h2 id="meaning">2. ليست عمرًا، بل علاقة<a class="anchor" href="#meaning" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> المعنى الحقيقي لـ <code>'a</code>، وهو ما يزيل معظم الالتباس.</p>
+
+<p>الاسم يوحي بأنك تحدد مدة، وهذا فهم خاطئ يربك كل من يبدأ.</p>
+<p><code>'a</code> لا تقول «هذا يعيش عشر سنوات». تقول: «هذان الـ references مرتبطان، والعمر الذي يحكمهما هو الأقصر بينهما».</p>
+
+<div class="two">
+  <div><b>الفهم الخاطئ</b><span><code>'a</code> مدة أحددها بنفسي، فيعيش الـ <bdi>reference</bdi> أطول.</span></div>
+  <div><b>الصحيح</b><span><code>'a</code> علاقة بين موضعين: اربط هذين، وخذ الأقصر.</span></div>
+</div>
+
+<p>ولهذا لا تستطيع أن تُطيل عمر قيمة بكتابة <code>'a</code>. الكتابة تصف ما هو كائن، ولا تغيّره.</p>
+
+<h2 id="syntax">3. الكتابة في دالة<a class="anchor" href="#syntax" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعلن <code>'a</code> في التوقيع، وماذا يعني ذلك للقيمة المُعادة.</p>
+
+<p>القاعدة في الكتابة: تُعلن بعد اسم الدالة، وتُلحق بعلامة اقتباس مفردة: <code>&lt;'a&gt;</code>.</p>
+<p>ثم تضعها بعد <code>&amp;</code> في كل موضع تريد ربطه.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/60-lifetime-longest.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+    if x.len() &gt; y.len() {
+        x
+    } else {
+        y
+    }
+}
+
+fn main() {
+    let first = String::from("طويل جدًا");
+    let second = "قصير";
+
+    println!("{}", longest(&amp;first, second));
+}</code></pre>
+  <div class="code__out">طويل جدًا</div>
+</figure>
+
+<p>التوقيع يقول: المعاملان يعيشان في المدة <code>'a</code>، والنتيجة تعيش فيها كذلك.</p>
+<p>معناه العملي: النتيجة صالحة ما دام المعاملان صالحين، وتنتهي بانتهاء أقصرهما.</p>
+
+<div class="predict">
+  <p class="q">توقّع: <code>longest</code> تعيد <code>&amp;'a str</code>. لو استُخدمت نتيجتها بعد أن تموت إحدى القيمتين، ماذا يحدث؟</p>
+  <details>
+    <summary>يعمل، لأن النتيجة تأخذ العمر الأطول.</summary>
+    <p>لا. القاعدة هي الأقصر لا الأطول، وهذا هو معنى الربط.</p>
+  </details>
+  <details>
+    <summary>يرفض المترجم الاستخدام، لأن النتيجة قد تشير إلى القيمة التي ماتت.</summary>
+    <p>نعم. وهذا هو الغرض كله: منع <bdi>reference</bdi> إلى قيمة انتهت.</p>
+  </details>
+  <details>
+    <summary>يُطبع النص القديم بلا مشكلة.</summary>
+    <p>لا. Rust لا تسمح بقراءة ذاكرة حُرِّرت، وتمنعها في وقت البناء.</p>
+  </details>
+</div>
+
+<h2 id="struct">4. الكتابة في <bdi>struct</bdi><a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يحمل <code>struct</code> <bdi>reference</bdi>، وما الشرط الذي يقبله المترجم.</p>
+
+<p>الـ <code>struct</code> الذي يحمل <bdi>reference</bdi> يحمل عمره معه، مكتوبًا في تعريفه.</p>
+<p>ومعنى ذلك أن النسخة لا تعيش أطول من النص الذي تشير إليه.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/61-lifetime-struct.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Excerpt&lt;'a&gt; {
+    part: &amp;'a str,
+}
+
+fn main() {
+    let novel = String::from("في البدء كان النص. ثم جاء الكود.");
+    let first = novel.split('.').next().expect("جملة أولى");
+    let excerpt = Excerpt { part: first };
+
+    println!("{}", excerpt.part);
+}</code></pre>
+  <div class="code__out">في البدء كان النص</div>
+</figure>
+
+<p><code>Excerpt&lt;'a&gt;</code> يقول: هذه القطعة من نص يعيش مدة <code>'a</code>، فلا تُستخدم بعدها.</p>
+<p>ولو حرّرت <code>novel</code> قبل أن تنتهي من <code>excerpt</code>، رفض المترجم، وهو محقّ.</p>
+
+<h2 id="missing">5. رسالة الخطأ: عمر ناقص في التوقيع<a class="anchor" href="#missing" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ طلب المترجم حين يجد <bdi>reference</bdi> بلا عمر مكتوب.</p>
+
+<div class="errbox">
+  <div class="head">error[E0106]: missing <bdi>lifetime</bdi> specifier</div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0106]</span>: missing <bdi>lifetime</bdi> specifier
+ --&gt; src/main.rs:1:16
+  |
+1 | fn dangle() -&gt; &amp;<bdi>String</bdi> {
+  |                ^ expected named <bdi>lifetime</bdi> parameter
+  |
+  = help: this function's return type contains a borrowed value, but there is no value for it to be borrowed from
+help: consider using the `'static` <bdi>lifetime</bdi>, but this is uncommon unless you're returning a borrowed value from a `const` or a `static`
+  |
+1 | fn dangle() -&gt; &amp;'static <bdi>String</bdi> {
+  |                 +++++++
+help: instead, you are more likely to want to return an owned value
+  |
+1 - fn dangle() -&gt; &amp;<bdi>String</bdi> {
+1 + fn dangle() -&gt; <bdi>String</bdi> {
+  |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0106`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس: الـ <bdi>reference</bdi> الذي يعود من دالة يحتاج مصدرًا معروفًا في التوقيع.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>التوقيع يعيد <code>&amp;String</code> بلا عمر، ولا معامل يمكن ربطه به.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>حين تعيد <bdi>reference</bdi> إلى قيمة أنشأتها الدالة نفسها.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>أعِد القيمة نفسها لا <bdi>reference</bdi> إليها، أو خذ الـ <bdi>reference</bdi> من معامل داخل.</dd>
+    </dl>
+  </div>
+</div>
+
+<p>لاحظ سطر <code>help</code> الذي يقترح <code>'static</code>: المترجم يعرض أطول عمر ممكن، لا الحل الصحيح.</p>
+<p>صفحة الخطأ كاملة في <a href="../errors/e0106.html">E0106</a>، وفيها الشيفرة والإصلاح.</p>
+
+<h2 id="outlive">6. رسالة الخطأ: قيمة لا تعيش بما يكفي<a class="anchor" href="#outlive" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أشهر صورة للتعارض بين عمرين، وكيف يشرحها المترجم سطرًا سطرًا.</p>
+
+<p>هذه المرة الأسماء كلها مكتوبة، والمشكلة في الواقع لا في الكتابة.</p>
+
+<div class="errbox">
+  <div class="head">error[E0597]: `short` does not live long enough</div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0597]</span>: `short` does not live long enough
+ --&gt; src/main.rs:5:16
+  |
+4 |         let short = <bdi>String</bdi>::from("سطر");
+  |             ----- binding `short` declared here
+5 |         kept = &amp;short;
+  |                ^^^^^^ borrowed value does not live long enough
+6 |     }
+  |     - `short` dropped here while still borrowed
+7 |     println!("{}", kept);
+  |                    ---- <bdi>borrow</bdi> later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0597`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس: العمر الأقصر يحكم، ولا يمكن لـ <bdi>reference</bdi> أن يبقى بعد صاحبه.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd><code>kept</code> يُستخدم بعد الكتلة، و<code>short</code> يُحرَّر عند نهاية الكتلة.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>حين تحفظ <bdi>reference</bdi> في متغيّر يعيش أطول من القيمة التي يشير إليها.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>انقل القيمة نفسها إلى المتغيّر الخارجي بدل <bdi>reference</bdi>، أو مدّ عمر القيمة الأصلية.</dd>
+    </dl>
+  </div>
+</div>
+
+<p>الرسالة ترسم لك ثلاثة أسطر: أين وُلد <code>short</code>، وأين حُرِّر، وأين استُخدم الـ <bdi>reference</bdi> بعده.</p>
+<p>وهذا هو أسلوب المترجم في كل أخطاء العمر: يعرض لك الخط الزمني، فتقرأ التعارض بنفسك.</p>
+
+<h2 id="static">7. <code>'static</code> ومتى لا تكتب العمر<a class="anchor" href="#static" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> معنى <code>'static</code>، ولماذا لا تحتاج كتابة العمر في معظم الكود.</p>
+
+<p><code>'static</code> عمر خاص: يعني أن القيمة تعيش مدة البرنامج كله. والنصوص المكتوبة في الشيفرة نفسها من هذا النوع.</p>
+<p>أما بقية الكود فلا تكتب فيه عمرًا، لأن المترجم يطبّق ثلاث قواعد ثابتة، وهذا اسمه elision (الإغفال).</p>
+
+<ol class="rules">
+  <li>لكل معامل <bdi>reference</bdi> عمره الخاص، فإن كان واحدًا صار هو عمر النتيجة.</li>
+  <li>إن كان في الدالة <code>&amp;self</code>، صار عمره عمر النتيجة.</li>
+  <li>وإن لم يبقَ إلا معاملان بلا <code>self</code> ولا واحد منهما، فالمترجم يرفض ويطلب منك الكتابة.</li>
+</ol>
+
+<p>القاعدة الثالثة هي سبب وجود هذا الفصل: حين لا تكفي القواعد، يُسأل الكاتب.</p>
+
+<h2 id="exercises">8. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من القراءة إلى نوع يحمل <bdi>reference</bdi>.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هل تعيش نتيجة <code>longest(&amp;first, second)</code> أطول من <code>first</code>؟</span></li>
+  <li><b>اشرح</b><span>لماذا لا يكفي أن يكتب المترجم <code>'a</code> بنفسه في دالة بمعاملين؟</span></li>
+  <li><b>أصلح</b><span>أصلح مثال <code>E0597</code> بنقل القيمة بدل <bdi>reference</bdi>.</span></li>
+  <li><b>عدّل</b><span>اجعل <code>longest</code> تقبل ثلاث قيم نصية وتعيد أطولها، بعمر واحد لها كلها.</span></li>
+  <li><b>ابنِ</b><span>اكتب <code>struct Sentence&lt;'a&gt;</code> يحمل <code>&amp;'a str</code> ودالة <code>words</code> تعيد عدد الكلمات.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: من أين يبدأ التمرين الرابع؟</summary>
+  <p>ثلاثة معاملات، وعمر واحد <code>'a</code> في التوقيع، ثم قارن بين الثلاثة كما قارنت بين اثنين.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الترتيب في التمرين الرابع</summary>
+  <p>ابدأ بأطول قيمة، ثم قارن بها الثانية والثالثة، وأعِد الـ <bdi>reference</bdi> الذي بقي.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>استبدل <code>kept = &amp;short;</code> بـ <code>kept = short;</code>، فتنتقل القيمة إلى الخارج ويصبح العمر واحدًا.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب <code>struct Text&lt;'a&gt;</code> يحمل <code>&amp;'a str</code>، ودالة <code>longer</code> تقبل نصين وتعيد <code>Text&lt;'a&gt;</code>. ثم اكتب في <code>main</code> حالة تُقبل وحالة يرفضها المترجم، واشرح في تعليق سبب الرفض.</p>
+  <p>وإن احتجت أن تعيد قراءة القسم السادس لتقرأ خط الزمن في الرسالة، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">9. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الجملة التي تحمل الفصل كله.</p>
+
+<p>الـ <bdi>lifetime</bdi> علاقة بين مواضع لا مدة تختارها: ما تربطه يعيش أقصر أعماره. وتكتبها حين لا تكفي قواعد elision.</p>
+<p>وبهذا ينتهي فصل الكتاب العاشر: generics وtraits وlifetimes، وهي الثلاثة التي تجعل الكود عامًّا وآمنًا في الوقت نفسه.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="traits.html"><small>السابق</small><strong>الـ trait</strong></a>
+  <a href="../index.html"><small>التالي</small><strong>الفهرس</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#why">1. السؤال الذي لم يُطرح بعد</a></li>
+    <li><a href="#meaning">2. ليست عمرًا، بل علاقة</a></li>
+    <li><a href="#syntax">3. الكتابة في دالة</a></li>
+    <li><a href="#struct">4. الكتابة في struct</a></li>
+    <li><a href="#missing">5. رسالة الخطأ: عمر ناقص في التوقيع</a></li>
+    <li><a href="#outlive">6. رسالة الخطأ: قيمة لا تعيش بما يكفي</a></li>
+    <li><a href="#static">7. 'static ومتى لا تكتب العمر</a></li>
+    <li><a href="#exercises">8. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">9. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 15 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E0277 — لماذا رُفض نوع لم ينفّذ الـ <code>trait</code>؟ | مرجع Rust بالعربية</title>
+<meta name="description" content="لأن الدالة وعدت بقبول كل نوع ينفّذ <code>Summary</code>، والنوع الذي مررته لم ينفّذها.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="E0277 — لماذا رُفض نوع لم ينفّذ الـ <code>trait</code>؟ | مرجع Rust بالعربية">
+<meta property="og:description" content="لأن الدالة وعدت بقبول كل نوع ينفّذ <code>Summary</code>، والنوع الذي مررته لم ينفّذها.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" aria-current="page">أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell shell--reading shell--wide">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">خطأ مترجم · E0277</p>
+  <div class="err-head">
+    <span class="err-code">E0277</span>
+    <h1>لماذا رُفض نوع لم ينفّذ الـ <code>trait</code>؟</h1>
+  </div>
+  <p class="lede">لأن الدالة وعدت بقبول كل نوع ينفّذ <code>Summary</code>، والنوع الذي مررته لم ينفّذها.</p>
+  <div class="meta">
+    <span>الرسالة: <code>the trait bound `Note: Summary` is not satisfied</code></span>
+    <span>القسم: <a href="../chapters/traits.html#error">trait · القيد</a></span>
+  </div>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>trait</code> (السمة)، الـ <code>generics</code> (التعميم)، الـ <code>struct</code> (الهيكل)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض نوع لم ينفّذ الـ <code>trait</code> الذي تطلبه الدالة.</p>
+</header>
+
+<p><p>
+  القيد عقد بين طرفين: الدالة تطلب عملًا، والنوع يعد بأنه يعرفه. حين يصل نوع لم يوقّع العقد، يرفض
+  المترجم عند الاستدعاء، لا عند تعريف الدالة.
+</p></p>
+
+<ol class="steps">
+  <li>
+    <h3>الشيفرة التي يرفضها المترجم</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0277-bad.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>trait Summary {
+    fn summarize(&amp;self) -&gt; String;
+}
+
+struct Note {
+    body: String,
+}
+
+fn notify&lt;T: Summary&gt;(item: &amp;T) {
+    println!("{}", item.summarize());
+}
+
+fn main() {
+    let note = Note {
+        body: String::from("تذكير"),
+    };
+    notify(&amp;note);
+}</code></pre>
+</figure>
+  </li>
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0277]</span>: the trait bound `Note: Summary` is not satisfied
+  --&gt; src/main.rs:17:12
+   |
+17 |     notify(&amp;note);
+   |     ------ ^^^^^ unsatisfied trait bound
+   |     |
+   |     required by a bound introduced by this call
+   |
+help: the trait `Summary` is not implemented for `Note`
+  --&gt; src/main.rs:5:1
+   |
+ 5 | struct Note {
+   | ^^^^^^^^^^^
+help: this trait has no implementations, consider adding one
+  --&gt; src/main.rs:1:1
+   |
+ 1 | trait Summary {
+   | ^^^^^^^^^^^^^
+note: required by a bound in `notify`
+  --&gt; src/main.rs:9:14
+   |
+ 9 | fn notify&lt;T: Summary&gt;(item: &amp;T) {
+   |              ^^^^^^^ required by this bound in `notify`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.</pre>
+</figure>
+  </li>
+  <li>
+    <h3>ما الذي يقوله المترجم</h3>
+    <p>
+  التوقيع <code>fn notify&lt;T: Summary&gt;</code> يقول: أقبل كل نوع ينفّذ <code>Summary</code>.
+  و<code>Note</code> نوع عادي، لم يُكتب له <code>impl Summary for Note</code>، فلا شيء يضمن أنه يعرف
+  <code>summarize</code>.
+</p>
+<p>
+  والرسالة مفصّلة على غير عادتها: تعرض سطر القيد، وتقول إن الـ <code>trait</code> نفسه بلا أي تنفيذ،
+  ثم تطلب منك أن تضيف واحدًا. هذا لأن المترجم يفرّق بين «نوع لم ينفّذ بعد» و«نوع لا يمكنه التنفيذ».
+</p>
+  </li>
+  <li>
+    <h3>الإصلاح</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0277-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>trait Summary {
+    fn summarize(&amp;self) -&gt; String;
+}
+
+struct Note {
+    body: String,
+}
+
+impl Summary for Note {
+    fn summarize(&amp;self) -&gt; String {
+        self.body.clone()
+    }
+}
+
+fn notify&lt;T: Summary&gt;(item: &amp;T) {
+    println!("{}", item.summarize());
+}
+
+fn main() {
+    let note = Note {
+        body: String::from("تذكير"),
+    };
+    notify(&amp;note);
+}</code></pre>
+  <div class="code__out">تذكير</div>
+</figure>
+    <p>
+  الإصلاح أعلاه يكتب التنفيذ لـ <code>Note</code>، فيصير النوع داخل العقد، ويقبل الاستدعاء.
+</p>
+<p>
+  والخيار الثاني أن توسّع القيد في الدالة إن كانت لا تحتاج <code>Summary</code> فعلًا. لكن لا تفعل ذلك
+  لمجرد إسكات الرسالة: القيد الضيّق يحمي الدالة من نوع لا يعرف العمل الذي تستدعيه.
+</p>
+  </li>
+</ol>
+
+
+
+<nav class="pager" aria-label="التنقل بين أخطاء المترجم">
+  <a href="e0106.html"><small>الخطأ السابق</small><strong>E0106 · لماذا لا تُعيد دالة <code>reference</code> إلى متغيّر محلي؟</strong></a>
+  <a href="e0369.html"><small>الخطأ التالي</small><strong>E0369 · لماذا لا يستطيع المترجم أن يقارن <code>T</code>؟</strong></a>
+</nav>
+
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 15 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
