@@ -284,6 +284,9 @@ fn main() {
     let b = String::from("short");
     println!("longest: {}", longest(&amp;a, &amp;b));
 }</code></pre>
+  <div class="code__out">first: alpha
+word: held
+longest: longer</div>
 </figure>
 
 <p>الدالة الأولى تعمل بلا عمر مكتوب لأن لها معاملًا واحدًا. والثانية تعمل لأن <code>&amp;self</code> يحمل العمر. والثالثة تحتاج <code>'a</code> مكتوبًا لأن لها معاملين.</p>
@@ -315,6 +318,9 @@ fn main() {
     let shorter: for&lt;'a&gt; fn(&amp;'a str) -&gt; &amp;'a str = first;
     println!("{}", apply("gamma delta", shorter));
 }</code></pre>
+  <div class="code__out">alpha
+a
+gamma</div>
 </figure>
 
 <p>بلا <code>for&lt;'a&gt;</code> لكان العمر ثابتًا في التوقيع، ولما قبلت الدالة إلا <code>reference</code> واحدًا بعينه.</p>
@@ -379,6 +385,9 @@ fn main() {
     let shorter: for&lt;'a&gt; fn(&amp;'a str) -&gt; &amp;'a str = first;
     println!("{}", apply("gamma delta", shorter));
 }</code></pre>
+  <div class="code__out">alpha
+a
+gamma</div>
 </figure>
 </details>
 

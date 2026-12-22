@@ -192,9 +192,9 @@ fn main() {
     }
 }</code></pre>
   <div class="code__out">Omar = 90
-Omar: 90
+Lina: 75
 Sara: 85
-Lina: 75</div>
+Omar: 90</div>
 </figure>
 
 <p><code>get</code> تعيد <code>Option</code>، و <code>entry(...).or_insert(...)</code> تعني: إن لم يكن المفتاح موجودًا فأدخله بهذه القيمة، وأعطني مرجعًا إلى القيمة في الحالتين.</p>
@@ -259,6 +259,7 @@ For more information about this error, try `rustc --explain E0502`.</div>
   <li><b>اشرح</b><span>لماذا يعيد <code>get</code> قيمة من نوع <code>Option</code> بينما <code>[0]</code> تعطي القيمة مباشرة؟</span></li>
   <li><b>أصلح</b><span>أصلح مثال التعديل أثناء القراءة بأقل تغيير.</span></li>
   <li><b>ابنِ</b><span>ابنِ جدولًا يعدّ تكرار كل كلمة في نص، واطبع الكلمات التي تكررت أكثر من مرة.</span></li>
+  <li><b>انقل</b><span>اعدد تكرار كل كلمة في نص بـ <code>entry</code>، ثم رتّب النتائج قبل الطباعة.</span></li>
 </ol>
 
 <details class="hint">
@@ -272,6 +273,34 @@ For more information about this error, try `rustc --explain E0502`.</div>
 <details class="hint">
   <summary>حل التمرين الأول</summary>
   <p><code>None</code>. القائمة فيها موضعان فقط، والطلب على الثالث.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الرابع: عدّ الكلمات</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex30-map.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::collections::HashMap;
+
+fn main() {
+    let mut counts: HashMap&lt;&amp;str, i32&gt; = HashMap::new();
+    for word in "a b a c a".split_whitespace() {
+        *counts.entry(word).or_insert(0) += 1;
+    }
+    let mut pairs: Vec&lt;(&amp;str, i32)&gt; = counts.into_iter().collect();
+    pairs.sort_unstable();
+    println!("{pairs:?}");
+
+    let text = String::from("  alpha beta  ");
+    println!("trimmed: {:?}", text.trim());
+    println!(
+        "parts: {:?}",
+        text.split_whitespace().collect::&lt;Vec&lt;_&gt;&gt;()
+    );
+    println!("upper: {}", text.trim().to_uppercase());
+    println!("contains: {}", text.contains("beta"));
+    println!("replaced: {}", text.trim().replace("beta", "gamma"));
+}</code></pre>
+</figure>
 </details>
 
 <div class="mastery">

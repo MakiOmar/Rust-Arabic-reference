@@ -229,6 +229,7 @@ For more information about this error, try `rustc --explain E0308`.</div>
   <li><b>اشرح</b><span>لماذا يطلب منك الـ compiler أن تكتب <code>mut</code> بدلًا من أن يسمح بالتغيير دائمًا؟</span></li>
   <li><b>أصلح</b><span>أصلح السطر الأول من التمرين الأول بأقل تغيير ممكن.</span></li>
   <li><b>عدّل</b><span>أضف إلى المثال متغيّرًا منطقيًا يقول إن البرنامج جاهز، واطبعه.</span></li>
+  <li><b>انقل</b><span>حوّل نصًا إلى رقم بـ <code>parse</code>، وجرّب <code>checked_add</code> على أكبر قيمة في <code>i32</code>.</span></li>
 </ol>
 
 <details class="hint">
@@ -242,6 +243,33 @@ For more information about this error, try `rustc --explain E0308`.</div>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
   <p><code>let mut n = 5;</code>. ثم <code>n = 6;</code> يعمل.</p>
+</details>
+
+<details>
+  <summary>حل التمرين السابع: التحويل والحدود</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex28-primitives.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let big: i64 = 300;
+    let small: i32 = big as i32;
+    println!("cast: {small}");
+
+    let text = "42";
+    let parsed: Result&lt;i32, _&gt; = text.parse();
+    println!("parsed: {parsed:?}");
+
+    let bad: Result&lt;i32, _&gt; = "4x2".parse();
+    println!("bad: {}", bad.is_err());
+
+    let top = i32::MAX;
+    println!("overflow safe: {:?}", top.checked_add(1));
+    println!("wrapping: {}", top.wrapping_add(1));
+
+    let float = 2.7_f64;
+    println!("trunc: {}", float as i32);
+    println!("rounded: {}", float.round());
+}</code></pre>
+</figure>
 </details>
 
 <div class="mastery">
