@@ -13,7 +13,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "about.html", "glossary.html", "errors/index.html"]
+PAGES = ["index.html", "about.html", "glossary.html", "errors/index.html", "exercises.html"]
 PAGES += [str(p.relative_to(ROOT)) for p in sorted((ROOT / "chapters").glob("*.html"))]
 PAGES += [str(p.relative_to(ROOT)) for p in sorted((ROOT / "errors").glob("*.html"))]
 TAGS = ("code", "bdi", "strong", "em", "details")

@@ -29,6 +29,7 @@
     <nav class="site-nav" aria-label="التنقل الرئيسي">
       <a href="../index.html" >الفصول</a>
       <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../exercises.html" >التمارين</a>
       <a href="../glossary.html" >المصطلحات</a>
       <a href="../about.html" >عن المرجع</a>
     </nav>
@@ -283,6 +284,10 @@ fn main() {
         Command::new("false").status().expect("failed to run false");
     println!("false status: {}", failing.success());
 }</code></pre>
+  <div class="code__out">status: true
+stdout: hello from a child process
+empty stderr: true
+false status: false</div>
 </figure>
 </details>
 

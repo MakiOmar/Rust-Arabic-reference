@@ -14,7 +14,8 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = [str(p.relative_to(ROOT)) for p in sorted((ROOT / "chapters").glob("*.html"))]
+PAGES = ["exercises.html"]
+PAGES += [str(p.relative_to(ROOT)) for p in sorted((ROOT / "chapters").glob("*.html"))]
 PAGES += [str(p.relative_to(ROOT)) for p in sorted((ROOT / "errors").glob("*.html"))]
 
 WRAPPER = """<!doctype html><html><head><meta charset="utf-8">

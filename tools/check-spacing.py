@@ -52,7 +52,7 @@ def quoted(text):
 
 
 def pages():
-    out = [ROOT / "index.html", ROOT / "about.html", ROOT / "glossary.html"]
+    out = [ROOT / "index.html", ROOT / "about.html", ROOT / "glossary.html", ROOT / "exercises.html"]
     out += sorted((ROOT / "chapters").glob("*.html"))
     out += sorted((ROOT / "errors").glob("*.html"))
     return [p for p in out if p.exists()]

@@ -1968,6 +1968,166 @@
 "x": "ماذا ستتعلّم: ما الذي جمعته في هذا المشروع، وما بقي خارج الكتاب. listener يستقبل الاتصالات، ويحوّل كل واحد إلى stream . pool عدد ثابت من العمال، وقناة واحدة للعمل. parser يحوّل نصًا خارجيًا إلى بيانات، ويعيد خطأً لا panic . response يكتب ال"
 },
 {
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html",
+"p": "exercises.html",
+"s": "",
+"k": "",
+"x": "تمارين · Rust by Example كل التمارين في مكان واحد هذه الصفحة تجمع كل تمرين في المرجع، مرتّبًا بترتيب الفصول. كل تمرين هنا شيفرة كاملة مُتحقَّق منها، ومعه ما تطبعه فعلًا، لا ما يُفترض أن تطبعه. العدد: 39 تمرينًا الطريقة: كل ملف يُنسَّق ويُفح"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#variables",
+"p": "exercises.html",
+"s": "1. المتغيّرات والأنواع",
+"k": "",
+"x": "ماذا ستتعلّم: 1 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: المتغيّرات والأنواع حل التمرين السابع: التحويل والحدود code/exercises/ex28-primitives.rs نسخ fn main() { let big: i64 = 300; let small: i32 = big as i32; println!(\"cast:"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#control-flow",
+"p": "exercises.html",
+"s": "2. التحكّم في المسار",
+"k": "",
+"x": "ماذا ستتعلّم: 1 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: التحكّم في المسار حل التمرين السابع: loop يعيد قيمة وتسمية الحلقات code/exercises/ex32-flow.rs نسخ fn main() { let mut counter = 0; let value = loop { counter += 1; if c"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#ownership",
+"p": "exercises.html",
+"s": "3. الملكية: من يملك البيانات، ومتى تُحرَّر",
+"k": "",
+"x": "ماذا ستتعلّم: 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: الملكية: من يملك البيانات، ومتى تُحرَّر حل التمرين الرابع: add_tag code/exercises/ex2-append.rs نسخ fn add_tag(tags: &mut Vec<String>, tag: &str) { tags.push(tag.to_stri"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#structs",
+"p": "exercises.html",
+"s": "4. struct: بيانات لها اسم واحد",
+"k": "",
+"x": "ماذا ستتعلّم: 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: struct: بيانات لها اسم واحد حل التمرين الخامس: Inventory code/exercises/ex6-inventory.rs نسخ struct Inventory { items: Vec<String>, } impl Inventory { fn new() -> Self {"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#enums",
+"p": "exercises.html",
+"s": "5. enum، match: قيمة من عدة احتمالات",
+"k": "",
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: enum، match: قيمة من عدة احتمالات حل التمرين الخامس: Shape code/exercises/ex7-traffic.rs نسخ #[derive(Debug, PartialEq)] enum Light { Red, Yellow, Green, } impl Light { "
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#modules",
+"p": "exercises.html",
+"s": "6. الحزم والوحدات",
+"k": "",
+"x": "ماذا ستتعلّم: 1 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: الحزم والوحدات حل التمرين الرابع: store code/exercises/ex9-modules.rs نسخ mod store { pub mod items { pub fn names() -> Vec<String> { vec![String::from(\"pen\"), String::f"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#collections",
+"p": "exercises.html",
+"s": "7. المجموعات: Vec، String، HashMap",
+"k": "",
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: المجموعات: Vec، String، HashMap حل التمرين الرابع: عدّ الكلمات code/exercises/ex30-map.rs نسخ use std::collections::HashMap; fn main() { let mut counts: HashMap<&str, i3"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#error-handling",
+"p": "exercises.html",
+"s": "8. معالجة الأخطاء",
+"k": "",
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: معالجة الأخطاء حل التمرين السابع: تركيبات Option code/exercises/ex29-options.rs نسخ fn first_word(text: &str) -> Option<&str> { text.split_whitespace().next() } fn lengt"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#iterators",
+"p": "exercises.html",
+"s": "9. iterators، closures: حلقة مكتوبة في سطر",
+"k": "",
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: iterators، closures: حلقة مكتوبة في سطر حل التمرين الرابع: عمليات على Vec code/exercises/ex34-vec.rs نسخ fn main() { let mut numbers = vec![3, 1, 2, 2, 5]; numbers.sort_"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#cargo",
+"p": "exercises.html",
+"s": "10. cargo: من ملف إلى مشروع",
+"k": "",
+"x": "ماذا ستتعلّم: 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: cargo: من ملف إلى مشروع حل التمرين الخامس: قراءة من stdin code/exercises/ex31-stdin.rs نسخ use std::io::{self, BufRead}; fn main() { let stdin = io::stdin(); let mut tot"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#smart-pointers",
+"p": "exercises.html",
+"s": "11. smart pointers: قيمة معها سلوك",
+"k": "",
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: smart pointers: قيمة معها سلوك حل التمرين الخامس: شجرة الحساب code/exercises/ex10-box.rs نسخ #[derive(Debug)] enum Expr { Number(i32), Add(Box<Expr>, Box<Expr>), Times(B"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#concurrency",
+"p": "exercises.html",
+"s": "12. concurrency: خطوتان في الوقت نفسه",
+"k": "",
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: concurrency: خطوتان في الوقت نفسه حل التمرين الخامس: نصفان في خيطين code/exercises/ex12-scope.rs نسخ use std::thread; fn main() { let data = [1, 2, 3, 4, 5, 6]; let (fir"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#patterns",
+"p": "exercises.html",
+"s": "13. patterns: تفكيك القيمة وقراءة شكلها",
+"k": "",
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: patterns: تفكيك القيمة وقراءة شكلها حل التمرين الخامس: تفكيك نوع مركّب code/exercises/ex14-patterns.rs نسخ struct Point { x: i32, y: i32, } enum Place { Home(Point), Wor"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#advanced-traits",
+"p": "exercises.html",
+"s": "14. traits متقدّمة: النوع المرتبط والعمليات والـ newtype",
+"k": "",
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: traits متقدّمة: النوع المرتبط والعمليات والـ newtype حل التمرين الخامس: Area بنوع مرتبط code/exercises/ex16-assoc.rs نسخ trait Area { type Unit; fn area(&self) -> Self::"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#macros",
+"p": "exercises.html",
+"s": "15. macros: كود يكتب كودًا",
+"k": "",
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: macros: كود يكتب كودًا حل التمرين الخامس: HashMap من أزواج code/exercises/ex18-macro.rs نسخ use std::collections::HashMap; macro_rules! map_of { ($($key:expr => $value:e"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#oop",
+"p": "exercises.html",
+"s": "16. OOP في Rust: التغليف والـ dyn وما سقط من الوراثة",
+"k": "",
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: OOP في Rust: التغليف والـ dyn وما سقط من الوراثة حل التمرين الخامس: قائمة أنواع مختلفة code/exercises/ex20-trait-object.rs نسخ trait Summary { fn title(&self) -> &'stati"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#async",
+"p": "exercises.html",
+"s": "17. async: انتظار بلا خيط إضافي",
+"k": "",
+"x": "ماذا ستتعلّم: 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: async: انتظار بلا خيط إضافي تمرين code/exercises/ex23-async-result.rs نسخ use std::future::Future; use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker}; fn no"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#unsafe",
+"p": "exercises.html",
+"s": "18. unsafe، closures متقدّمة: ما بعد القواعد",
+"k": "",
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: unsafe، closures متقدّمة: ما بعد القواعد حل التمرين الخامس: غلاف آمن حول unsafe code/exercises/ex24-unsafe.rs نسخ fn split_two(slice: &mut [i32]) -> (&mut [i32], &mut [i"
+},
+{
+"t": "كل التمارين في مكان واحد",
+"u": "exercises.html#final-project",
+"p": "exercises.html",
+"s": "19. المشروع الأخير: خادم ويب متعدد الـ threads",
+"k": "",
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: المشروع الأخير: خادم ويب متعدد الـ threads حل التمرين الخامس: pool بعاملين code/exercises/ex26-pool.rs نسخ use std::sync::mpsc; use std::thread; fn main() { let (sender,"
+},
+{
 "t": "كيف بُني هذا المرجع",
 "u": "about.html",
 "p": "about.html",
