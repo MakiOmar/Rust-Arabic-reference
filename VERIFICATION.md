@@ -60,6 +60,11 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/80-read-lines.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/81-search-fn.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/82-project.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/90-closures.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/91-iterators.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/92-iterator-chain.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/93-lazy.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/94-read-file.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex1-count-words.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex2-append.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex3-longest-word.rs` | rustfmt + clippy + rustc + run | pass |
@@ -108,4 +113,4 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0599-bad.rs` | must fail with E0599 | pass |
 | `code/errors/e0716-bad.rs` | must fail with E0716 | pass |
 
-Total: 99 files, 99 passing, 0 failing.
+Total: 104 files, 104 passing, 0 failing.

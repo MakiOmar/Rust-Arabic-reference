@@ -225,13 +225,20 @@ code {
 
 kbd { font-family: var(--font-code); font-size: .8em; }
 
-/* a long quoted phrase wraps on a narrow screen instead of pushing the page sideways */
-@media (max-width: 620px) {
-  code.wrap { white-space: normal; overflow-wrap: anywhere; }
-}
 
 /* an English term is one word: never break it across two lines */
 bdi, code, .lbl { word-break: keep-all; overflow-wrap: normal; hyphens: none; }
+
+/* On a narrow screen an inline snippet wraps instead of pushing the page sideways.
+   Code blocks keep their own scrolling, so they are left alone. */
+@media (max-width: 620px) {
+  main :not(pre) > code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    hyphens: none;
+  }
+}
 
 /* ---------- code blocks ---------- */
 .code {
@@ -605,7 +612,7 @@ ol.rules span { color: var(--ink-2); font-size: .93rem; }
 
 figure.diagram { margin: 1.4rem 0 1.7rem; }
 figure.diagram .fig { overflow-x: auto; direction: ltr; }
-figure.diagram svg { display: block; width: 100%; min-width: 460px; height: auto; }
+figure.diagram svg { display: block; width: 100%; max-width: 100%; height: auto; }
 figure.diagram .lbl { font-family: var(--font-code); font-size: 13px; fill: var(--ink); }
 figure.diagram .sm { font-size: 11px; fill: var(--muted); }
 figure.diagram figcaption { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
