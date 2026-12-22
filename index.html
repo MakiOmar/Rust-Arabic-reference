@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرجع Rust بالعربية | من الكتاب الرسمي</title>
+<meta name="description" content="مرجع Rust بالعربية مبني على الكتاب الرسمي: فصل ownership كاملًا، وتسعة أخطاء مترجم مشروحة، وكل مثال مرّ على rustc.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="مرجع Rust بالعربية | من الكتاب الرسمي">
+<meta property="og:description" content="مرجع Rust بالعربية مبني على الكتاب الرسمي: فصل ownership كاملًا، وتسعة أخطاء مترجم مشروحة، وكل مثال مرّ على rustc.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" aria-current="page">الفصول</a>
+      <a href="errors/index.html" >أخطاء المترجم</a>
+      <a href="glossary.html" >المصطلحات</a>
+      <a href="about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell shell--wide">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">نسخة أولية · فصل واحد مكتمل</p>
+  <h1>مرجع Rust بالعربية، مبني على الكتاب الرسمي</h1>
+  <p class="lede">
+    مرجع تقرأ فيه حين يتوقف المترجم في وجهك، لا ترجمة للكتاب. الترتيب هو ترتيب الكتاب الرسمي، والشرح
+    بالعربية مكتوب من أوله، وكل مثال فيه مرّ على <code>rustc</code> قبل أن يظهر على الصفحة. وأكثر ما
+    يميّزه: صفحة لكل خطأ من أخطاء المترجم، فيها الشيفرة التي رُفضت، والرسالة كما هي، والمعنى، والإصلاح.
+  </p>
+  <div class="meta">
+    <span>فصل مكتمل: 1</span>
+    <span>صفحة خطأ: 9</span>
+    <span>ملف برمجي: 37</span>
+    <span>آخر تحقق: 22 ديسمبر 2026</span>
+  </div>
+</header>
+
+<div class="grid">
+  <a class="card" href="chapters/ownership.html">
+    <span class="card__kicker">الفصل 04</span>
+    <h3>ownership: من يملك البيانات</h3>
+    <p>الفصل الذي يقوم عليه Rust كله. ابدأ من هنا، فهو النموذج الذي ستُبنى عليه بقية الفصول.</p>
+  </a>
+  <a class="card" href="errors/index.html">
+    <span class="card__kicker">9 أخطاء</span>
+    <h3>أخطاء المترجم بالعربية</h3>
+    <p>من <code>E0382</code> إلى <code>E0716</code>: لماذا رُفض الكود، وكيف يُصلح على وجهه الصحيح.</p>
+  </a>
+  <a class="card" href="about.html">
+    <span class="card__kicker">الطريقة</span>
+    <h3>كيف بُني هذا المرجع</h3>
+    <p>المصادر، وكيف تُحقَّق كل الأمثلة، والقرارات التي اتُّخذت في اللغة والتصميم.</p>
+  </a>
+</div>
+
+<h2 id="why">لماذا مرجع وليس دورة<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
+
+<p>
+  الكتاب الرسمي مصمّم ليُقرأ من أوله إلى آخره، وهذا ما يجعله ممتازًا في أول مرة وثقيلًا في الثانية. حين
+  تكون في منتصف مشروع والمترجم يرفض سطرًا، لا تحتاج أن تعيد قراءة فصل كامل: تحتاج أن تفهم رسالة معينة،
+  وأن ترى الإصلاح، وأن تعود إلى كودك.
+</p>
+<p>
+  لذلك بُني هذا المرجع على استخدامين: فصل يُقرأ بالترتيب لبناء الفهم، وصفحات خطأ تُقرأ بالمقلوب، من
+  الرسالة إلى السبب إلى الحل. الاثنان مترابطان: كل خطأ في الموقع يشير إلى القسم الذي يشرحه، وكل قسم
+  يشير إلى الأخطاء التي تنتج عنه.
+</p>
+<p>
+  والأساس واحد: لا يوجد هنا مثال لم يمرّ على المترجم. الأمثلة الخاطئة مكتوبة لتُرفض فعلًا، ورسائلها هي
+  رسائل <code>rustc</code> الحقيقية، والأمثلة الصحيحة تُترجم وتُشغَّل قبل النشر.
+</p>
+
+<h2 id="how">كيف تستخدمه<a class="anchor" href="#how" aria-hidden="true">#</a></h2>
+
+<ol>
+  <li>اقرأ <a href="chapters/ownership.html">فصل ownership</a> بالترتيب. لا تتخطَّ قسم الـ <code>move</code>، فما بعده يبني عليه.</li>
+  <li>افتح ملفات الأمثلة من مجلد <code>code/</code> في المستودع وشغّلها بنفسك. القراءة وحدها لا تكفي مع Rust.</li>
+  <li>حين يرفضك المترجم، افتح <a href="errors/index.html">صفحة الخطأ</a> من رقمه في الرسالة.</li>
+  <li>حل التمارين الأربعة في آخر الفصل قبل أن تفتح الحلول. الرفض المتكرر هو أسرع طريق للفهم.</li>
+</ol>
+
+<h2 id="chapters">الفصول<a class="anchor" href="#chapters" aria-hidden="true">#</a></h2>
+
+<p>
+  الترتيب هو ترتيب <a href="https://doc.rust-lang.org/stable/book/">الكتاب الرسمي</a>، لأن تسلسله هو
+  أفضل تسلسل معروف لتعليم اللغة. الفصل الرابع مكتمل، والباقي قيد البناء على النموذج نفسه.
+</p>
+
+<div class="grid">
+  <a class="card" href="chapters/intro.html"><span class="card__kicker">00 · مكتمل</span><h3>ما هو البرنامج؟</h3><p>الـ compiler، والطرفية، والملفات، وتثبيت Rust.</p></a>
+  <a class="card" href="chapters/first-program.html"><span class="card__kicker">01 · مكتمل</span><h3>أول برنامج</h3><p>مشروع جديد، وأول سطر، وأول رسالة خطأ.</p></a>
+  <a class="card" href="chapters/variables.html"><span class="card__kicker">02 · مكتمل</span><h3>المتغيّرات والأنواع</h3><p>المتغيّر، والـ mut، والأنواع، والتظليل.</p></a>
+  <div class="card card--muted"><span class="card__kicker">03</span><h3>مفاهيم البرمجة الشائعة</h3><p>المتغيّرات، والدوال، والتحكم في المسار.</p></div>
+  <a class="card" href="chapters/ownership.html"><span class="card__kicker">04 · مكتمل</span><h3>ownership</h3><p>الـ ownership، والـ borrow، والـ slice، وأخطاؤها التسعة.</p></a>
+  <a class="card" href="chapters/structs.html"><span class="card__kicker">05 · مكتمل</span><h3>الـ struct</h3><p>بناء الأنواع، والـ methods، وملكية الـ fields.</p></a>
+  <a class="card" href="chapters/enums.html"><span class="card__kicker">06 · مكتمل</span><h3>الـ enum والـ match</h3><p>الـ variants، والـ match الكامل، والـ Option.</p></a>
+  <div class="card card--muted"><span class="card__kicker">07</span><h3>الحزم والوحدات</h3><p>الـ crates، والـ modules، والـ use.</p></div>
+  <div class="card card--muted"><span class="card__kicker">08</span><h3>المجموعات الشائعة</h3><p>الـ <bdi>Vec</bdi>، والـ HashMap، والـ <bdi>String</bdi>.</p></div>
+  <div class="card card--muted"><span class="card__kicker">09</span><h3>معالجة الأخطاء</h3><p>الـ Result، والـ panic، ومتى تُستخدم كل واحدة.</p></div>
+  <div class="card card--muted"><span class="card__kicker">10</span><h3>الـ generics والـ traits والـ lifetimes</h3><p>الجزء المجرّد من اللغة.</p></div>
+</div>
+
+<div class="note">
+  <span class="note__label">ملاحظة صريحة</span>
+  <p>
+    الفصل الرابع هو العيّنة التي يُحكم عليها. إن كان الأسلوب أو التنسيق أو مستوى الشرح يحتاج تغييرًا،
+    فتغييره الآن أرخص من تغييره بعد ثلاثين فصلًا. صفحات الأخطاء والتمارين جزء من الفصل نفسه، لا إضافة لاحقة.
+  </p>
+</div>
+
+<nav class="pager" aria-label="التنقل">
+  <a href="chapters/ownership.html"><small>ابدأ من</small><strong>فصل ownership</strong></a>
+  <a href="errors/index.html"><small>أو</small><strong>فهرس أخطاء المترجم</strong></a>
+</nav>
+
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة أولية، فصل واحد مكتمل.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="glossary.html">المصطلحات</a> · <a href="about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

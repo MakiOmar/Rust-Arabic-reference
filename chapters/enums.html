@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>enum و match: قيمة من عدة احتمالات | مرجع Rust بالعربية</title>
+<meta name="description" content="فصل enum و match من الكتاب الرسمي بالعربية: الصيغ، والـ match الكامل، وOption، والحرّاس، مع تمارين وأخطاء المترجم.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="enum و match: قيمة من عدة احتمالات | مرجع Rust بالعربية">
+<meta property="og:description" content="فصل enum و match من الكتاب الرسمي بالعربية: الصيغ، والـ match الكامل، وOption، والحرّاس، مع تمارين وأخطاء المترجم.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 06 · من الكتاب الرسمي</p>
+  <h1><bdi>enum</bdi> و match: قيمة من عدة احتمالات</h1>
+  <p class="lede">
+    الـ <code>struct</code> يقول: هذه كل الـ fields معًا. الـ <code>enum</code> (التعداد) يقول شيئًا آخر: واحدة
+    فقط من هذه الاحتمالات. ومعها يأتي <code>match</code> (المطابقة) الذي يجبرك على تغطية كل احتمال، فلا يبقى
+    احتمال منسي.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch06-00-enums.html"><bdi>The Rust Programming Language — chapter 6</bdi></a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/custom_types/enum.html"><bdi>Rust by Example — enums</bdi></a></span>
+    <span>مستوى: أساسي</span>
+    <span>قراءة: 30 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="why">1. قيمة واحدة من عدة احتمالات<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تصف قيمة لها أشكال مختلفة في نوع واحد.</p>
+
+<p>رسالة في برنامج ليست شيئًا واحدًا: قد تكون خروجًا، أو حركة، أو نصًا، أو لونًا.</p>
+<p>الـ <code>enum</code> يجمع هذه الأشكال في نوع واحد، وكل شكل يسمى <code>variant</code> (صيغة).</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/30-enum-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>enum Message {
+    Quit,
+    Move { x: i32, y: i32 },
+    Write(String),
+    ChangeColor(u8, u8, u8),
+}
+
+fn main() {
+    let inbox = vec![
+        Message::Quit,
+        Message::Move { x: 3, y: 4 },
+        Message::Write(String::from("hello")),
+        Message::ChangeColor(120, 40, 19),
+    ];
+
+    for msg in &amp;inbox {
+        describe(msg);
+    }
+}
+
+fn describe(msg: &amp;Message) {
+    match msg {
+        Message::Quit =&gt; println!("quit"),
+        Message::Move { x, y } =&gt; println!("move to {x},{y}"),
+        Message::Write(text) =&gt; println!("write {text}"),
+        Message::ChangeColor(r, g, b) =&gt; println!("color {r},{g},{b}"),
+    }
+}</code></pre>
+  <div class="code__out">quit
+<bdi>move</bdi> to 3,4
+write hello
+color 120,40,19</div>
+</figure>
+
+<p>لاحظ أن الـ variants ليست متشابهة: واحدة بلا بيانات، وواحدة بـ fields مسمّاة، وواحدة بـ <code>String</code>، وواحدة بثلاثة أرقام.</p>
+
+<div class="predict">
+  <p class="q">توقّع: كم حجم <code>Message</code> في الذاكرة؟</p>
+  <details>
+    <summary>حجم أكبر variant فيه.</summary>
+    <p>نعم، مع مساحة صغيرة إضافية للتمييز بين الـ variants. النوع الواحد يجب أن يتسع لأي variant.</p>
+  </details>
+  <details>
+    <summary>مجموع أحجام الـ variants كلها.</summary>
+    <p>لا. القيمة تحمل واحدًا من الـ variants في أي لحظة، فلا داعي لمساحة الجميع.</p>
+  </details>
+  <details>
+    <summary>لا يمكن معرفته.</summary>
+    <p>يمكن، و<code>std::mem::size_of</code> يخبرك به بالضبط. جرّبه على هذا النوع.</p>
+  </details>
+</div>
+
+<h2 id="match">2. match: لكل حالة جواب<a class="anchor" href="#match" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُغطّي كل الاحتمالات، ولماذا يرفض المترجم الناقص.</p>
+
+<p>الـ <code>match</code> يأخذ قيمة، ويقارنها بالـ patterns واحدًا واحدًا.</p>
+<p>والفرق عن سلسلة <code>if</code>: المترجم يتحقق أنك غطّيت كل شيء.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/31-match-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    for n in [0, 1, 2, 7, 42] {
+        println!("{} -&gt; {}", n, label(n));
+    }
+}
+
+fn label(n: i32) -&gt; &amp;'static str {
+    match n {
+        0 =&gt; "zero",
+        1 | 2 =&gt; "small",
+        3..=9 =&gt; "medium",
+        _ =&gt; "large",
+    }
+}</code></pre>
+  <div class="code__out">0 -&gt; zero
+1 -&gt; small
+2 -&gt; small
+7 -&gt; medium
+42 -&gt; large</div>
+</figure>
+
+<p>الشرطة السفلية <code>_</code> تعني «أي شيء آخر»، وهي التي تُغلق الحساب في الأعداد.</p>
+
+<div class="errbox">
+  <div class="head">error[E0004]: non-exhaustive patterns: `East` and `West` not covered</div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0004]</span>: non-exhaustive patterns: `Direction::East` and `Direction::West` not covered
+  --&gt; src/main.rs:10:11
+   |
+10 |     match d {
+   |           ^ patterns `Direction::East` and `Direction::West` not covered
+   |
+note: `Direction` defined here
+  --&gt; src/main.rs:1:6
+   |
+ 1 | <bdi>enum</bdi> Direction {
+   |      ^^^^^^^^^
+...
+ 4 |     East,
+   |     ---- not covered
+ 5 |     West,
+   |     ---- not covered
+   = note: the matched value is of type `Direction`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern, a match arm with multiple or-patterns as shown, or multiple match arms
+   |
+12 ~         Direction::South =&gt; println!("south"),
+13 ~         Direction::East | Direction::West =&gt; todo!(),
+   |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0004`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس: الـ <code>match</code> يجب أن يغطّي كل الـ variants.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>لا احتمال بلا جواب. المترجم يعدّ الـ variants ويعرف الناقص بالاسم.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>كل مرة تضيف <code>variant</code> جديدًا إلى <code>enum</code> قديم، فتظهر في كل <code>match</code> لم يغطّه.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>غطِّ الـ variants كلها، أو أضف <code>_ =&gt; ...</code> إن كان الباقي لا يهمّك. الرسالة تسمّي ما نسيت.</dd>
+    </dl>
+  </div>
+</div>
+
+<p>هذا الخطأ نعمة لا عقبة: لو أضفت <code>variant</code> إلى النوع، لرفض المترجم كل <code>match</code> لم يعد يغطيه.</p>
+
+<h2 id="option">3. Option: عندما لا توجد قيمة<a class="anchor" href="#option" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعبّر Rust عن الغياب بلا قيمة فارغة صامتة.</p>
+
+<p>في لغات أخرى تعود الدالة بـ <code>null</code> حين لا تجد شيئًا، وينسى المتصل أن يفحصه.</p>
+<p>Rust تجعل الغياب نوعًا: <code>Option&lt;T&gt;</code>، وهو <code>enum</code> بصيغتين: <code>Some(T)</code> و<code>None</code>.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/32-option.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    match first_word("hello world") {
+        Some(word) =&gt; println!("first word: {word}"),
+        None =&gt; println!("empty input"),
+    }
+
+    if let Some(word) = first_word("") {
+        println!("{word}");
+    } else {
+        println!("nothing to show");
+    }
+
+    let len = first_word("hello").map(str::len).unwrap_or(0);
+    println!("len = {len}");
+}
+
+fn first_word(text: &amp;str) -&gt; Option&lt;&amp;str&gt; {
+    text.split_whitespace().next()
+}</code></pre>
+  <div class="code__out">first word: hello
+nothing to show
+len = 5</div>
+</figure>
+
+<p>المثال يوضّح ثلاث طرق للتعامل معه: <code>match</code> كامل، و<code>if let</code> حين يهمّك احتمال واحد، و<code>map</code> و<code>unwrap_or</code> حين تريد قيمة بديلة.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا يحدث لو نسيت حالة <code>None</code> في <code>match</code>؟</p>
+  <details>
+    <summary>يعمل البرنامج، ويُطبع لا شيء.</summary>
+    <p>لا. Rust لا تترك حالة بلا جواب.</p>
+  </details>
+  <details>
+    <summary>يرفض المترجم البرنامج بالخطأ E0004.</summary>
+    <p>نعم، كما في الدرس السابق: <code>Option</code> نوع له صيغتان، وكلتاهما تحتاج جوابًا.</p>
+  </details>
+  <details>
+    <summary>يُستخدم <code>None</code> تلقائيًا.</summary>
+    <p>لا. لا شيء تلقائي في <code>match</code> إلا ما كتبته أنت.</p>
+  </details>
+</div>
+
+<h2 id="guards">4. الحرّاس والـ patterns<a class="anchor" href="#guards" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تضيف شرطًا إلى الـ pattern، وكيف تلتقط القيمة وتختبرها في سطر واحد.</p>
+
+<p>الـ <code>pattern</code> (النمط) قد يحمل شرطًا: <code>if</code> بعده يسمى حارسًا.</p>
+<p>و<code>@</code> تلتقط القيمة وتختبرها في الوقت نفسه.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/33-match-guards.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>enum Shape {
+    Circle(f64),
+    Square(f64),
+    Rect { w: f64, h: f64 },
+}
+
+fn main() {
+    let shapes = [
+        Shape::Circle(2.0),
+        Shape::Square(3.0),
+        Shape::Rect { w: 2.0, h: 5.0 },
+    ];
+
+    for shape in &amp;shapes {
+        println!("{}", area(shape));
+    }
+
+    let n = 7;
+    match n {
+        x if x % 2 == 0 =&gt; println!("{x} is even"),
+        x @ 1..=9 =&gt; println!("{x} is a small odd"),
+        x =&gt; println!("{x} is big"),
+    }
+}
+
+fn area(shape: &amp;Shape) -&gt; f64 {
+    match shape {
+        Shape::Circle(r) if *r &lt;= 0.0 =&gt; 0.0,
+        Shape::Circle(r) =&gt; std::f64::consts::PI * r * r,
+        Shape::Square(s) =&gt; s * s,
+        Shape::Rect { w, h } =&gt; w * h,
+    }
+}</code></pre>
+  <div class="code__out">12.566370614359172
+9
+10
+7 is a small odd</div>
+</figure>
+
+<p>لاحظ الترتيب في <code>area</code>: الحارس على <code>Circle</code> جاء قبل الـ pattern العام، لأن المترجم يجرّب من الأعلى إلى الأسفل.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>match shape {
+    Shape::Circle(r) => 3.14 * r * r,
+    Shape::Circle(r) if *r <= 0.0 => 0.0,
+    _ => 0.0,
+}</code></pre>
+  <p>يبدو منطقيًا، ويعمل. لكن السطر الثاني ميت: الـ pattern الأول أخذ كل دوائر.</p>
+  <p>والمترجم ينبّهك إلى ذلك بتحذير <bdi>unreachable pattern</bdi>.</p>
+  <p>القاعدة: الخاص قبل العام، والحارس قبل الـ pattern الذي يغطيه.</p>
+</div>
+
+<h2 id="methods">5. <bdi>method</bdi> على <bdi>enum</bdi><a class="anchor" href="#methods" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يعطي الـ <bdi>enum</bdi> سلوكًا، وكيف يبقى الـ match داخل النوع.</p>
+
+<p>الـ <code>enum</code> يقبل <code>impl</code> كما يقبل الـ <code>struct</code>.</p>
+<p>وهذا يجعل الـ <code>match</code> في مكان واحد بدل أن يتكرر في كل مكان.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/34-enum-methods.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>#[derive(Debug, Clone, PartialEq)]
+enum State {
+    Idle,
+    Running { task: String },
+    Done,
+}
+
+impl State {
+    fn start(&amp;mut self, task: &amp;str) {
+        *self = State::Running {
+            task: task.to_string(),
+        };
+    }
+
+    fn is_done(&amp;self) -&gt; bool {
+        matches!(self, State::Done)
+    }
+}
+
+fn main() {
+    let mut state = State::Idle;
+    state.start("build");
+    println!("{state:?}");
+
+    state = State::Done;
+    println!("done? {}", state.is_done());
+}</code></pre>
+  <div class="code__out">Running { task: "build" }
+done? true</div>
+</figure>
+
+<p><code>start</code> تأخذ <code>&amp;mut self</code> لأنها تعدّل الحالة، و<code>is_done</code> تأخذ <code>&amp;self</code> لأنها تقرأ.</p>
+<p>و<code>matches!</code> اختصار لـ <code>match</code> يعيد <code>bool</code>.</p>
+
+<div class="note">
+  <span class="note__label">من درس سابق</span>
+  <p>
+    لاحظ السطر <code>*self = State::Running { ... }</code>: القيمة القديمة تُستبدل، والجديدة تملك
+    <code>String</code> الخاص بها. قواعد الفصل الرابع لم تتغيّر، والنوع هنا هو الذي يقرّر أي
+    <code>self</code> تحتاج.
+  </p>
+</div>
+
+<h2 id="exercises">6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من تغطية الحالات إلى بناء نوع بسلوكه.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هذا الـ <code>match</code> يعمل أم يرفضه المترجم؟ <code>match light { Light::Red =&gt; 1, Light::Green =&gt; 2 }</code></span></li>
+  <li><b>اشرح</b><span>لماذا يجعل إضافة <code>variant</code> جديد إلى <code>enum</code> قديم أخطاءً تظهر في أماكن لم تلمسها؟</span></li>
+  <li><b>أصلح</b><span>هذا الـ <code>match</code> ينبّهك إلى <code>pattern</code> لا يمكن الوصول إليه. أصلحه.</span></li>
+  <li><b>عدّل</b><span>أضف إلى <code>Light</code> دالة <code>is_stop</code> تعيد <code>bool</code> بلا <code>match</code> كامل.</span></li>
+  <li><b>ابنِ</b><span>ابنِ <code>enum Shape</code> بثلاث صيغ، ودالة مساحة لكل واحدة.</span></li>
+  <li><b>انقل</b><span>اكتب <code>first_open</code> تعيد <code>Option&lt;&amp;Task&gt;</code> من قائمة مهام، بلا نسخ أي مهمة.</span></li>
+</ol>
+
+<p>التمرين الثالث، بشيفرته الخاطئة:</p>
+
+<pre class="snippet"><code>match state {
+    State::Idle => 0,
+    State::Running { .. } => 1,
+    State::Done => 2,
+    _ => 3, // warning: unreachable pattern
+}</code></pre>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
+  <p>الـ <code>match</code> يجرّب الـ patterns من الأعلى إلى الأسفل. اسأل نفسك: هل بقي شيء بعد الصيغ الثلاث؟</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p><code>State</code> ثلاث صيغ فقط، وكلها مذكورة. الشرطة السفلية لا تجد ما تغطيه، فتصبح نمطًا ميتًا.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>احذف سطر <code>_ =&gt; 3</code>. غطّت الـ variants الثلاث كل الاحتمالات، والزيادة تحذير لا خطأ.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الخامس: <code>Shape</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex7-traffic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>#[derive(Debug, PartialEq)]
+enum Light {
+    Red,
+    Yellow,
+    Green,
+}
+
+impl Light {
+    fn next(&amp;self) -&gt; Light {
+        match self {
+            Light::Red =&gt; Light::Green,
+            Light::Yellow =&gt; Light::Red,
+            Light::Green =&gt; Light::Yellow,
+        }
+    }
+
+    fn wait_seconds(&amp;self) -&gt; u32 {
+        match self {
+            Light::Red =&gt; 30,
+            Light::Yellow =&gt; 3,
+            Light::Green =&gt; 25,
+        }
+    }
+}
+
+fn main() {
+    let mut light = Light::Red;
+    for _ in 0..3 {
+        println!("{light:?} for {}s", light.wait_seconds());
+        light = light.next();
+    }
+}</code></pre>
+  <div class="code__out">Red for 30s
+Green for 25s
+Yellow for 3s</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السادس: <code>first_open</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex8-find.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>#[derive(Debug)]
+struct Task {
+    title: String,
+    done: bool,
+}
+
+fn first_open(tasks: &amp;[Task]) -&gt; Option&lt;&amp;Task&gt; {
+    tasks.iter().find(|task| !task.done)
+}
+
+fn main() {
+    let tasks = vec![
+        Task {
+            title: String::from("read"),
+            done: true,
+        },
+        Task {
+            title: String::from("write"),
+            done: false,
+        },
+    ];
+
+    match first_open(&amp;tasks) {
+        Some(task) =&gt; println!("next: {}", task.title),
+        None =&gt; println!("nothing left"),
+    }
+
+    println!(
+        "open tasks: {}",
+        tasks.iter().filter(|t| !t.done).count()
+    );
+}</code></pre>
+  <div class="code__out">next: write
+open tasks: 1</div>
+</figure>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>ابنِ <code>enum Command</code> فيه أربع variants: خروج، وإضافة نص، وحذف نص، وطباعة. اكتب دالة تنفّذ الأمر على <code>Vec&lt;String&gt;</code> وتعيد <code>Option&lt;&amp;str&gt;</code> لآخر ما أُضيف، ثم اكتب <code>match</code> يغطي كل الصيغ بلا شرطة سفلية.</p>
+  <p>إن احتجت أن تفتح الدرس الثاني لتعرف لماذا لا تُقبل الشرطة السفلية هنا، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> متى تختار <code>struct</code> ومتى تختار <code>enum</code>.</p>
+
+<div class="two">
+  <div><b><bdi>struct</bdi></b><span>كل الـ fields معًا في كل قيمة. مثل <code>User</code> و<code>Rectangle</code>.</span></div>
+  <div><b><bdi>enum</bdi></b><span>واحد من عدة variants. مثل <code>Message</code> و<code>Option</code>.</span></div>
+</div>
+
+<p>والـ <code>match</code> هو الذي يجعل الـ <code>enum</code> مفيدًا: يفرض عليك أن تقول ماذا يحدث في كل حالة.</p>
+<p>حين يرفض المترجم حالة ناقصة، فهو لا يعاندك، بل يمنع خطأً لم تكتبه بعد.</p>
+
+<p class="foot">القاعدة التي بدأت في الفصل الرابع ما زالت هي القاعدة: قيمة واحدة، <code>owner</code> واحد، وحالة واحدة في كل لحظة.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="structs.html"><small>السابق</small><strong>struct: بيانات لها اسم واحد</strong></a>
+  <a href="../index.html"><small>التالي</small><strong>الفهرس</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#why">1. قيمة واحدة من عدة احتمالات</a></li>
+    <li><a href="#match">2. match: لكل حالة جواب</a></li>
+    <li><a href="#option">3. Option: عندما لا توجد قيمة</a></li>
+    <li><a href="#guards">4. الحرّاس والـ patterns</a></li>
+    <li><a href="#methods">5. method على enum</a></li>
+    <li><a href="#exercises">6. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">7. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة أولية، فصل واحد مكتمل.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

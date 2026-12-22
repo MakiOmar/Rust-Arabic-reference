@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E0507 — لماذا لا يمكن سحب عنصر من داخل <code>Vec</code>؟ | مرجع Rust بالعربية</title>
+<meta name="description" content="الفهرسة تعطي موضعًا لا قيمة. وسحب قيمة من موضع لا يصح إلا إذا كان النوع قابلًا للنسخ.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="E0507 — لماذا لا يمكن سحب عنصر من داخل <code>Vec</code>؟ | مرجع Rust بالعربية">
+<meta property="og:description" content="الفهرسة تعطي موضعًا لا قيمة. وسحب قيمة من موضع لا يصح إلا إذا كان النوع قابلًا للنسخ.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" aria-current="page">أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell shell--reading shell--wide">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">خطأ مترجم · E0507</p>
+  <div class="err-head">
+    <span class="err-code">E0507</span>
+    <h1>لماذا لا يمكن سحب عنصر من داخل <code>Vec</code>؟</h1>
+  </div>
+  <p class="lede">الفهرسة تعطي موضعًا لا قيمة. وسحب قيمة من موضع لا يصح إلا إذا كان النوع قابلًا للنسخ.</p>
+  <div class="meta">
+    <span>الرسالة: <code>cannot move out of index of `Vec<String>`</code></span>
+    <span>القسم: <a href="../chapters/ownership.html#slices">ownership · الـ slice</a></span>
+  </div>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>Copy</code> (النسخ التلقائي)، الـ <code>move</code> (نقل الملكية)، <code>clone</code> (استنساخ)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يُسحب عنصر من مجموعة وهو مملوك لها.</p>
+</header>
+
+<p>هذا الخطأ يظهر أول مرة عند من يأتي من JavaScript أو Python، حيث <code>words[0]</code> يعيد القيمة نفسها. في Rust يعيد موضعًا داخل المجموعة، والموضع ليس قيمة قابلة للنقل.</p>
+
+<ol class="steps">
+  <li>
+    <h3>الشيفرة التي يرفضها المترجم</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0507-bad.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let words = vec![String::from("a"), String::from("b")];
+    let first = words[0];
+
+    println!("{first}");
+}</code></pre>
+</figure>
+  </li>
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0507]</span>: cannot move out of index of `Vec&lt;String&gt;`
+ --&gt; src/main.rs:3:17
+  |
+3 |     let first = words[0];
+  |                 ^^^^^^^^ move occurs because value has type `String`, which does not implement the `Copy` trait
+  |
+help: consider borrowing here
+  |
+3 |     let first = &amp;words[0];
+  |                 +
+help: consider cloning the value if the performance cost is acceptable
+  |
+3 |     let first = words[0].clone();
+  |                         ++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0507`.</pre>
+</figure>
+  </li>
+  <li>
+    <h3>ما الذي يقوله المترجم</h3>
+    <p>
+  <code>words[0]</code> تعني «العنصر الأول داخل <code>words</code>». ولأن <code>String</code> لا تطبّق
+  <code>Copy</code>، لا يمكن أن تُنسخ من موضعها إلى متغيّر جديد. ولو سُمح بالـ <bdi>move</bdi>، لبقي داخل
+  <code>Vec</code> موضع بلا قيمة، وهذا يخالف أن كل عنصر مملوك.
+</p>
+<p>
+  الرسالة تقدّم حلين: خذ <code>&amp;</code>، أو اعمل <code>clone</code>. الاثنان يعملان، والفرق فيمن
+  يملك النتيجة.
+</p>
+  </li>
+  <li>
+    <h3>الإصلاح</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0507-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let words = [String::from("a"), String::from("b")];
+    let first = &amp;words[0];
+
+    println!("{first}");
+}</code></pre>
+  <div class="code__out">a</div>
+</figure>
+    <p>
+  الإصلاح أعلاه يأخذ <code>reference</code>، وهذا هو الخيار الأول دائمًا: <code>&amp;words[0]</code>
+  يعطيك <code>reference</code> بلا نسخ. وإن كنت تحتاج أن تعيش القيمة بعد موت <code>words</code>،
+  فاعمل <code>clone</code>.
+</p>
+<p>
+  وهناك بديل ثالث لا يظهر في الرسالة: إن كنت تنوي تفكيك المجموعة كلها، فاستخدم
+  <code>into_iter()</code> أو <code>words.remove(0)</code>، لأن الاثنين ينقلان العنصر بموافقتك الصريحة.
+  الخطأ ليس في الـ <bdi>move</bdi>، بل في الـ <bdi>move</bdi> الخفي من داخل <code>reference</code>.
+</p>
+  </li>
+</ol>
+
+
+
+<nav class="pager" aria-label="التنقل بين أخطاء المترجم">
+  <a href="e0505.html"><small>الخطأ السابق</small><strong>E0505 · لماذا لا يعمل move لقيمة مُستعارة؟</strong></a>
+  <a href="e0596.html"><small>الخطأ التالي</small><strong>E0596 · لماذا يرفض التعديل على متغيّر بلا <code>mut</code>؟</strong></a>
+</nav>
+
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة أولية، فصل واحد مكتمل.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

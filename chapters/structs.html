@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>struct: بيانات لها اسم واحد | مرجع Rust بالعربية</title>
+<meta name="description" content="فصل struct من الكتاب الرسمي بالعربية: بناء القيم، وصيغة التحديث، والـ methods، وملكية الحقول، مع تمارين وأخطاء المترجم.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="struct: بيانات لها اسم واحد | مرجع Rust بالعربية">
+<meta property="og:description" content="فصل struct من الكتاب الرسمي بالعربية: بناء القيم، وصيغة التحديث، والـ methods، وملكية الحقول، مع تمارين وأخطاء المترجم.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 05 · من الكتاب الرسمي</p>
+  <h1><bdi>struct</bdi>: بيانات لها اسم واحد</h1>
+  <p class="lede">
+    في الفصل السابق كانت القيمة الواحدة تُدار بقواعد واضحة. الآن تجمع عدة قيم في نوع واحد: الـ
+    <code>struct</code> (الهيكل). القواعد نفسها تسري على الـ fields، لأن الـ field يملك قيمته كما يملك المتغيّر قيمته.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch05-00-structs.html"><bdi>The Rust Programming Language — chapter 5</bdi></a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/custom_types/structs.html"><bdi>Rust by Example — structs</bdi></a></span>
+    <span>مستوى: أساسي</span>
+    <span>قراءة: 30 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="why">1. من بيانات متفرقة إلى نوع واحد<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تجمع fields مترابطة في نوع واحد، ولماذا يهمّ ذلك في التوقيع.</p>
+
+<p>بدون <code>struct</code> تُمرّر الاسم والعمر والحالة كثلاثة وسائط.</p>
+<p>لا أحد يمنعك من تمريرها بترتيب خاطئ، والمترجم لا يعرف أنها شيء واحد.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/20-struct-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct User {
+    name: String,
+    age: u32,
+    active: bool,
+}
+
+fn main() {
+    let mut user = User {
+        name: String::from("Omar"),
+        age: 40,
+        active: true,
+    };
+
+    println!("{} is {} (active: {})", user.name, user.age, user.active);
+
+    user.age = 41;
+    println!("{} is now {}", user.name, user.age);
+
+    let built = build_user(String::from("Sara"), 33);
+    println!("{} is {}", built.name, built.age);
+}
+
+fn build_user(name: String, age: u32) -&gt; User {
+    User {
+        name,
+        age,
+        active: true,
+    }
+}</code></pre>
+  <div class="code__out">Omar is 40 (active: true)
+Omar is now 41
+Sara is 33</div>
+</figure>
+
+<p>الآن للبيانات اسم: <code>User</code>. والدالة تأخذ نوعًا واحدًا وتعيد نوعًا واحدًا.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا يحدث لو نسيت field واحدًا عند إنشاء قيمة <code>User</code>؟</p>
+  <details>
+    <summary>يُعطى الـ field قيمة افتراضية تلقائيًا.</summary>
+    <p>لا. Rust لا تخترع قيمة افتراضية بالخفاء. لا بد أن تقول لكل field ما هو.</p>
+  </details>
+  <details>
+    <summary>يرفض المترجم البرنامج ويسمّي الـ field الناقص.</summary>
+    <p>نعم. رسالة الخطأ تذكر الـ field المفقود بالاسم، وهذا هو الخطأ <a href="../errors/e0560.html">E0560</a> في حالة الاسم الخطأ.</p>
+  </details>
+  <details>
+    <summary>يُقبل، ويصبح الـ field <code>None</code>.</summary>
+    <p>لا. <code>None</code> من عالم <code>Option</code>، ولا يدخل هنا. غياب field خطأ بناء لا قيمة ناقصة.</p>
+  </details>
+</div>
+
+<h2 id="update">2. تحديث قيمة من قيمة أخرى<a class="anchor" href="#update" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تأخذ معظم الـ fields من قيمة قديمة، وتغيّر واحدًا، وتعرف ثمن ذلك.</p>
+
+<p>كتابة كل الـ fields من جديد متعب، وRust تعطيك اختصارًا.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/24-struct-update.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>#[derive(Debug, Clone)]
+struct Settings {
+    theme: String,
+    font_size: u8,
+    autosave: bool,
+}
+
+fn main() {
+    let base = Settings {
+        theme: String::from("dark"),
+        font_size: 14,
+        autosave: true,
+    };
+
+    let bigger = Settings {
+        font_size: 18,
+        ..base.clone()
+    };
+
+    println!(
+        "base: {} / {} / {}",
+        base.theme, base.font_size, base.autosave
+    );
+    println!(
+        "bigger: {} / {} / {}",
+        bigger.theme, bigger.font_size, bigger.autosave
+    );
+}</code></pre>
+  <div class="code__out">base: dark / 14 / true
+bigger: dark / 18 / true</div>
+</figure>
+
+<p>النقطتان <code>..</code> تعني «خذ بقية الـ fields من هذه القيمة».</p>
+<p>وهنا يعود درس الفصل السابق: البقية تُنقل بالـ <code>move</code> إن لم تكن من نوع <code>Copy</code>، فتصبح القيمة القديمة غير صالحة.</p>
+<p>لهذا كتبنا <code>base.clone()</code>: أردنا أن يبقى <code>base</code> صالحًا بعد السطر.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>let bigger = Settings {
+    font_size: 18,
+    ..base
+};</code></pre>
+  <p>يبدو أنقى، ويعمل. لكنه ينقل fields <code>base</code> إلى <code>bigger</code>.</p>
+  <p>وبعد هذا السطر لا تستطيع استخدام <code>base</code>، والمترجم يقول E0382.</p>
+  <p>الحل ليس أن تتجنّب هذا الاختصار، بل أن تعرف ماذا نقلت: <code>clone</code> إذا احتجت الأصل، والنقل إن لم تحتجه.</p>
+</div>
+
+<h2 id="tuple-struct">3. الهياكل الصفّية والهياكل الفارغة<a class="anchor" href="#tuple-struct" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> شكلين آخرين للـ <bdi>struct</bdi>، ومتى يكون أحدهما أنسب من الحقول المسماة.</p>
+
+<p>أحيانًا لا تحتاج أسماء للـ fields، بل نوعًا جديدًا يميّز قيمة عن غيرها.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/22-struct-tuple.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Point(f64, f64);
+
+struct Always;
+
+fn main() {
+    let origin = Point(0.0, 0.0);
+    let Point(x, y) = origin;
+    println!("x = {x}, y = {y}");
+
+    let p = Point(3.0, 4.0);
+    println!("point = ({}, {})", p.0, p.1);
+
+    let _unit = Always;
+}</code></pre>
+  <div class="code__out">x = 0, y = 0
+point = (3, 4)</div>
+</figure>
+
+<p>الـ <code>tuple struct</code> يعطيك اسمًا للنوع وترتيبًا للـ fields، بلا أسماء.</p>
+<p>والـ <code>unit struct</code> لا يحمل بيانات أصلًا، ووجوده وحده معناه.</p>
+
+<div class="predict">
+  <p class="q">توقّع: لماذا لا نستخدم <code>(f64, f64)</code> مباشرة بدل <code>Point(f64, f64)</code>؟</p>
+  <details>
+    <summary>لأن الصفّ لا يمكن طباعته.</summary>
+    <p>لا، الصفّ يُطبع لو أضفت الـ derive المناسب. المشكلة ليست في الطباعة.</p>
+  </details>
+  <details>
+    <summary>لأن النوع الجديد يمنع الخلط: <code>Point</code> ليست <code>(f64, f64)</code> أخرى في نظر المترجم.</summary>
+    <p>نعم. الدالة التي تطلب <code>Point</code> لا تقبل أي صفّ يشبهها، وهذا ما يسمى تمييز النوع.</p>
+  </details>
+  <details>
+    <summary>لأن الصفّ أبطأ في الذاكرة.</summary>
+    <p>لا. التمثيل في الذاكرة واحد تقريبًا، والفرق في المعنى لا في السرعة.</p>
+  </details>
+</div>
+
+<h2 id="methods">4. <bdi>method</bdi>: من يأخذ الكائن، وكيف<a class="anchor" href="#methods" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <code>&amp;self</code> و<code>&amp;mut self</code> و<code>self</code>، ولماذا يختار كل <bdi>method</bdi> واحدة منها.</p>
+
+<p>الدوال التي تعمل على النوع تُكتب في <code>impl</code>.</p>
+<p>وكل واحدة تختار ما تأخذه: قراءة، أو تعديلًا، أو استهلاكًا كاملًا.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/21-struct-methods.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+impl Rectangle {
+    fn new(width: u32, height: u32) -&gt; Self {
+        Self { width, height }
+    }
+
+    fn area(&amp;self) -&gt; u32 {
+        self.width * self.height
+    }
+
+    fn scale(&amp;mut self, factor: u32) {
+        self.width *= factor;
+        self.height *= factor;
+    }
+
+    fn into_square(self) -&gt; Rectangle {
+        let side = self.width.max(self.height);
+        Rectangle::new(side, side)
+    }
+}
+
+fn main() {
+    let mut rect = Rectangle::new(3, 4);
+    println!("area = {}", rect.area());
+
+    rect.scale(2);
+    println!("area after scale = {}", rect.area());
+
+    let square = rect.into_square();
+    println!("square = {}x{}", square.width, square.height);
+
+    // println!("{}", rect.area()); // E0382: rect was moved into into_square
+}</code></pre>
+  <div class="code__out">area = 12
+area after scale = 48
+square = 8x8</div>
+</figure>
+
+<div class="two">
+  <div><b>&amp;self</b><span>تقرأ ولا تعدّل. الكائن يبقى صالحًا بعد النداء.</span></div>
+  <div><b>&amp;mut self</b><span>تعدّل. تحتاج متغيّرًا معلَنًا بـ <code>mut</code>.</span></div>
+</div>
+
+<p>و<code>self</code> وحدها تستهلك الكائن: بعده لا يبقى للمتصل شيء.</p>
+<p>لهذا السطر المعلَّق في المثال كان سيرفض الملف: <code>into_square</code> أخذت <code>self</code> كاملة.</p>
+
+<div class="predict">
+  <p class="q">توقّع: لماذا لا تُعلن كل الـ methods بـ <code>&amp;self</code> وتنتهي المشكلة؟</p>
+  <details>
+    <summary>لأن التعديل يحتاج <code>&amp;mut self</code>، وإلا لم يتغيّر شيء.</summary>
+    <p>نعم، هذه واحدة. لكن هناك سببًا آخر يتعلق بالـ <bdi>ownership</bdi>.</p>
+  </details>
+  <details>
+    <summary>لأن بعض الـ methods تُعيد جزءًا من الكائن، فلا يصح أن تبقى الـ <bdi>ownership</bdi> عند المتصل.</summary>
+    <p>نعم. <code>into_title</code> في المثال التالي تنقل النص إلى المتصل، فلا معنى لإبقاء الكائن.</p>
+  </details>
+  <details>
+    <summary>لأن <code>&amp;self</code> أبطأ من <code>self</code>.</summary>
+    <p>لا. الفرق في الـ <bdi>ownership</bdi> لا في السرعة.</p>
+  </details>
+</div>
+
+<h2 id="ownership">5. من يملك الـ fields؟<a class="anchor" href="#ownership" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تنتقل الـ <bdi>ownership</bdi> على الـ fields، ومتى يصبح الكائن كله غير صالح.</p>
+
+<p>الـ <code>struct</code> الذي يحمل <code>String</code> يملك ذلك النص.</p>
+<p>فإذا خرج من نطاقه حُرِّر معه، وإذا استُهلك انتهى معه.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/23-struct-ownership.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Article {
+    title: String,
+    words: usize,
+}
+
+impl Article {
+    fn new(title: &amp;str, words: usize) -&gt; Self {
+        Self {
+            title: title.to_string(),
+            words,
+        }
+    }
+
+    fn title(&amp;self) -&gt; &amp;str {
+        &amp;self.title
+    }
+
+    fn rename(&amp;mut self, title: &amp;str) {
+        self.title = title.to_string();
+    }
+
+    fn into_title(self) -&gt; String {
+        self.title
+    }
+}
+
+fn main() {
+    let mut article = Article::new("ownership", 1200);
+    println!("{} ({} words)", article.title(), article.words);
+
+    article.rename("borrow");
+    println!("{}", article.title());
+
+    let owned = article.into_title();
+    println!("{owned}");
+}</code></pre>
+  <div class="code__out"><bdi>ownership</bdi> (1200 words)
+<bdi>borrow</bdi>
+<bdi>borrow</bdi></div>
+</figure>
+
+<p><code>title</code> تقرأ، و<code>rename</code> تعدّل، و<code>into_title</code> تنقل النص إلى المتصل.</p>
+
+<div class="note">
+  <span class="note__label">من درس سابق</span>
+  <p>
+    تذكّر قاعدة الفصل السابق: لكل قيمة <code>owner</code> واحد. الـ field ليس استثناءً؛ حين تأخذ
+    <code>into_title</code> الـ <code>self</code>، ينتقل ملك الـ field إلى القيمة المُعادة، ولا يبقى للكائن شيء.
+  </p>
+</div>
+
+<h2 id="errors">6. الأخطاء التي تصطدم بها هنا<a class="anchor" href="#errors" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ثلاثة أخطاء من هذا الفصل، ورسالة كل واحد منها كما هي.</p>
+
+<div class="errbox">
+  <div class="head">error[E0560]: <bdi>struct</bdi> `User` has no field named `years`</div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0560]</span>: <bdi>struct</bdi> `User` has no field named `years`
+ --&gt; src/main.rs:9:9
+  |
+9 |         years: 40,
+  |         ^^^^^ `User` does not have this field
+  |
+  = note: available fields are: `age`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0560`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>بناء القيم في الدرس الأول من هذا الفصل.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>الـ fields التي تُكتب عند الإنشاء هي الـ fields المعلنة في النوع، بأسمائها.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>حين تكتب اسم field من ذاكرتك بدل أن تنظر إلى تعريف النوع.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>اقرأ تعريف الـ <bdi>struct</bdi> قبل الكتابة، أو استخدم اختصار التحديث <code>..</code> لتأخذ البقية من قيمة موجودة.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="errbox">
+  <div class="head">error[E0509]: cannot <bdi>move</bdi> out of type `Holder`, which implements the `Drop` <bdi>trait</bdi></div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0509]</span>: cannot <bdi>move</bdi> out of type `Holder`, which implements the `Drop` <bdi>trait</bdi>
+  --&gt; src/main.rs:15:17
+   |
+15 |     let taken = holder.value;
+   |                 ^^^^^^^^^^^^
+   |                 |
+   |                 cannot <bdi>move</bdi> out of here
+   |                 <bdi>move</bdi> occurs because `holder.value` has type `<bdi>String</bdi>`, which does not implement the `<bdi>Copy</bdi>` <bdi>trait</bdi>
+   |
+help: consider borrowing here
+   |
+15 |     let taken = &amp;holder.value;
+   |                 +
+help: consider cloning the value if the performance cost is acceptable
+   |
+15 |     let taken = holder.value.<bdi>clone</bdi>();
+   |                             ++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0509`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>الـ <bdi>ownership</bdi> على الـ fields في الدرس الخامس.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>النوع الذي يطبّق <code>Drop</code> يُحرَّر كاملًا، فلا يجوز سحب field منه وترك الباقي.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>حين تحاول أخذ <code>String</code> من كائن يحرّر نفسه بنفسه.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>خذ الـ field بـ <code>clone</code> إن كان صغيرًا، أو أعِد تصميم النوع ليُعيد الـ field بدالة تأخذ <code>self</code>.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="errbox">
+  <div class="head">error[E0599]: no <bdi>method</bdi> named `increment` found for <bdi>struct</bdi> `Counter`</div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0599]</span>: no <bdi>method</bdi> named `increment` found for <bdi>struct</bdi> `Counter` in the current <bdi>scope</bdi>
+  --&gt; src/main.rs:17:13
+   |
+ 1 | <bdi>struct</bdi> Counter {
+   | -------------- <bdi>method</bdi> `increment` not found for this <bdi>struct</bdi>
+...
+17 |     counter.increment();
+   |             ^^^^^^^^^ <bdi>method</bdi> not found in `Counter`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0599`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>الـ methods في الدرس الرابع.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>لا يُنادى إلا ما كُتب في <code>impl</code>، بالاسم نفسه.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>حين تتوقع <bdi>method</bdi> من مكتبة أو من ذاكرتك، ولم تُكتب أصلًا.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>اقرأ الـ <code>impl</code> أولًا، والرسالة نفسها تعرض الـ methods الموجودة في النوع.</dd>
+    </dl>
+  </div>
+</div>
+
+<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من توقّع النتيجة إلى بناء نوع كامل بيدك.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هذا الكود يعمل أم يرفضه المترجم؟ <code>let a = User { name: String::from("x"), age: 1, active: true }; let b = a; println!("{}", a.name);</code></span></li>
+  <li><b>اشرح</b><span>لماذا يبقى <code>base</code> صالحًا في مثال اختصار التحديث، مع أننا أخذنا منه الحقول الباقية؟</span></li>
+  <li><b>أصلح</b><span>هذه الـ <bdi>method</bdi> لا تستطيع التعديل. أصلحها بأقل تغيير ممكن.</span></li>
+  <li><b>عدّل</b><span>أضف إلى <code>Rectangle</code> دالة <code>square</code> تُنشئ مربعًا من ضلع واحد، بلا <code>self</code>.</span></li>
+  <li><b>ابنِ</b><span>ابنِ <code>struct Inventory</code> بثلاث دوال: <code>add</code> و<code>remove</code> و<code>count</code>.</span></li>
+  <li><b>انقل</b><span>استخدم <code>can_hold</code> لتحديد أي مستطيل يحوي الآخر، بلا نسخ أي مستطيل.</span></li>
+</ol>
+
+<p>التمرين الثالث، بشيفرته الخاطئة:</p>
+
+<pre class="snippet"><code>impl Rectangle {
+    fn grow(&self) {
+        self.width += 1; // E0596: cannot borrow as mutable
+    }
+}</code></pre>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
+  <p>الـ <bdi>method</bdi> تختار ما تأخذه من الكائن. اسأل نفسك: هل هذه الـ <bdi>method</bdi> تقرأ أم تعدّل؟</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p><code>&amp;self</code> تعني قراءة فقط. التعديل يحتاج <code>&amp;mut self</code>، والمتغيّر عند المتصل يجب أن يكون معلَنًا بـ <code>mut</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p><code>fn grow(&amp;mut self)</code>، ثم <code>let mut rect = ...</code> عند الإنشاء. الاثنان معًا، لا واحد منهما.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الخامس: <code>Inventory</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex6-inventory.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Inventory {
+    items: Vec&lt;String&gt;,
+}
+
+impl Inventory {
+    fn new() -&gt; Self {
+        Self { items: Vec::new() }
+    }
+
+    fn add(&amp;mut self, item: &amp;str) {
+        self.items.push(item.to_string());
+    }
+
+    fn remove(&amp;mut self, item: &amp;str) -&gt; Option&lt;String&gt; {
+        let index = self.items.iter().position(|x| x == item)?;
+        Some(self.items.remove(index))
+    }
+
+    fn count(&amp;self) -&gt; usize {
+        self.items.len()
+    }
+}
+
+fn main() {
+    let mut stock = Inventory::new();
+    stock.add("keyboard");
+    stock.add("mouse");
+
+    println!("count = {}", stock.count());
+    println!("removed: {:?}", stock.remove("keyboard"));
+    println!("missing: {:?}", stock.remove("monitor"));
+    println!("count = {}", stock.count());
+}</code></pre>
+  <div class="code__out">count = 2
+removed: Some("keyboard")
+missing: None
+count = 1</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السادس: <code>can_hold</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex5-rectangle.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+impl Rectangle {
+    fn area(&amp;self) -&gt; u32 {
+        self.width * self.height
+    }
+
+    fn can_hold(&amp;self, other: &amp;Rectangle) -&gt; bool {
+        self.width &gt;= other.width &amp;&amp; self.height &gt;= other.height
+    }
+}
+
+fn main() {
+    let big = Rectangle {
+        width: 30,
+        height: 50,
+    };
+    let small = Rectangle {
+        width: 10,
+        height: 20,
+    };
+
+    println!(
+        "{} holds {}: {}",
+        big.area(),
+        small.area(),
+        big.can_hold(&amp;small)
+    );
+    println!("small holds big: {}", small.can_hold(&amp;big));
+}</code></pre>
+  <div class="code__out">1500 holds 200: true
+small holds big: false</div>
+</figure>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>ابنِ <code>struct Library</code> تحمل <code>Vec&lt;Book&gt;</code>، حيث <code>Book</code> فيه title ومؤلف. أضف <code>add</code> و<code>by_author</code> التي تعيد <code>Vec&lt;&amp;Book&gt;</code>، ودالة <code>take</code> التي تنقل كتابًا إلى المتصل وتزيله من المكتبة.</p>
+  <p>إن احتجت أن تفتح الدرس الرابع لتعرف أي <code>self</code> تختار، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> قرار واحد يتكرر مع كل نوع تكتبه.</p>
+
+<p>الـ <code>struct</code> يجمع بيانات لها معنى واحد، والـ field يملك قيمته كما يملكها المتغيّر.</p>
+<p>وكل <bdi>method</bdi> تقول بلسانها: أقرأ، أو أعدّل، أو أستهلك.</p>
+
+<div class="ask"><strong>سؤال:</strong> وكيف تختار؟</div>
+<p>اسأل: هل أحتاج الكائن بعد هذه الـ <bdi>method</bdi>؟ إن نعم فـ <code>&amp;self</code> أو <code>&amp;mut self</code>. وإن لا، فـ <code>self</code> هي الصادقة.</p>
+
+<p class="foot">هذا الفصل كله تركيب: بيانات صارت نوعًا، ونوع صار له سلوك، والـ <bdi>ownership</bdi> لم تتغيّر قواعدها.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="ownership.html"><small>السابق</small><strong>ownership: من يملك البيانات</strong></a>
+  <a href="enums.html"><small>التالي</small><strong>enum و match: قيمة من عدة احتمالات</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#why">1. من بيانات متفرقة إلى نوع واحد</a></li>
+    <li><a href="#update">2. تحديث قيمة من قيمة أخرى</a></li>
+    <li><a href="#tuple-struct">3. الهياكل الصفّية والهياكل الفارغة</a></li>
+    <li><a href="#methods">4. method: من يأخذ الكائن، وكيف</a></li>
+    <li><a href="#ownership">5. من يملك الـ fields؟</a></li>
+    <li><a href="#errors">6. الأخطاء التي تصطدم بها هنا</a></li>
+    <li><a href="#exercises">7. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">8. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة أولية، فصل واحد مكتمل.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أول برنامج، سطرًا سطرًا | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الأول: إنشاء مشروع، وقراءة أول برنامج كلمة كلمة، وأول رسالة خطأ، والتعليقات.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="أول برنامج، سطرًا سطرًا | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الأول: إنشاء مشروع، وقراءة أول برنامج كلمة كلمة، وأول رسالة خطأ، والتعليقات.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 01 · أول برنامج</p>
+  <h1>أول برنامج، سطرًا سطرًا</h1>
+  <p class="lede">
+    الآن تكتب أول برنامج لك، وتقرأ كل كلمة فيه. لا شيء هنا يُفترض أنك تعرفه، وكل رمز في الملف له سبب
+    مذكور.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch01-02-hello-world.html"><bdi>The Rust Programming Language — chapter 1.2</bdi></a></span>
+    <span>مستوى: من الصفر</span>
+    <span>قراءة: 25 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="cargo">1. إنشاء مشروع<a class="anchor" href="#cargo" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُنشئ مشروعًا جديدًا، وما الملفات التي تظهر بعده.</p>
+
+<p>اكتب في الطرفية <code>cargo new hello</code> ثم <code>cd hello</code>.</p>
+<p>أداة <code>cargo</code> أنشأت مجلدًا فيه ملف إعدادات، ومجلد شيفرة، وملفًا اسمه <code>main.rs</code>.</p>
+<p>الملف <code>main.rs</code> هو برنامجك. والامتداد <code>.rs</code> يعني أنه ملف Rust.</p>
+
+<p>لتشغيله اكتب <code>cargo run</code>: يبني الـ compiler الملف، ثم يشغّل الناتج.</p>
+
+<h2 id="lines">2. البرنامج سطرًا سطرًا<a class="anchor" href="#lines" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> معنى كل كلمة في أول برنامج، ولماذا كُتب بهذا الشكل.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/01-hello.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    println!("hello");
+    println!("this is my first program");
+}</code></pre>
+  <div class="code__out">hello
+this is my first program</div>
+</figure>
+
+<p><code>fn</code> اختصار كلمة function (دالة): قطعة عمل لها اسم، وتُنادى باسمها.</p>
+<p><code>main</code> اسم خاص: الدالة التي يبدأ منها كل برنامج Rust. غيّر اسمها فيتوقف البرنامج عن العمل.</p>
+<p>والأقواس <code>{ }</code> تحدد ما بداخل الدالة. كل ما بينهما ينتمي إليها.</p>
+<p><code>println!</code> أمر يطبع سطرًا في الطرفية. والعلامة <code>!</code> تعني أنه ليس دالة عادية، بل شيء أقوى قليلًا اسمه macro، وسنعود إليه.</p>
+<p>والنص بين علامتي التنصيص <code>"hello"</code> يسمى string (سلسلة نصية): حروف تُطبع كما هي.</p>
+<p>والفاصلة المنقوطة <code>;</code> تعني «انتهت هذه التعليمة». التعليمة (statement) هي أمر واحد كامل.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا يحدث لو حذفت الفاصلة المنقوطة من آخر سطر؟</p>
+  <details>
+    <summary>لا شيء، الفاصلة للترتيب فقط.</summary>
+    <p>لا. الفاصلة ليست زينة: بها يعرف الـ compiler أن التعليمة انتهت.</p>
+  </details>
+  <details>
+    <summary>يرفض الـ compiler الملف ويطلب إضافة الفاصلة.</summary>
+    <p>نعم، وهذا ما ستراه في الدرس التالي بعينك.</p>
+  </details>
+  <details>
+    <summary>يُطبع السطر مرتين.</summary>
+    <p>لا. الحذف لا يكرّر شيئًا، بل يخلط بين تعليمتين.</p>
+  </details>
+</div>
+
+<h2 id="error">3. أول خطأ مقصود<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ رسالة الـ compiler، ولماذا هي معلّم لا خصم.</p>
+
+<p>احذف الفاصلة المنقوطة من السطر الأول واترك الثاني. هذا ما يقوله الـ compiler:</p>
+
+<div class="errbox">
+  <div class="head">error: expected `;`, found `println`</div>
+  <div class="body">
+    <div class="out rust">error: expected `;`, found `println`
+ --&gt; src/main.rs:2:22
+  |
+2 |     println!("hello")
+  |                      ^ help: add `;` here
+3 |     println!("world");
+  |     ------- unexpected token
+
+error: aborting due to 1 previous error</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس: كل تعليمة تنتهي بفاصلة منقوطة.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>التعليمة الأولى لم تُغلق، فقرأ الـ compiler بدايتها مع بداية الثانية.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>في أول أسبوع، كثيرًا. وهو من أسهل ما يُصلح.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>اقرأ آخر كلمة في الرسالة، فهي غالبًا اسم الشيء الذي فاجأ الـ compiler. ثم اقرأ السطر الذي يشير إليه.</dd>
+    </dl>
+  </div>
+</div>
+
+<p>لاحظ الترتيب في الرسالة: موضع الخطأ، ثم السهم إلى السطر، ثم جملة تقول ما توقّعه الـ compiler.</p>
+<p>هذه الجملة القصيرة أهم من كل سطر بعدها.</p>
+
+<h2 id="comments">4. التعليقات<a class="anchor" href="#comments" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب ملاحظة لنفسك لا يقرأها الـ compiler.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/01-comments.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>// A comment is for the person reading the code, not for the compiler.
+fn main() {
+    // This line prints one line of text.
+    println!("hello");
+
+    // println!("this line does nothing, because it is a comment");
+}</code></pre>
+  <div class="code__out">hello</div>
+</figure>
+
+<p>كل ما يبدأ بـ <code>//</code> هو comment (تعليق): نص يقرأه الإنسان ويتجاهله الـ compiler.</p>
+<p>التعليق المفيد يقول «لماذا»، لا «ماذا». السطر نفسه يقول ماذا يفعل.</p>
+
+<h2 id="exercises">5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ثلاثة تمارين، من القراءة إلى الكتابة.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هذا الملف يعمل أم يرفضه الـ compiler؟ <code>fn main() { println!("hi"); }</code> مكتوب في سطر واحد.</span></li>
+  <li><b>اشرح</b><span>لماذا يجب أن تكون <code>main</code> موجودة في كل برنامج؟ اكتب جوابك بجملتك.</span></li>
+  <li><b>عدّل</b><span>اجعل البرنامج يطبع ثلاثة أسطر بدل سطرين.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الأول؟</summary>
+  <p>المسافات والأسطر الجديدة لا تعني شيئًا للـ compiler. ما يهمّه هو الرموز: الأقواس والفاصلة المنقوطة.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p>لو كان الملف سليم الرموز، فالسطر الواحد يعمل تمامًا. جرّبه بدل أن تخمّنه.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الأول</summary>
+  <p>يعمل. الأقواس مغلقة والفاصلة موجودة، فلا شيء ناقص.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب برنامجًا يطبع اسمك، ثم يطبع سطرًا يقول فيه إن هذا أول برنامج كتبته. ثم أضف تعليقًا فوق كل سطر يشرح سبب وجوده.</p>
+  <p>إن احتجت أن تفتح الدرس الثاني لتعرف شكل <code>println!</code>، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> خمس كلمات تحمل الفصل كله.</p>
+
+<p><code>fn</code> دالة، و<code>main</code> نقطة البداية، و<code>println!</code> طباعة، والنص بين التنصيص سلسلة نصية، والفاصلة المنقوطة نهاية التعليمة.</p>
+<p>وفي الفصل القادم تتعلم كيف تحفظ قيمة في اسم، وكيف تختار نوعها.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="intro.html"><small>السابق</small><strong>ما هو البرنامج؟</strong></a>
+  <a href="variables.html"><small>التالي</small><strong>المتغيّرات والأنواع</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#cargo">1. إنشاء مشروع</a></li>
+    <li><a href="#lines">2. البرنامج سطرًا سطرًا</a></li>
+    <li><a href="#error">3. أول خطأ مقصود</a></li>
+    <li><a href="#comments">4. التعليقات</a></li>
+    <li><a href="#exercises">5. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">6. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة أولية، فصل واحد مكتمل.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

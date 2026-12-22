@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E0716 — لماذا انتهى الـ <code>reference</code> قبل أن تستخدمه؟ | مرجع Rust بالعربية</title>
+<meta name="description" content="القيمة المؤقتة تُحرَّر عند نهاية السطر، والـ <code>reference</code> الذي أخذته منها يبقى بعدها، فيصير معلّقًا.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="E0716 — لماذا انتهى الـ <code>reference</code> قبل أن تستخدمه؟ | مرجع Rust بالعربية">
+<meta property="og:description" content="القيمة المؤقتة تُحرَّر عند نهاية السطر، والـ <code>reference</code> الذي أخذته منها يبقى بعدها، فيصير معلّقًا.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" aria-current="page">أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell shell--reading shell--wide">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">خطأ مترجم · E0716</p>
+  <div class="err-head">
+    <span class="err-code">E0716</span>
+    <h1>لماذا انتهى الـ <code>reference</code> قبل أن تستخدمه؟</h1>
+  </div>
+  <p class="lede">القيمة المؤقتة تُحرَّر عند نهاية السطر، والـ <code>reference</code> الذي أخذته منها يبقى بعدها، فيصير معلّقًا.</p>
+  <div class="meta">
+    <span>الرسالة: <code>temporary value dropped while borrowed</code></span>
+    <span>القسم: <a href="../chapters/ownership.html#dangling">ownership · الـ reference المعلّق</a></span>
+  </div>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>reference</code> (المرجع)، الـ <code>owner</code> (المالك)، الـ <code>scope</code> (النطاق)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا ينتهي <bdi>reference</bdi> إلى قيمة مؤقتة.</p>
+</header>
+
+<p>هذا الخطأ من أذكى ما ينتجه المترجم: يكتشف أنك أخذت <code>reference</code> إلى شيء لم يكن له اسم، ثم حرّره في نهاية السطر، ثم استخدمت الـ <code>reference</code> بعده.</p>
+
+<ol class="steps">
+  <li>
+    <h3>الشيفرة التي يرفضها المترجم</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0716-bad.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let s = String::from("hello").as_str();
+
+    println!("{s}");
+}</code></pre>
+</figure>
+  </li>
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0716]</span>: temporary value dropped while borrowed
+ --&gt; src/main.rs:2:13
+  |
+2 |     let s = String::from("hello").as_str();
+  |             ^^^^^^^^^^^^^^^^^^^^^         - temporary value is freed at the end of this statement
+  |             |
+  |             creates a temporary value which is freed while still in use
+3 |
+4 |     println!("{s}");
+  |                - borrow later used here
+  |
+help: consider using a `let` binding to create a longer lived value
+  |
+2 ~     let binding = String::from("hello");
+3 ~     let s = binding.as_str();
+  |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0716`.</pre>
+</figure>
+  </li>
+  <li>
+    <h3>ما الذي يقوله المترجم</h3>
+    <p>
+  <code>String::from("hello")</code> قيمة مؤقتة: لا متغيّر يحملها، فتُحرَّر عند نهاية الجملة.
+  و<code>as_str()</code> تأخذ <code>reference</code> إليها. النتيجة أن <code>s</code> تشير إلى ذاكرة
+  حُرِّرت قبل السطر التالي.
+</p>
+<p>
+  الرسالة ترسم السهمين بدقة: أين أُنشئت القيمة المؤقتة، وأين حُرِّرت، وأين استُخدم الـ
+  <code>reference</code> بعد ذلك. ثم تقترح الحل بنفسها: اربط القيمة بـ <code>let</code> لتعيش أطول.
+</p>
+  </li>
+  <li>
+    <h3>الإصلاح</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0716-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let owned = String::from("hello");
+    let s = owned.as_str();
+
+    println!("{s}");
+}</code></pre>
+  <div class="code__out">hello</div>
+</figure>
+    <p>
+  الإصلاح أعلاه يعطي القيمة المؤقتة اسمًا، فيصبح لها <bdi>owner</bdi> و <bdi>scope</bdi> معروفان، ويصبح الـ
+  <code>reference</code> إليها صالحًا ما دام الـ <bdi>owner</bdi> حيًّا. هذا هو الفرق بين قيمة لها <bdi>owner</bdi> وقيمة لا
+  <bdi>owner</bdi> لها: الثانية تعيش سطرًا واحدًا فقط.
+</p>
+<p>
+  ولو كنت تحتاج النص نفسه لا <code>reference</code> إليه، فاستخدم <code>String::from("hello")</code>
+  مباشرة بلا <code>as_str()</code>. القاعدة: كل <code>reference</code> يحتاج <bdi>owner</bdi>ًا يعيش بعده،
+  والقيمة المؤقتة ليست <bdi>owner</bdi>ًا.
+</p>
+  </li>
+</ol>
+
+
+
+<nav class="pager" aria-label="التنقل بين أخطاء المترجم">
+  <a href="e0596.html"><small>الخطأ السابق</small><strong>E0596 · لماذا يرفض التعديل على متغيّر بلا <code>mut</code>؟</strong></a>
+  <a href="e0106.html"><small>الخطأ التالي</small><strong>E0106 · لماذا لا تُعيد دالة <code>reference</code> إلى متغيّر محلي؟</strong></a>
+</nav>
+
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة أولية، فصل واحد مكتمل.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

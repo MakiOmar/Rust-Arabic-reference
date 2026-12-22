@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف بُني هذا المرجع | مرجع Rust بالعربية</title>
+<meta name="description" content="المصادر، وطريقة التحقق من كل مثال، وقرارات اللغة والتصميم في مرجع Rust بالعربية.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="كيف بُني هذا المرجع | مرجع Rust بالعربية">
+<meta property="og:description" content="المصادر، وطريقة التحقق من كل مثال، وقرارات اللغة والتصميم في مرجع Rust بالعربية.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" >الفصول</a>
+      <a href="errors/index.html" >أخطاء المترجم</a>
+      <a href="glossary.html" >المصطلحات</a>
+      <a href="about.html" aria-current="page">عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell shell--wide">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">عن المرجع</p>
+  <h1>كيف بُني هذا المرجع، وما الذي يضمنه</h1>
+  <p class="lede">
+    هذا ليس ترجمة. المصادر هي الكتاب الرسمي وRust by Example، والترتيب ترتيب الكتاب، والشرح مكتوب
+    بالعربية من أوله. أما ما يجعله مفيدًا حين تتوقف فعلًا، فهو أن كل مثال فيه — الصحيح والخاطئ — مرّ على
+    المترجم، وأن رسائل الأخطاء منقولة كما خرجت منه لا كما تُذكر في الشرح.
+  </p>
+  <div class="meta">
+    <span>المصادر: الكتاب الرسمي + Rust by Example</span>
+    <span>rustc 1.100.1</span>
+    <span>آخر تحقق: 22 ديسمبر 2026</span>
+  </div>
+</header>
+
+<h2 id="sources">المصادر والترتيب<a class="anchor" href="#sources" aria-hidden="true">#</a></h2>
+
+<p>
+  الترتيب هو ترتيب <a href="https://doc.rust-lang.org/stable/book/">The Rust Programming Language</a>،
+  لأن فريق Rust صرفه سنوات في ترتيب المفاهيم بحيث يبني كل فصل على الذي قبله. لا فائدة من إعادة اختراع
+  تسلسل يعمل.
+</p>
+<p>
+  و<a href="https://doc.rust-lang.org/stable/rust-by-example/">Rust by Example</a> هو مصدر التمارين، لأن
+  طريقته في التعليم مختلفة: يبدأ من مثال يعمل ثم يشرحه، بينما الكتاب يبدأ من الشرح. الاثنان معًا يعطيان
+  الفصل عمقًا لا يعطيه أحدهما وحده.
+</p>
+<p>
+  ما لا يوجد في المصدرين، وهو سبب وجود هذا الموقع: العربية، وصفحات أخطاء المترجم. الكتاب يشرح لماذا
+  توجد القاعدة، لكنه لا يقف عند كل رسالة خطأ ليشرح صياغتها. وهنا يقع أكثر وقت المبتدئ.
+</p>
+
+<h2 id="verify">كيف تُتحقَّق الأمثلة<a class="anchor" href="#verify" aria-hidden="true">#</a></h2>
+
+<p>
+  كل ملف برمجي في المستودع يمرّ على أربع خطوات قبل أن يظهر على الصفحة: تنسيق بـ <code>rustfmt</code>،
+  ثم فحص بـ <code>clippy</code> مع تحويل التحذيرات إلى أخطاء، ثم ترجمة بـ <code>rustc</code> بإصدار
+  <code>2021</code>، ثم تشغيل فعلي للتأكد من أن المخرجات هي المعروضة.
+</p>
+<p>
+  والملفات الخاطئة تُتحقَّق بالعكس: يجب أن تفشل، ويجب أن يكون رقم الخطأ في الرسالة مطابقًا لرقم الخطأ في
+  اسم الملف. لو توقف المترجم عن إنتاج الخطأ نفسه في إصدار قادم، فسيظهر ذلك في التحقق لا بعد النشر.
+</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0382-bad.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let s = String::from("hello");
+    let t = s;
+
+    println!("{s}");
+    println!("{t}");
+}</code></pre>
+</figure>
+
+<p>
+  الشيفرة أعلاه هي نفسها المعروضة في صفحة <a href="errors/e0382.html">E0382</a>، لأن الصفحة تقرأ الملف
+  نفسه عند البناء. لا توجد نسختان يمكن أن تختلفا.
+</p>
+
+<h2 id="arabic">قرارات في العربية<a class="anchor" href="#arabic" aria-hidden="true">#</a></h2>
+
+<p>
+  المصطلح التقني يبقى بالإنجليزية: <code>ownership</code> و<code>borrow</code> و<code>slice</code>
+  و<code>lifetime</code>. ترجمتها الحرفية تُنتج كلمات عربية صحيحة وإحساسًا خاطئًا، لأن القارئ سيبحث عن
+  المصطلح الإنجليزي في كل وثيقة أخرى. تُشرح الوظيفة بالعربية، ويبقى الاسم كما هو.
+</p>
+<p>
+  والشرح نفسه مكتوب كأنه كُتب بالعربية أول مرة، لا كأنه مرّ على مترجم. الجملة العربية التي تحمل بنية
+  إنجليزية تُقرأ مرة واحدة وتُنسى، وهي أسوأ ما يمكن أن يحدث في مرجع يعود إليه القارئ.
+</p>
+<p>
+  والتنسيق يخدم القراءة العربية: سطر أطول، وارتفاع سطر أكبر، وواجهة من اليمين إلى اليسار، مع كتل الكود
+  من اليسار إلى اليمين حتى لا تنقلب الأقواس والأسماء. الرموز داخل الجملة العربية معزولة اتجاهيًا، فلا
+  ينكسر <code>&amp;mut T</code> في منتصف سطر.
+</p>
+
+<h2 id="stack">البنية التقنية<a class="anchor" href="#stack" aria-hidden="true">#</a></h2>
+
+<p>
+  الموقع صفحات ثابتة: HTML وCSS وJavaScript فقط، بلا خطوة بناء وبلا اعتماديات. يُرفع إلى GitHub Pages
+  كما هو، ويعمل بلا خادم. البحث يعمل في المتصفح من فهرس JSON صغير، والوضع الليلي والطباعة وتثبيت فهرس
+  المحتويات كلها في ملف JavaScript واحد لا يتجاوز بضعة كيلوبايتات.
+</p>
+<p>
+  اختيار الخطوط مقصود: <code>IBM Plex Sans Arabic</code> للعربية و<code>IBM Plex Mono</code> للكود، من
+  العائلة نفسها، فتبدو الصفحة قطعة واحدة لا خليطًا. ولو انقطعت خدمة الخطوط، فاحتياطي النظام يقرأ
+  العربية بلا مشكلة.
+</p>
+
+<h2 id="next">ما التالي<a class="anchor" href="#next" aria-hidden="true">#</a></h2>
+
+<ul>
+  <li>الفصل الخامس (الـ <bdi>struct</bdi>)، ثم السادس (الـ <bdi>enum</bdi> ومطابقة الأنماط).</li>
+  <li>صفحات أخطاء لكل فصل جديد، بالطريقة نفسها: شيفرة خاطئة، رسالة حقيقية، معنى، إصلاح.</li>
+  <li>الـ async والـ macros في آخر العمل، لا في أوله.</li>
+</ul>
+
+<div class="note">
+  <span class="note__label">ما لا يضمنه هذا المرجع</span>
+  <p>
+    الأمثلة مترجمة على <code>rustc 1.100.1</code> بإصدار 2021. إصدارات Rust تتغيّر، ورسائل المترجم
+    تتحسّن معها، فقد تختلف صياغة رسالة ما بعد سنوات. الأمر نفسه ينطبق على الأمثلة التي تعتمد على
+    <code>clippy</code>: قد يظهر تحذير جديد لم يكن موجودًا وقت التحقق.
+  </p>
+</div>
+
+<nav class="pager" aria-label="التنقل">
+  <a href="index.html"><small>السابق</small><strong>فهرس المرجع</strong></a>
+  <a href="chapters/ownership.html"><small>التالي</small><strong>فصل ownership</strong></a>
+</nav>
+
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة أولية، فصل واحد مكتمل.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="glossary.html">المصطلحات</a> · <a href="about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

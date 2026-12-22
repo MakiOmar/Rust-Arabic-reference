@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ما هو البرنامج؟ | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل صفر: ما هو البرنامج، وكيف يصير النص برنامجًا يعمل، والطرفية والملفات والمسارات، وتثبيت Rust، والمحرر.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="ما هو البرنامج؟ | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل صفر: ما هو البرنامج، وكيف يصير النص برنامجًا يعمل، والطرفية والملفات والمسارات، وتثبيت Rust، والمحرر.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 00 · قبل أول سطر</p>
+  <h1>ما هو البرنامج؟</h1>
+  <p class="lede">
+    قبل أن تكتب سطرًا واحدًا، اعرف ما الذي ستفعله بالضبط: ستكتب نصًا في ملف، ويحوّله برنامج آخر إلى شيء
+    يعمل. هذا الفصل لا يحتاج منك أي معرفة سابقة، ولا يفترض أنك رأيت كودًا في حياتك.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch01-00-getting-started.html"><bdi>The Rust Programming Language — chapter 1</bdi></a></span>
+    <span>مستوى: من الصفر</span>
+    <span>قراءة: 20 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="what">1. ما هو البرنامج؟<a class="anchor" href="#what" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> معنى البرنامج، والفرق بين النص الذي تكتبه والشيء الذي يعمل.</p>
+
+<p>البرنامج (program) قائمة تعليمات مرتّبة، تكتبها مرة، وينفّذها الجهاز كلما طلبت.</p>
+<p>التعليمات مكتوبة كنص عادي في ملف، ويمكنك قراءتها وتعديلها متى شئت.</p>
+<p>لكن الجهاز لا يفهم هذا النص. يفهم شيئًا آخر: أرقامًا وتعليمات بسيطة جدًا.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ما الذي تحتاجه حتى يتحوّل النص الذي كتبته إلى شيء يعمل؟</p>
+  <details>
+    <summary>لا شيء، الملف يعمل بمجرد حفظه.</summary>
+    <p>لا. حفظ الملف يحفظ نصًا فقط. الجهاز لا يعرف ماذا يفعل به.</p>
+  </details>
+  <details>
+    <summary>برنامج آخر يقرأ النص ويحوّله.</summary>
+    <p>نعم. هذا البرنامج اسمه الـ compiler (المترجم)، وسنراه في الدرس التالي.</p>
+  </details>
+  <details>
+    <summary>أن يكون الملف بامتداد معيّن.</summary>
+    <p>لا. الامتداد يساعد المحرر على تلوين النص، ولا يغيّر شيئًا عند التشغيل.</p>
+  </details>
+</div>
+
+<h2 id="compiler">2. كيف يصير النص برنامجًا يعمل؟<a class="anchor" href="#compiler" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> رحلة الملف من نص تكتبه إلى برنامج يعمل، ومعنى كل خطوة فيها.</p>
+
+<p>الملف (file) هو الوعاء الذي يحمل النص. والمسار (path) هو مكانه في الجهاز.</p>
+<p>والـ compiler (المترجم) برنامج يقرأ ملفك ويكتب ملفًا آخر: نسخة يفهمها الجهاز.</p>
+<p>هذه النسخة تسمى binary (ملفًا تنفيذيًا)، وهي التي تعمل فعلًا.</p>
+
+<figure class="diagram">
+  <div class="fig">
+    <svg viewBox="0 0 560 120" role="img" aria-label="Source file goes through the compiler and becomes a binary, which runs">
+      <defs><marker id="fl1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent)"/></marker></defs>
+      <rect x="8" y="34" width="120" height="46" rx="8" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <text x="68" y="54" text-anchor="middle" class="lbl">main.rs</text>
+      <text x="68" y="70" text-anchor="middle" class="sm">source file</text>
+      <path d="M128 57 H196" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#fl1)"/>
+      <rect x="202" y="34" width="120" height="46" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="262" y="54" text-anchor="middle" class="lbl">rustc</text>
+      <text x="262" y="70" text-anchor="middle" class="sm">the compiler</text>
+      <path d="M322 57 H390" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#fl1)"/>
+      <rect x="396" y="34" width="150" height="46" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="471" y="54" text-anchor="middle" class="lbl">main</text>
+      <text x="471" y="70" text-anchor="middle" class="sm">the binary that runs</text>
+    </svg>
+  </div>
+  <figcaption>ملف واحد تدخله، وملف آخر يخرج. الـ compiler بينهما هو الذي يترجم.</figcaption>
+</figure>
+
+<p>وثلاث كلمات ستسمعها كثيرًا: الـ build (البناء) هو تشغيل الـ compiler، والـ run (التشغيل) هو تشغيل الـ binary.</p>
+
+<div class="predict">
+  <p class="q">توقّع: إذا عدّلت ملفك ولم تعِد الـ build، ماذا يعمل؟</p>
+  <details>
+    <summary>النسخة الجديدة، لأن الملف تغيّر.</summary>
+    <p>لا. الـ binary نسخة منفصلة، ولا يعرف أن ملفك تغيّر.</p>
+  </details>
+  <details>
+    <summary>النسخة القديمة، لأن الـ binary لم يُبنَ من جديد.</summary>
+    <p>نعم. وهذا أشهر سبب للحيرة عند المبتدئ: عدّلت شيئًا، وعمل شيء آخر.</p>
+  </details>
+  <details>
+    <summary>لا شيء، لأن الملف غير سليم.</summary>
+    <p>لا. الملف سليم، لكن النسخة التي تعمل قديمة.</p>
+  </details>
+</div>
+
+<h2 id="terminal">3. الطرفية: المكان الذي تكتب فيه الأوامر<a class="anchor" href="#terminal" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تفتح الطرفية، وكيف تكتب فيها أمرًا، وكيف تقرأ جوابها.</p>
+
+<p>الـ terminal (الطرفية) نافذة تكتب فيها أوامر بدل أن تنقر على أزرار.</p>
+<p>تفتحها في Windows من قائمة ابدأ: اكتب <bdi>PowerShell</bdi>. وفي macOS من <bdi>Terminal</bdi> في مجلد الأدوات. وفي Linux بـ <bdi>Ctrl+Alt+T</bdi>.</p>
+<p>تكتب الأمر، وتضغط <bdi>Enter</bdi>، فيظهر الجواب تحت السطر.</p>
+
+<div class="two">
+  <div><b>Enter</b><span>لا شيء يحدث قبل أن تضغطه. السطر ليس أمرًا حتى تنتهي منه.</span></div>
+  <div><b>خطأ إملائي</b><span>يظهر جواب أحمر أو رسالة. لا شيء يُخرَّب، أعد الكتابة.</span></div>
+</div>
+
+<p>أول أمرين ستكتبهما للتجربة: <code>pwd</code> يقول لك أين أنت، و<code>ls</code> يعرض ما في هذا المكان.</p>
+
+<h2 id="paths">4. الملفات والمسارات<a class="anchor" href="#paths" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما معنى «أنت داخل مجلد»، ولماذا يهمّ ذلك قبل كتابة أول برنامج.</p>
+
+<p>الـ terminal دائمًا «داخل» مجلد واحد. الأمر <code>pwd</code> يخبرك أي مجلد.</p>
+<p>والـ path (المسار) يحدد مكان الملف: إمّا كاملًا من أول الجهاز، أو نسبيًا من مكانك الحالي.</p>
+
+<div class="predict">
+  <p class="q">توقّع: كتبت <code>cargo run</code> في المجلد الخطأ، فماذا يحدث؟</p>
+  <details>
+    <summary>يعمل البرنامج على أي حال.</summary>
+    <p>لا. الأمر يبحث عن مشروع في المكان الذي أنت فيه، ولا يجده.</p>
+  </details>
+  <details>
+    <summary>رسالة تقول إنه لا يوجد ملف بهذا الاسم، أو لا يوجد مشروع هنا.</summary>
+    <p>نعم. الرسالة ليست عقابًا، بل جواب على سؤال «أين أنا؟».</p>
+  </details>
+  <details>
+    <summary>يُحذف المشروع.</summary>
+    <p>لا. لا شيء يُحذف. الأمر لم يجد ما يبحث عنه فقط.</p>
+  </details>
+</div>
+
+<h2 id="install">5. تثبيت Rust<a class="anchor" href="#install" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تثبّت Rust على جهازك، وكيف تتأكد أن التثبيت نجح.</p>
+
+<p>التثبيت يتم بأداة واحدة اسمها <bdi>rustup</bdi>، وهي تنزّل الـ compiler (وهو <code>rustc</code>) وأداة إدارة المشاريع (<code>cargo</code>).</p>
+
+<ol class="rules">
+  <li><b>Windows</b><span>نزّل <bdi>rustup-init.exe</bdi> من <bdi>rustup.rs</bdi> وشغّله. سيطلب منك مثبّت <bdi>Visual Studio C++ Build Tools</bdi>، وهو ضروري لبناء البرامج.</span></li>
+  <li><b>macOS</b><span>افتح الطرفية واكتب <code>curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh</code> ثم اتبع الخطوات.</span></li>
+  <li><b>Linux</b><span>الأمر نفسه. بعض التوزيعات تحتاج <code>build-essential</code> قبلها.</span></li>
+</ol>
+
+<p>بعد التثبيت أغلق الطرفية وافتحها من جديد، ثم اكتب <code>rustc --version</code>.</p>
+<p>إن ظهر رقم إصدار، فالتثبيت نجح. وإن ظهر «الأمر غير معروف»، فالـ path لم يُحدَّث بعد، وأعد فتح الطرفية.</p>
+
+<h2 id="editor">6. المحرر<a class="anchor" href="#editor" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما وظيفة المحرر، وأي محرر تختار، والعادة الوحيدة التي تهمّ.</p>
+
+<p>الـ editor (المحرر) برنامج يكتب النص ويحفظه، ويلوّن الكلمات لتعرفها بسرعة.</p>
+<p>أي محرر ينفع: <bdi>VS Code</bdi> أشهرها، وله إضافة رسمية لـ Rust اسمها <bdi>rust-analyzer</bdi>.</p>
+<p>والعادة الوحيدة المهمة: احفظ الملف قبل الـ build. الملف غير المحفوظ لا يراه الـ compiler.</p>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>افتح الطرفية، واكتب <code>rustc --version</code> و<code>cargo --version</code>، ثم اشرح بجملتك ماذا يعني كل رقم ظهر أمامك، وما الفرق بين الأداة الأولى والثانية.</p>
+  <p>إن لم تعرف من أين تبدأ، أعد الدرس الثالث ثم عُد.</p>
+</div>
+
+<h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أربع كلمات تحمل الفصل كله.</p>
+
+<p>البرنامج نص تكتبه، والـ compiler يحوّله إلى binary، والـ terminal مكان كتابة الأوامر، والـ path مكان الملف.</p>
+<p>في الفصل القادم تكتب أول برنامج لك، وترى هذه الرحلة بعينك.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="../index.html"><small>السابق</small><strong>الفهرس</strong></a>
+  <a href="first-program.html"><small>التالي</small><strong>أول برنامج</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#what">1. ما هو البرنامج؟</a></li>
+    <li><a href="#compiler">2. كيف يصير النص برنامجًا يعمل؟</a></li>
+    <li><a href="#terminal">3. الطرفية: المكان الذي تكتب فيه الأوامر</a></li>
+    <li><a href="#paths">4. الملفات والمسارات</a></li>
+    <li><a href="#install">5. تثبيت Rust</a></li>
+    <li><a href="#editor">6. المحرر</a></li>
+    <li><a href="#summary">7. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة أولية، فصل واحد مكتمل.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

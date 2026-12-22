@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المتغيّرات والأنواع | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الثاني: المتغيّر، وmut، والأنواع، والنص، والتظليل، ورسالة اختلاف الأنواع.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="المتغيّرات والأنواع | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الثاني: المتغيّر، وmut، والأنواع، والنص، والتظليل، ورسالة اختلاف الأنواع.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 02 · المتغيّرات والأنواع</p>
+  <h1>المتغيّرات والأنواع</h1>
+  <p class="lede">
+    البرنامج الذي لا يحفظ شيئًا لا يفعل شيئًا. في هذا الفصل تحفظ قيمًا في أسماء، وتقول للـ compiler ما
+    نوع كل قيمة، وتفهم لماذا يطلب منك أن تعلن رغبتك قبل أن تغيّر شيئًا.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch03-01-variables.html"><bdi>The Rust Programming Language — chapter 3.1</bdi></a></span>
+    <span>مستوى: من الصفر</span>
+    <span>قراءة: 30 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="variable">1. المتغيّر: اسم لقيمة<a class="anchor" href="#variable" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تحفظ قيمة في اسم، وكيف تستخدمها بعد ذلك.</p>
+
+<p>الـ variable (المتغيّر) اسم تشير به إلى قيمة محفوظة.</p>
+<p>تكتب <code>let</code> ثم الاسم ثم <code>=</code> ثم القيمة.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/02-variables.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let name = "Omar";
+    println!("{name}");
+
+    let mut count = 0;
+    count += 1;
+    println!("count = {count}");
+
+    let count = count * 10;
+    println!("count after shadowing = {count}");
+}</code></pre>
+  <div class="code__out">Omar
+count = 1
+count after shadowing = 10</div>
+</figure>
+
+<p>بعد السطر الأول صار للاسم <code>name</code> قيمة، وكل ذكر له بعد ذلك يعني تلك القيمة.</p>
+
+<div class="predict">
+  <p class="q">توقّع: لو كتبت <code>count = 5;</code> بلا <code>let</code> في برنامج جديد، ماذا يحدث؟</p>
+  <details>
+    <summary>يُنشئ متغيّرًا جديدًا باسم count.</summary>
+    <p>لا. الإنشاء يحتاج <code>let</code>. الإسناد وحده يبحث عن اسم موجود.</p>
+  </details>
+  <details>
+    <summary>رسالة تقول إن الاسم غير معروف.</summary>
+    <p>نعم. الـ compiler يقول إنه لا يعرف اسمًا بهذا الاسم في هذا المكان.</p>
+  </details>
+  <details>
+    <summary>يعمل، وتُطبع 5.</summary>
+    <p>لا. لا شيء يُطبع، لأن البرنامج لا يُبنى أصلًا.</p>
+  </details>
+</div>
+
+<h2 id="mut">2. mut: لماذا يجب أن تطلب التغيير؟<a class="anchor" href="#mut" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا القيمة ثابتة افتراضيًا، وكيف تسمح بتغييرها.</p>
+
+<p>القيمة بعد <code>let</code> لا تتغيّر. وإن حاولت، يرفض الـ compiler.</p>
+<p>للسّماح بالتغيير اكتب <code>mut</code> بعد <code>let</code>.</p>
+
+<p>السبب ليس التشديد: أكثر القيم في البرنامج لا يُقصد تغييرها، والخطأ الشائع أن يتغيّر شيء لم ترد تغييره.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ما فائدة أن يكون الشيء ثابتًا افتراضيًا؟</p>
+  <details>
+    <summary>لا فائدة، بل تعقيد إضافي.</summary>
+    <p>لا. الثبات الافتراضي يمنع فئة كاملة من الأخطاء بلا جهد منك.</p>
+  </details>
+  <details>
+    <summary>يمنع أن يتغيّر شيء بالخطأ في مكان آخر من البرنامج.</summary>
+    <p>نعم. وحين ترى <code>mut</code> في الكود تعرف أن هذا الشيء مقصود تغييره.</p>
+  </details>
+  <details>
+    <summary>يجعل البرنامج أسرع.</summary>
+    <p>ليس هذا السبب. السبب في وضوح النية ومنع الخطأ.</p>
+  </details>
+</div>
+
+<h2 id="types">3. الأنواع<a class="anchor" href="#types" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما النوع، وما الأنواع الأولى التي ستستخدمها.</p>
+
+<p>الـ type (النوع) يقول للـ compiler ما شكل القيمة: عدد صحيح، أم عدد عشري، أم حرف، أم نص.</p>
+<p>النوع مهم لأن الجهاز يحتاج أن يعرف كم بايتًا يحجز، وكيف يقارن ويجمع.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/02-types.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let age: u8 = 40;
+    let price: f64 = 19.99;
+    let ready: bool = true;
+    let letter: char = 'R';
+    let greeting: &amp;str = "hello";
+    let owned: String = String::from("hello");
+
+    println!("age = {age}");
+    println!("price = {price}");
+    println!("ready = {ready}");
+    println!("letter = {letter}");
+    println!("greeting = {greeting}");
+    println!("owned = {owned}");
+    println!("age as a float = {}", f64::from(age));
+}</code></pre>
+  <div class="code__out">age = 40
+price = 19.99
+ready = true
+letter = R
+greeting = hello
+owned = hello
+age as a float = 40</div>
+</figure>
+
+<div class="two">
+  <div><b>i32 / u8</b><span>عدد صحيح: integer (عدد صحيح) بلا فاصلة عشرية.</span></div>
+  <div><b>f64</b><span>عدد عشري: float (عدد عشري) بفاصلة.</span></div>
+</div>
+
+<p>و<b>bool</b> قيمته <code>true</code> أو <code>false</code> فقط، وهي boolean (قيمة منطقية).</p>
+<p>و<b>char</b> حرف واحد بين علامتي تنصيص مفردتين، مثل <code>'R'</code>.</p>
+<p>و<b>&amp;str</b> نص ثابت، و<b><bdi>String</bdi></b> نص يمكن أن ينمو. سنعود إلى الفرق بينهما حين نحتاج التعديل.</p>
+
+<h2 id="shadowing">4. shadowing: اسم جديد فوق الاسم<a class="anchor" href="#shadowing" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُعيد استخدام اسم متغيّر بقيمة جديدة، وكيف يختلف ذلك عن mut.</p>
+
+<p>في المثال الأول كتبنا <code>let count = count * 10;</code> بعد قيمة سابقة.</p>
+<p>هذا ليس تعديلًا للقيمة، بل اسم جديد يغطي القديم. يسمى shadowing (التظليل).</p>
+
+<div class="predict">
+  <p class="q">توقّع: ما الفرق بين shadowing و mut؟</p>
+  <details>
+    <summary>لا فرق، كلاهما يغيّر القيمة.</summary>
+    <p>لا. الاثنان يبدوان متشابهين في الطباعة، والفرق في النوع والنية.</p>
+  </details>
+  <details>
+    <summary>الـ mut يغيّر قيمة النوع نفسه، والـ shadowing يستطيع تغيير النوع أيضًا.</summary>
+    <p>نعم. بعد shadowing يمكن أن يصير الاسم نصًا بعد أن كان عددًا، وهذا لا يقبله mut.</p>
+  </details>
+  <details>
+    <summary>الـ shadowing أبطأ.</summary>
+    <p>لا علاقة للسرعة بالموضوع.</p>
+  </details>
+</div>
+
+<h2 id="error">5. حين تختلف الأنواع<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أشهر رسالة خطأ في أول أسبوع، وكيف تُقرأ.</p>
+
+<div class="errbox">
+  <div class="head">error[E0308]: mismatched types</div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0308]</span>: mismatched types
+ --&gt; src/main.rs:2:19
+  |
+2 |     let age: u8 = "forty";
+  |              --   ^^^^^^^ expected `u8`, found `&amp;str`
+  |              |
+  |              expected due to this
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس: النوع جزء من القيمة، لا زينة حولها.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>أعلنت أن الاسم من نوع <code>u8</code>، ثم أعطيته نصًا.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>كل مرة تخلط نصًا بعدد، أو عددًا صحيحًا بعدد عشري.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>اقرأ آخر سطر في الرسالة: يقول ما توقّعه وما وجده. ثم اختر: إمّا تغيّر القيمة، أو تغيّر النوع المعلن.</dd>
+    </dl>
+  </div>
+</div>
+
+<p>لاحظ أن الرسالة سمّت النوعين: <code>u8</code> المتوقّع، و<code>&amp;str</code> الذي وجده.</p>
+
+<h2 id="exercises">6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين، من التوقّع إلى الكتابة.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هذا يعمل أم لا؟ <code>let n = 5; n = 6; println!("{n}");</code></span></li>
+  <li><b>اشرح</b><span>لماذا يطلب منك الـ compiler أن تكتب <code>mut</code> بدلًا من أن يسمح بالتغيير دائمًا؟</span></li>
+  <li><b>أصلح</b><span>أصلح السطر الأول من التمرين الأول بأقل تغيير ممكن.</span></li>
+  <li><b>عدّل</b><span>أضف إلى المثال متغيّرًا منطقيًا يقول إن البرنامج جاهز، واطبعه.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الأول؟</summary>
+  <p>القيمة بعد <code>let</code> ثابتة. اسأل نفسك: هل طلبت من الـ compiler أن يسمح بالتغيير؟</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p>الخطأ E0384: إسناد ثانٍ إلى متغيّر غير معلَن بـ <code>mut</code>. الحل في كلمة واحدة في سطر التعريف، لا في سطر الإسناد.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p><code>let mut n = 5;</code>. ثم <code>n = 6;</code> يعمل.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب برنامجًا فيه: نص لا يتغيّر، وعدد صحيح يتغيّر مرة واحدة، وقيمة منطقية، وحرف. ثم اطبع الأربعة في أربعة أسطر، واشرح في تعليق لماذا اخترت لكل واحد نوعه.</p>
+  <p>إن احتجت أن تفتح الدرس الثالث لتعرف اسم نوع، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ثلاث قواعد تحمل الفصل كله.</p>
+
+<p><code>let</code> ينشئ اسمًا، و<code>mut</code> يسمح بتغيير قيمته، والنوع يحدد ما يمكن أن تحمله.</p>
+<p>وفي الفصل القادم تضع هذه القيم في دوال، وتتعلم كيف تُعيد الدالة نتيجة.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="first-program.html"><small>السابق</small><strong>أول برنامج</strong></a>
+  <a href="ownership.html"><small>التالي</small><strong>ownership: من يملك البيانات</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#variable">1. المتغيّر: اسم لقيمة</a></li>
+    <li><a href="#mut">2. mut: لماذا يجب أن تطلب التغيير؟</a></li>
+    <li><a href="#types">3. الأنواع</a></li>
+    <li><a href="#shadowing">4. shadowing: اسم جديد فوق الاسم</a></li>
+    <li><a href="#error">5. حين تختلف الأنواع</a></li>
+    <li><a href="#exercises">6. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">7. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة أولية، فصل واحد مكتمل.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

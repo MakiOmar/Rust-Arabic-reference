@@ -1,0 +1,4 @@
+# Samples are rendered inside a fixed-width column on the site, so they are
+# formatted to fit it instead of rustfmt's default 100 columns.
+edition = "2021"
+max_width = 72
