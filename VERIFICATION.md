@@ -72,6 +72,8 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/180-thread-pool.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/181-request.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/182-server.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/190-elision.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/191-hrtb.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/20-struct-basic.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/21-struct-methods.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/22-struct-tuple.rs` | rustfmt + clippy + rustc + run | pass |
@@ -169,4 +171,4 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0599-bad.rs` | must fail with E0599 | pass |
 | `code/errors/e0716-bad.rs` | must fail with E0716 | pass |
 
-Total: 160 files, 160 passing, 0 failing.
+Total: 162 files, 162 passing, 0 failing.

@@ -244,7 +244,95 @@ For more information about this error, try `rustc --explain E0597`.</div>
 
 <p>القاعدة الثالثة هي سبب وجود هذا الفصل: حين لا تكفي القواعد، يُسأل الكاتب.</p>
 
-<h2 id="exercises">8. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/190-elision.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn first_word(text: &amp;str) -&gt; &amp;str {
+    match text.find(' ') {
+        Some(index) =&gt; &amp;text[..index],
+        None =&gt; text,
+    }
+}
+
+struct Holder {
+    text: String,
+}
+
+impl Holder {
+    fn word(&amp;self) -&gt; &amp;str {
+        self.text.as_str()
+    }
+}
+
+fn longest&lt;'a&gt;(left: &amp;'a str, right: &amp;'a str) -&gt; &amp;'a str {
+    if left.len() &gt;= right.len() {
+        left
+    } else {
+        right
+    }
+}
+
+fn main() {
+    let sentence = String::from("alpha beta");
+    println!("first: {}", first_word(&amp;sentence));
+
+    let holder = Holder {
+        text: String::from("held"),
+    };
+    println!("word: {}", holder.word());
+
+    let a = String::from("longer");
+    let b = String::from("short");
+    println!("longest: {}", longest(&amp;a, &amp;b));
+}</code></pre>
+</figure>
+
+<p>الدالة الأولى تعمل بلا عمر مكتوب لأن لها معاملًا واحدًا. والثانية تعمل لأن <code>&amp;self</code> يحمل العمر. والثالثة تحتاج <code>'a</code> مكتوبًا لأن لها معاملين.</p>
+<p>والفرق ليس ذوقًا: في الثالثة لو كتب المترجم عمرًا من عنده، لكان قد اختار بين معاملين، والاختيار ليس من عمله.</p>
+
+<h2 id="hrtb">8. for&lt;'a&gt;: عمر لكل استدعاء<a class="anchor" href="#hrtb" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تطلب من <code>closure</code> أن تعمل مع أي عمر، لا مع عمر واحد محدد.</p>
+
+<p>حين تأخذ دالة <code>closure</code> يعيد <code>reference</code>، فعمر الـ <code>reference</code> يعتمد على ما مرّره المتصل.</p>
+<p>أما <code>for&lt;'a&gt; Fn(&amp;'a str) -&gt; &amp;'a str</code> تعني: تعمل مع أي عمر، لا مع عمر ثابت اخترناه نحن.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/191-hrtb.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn apply&lt;F&gt;(text: &amp;str, f: F) -&gt; String
+where
+    F: for&lt;'a&gt; Fn(&amp;'a str) -&gt; &amp;'a str,
+{
+    f(text).to_string()
+}
+
+fn first(text: &amp;str) -&gt; &amp;str {
+    text.split_whitespace().next().unwrap_or("")
+}
+
+fn main() {
+    println!("{}", apply("alpha beta", first));
+    println!("{}", apply("alpha beta", |text| &amp;text[..1]));
+
+    let shorter: for&lt;'a&gt; fn(&amp;'a str) -&gt; &amp;'a str = first;
+    println!("{}", apply("gamma delta", shorter));
+}</code></pre>
+</figure>
+
+<p>بلا <code>for&lt;'a&gt;</code> لكان العمر ثابتًا في التوقيع، ولما قبلت الدالة إلا <code>reference</code> واحدًا بعينه.</p>
+<p>وهذا الشكل تراه في المكتبة القياسية كثيرًا، مثل <code>Fn(&amp;str)</code> في دوال المعالجة والفرز.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>fn apply&lt;'a, F&gt;(text: &amp;'a str, f: F) -&gt; &amp;'a str
+where
+    F: Fn(&amp;'a str) -&amp;gt; &amp;'a str,
+{
+    f(text)
+}</code></pre>
+  <p>يبدو أقصر وأوضح. لكنه يقيّد الـ <code>closure</code> بعمر واحد اختاره المتصل، فلا تقبل <code>closure</code> تعمل مع أعمار مختلفة.</p>
+  <p>القاعدة: إن كان العمر داخليًا في العلاقة، فاكتبه بـ <code>for&lt;'a&gt;</code> لا كمعامل عام.</p>
+</div>
+
+<h2 id="exercises">9. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من القراءة إلى نوع يحمل <bdi>reference</bdi>.</p>
 
 <ol class="ladder">
@@ -253,6 +341,7 @@ For more information about this error, try `rustc --explain E0597`.</div>
   <li><b>أصلح</b><span>أصلح مثال <code>E0597</code> بنقل القيمة بدل <bdi>reference</bdi>.</span></li>
   <li><b>عدّل</b><span>اجعل <code>longest</code> تقبل ثلاث قيم نصية وتعيد أطولها، بعمر واحد لها كلها.</span></li>
   <li><b>ابنِ</b><span>اكتب <code>struct Sentence&lt;'a&gt;</code> يحمل <code>&amp;'a str</code> ودالة <code>words</code> تعيد عدد الكلمات.</span></li>
+  <li><b>انقل</b><span>اكتب دالة تأخذ <code>closure</code> بـ <code>for&lt;'a&gt;</code> وتعيد أول كلمة من أي نص تمرّره.</span></li>
 </ol>
 
 <details class="hint">
@@ -268,13 +357,38 @@ For more information about this error, try `rustc --explain E0597`.</div>
   <p>استبدل <code>kept = &amp;short;</code> بـ <code>kept = short;</code>، فتنتقل القيمة إلى الخارج ويصبح العمر واحدًا.</p>
 </details>
 
+<details>
+  <summary>حل التمرين السادس: <code>for&lt;'a&gt;</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/191-hrtb.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn apply&lt;F&gt;(text: &amp;str, f: F) -&gt; String
+where
+    F: for&lt;'a&gt; Fn(&amp;'a str) -&gt; &amp;'a str,
+{
+    f(text).to_string()
+}
+
+fn first(text: &amp;str) -&gt; &amp;str {
+    text.split_whitespace().next().unwrap_or("")
+}
+
+fn main() {
+    println!("{}", apply("alpha beta", first));
+    println!("{}", apply("alpha beta", |text| &amp;text[..1]));
+
+    let shorter: for&lt;'a&gt; fn(&amp;'a str) -&gt; &amp;'a str = first;
+    println!("{}", apply("gamma delta", shorter));
+}</code></pre>
+</figure>
+</details>
+
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>اكتب <code>struct Text&lt;'a&gt;</code> يحمل <code>&amp;'a str</code>، ودالة <code>longer</code> تقبل نصين وتعيد <code>Text&lt;'a&gt;</code>. ثم اكتب في <code>main</code> حالة تُقبل وحالة يرفضها المترجم، واشرح في تعليق سبب الرفض.</p>
   <p>وإن احتجت أن تعيد قراءة القسم السادس لتقرأ خط الزمن في الرسالة، فارجع إليه ثم عُد.</p>
 </div>
 
-<h2 id="summary">9. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<h2 id="summary">10. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> الجملة التي تحمل الفصل كله.</p>
 
 <p>الـ <bdi>lifetime</bdi> علاقة بين مواضع لا مدة تختارها: ما تربطه يعيش أقصر أعماره. وتكتبها حين لا تكفي قواعد elision.</p>
@@ -296,8 +410,9 @@ For more information about this error, try `rustc --explain E0597`.</div>
     <li><a href="#missing"><span class="rail__n">5.</span><span class="rail__t">رسالة الخطأ: عمر ناقص في التوقيع</span></a></li>
     <li><a href="#outlive"><span class="rail__n">6.</span><span class="rail__t">رسالة الخطأ: قيمة لا تعيش بما يكفي</span></a></li>
     <li><a href="#static"><span class="rail__n">7.</span><span class="rail__t">'static ومتى لا تكتب العمر</span></a></li>
-    <li><a href="#exercises"><span class="rail__n">8.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
-    <li><a href="#summary"><span class="rail__n">9.</span><span class="rail__t">خلاصة الفصل</span></a></li>
+    <li><a href="#hrtb"><span class="rail__n">8.</span><span class="rail__t">for&lt;'a&gt;: عمر لكل استدعاء</span></a></li>
+    <li><a href="#exercises"><span class="rail__n">9.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
+    <li><a href="#summary"><span class="rail__n">10.</span><span class="rail__t">خلاصة الفصل</span></a></li>
   </ol>
 </nav>
 </div>
