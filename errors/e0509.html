@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E0509 — لماذا لا يُسحب <code>field</code> من نوع ينفّذ <code>Drop</code>؟ | مرجع Rust بالعربية</title>
+<meta name="description" content="النوع الذي ينفّذ <code>Drop</code> له عمل عند الموت. وسحب <code>field</code> منه يتركه نصف ميت، فلا يجد الـ <code>Drop</code> ما يعمل عليه.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="E0509 — لماذا لا يُسحب <code>field</code> من نوع ينفّذ <code>Drop</code>؟ | مرجع Rust بالعربية">
+<meta property="og:description" content="النوع الذي ينفّذ <code>Drop</code> له عمل عند الموت. وسحب <code>field</code> منه يتركه نصف ميت، فلا يجد الـ <code>Drop</code> ما يعمل عليه.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" aria-current="page">أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell shell--reading shell--wide">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">خطأ مترجم · E0509</p>
+  <div class="err-head">
+    <span class="err-code">E0509</span>
+    <h1>لماذا لا يُسحب <code>field</code> من نوع ينفّذ <code>Drop</code>؟</h1>
+  </div>
+  <p class="lede">النوع الذي ينفّذ <code>Drop</code> له عمل عند الموت. وسحب <code>field</code> منه يتركه نصف ميت، فلا يجد الـ <code>Drop</code> ما يعمل عليه.</p>
+  <div class="meta">
+    <span>الرسالة: <code>cannot move out of type `Holder`, which implements the `Drop` trait</code></span>
+    <span>القسم: <a href="../chapters/ownership.html#move">ownership · الـ move</a></span>
+  </div>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>field</code> (الحقل)، الـ <code>Drop</code> (التنظيف عند الموت)، الـ <code>move</code> (نقل الملكية)، <code>clone</code> (استنساخ)، <code>mem::take</code> (أخذ القيمة وترك بديل)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يمنع <code>Drop</code> سحب <code>field</code> من نوعه، وكيف تأخذ القيمة بلا كسر.</p>
+</header>
+
+<p>الخطأ يبدو متشدّدًا: الـ <code>field</code> موجود، وأنت تملك الـ <bdi>struct</bdi> كله، فلماذا لا تأخذ واحدًا منه؟ السبب أن الـ <code>Drop</code> يجعل للـ <bdi>struct</bdi> حالة عند الموت، وسحب <code>field</code> يكسر تلك الحالة.</p>
+
+<ol class="steps">
+  <li>
+    <h3>الشيفرة التي يرفضها المترجم</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0509-bad.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Holder {
+    value: String,
+}
+
+impl Drop for Holder {
+    fn drop(&amp;mut self) {
+        println!("dropping {}", self.value);
+    }
+}
+
+fn main() {
+    let holder = Holder {
+        value: String::from("data"),
+    };
+    let taken = holder.value;
+    println!("{taken}");
+}</code></pre>
+</figure>
+  </li>
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0509]</span>: cannot move out of type `Holder`, which implements the `Drop` trait
+  --&gt; src/main.rs:15:17
+   |
+15 |     let taken = holder.value;
+   |                 ^^^^^^^^^^^^
+   |                 |
+   |                 cannot move out of here
+   |                 move occurs because `holder.value` has type `String`, which does not implement the `Copy` trait
+   |
+help: consider borrowing here
+   |
+15 |     let taken = &amp;holder.value;
+   |                 +
+help: consider cloning the value if the performance cost is acceptable
+   |
+15 |     let taken = holder.value.clone();
+   |                             ++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0509`.</pre>
+</figure>
+  </li>
+  <li>
+    <h3>ما الذي يقوله المترجم</h3>
+    <p>
+  حين تكتب <code>impl Drop for Holder</code>، صار بينك وبين المترجم عقد: عند نهاية العمر يُنادى
+  <code>drop(&amp;mut self)</code>، ويجد الـ <code>fields</code> كلها في مواضعها. سحب <code>value</code>
+  إلى متغيّر جديد يتركه فارغًا، ثم يُنادى الـ <code>drop</code> على <bdi>struct</bdi> ناقص.
+</p>
+<p>
+  الرسالة تسمّي النوع والـ <code>trait</code> معًا، لأن الحل يعتمد عليهما: إما أن تترك الـ
+  <code>field</code> في مكانه وتأخذ <code>reference</code> أو <code>clone</code>، وإما أن تتفكّك
+  الـ <bdi>struct</bdi> تفكيكًا كاملًا بلا <code>Drop</code>.
+</p>
+  </li>
+  <li>
+    <h3>الإصلاح</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0509-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Holder {
+    value: String,
+}
+
+impl Drop for Holder {
+    fn drop(&amp;mut self) {
+        println!("dropping {}", self.value);
+    }
+}
+
+fn main() {
+    let holder = Holder {
+        value: String::from("data"),
+    };
+    let taken = holder.value.clone();
+    println!("{taken}");
+}</code></pre>
+  <div class="code__out">data
+dropping data</div>
+</figure>
+    <p>
+  الإصلاح أعلاه يعمل <code>clone</code>، فتبقى النسخة الأصلية في مكانها ويصل الـ <code>drop</code>
+  إليها كاملة. الثمن نسخة إضافية في الذاكرة.
+</p>
+<p>
+  وإن أردت القيمة نفسها بلا نسخ، فاستخدم <code>std::mem::take(&amp;mut holder.value)</code> مع
+  <code>let mut holder</code>: يأخذ القيمة ويترك <code>String</code> فارغة، فيبقى الـ <code>field</code>
+  صالحًا للـ <code>drop</code>.
+</p>
+  </li>
+</ol>
+
+
+
+<nav class="pager" aria-label="التنقل بين أخطاء المترجم">
+  <a href="e0507.html"><small>الخطأ السابق</small><strong>E0507 · لماذا لا يمكن سحب عنصر من داخل <code>Vec</code>؟</strong></a>
+  <a href="e0560.html"><small>الخطأ التالي</small><strong>E0560 · لماذا يرفض المترجم <code>field</code> لا يوجد في الـ <code>struct</code>؟</strong></a>
+</nav>
+
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 19 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

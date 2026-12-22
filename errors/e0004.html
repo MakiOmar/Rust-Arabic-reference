@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E0004 — لماذا يجب أن يغطّي <code>match</code> كل الـ <code>variants</code>؟ | مرجع Rust بالعربية</title>
+<meta name="description" content="المترجم يقرأ الـ <code>enum</code> كقائمة <code>variants</code> مغلقة. فإن أسقطت واحدًا منها، لا يعرف ماذا يفعل حين يصل إليه، فيوقفك قبل التشغيل.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="E0004 — لماذا يجب أن يغطّي <code>match</code> كل الـ <code>variants</code>؟ | مرجع Rust بالعربية">
+<meta property="og:description" content="المترجم يقرأ الـ <code>enum</code> كقائمة <code>variants</code> مغلقة. فإن أسقطت واحدًا منها، لا يعرف ماذا يفعل حين يصل إليه، فيوقفك قبل التشغيل.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" aria-current="page">أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell shell--reading shell--wide">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">خطأ مترجم · E0004</p>
+  <div class="err-head">
+    <span class="err-code">E0004</span>
+    <h1>لماذا يجب أن يغطّي <code>match</code> كل الـ <code>variants</code>؟</h1>
+  </div>
+  <p class="lede">المترجم يقرأ الـ <code>enum</code> كقائمة <code>variants</code> مغلقة. فإن أسقطت واحدًا منها، لا يعرف ماذا يفعل حين يصل إليه، فيوقفك قبل التشغيل.</p>
+  <div class="meta">
+    <span>الرسالة: <code>non-exhaustive patterns: `Direction::East` and `Direction::West` not covered</code></span>
+    <span>القسم: <a href="../chapters/enums.html#match">enums · الـ match</a></span>
+  </div>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>enum</code> (التعداد)، الـ <code>variant</code> (الصيغة)، الـ <code>match</code> (المطابقة)، الـ <code>pattern</code> (النمط)، الـ <code>exhaustive</code> (المستوفي)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يجب أن يجيب <code>match</code> عن كل احتمال، وما الفرق بين الذراع الأخيرة وعلامة <code>_</code>.</p>
+</header>
+
+<p>هذا أول خطأ يعلّمك شيئًا عن Rust نفسه لا عن شيفرتك: الـ <code>match</code> ليس <code>if</code> آخر. الـ <code>if</code> قد لا يقع فرعها أبدًا، والـ <code>match</code> يجب أن يجيب عن كل حالة يمكن أن تصلك.</p>
+
+<ol class="steps">
+  <li>
+    <h3>الشيفرة التي يرفضها المترجم</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0004-bad.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>enum Direction {
+    North,
+    South,
+    East,
+    West,
+}
+
+fn main() {
+    let d = Direction::North;
+    match d {
+        Direction::North =&gt; println!("north"),
+        Direction::South =&gt; println!("south"),
+    }
+}</code></pre>
+</figure>
+  </li>
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0004]</span>: non-exhaustive patterns: `Direction::East` and `Direction::West` not covered
+  --&gt; src/main.rs:10:11
+   |
+10 |     match d {
+   |           ^ patterns `Direction::East` and `Direction::West` not covered
+   |
+note: `Direction` defined here
+  --&gt; src/main.rs:1:6
+   |
+ 1 | enum Direction {
+   |      ^^^^^^^^^
+...
+ 4 |     East,
+   |     ---- not covered
+ 5 |     West,
+   |     ---- not covered
+   = note: the matched value is of type `Direction`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern, a match arm with multiple or-patterns as shown, or multiple match arms
+   |
+12 ~         Direction::South =&gt; println!("south"),
+13 ~         Direction::East | Direction::West =&gt; todo!(),
+   |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0004`.</pre>
+</figure>
+  </li>
+  <li>
+    <h3>ما الذي يقوله المترجم</h3>
+    <p>
+  الـ <code>enum</code> هنا أربع <code>variants</code>، والـ <code>match</code> ذكر اثنين. المترجم يعدّ
+  <code>variants</code> النوع ويقارنها بالـ <code>patterns</code>، فيجد اثنين بلا <code>pattern</code>،
+  ويسمّيهما في الرسالة. وهذا معنى non-exhaustive: غير مستوفي.
+</p>
+<p>
+  لو كان النوع رقمًا لاستحال عدّ قيمه، ولهذا يطلب المترجم ذراعًا أخيرة بعلامة <code>_</code>، وهي
+  الـ <code>wildcard</code> التي تعني «كل ما تبقّى».
+</p>
+  </li>
+  <li>
+    <h3>الإصلاح</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0004-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>enum Direction {
+    North,
+    South,
+    East,
+    West,
+}
+
+fn main() {
+    for d in [
+        Direction::North,
+        Direction::South,
+        Direction::East,
+        Direction::West,
+    ] {
+        match d {
+            Direction::North =&gt; println!("north"),
+            Direction::South =&gt; println!("south"),
+            Direction::East =&gt; println!("east"),
+            Direction::West =&gt; println!("west"),
+        }
+    }
+}</code></pre>
+  <div class="code__out">north
+south
+east
+west</div>
+</figure>
+    <p>
+  الإصلاح أعلاه كتب الأذرع الأربعة، وهذا أفضل من <code>_</code> حين تكون الـ <code>variants</code>
+  قليلة ومعلومة: يوم تضيف <code>variant</code> خامسًا، يصير كل <code>match</code> ناقصًا فورًا
+  فيخبرك المترجم. أما <code>_</code> فيسكت عن الـ <code>variant</code> الجديد، وقد يسكت عن خطأ حقيقي.
+</p>
+<p>
+  وإن كانت القيم كثيرة، كرقم بين 0 و 255، فاكتب الأذرع التي تهمّك ثم <code>_</code> في النهاية.
+  الاثنان مقبولان، والفرق فيمن يحمل عبء التذكّر: أنت أم المترجم.
+</p>
+  </li>
+</ol>
+
+
+
+<nav class="pager" aria-label="التنقل بين أخطاء المترجم">
+  <a href="e0716.html"><small>الخطأ السابق</small><strong>E0716 · لماذا انتهى الـ <code>reference</code> قبل أن تستخدمه؟</strong></a>
+  <a href="e0106.html"><small>الخطأ التالي</small><strong>E0106 · لماذا لا تُعيد دالة <code>reference</code> إلى متغيّر محلي؟</strong></a>
+</nav>
+
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 19 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -74,6 +74,7 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/exercises/ex7-traffic.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex8-find.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex9-modules.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/errors/e0004-good.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/errors/e0106-good.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/errors/e0277-good.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/errors/e0369-good.rs` | rustfmt + clippy + rustc + run | pass |
@@ -83,8 +84,11 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0502-good.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/errors/e0505-good.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/errors/e0507-good.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/errors/e0509-good.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/errors/e0560-good.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/errors/e0596-good.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/errors/e0597-good.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/errors/e0599-good.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/errors/e0716-good.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/tests/70-test-basic.rs` | rustfmt + clippy + rustc --test + run | pass |
 | `code/tests/71-test-should-panic.rs` | rustfmt + clippy + rustc --test + run | pass |
@@ -113,4 +117,4 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0599-bad.rs` | must fail with E0599 | pass |
 | `code/errors/e0716-bad.rs` | must fail with E0716 | pass |
 
-Total: 104 files, 104 passing, 0 failing.
+Total: 108 files, 108 passing, 0 failing.

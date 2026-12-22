@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E0560 — لماذا يرفض المترجم <code>field</code> لا يوجد في الـ <code>struct</code>؟ | مرجع Rust بالعربية</title>
+<meta name="description" content="الـ <code>struct</code> عقد مكتوب. والـ <code>field</code> الذي لا تجده في تعريفه لا يُقبل في تهيئته، ولو كان اسمه قريبًا من اسم صحيح.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="E0560 — لماذا يرفض المترجم <code>field</code> لا يوجد في الـ <code>struct</code>؟ | مرجع Rust بالعربية">
+<meta property="og:description" content="الـ <code>struct</code> عقد مكتوب. والـ <code>field</code> الذي لا تجده في تعريفه لا يُقبل في تهيئته، ولو كان اسمه قريبًا من اسم صحيح.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" aria-current="page">أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell shell--reading shell--wide">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">خطأ مترجم · E0560</p>
+  <div class="err-head">
+    <span class="err-code">E0560</span>
+    <h1>لماذا يرفض المترجم <code>field</code> لا يوجد في الـ <code>struct</code>؟</h1>
+  </div>
+  <p class="lede">الـ <code>struct</code> عقد مكتوب. والـ <code>field</code> الذي لا تجده في تعريفه لا يُقبل في تهيئته، ولو كان اسمه قريبًا من اسم صحيح.</p>
+  <div class="meta">
+    <span>الرسالة: <code>struct `User` has no field named `years`</code></span>
+    <span>القسم: <a href="../chapters/structs.html">structs · تعريف الـ struct وتهيئته</a></span>
+  </div>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>struct</code> (البنية)، الـ <code>field</code> (الحقل)، الـ <code>initializer</code> (التهيئة)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا تُقرأ أسماء الحقول من التعريف، لا من موضع التهيئة.</p>
+</header>
+
+<p>الخطأ في الاسم، لا في النوع. كتبت years والمترجم لا يعرف إلا age. وهنا يظهر الفرق بين لغة تسمح بإضافة خصائص وقت التشغيل ولغة تقرأ تعريف النوع حرفًا حرفًا.</p>
+
+<ol class="steps">
+  <li>
+    <h3>الشيفرة التي يرفضها المترجم</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0560-bad.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct User {
+    name: String,
+    age: u32,
+}
+
+fn main() {
+    let user = User {
+        name: String::from("Omar"),
+        years: 40,
+    };
+    println!("{}", user.name);
+}</code></pre>
+</figure>
+  </li>
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0560]</span>: struct `User` has no field named `years`
+ --&gt; src/main.rs:9:9
+  |
+9 |         years: 40,
+  |         ^^^^^ `User` does not have this field
+  |
+  = note: available fields are: `age`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0560`.</pre>
+</figure>
+  </li>
+  <li>
+    <h3>ما الذي يقوله المترجم</h3>
+    <p>
+  حين تهيّئ <code>User</code>، يمرّ المترجم على كل <code>field</code> بين القوسين ويسأل: هل هذا
+  الاسم في تعريف <code>User</code>؟ <code>years</code> ليس فيه، فيتوقف. الرسالة تنقل الاسم الذي
+  كتبته، ويشير السهم إلى موضعه.
+</p>
+<p>
+  لاحظ ما لا تقوله الرسالة: لا تقترح <code>age</code> ولا تقول إنك أخطأت في الحرف الأول. الاقتراح
+  يأتي حين يكون الفرق حرفًا أو حرفين في اسم موجود، لا حين تتغيّر الكلمة كلها.
+</p>
+  </li>
+  <li>
+    <h3>الإصلاح</h3>
+    <figure class="code">
+  <div class="code__bar"><span class="code__name">code/errors/e0560-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct User {
+    name: String,
+    age: u32,
+}
+
+fn main() {
+    let user = User {
+        name: String::from("Omar"),
+        age: 40,
+    };
+    println!("{} is {}", user.name, user.age);
+}</code></pre>
+  <div class="code__out">Omar is 40</div>
+</figure>
+    <p>
+  الإصلاح أعلاه كتب <code>age</code> فطابق التعريف.
+</p>
+<p>
+  وفي المشاريع الكبيرة تظهر هذه الحالة بعد إعادة تسمية <code>field</code>: يتحدّث التعريف ويبقى
+  موضع التهيئة قديمًا. المترجم يمسكها كلها، بشرط أن تكون الشيفرة في المشروع نفسه.
+</p>
+  </li>
+</ol>
+
+
+
+<nav class="pager" aria-label="التنقل بين أخطاء المترجم">
+  <a href="e0509.html"><small>الخطأ السابق</small><strong>E0509 · لماذا لا يُسحب <code>field</code> من نوع ينفّذ <code>Drop</code>؟</strong></a>
+  <a href="e0596.html"><small>الخطأ التالي</small><strong>E0596 · لماذا يرفض التعديل على متغيّر بلا <code>mut</code>؟</strong></a>
+</nav>
+
+</main>
+
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 19 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

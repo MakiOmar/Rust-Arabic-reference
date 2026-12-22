@@ -48,15 +48,17 @@ code/errors/*-good.rs      the fix each error page recommends
 tools/verify-samples.sh    re-checks every code file and rewrites VERIFICATION.md
 tools/audit-arabic.py      fails if Arabic prose stands in for an English term
 tools/check-mobile.py      fails if any page is wider than a 390px phone screen
-tools/check-spacing.py     fails if Arabic text touches a Latin word or an inline element
+tools/check-spacing.py     fails if Arabic text touches a Latin word or an inline element,
+                           anywhere in the page: prose, title tag and meta description
 rustfmt.toml               max_width = 72, so samples fit the page column
 ```
 
 There is no build step. Every page is plain HTML; open `index.html` and it works.
-Two things need a server rather than a double-clicked file: the search box (it
-loads `assets/search-index.json` with `fetch`, which browsers block on `file://`)
-and the Google Fonts request. On GitHub Pages both work; without them the pages
-still read, print and copy normally.
+One thing needs a server rather than a double-clicked file: the search box, which
+loads `assets/search-index.json` with `fetch` and browsers block that on `file://`.
+The fonts are stored in `assets/fonts/` and declared in `assets/css/fonts.css`, so
+nothing is fetched from another domain. On GitHub Pages everything works; without
+it the pages still read, print and copy normally.
 
 ## Publish on GitHub Pages
 
