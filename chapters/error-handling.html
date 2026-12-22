@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معالجة الأخطاء | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الحادي عشر: Result، و?، وpanic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="معالجة الأخطاء | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الحادي عشر: Result، و?، وpanic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 11 · من الكتاب الرسمي (فصل 9 في الكتاب)</p>
+  <h1>معالجة الأخطاء: الخطأ قيمة لا كارثة</h1>
+  <p class="lede">
+    حتى الآن كان الخطأ يعني أن يتوقف البرنامج. في هذا الفصل يصبح الخطأ قيمة عادية تستطيع أن تقرأها
+    وتقرّر: تُكمل، أو تُعيد المحاولة، أو تُبلغ من طلب العمل. وهذا هو الفرق بين برنامج هشّ وبرنامج يُعتمد عليه.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch09-00-error-handling.html"><bdi>The Rust Programming Language — chapter 9</bdi></a></span>
+    <span>مستوى: أساسي</span>
+    <span>قراءة: 35 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="two">1. نوعان من الخطأ<a class="anchor" href="#two" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين خطأ لا يُعالج وخطأ يُعاد إلى من طلبه.</p>
+
+<p>في Rust نوعان: <code>panic</code> (الانهيار) حين يصل البرنامج إلى حالة لا يصحّ أن يكمل فيها، و<code>Result</code> حين يكون الفشل احتمالًا متوقعًا.</p>
+<p>الانهيار ليس عيبًا: هو اعتراف صريح بأن شيئًا لم يكن ينبغي أن يحدث.</p>
+
+<div class="predict">
+  <p class="q">توقّع: قراءة ملف قد لا يوجد، أي النوعين تختار؟</p>
+  <details>
+    <summary>انهيار، لأن الملف يجب أن يكون موجودًا.</summary>
+    <p>لا. غياب الملف احتمال عادي، والانهيار يمنع البرنامج من أن يتعامل معه.</p>
+  </details>
+  <details>
+    <summary><code>Result</code>، لأن الغياب احتمال متوقع.</summary>
+    <p>نعم. تقرأ الخطأ وتقرّر: تُبلغ المستخدم، أو تعيد المحاولة، أو تستخدم قيمة بديلة.</p>
+  </details>
+  <details>
+    <summary>لا فرق بينهما.</summary>
+    <p>الفرق كبير: أحدهما يوقف البرنامج، والآخر يعيد لك القرار.</p>
+  </details>
+</div>
+
+<h2 id="result">2. Result: نجاح أو خطأ<a class="anchor" href="#result" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب دالة قد تفشل، وكيف يقرأ المنادي نتيجتها.</p>
+
+<p><code>Result&lt;T, E&gt;</code> نوع له صيغتان: <code>Ok(T)</code> عند النجاح، و<code>Err(E)</code> عند الفشل.</p>
+<p>وهو <code>enum</code> كأي <code>enum</code>، فكل ما تعلّمته في الفصل الثامن يعمل عليه.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/08-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::io::{self, Read};
+
+fn read_name() -&gt; Result&lt;String, io::Error&gt; {
+    let mut buffer = String::new();
+    io::stdin().read_to_string(&amp;mut buffer)?;
+    Ok(buffer.trim().to_string())
+}
+
+fn main() {
+    let result = read_name();
+
+    match &amp;result {
+        Ok(name) =&gt; println!("name = {name}"),
+        Err(error) =&gt; println!("could not read: {error}"),
+    }
+
+    let name = result.unwrap_or_else(|_| String::from("unknown"));
+    println!("final name = {name}");
+}</code></pre>
+  <div class="code__out">name = Omar
+final name = Omar</div>
+</figure>
+
+<p>المخرجات أعلاه حقيقية: البرنامج قرأ سطرًا من الطرفية، فكان النجاح.</p>
+<p>ولو كان المصدر ملفًا غير موجود، لطُبع فرع <code>Err</code> بالرسالة نفسها التي أعطاها النظام.</p>
+
+<h2 id="question">3. علامة الاستفهام<a class="anchor" href="#question" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُمرّر الخطأ إلى الأعلى بسطر واحد بدل سلسلة من <code>match</code>.</p>
+
+<p>داخل دالة تعيد <code>Result</code>، يمكنك أن تكتب <code>?</code> بعد أي تعبير قد يفشل.</p>
+<p>معناها: إن كان نجاحًا فخذ القيمة وامضِ، وإن كان فشلًا فأعد الخطأ من هنا فورًا.</p>
+
+<div class="two">
+  <div><b>?</b><span>إن نجح: خذ القيمة. إن فشل: أعِد الخطأ واخرج من الدالة.</span></div>
+  <div><b>match</b><span>الطريقة الطويلة، وتحتاج سطرًا لكل حالة.</span></div>
+</div>
+
+<div class="predict">
+  <p class="q">توقّع: دالة تعيد <code>Result&lt;String, String&gt;</code> وتستخدم <code>?</code> على خطأ من نوع <code>io::Error</code>. ماذا يحدث؟</p>
+  <details>
+    <summary>يعمل، لأن <code>?</code> تحوّل أي خطأ إلى أي خطأ.</summary>
+    <p>لا. التحويل يحتاج قاعدة موجودة، ولا قاعدة من <code>io::Error</code> إلى <code>String</code>.</p>
+  </details>
+  <details>
+    <summary>يرفض الـ compiler: لا يعرف كيف يحوّل نوع الخطأ.</summary>
+    <p>نعم، وهذا هو الخطأ الذي ستراه بعد قليل.</p>
+  </details>
+  <details>
+    <summary>يُطبع الخطأ ويتابع.</summary>
+    <p>لا. لا شيء يُطبع تلقائيًا.</p>
+  </details>
+</div>
+
+<h2 id="error">4. رسالة الخطأ: نوع الخطأ لا يُحوَّل<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ رسالة التحويل الفاشل عند <code>?</code>.</p>
+
+<div class="errbox">
+  <div class="head">error[E0277]: `?` couldn't convert the error to `<bdi>String</bdi>`</div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0277]</span>: `?` couldn't convert the error to `<bdi>String</bdi>`
+ --&gt; src/main.rs:4:40
+  |
+3 | fn read(path: &amp;str) -&gt; Result&lt;<bdi>String</bdi>, <bdi>String</bdi>&gt; {
+  |                        ---------------------- expected `<bdi>String</bdi>` because of this
+4 |     let text = fs::read_to_string(path)?;
+  |                ------------------------^ the <bdi>trait</bdi> `From&lt;std::io::Error&gt;` is not implemented for `<bdi>String</bdi>`
+  |                |
+  |                this can't be annotated with `?` because it has type `Result&lt;_, std::io::Error&gt;`
+  |
+  = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` <bdi>trait</bdi>
+  = help: `<bdi>String</bdi>` implements <bdi>trait</bdi> `From&lt;T&gt;`:
+            From&lt;&amp;<bdi>String</bdi>&gt;
+            From&lt;&amp;mut str&gt;
+            From&lt;&amp;str&gt;
+            From&lt;Box&lt;str&gt;&gt;
+            From&lt;Cow&lt;'_, str&gt;&gt;
+            From&lt;char&gt;
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس: <code>?</code> تعيد الخطأ كما هو، أو تحوّله بقاعدة موجودة.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>الدالة وعدت بنوع خطأ <code>String</code>، والخطأ القادم من القراءة نوعه <code>io::Error</code>.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>حين تخلط أنواع أخطاء في دالة واحدة بلا تحويل.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>اجعل نوع الخطأ في التوقيع هو النوع القادم من العملية، أو حوّله صراحة قبل الإرجاع.</dd>
+    </dl>
+  </div>
+</div>
+
+<h2 id="when">5. متى تنهار ومتى تُعيد<a class="anchor" href="#when" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> معيار واحد يقرّر بين الانهيار والنتيجة.</p>
+
+<div class="two">
+  <div><b>انهيار</b><span>خطأ في البرمجة نفسها: فهرس خارج الحدود، أو حالة لا يصحّ الوصول إليها.</span></div>
+  <div><b>Result</b><span>فشل متوقع من العالم الخارجي: ملف، شبكة، إدخال مستخدم.</span></div>
+</div>
+
+<p>وفي الفصل الخامس استخدمنا <code>expect</code>، وهو انهيار معلن. كان مؤقتًا، لأننا لم نكن نعرف <code>Result</code> بعد. الآن تعرفه.</p>
+
+<h2 id="exercises">6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين، من القراءة إلى تحويل نوع الخطأ.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>ماذا يعيد <code>Ok(5)</code> عند مطابقته بـ <code>match</code> فيه <code>Ok(v)</code> و<code>Err(_)</code>؟</span></li>
+  <li><b>اشرح</b><span>لماذا لا يكفي <code>expect</code> في برنامج يُستخدم فعلًا؟</span></li>
+  <li><b>أصلح</b><span>أصلح مثال نوع الخطأ بتحويل صريح.</span></li>
+  <li><b>ابنِ</b><span>اكتب دالة تقرأ عددًا من نص، وتعيد <code>Result&lt;u32, String&gt;</code> برسالة عربية عند الفشل.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
+  <p>انظر إلى نوع الخطأ في توقيع الدالة، ثم إلى نوع الخطأ القادم من العملية. أحدهما يجب أن يتغيّر.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p>غيّر نوع الخطأ في التوقيع إلى <code>std::io::Error</code>، أو حوّل الخطأ إلى نص قبل إرجاعه.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p><code>fs::read_to_string(path).map_err(|e| e.to_string())?</code>، فيصير الخطأ نصًا قبل أن يعبر حدود الدالة.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>أعد كتابة لعبة التخمين بحيث لا تنهار عند إدخال غير رقمي: اطبع رسالة عربية، وأعد السؤال، ولا تحسب المحاولة. ثم اشرح في تعليق لماذا اخترت <code>Result</code> هنا ولم تختر <code>panic</code>.</p>
+  <p>إن احتجت أن تفتح الدرس الثالث لتعرف <code>?</code>، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> القاعدة التي تحمل الفصل كله.</p>
+
+<p>الخطأ المتوقع قيمة تعود إلى من طلبه، والخطأ المستحيل انهيار معلن. و<code>?</code> تنقل الخطأ إلى الأعلى بسطر.</p>
+<p>وفي الفصل القادم تتعلم كيف تكتب دالة تعمل مع أنواع لم تُكتب بعد: الـ generics.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="collections.html"><small>السابق</small><strong>المجموعات</strong></a>
+  <a href="../index.html"><small>التالي</small><strong>الفهرس</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#two">1. نوعان من الخطأ</a></li>
+    <li><a href="#result">2. Result: نجاح أو خطأ</a></li>
+    <li><a href="#question">3. علامة الاستفهام</a></li>
+    <li><a href="#error">4. رسالة الخطأ: نوع الخطأ لا يُحوَّل</a></li>
+    <li><a href="#when">5. متى تنهار ومتى تُعيد</a></li>
+    <li><a href="#exercises">6. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">7. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 12 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

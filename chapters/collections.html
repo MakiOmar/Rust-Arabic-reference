@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المجموعات: Vec و String و HashMap | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل العاشر: Vec وString وHashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="المجموعات: Vec و String و HashMap | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل العاشر: Vec وString وHashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 10 · من الكتاب الرسمي (فصل 8 في الكتاب)</p>
+  <h1>المجموعات: <bdi>Vec</bdi> و <bdi>String</bdi> و HashMap</h1>
+  <p class="lede">
+    كل ما حفظته حتى الآن قيمة واحدة في اسم واحد. في هذا الفصل تحفظ قائمة، ونصًا ينمو، وجدولًا يربط اسمًا
+    بقيمة. وكل واحدة تعيد قواعد الـ <bdi>ownership</bdi> التي تعلّمتها، على مستوى أكبر.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch08-00-common-collections.html"><bdi>The Rust Programming Language — chapter 8</bdi></a></span>
+    <span>مستوى: أساسي</span>
+    <span>قراءة: 35 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="vec">1. <bdi>Vec</bdi>: قائمة تنمو<a class="anchor" href="#vec" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تخزّن عدة قيم في قائمة، وكيف تقرأ منها بأمان.</p>
+
+<p>الـ <code>Vec</code> قائمة مرتّبة من قيم من النوع نفسه. حجمها يتغيّر: تضيف وتحذف.</p>
+<p>وتنشئها بطريقتين: <code>Vec::new()</code> فارغة، أو <code>vec![10, 20, 30]</code> بقيمها.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/07-vec.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let mut numbers = vec![10, 20, 30];
+    numbers.push(40);
+
+    println!("all = {numbers:?}");
+    println!("first = {}", numbers[0]);
+
+    for n in &amp;numbers {
+        println!("n = {n}");
+    }
+
+    match numbers.get(2) {
+        Some(value) =&gt; println!("third = {value}"),
+        None =&gt; println!("no third item"),
+    }
+
+    match numbers.get(9) {
+        Some(value) =&gt; println!("ninth = {value}"),
+        None =&gt; println!("no ninth item"),
+    }
+}</code></pre>
+  <div class="code__out">all = [10, 20, 30, 40]
+first = 10
+n = 10
+n = 20
+n = 30
+n = 40
+third = 30
+no ninth item</div>
+</figure>
+
+<p>القراءة المباشرة <code>numbers[0]</code> تعمل، لكنها تتوقف بعنف إن كان الموضع غير موجود.</p>
+<p>و<code>get(9)</code> تعيد <code>Option</code>: إمّا القيمة، وإمّا <code>None</code>. هذا هو الفرق بين طريقين للقراءة.</p>
+
+<div class="predict">
+  <p class="q">توقّع: لماذا يعيد <code>get</code> قيمة من نوع <code>Option</code> بدلًا من القيمة نفسها؟</p>
+  <details>
+    <summary>لأن <code>Option</code> أسرع.</summary>
+    <p>لا. السرعة ليست السبب.</p>
+  </details>
+  <details>
+    <summary>لأن الموضع قد لا يوجد، فالغياب جزء من الجواب.</summary>
+    <p>نعم. ولهذا لا يفاجئك البرنامج: أنت من يقرّر ماذا يفعل عند الغياب.</p>
+  </details>
+  <details>
+    <summary>لأن القيم في <code>Vec</code> قد تكون نصوصًا.</summary>
+    <p>لا علاقة لنوع العناصر بالأمر.</p>
+  </details>
+</div>
+
+<h2 id="string">2. <bdi>String</bdi>: نص ينمو<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تنمّي نصًا، وكيف تجمع نصوصًا بلا نسخ زائد.</p>
+
+<p>رأيت <code>&amp;str</code> في الفصل الثاني: نص ثابت. أما <code>String</code> فحجمها يتغيّر.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/07-string.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let mut text = String::from("hello");
+    text.push_str(" world");
+    text.push('!');
+
+    println!("{text}");
+    println!("length = {}", text.len());
+
+    let joined = format!("{text} / {}", 2026);
+    println!("{joined}");
+
+    for word in text.split_whitespace() {
+        println!("word = {word}");
+    }
+}</code></pre>
+  <div class="code__out">hello world!
+length = 12
+hello world! / 2026
+word = hello
+word = world!</div>
+</figure>
+
+<p><code>push_str</code> تضيف نصًا، و<code>push</code> تضيف حرفًا واحدًا، و<code>format!</code> تجمع نصوصًا في نص جديد.</p>
+<p>و<code>len</code> تعيد عدد البايتات لا عدد الحروف، وهذا فرق يظهر مع العربية.</p>
+
+<div class="predict">
+  <p class="q">توقّع: كم <code>len</code> للنص <code>"عمر"</code>؟</p>
+  <details>
+    <summary>ثلاثة، عدد الحروف.</summary>
+    <p>لا. <code>len</code> تعدّ البايتات، والحرف العربي يأخذ أكثر من بايت.</p>
+  </details>
+  <details>
+    <summary>ستة، لأن كل حرف عربي بايتان.</summary>
+    <p>نعم في الترميز <code>UTF-8</code>: كل حرف من هذه الحروف بايتان، فالمجموع ستة.</p>
+  </details>
+  <details>
+    <summary>لا يمكن معرفته.</summary>
+    <p>يمكن، وهو رقم ثابت لهذا النص.</p>
+  </details>
+</div>
+
+<h2 id="hashmap">3. HashMap: اسم وقيمته<a class="anchor" href="#hashmap" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تربط مفتاحًا بقيمة، وكيف تُدخل قيمة إن لم تكن موجودة.</p>
+
+<p>الـ <code>HashMap</code> جدول يربط مفتاحًا بقيمة. تبحث بالمفتاح فتجد القيمة.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/07-hashmap.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::collections::HashMap;
+
+fn main() {
+    let mut scores: HashMap&lt;String, u32&gt; = HashMap::new();
+    scores.insert(String::from("Omar"), 90);
+    scores.insert(String::from("Sara"), 85);
+
+    match scores.get("Omar") {
+        Some(score) =&gt; println!("Omar = {score}"),
+        None =&gt; println!("no score"),
+    }
+
+    scores.entry(String::from("Omar")).or_insert(0);
+    let count = scores.entry(String::from("Lina")).or_insert(70);
+    *count += 5;
+
+    for (name, score) in &amp;scores {
+        println!("{name}: {score}");
+    }
+}</code></pre>
+  <div class="code__out">Omar = 90
+Omar: 90
+Sara: 85
+Lina: 75</div>
+</figure>
+
+<p><code>get</code> تعيد <code>Option</code>، و<code>entry(...).or_insert(...)</code> تعني: إن لم يكن المفتاح موجودًا فأدخله بهذه القيمة، وأعطني مرجعًا إلى القيمة في الحالتين.</p>
+<p>ولهذا يمكن أن نزيد عليها: <code>*count += 5</code>.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا يحدث لو أدخلت المفتاح نفسه مرتين بقيمتين مختلفتين؟</p>
+  <details>
+    <summary>يصبح عندك قيمتان للمفتاح نفسه.</summary>
+    <p>لا. المفتاح واحد، والقيمة تُستبدل.</p>
+  </details>
+  <details>
+    <summary>تُستبدل القيمة القديمة بالجديدة.</summary>
+    <p>نعم. <code>insert</code> تعيد القيمة القديمة إن كانت موجودة، وتضع الجديدة.</p>
+  </details>
+  <details>
+    <summary>يرفض الـ compiler البرنامج.</summary>
+    <p>لا. هذا سلوك مشروع، لا خطأ.</p>
+  </details>
+</div>
+
+<h2 id="error">4. رسالة الخطأ: تعديل أثناء القراءة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تظهر قاعدة الـ <bdi>borrow</bdi> داخل المجموعات.</p>
+
+<div class="errbox">
+  <div class="head">error[E0502]: cannot <bdi>borrow</bdi> `numbers` as <bdi>mutable</bdi> because it is also borrowed as <bdi>immutable</bdi></div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0502]</span>: cannot <bdi>borrow</bdi> `numbers` as <bdi>mutable</bdi> because it is also borrowed as <bdi>immutable</bdi>
+ --&gt; src/main.rs:4:5
+  |
+3 |     let first = &amp;numbers[0];
+  |                  ------- <bdi>immutable</bdi> <bdi>borrow</bdi> occurs here
+4 |     numbers.push(4);
+  |     ^^^^^^^^^^^^^^^ <bdi>mutable</bdi> <bdi>borrow</bdi> occurs here
+5 |     println!("{first}");
+  |                ----- <bdi>immutable</bdi> <bdi>borrow</bdi> later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0502`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس، وقاعدة الـ <bdi>borrow</bdi> في الفصل السادس.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>لا يجتمع <code>&amp;</code> مع <code>&amp;mut</code> في اللحظة نفسها.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>حين تعدّل <code>Vec</code> أو <code>HashMap</code> وأنت تحمل مرجعًا إلى عنصر فيه.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>أنهِ استخدام الـ <bdi>reference</bdi> أولًا، أو خذ القيمة المطلوبة بـ <code>clone</code> إن كانت صغيرة، ثم عدّل.</dd>
+    </dl>
+  </div>
+</div>
+
+<p>المجموعة ليست استثناءً: القواعد نفسها، لأنها تملك عناصرها كما يملك المتغيّر قيمته.</p>
+
+<h2 id="exercises">5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين، من القراءة إلى بناء جدول كامل.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>ماذا يطبع <code>let v = vec![1, 2]; println!("{:?}", v.get(2));</code></span></li>
+  <li><b>اشرح</b><span>لماذا يعيد <code>get</code> قيمة من نوع <code>Option</code> بينما <code>[0]</code> تعطي القيمة مباشرة؟</span></li>
+  <li><b>أصلح</b><span>أصلح مثال التعديل أثناء القراءة بأقل تغيير.</span></li>
+  <li><b>ابنِ</b><span>ابنِ جدولًا يعدّ تكرار كل كلمة في نص، واطبع الكلمات التي تكررت أكثر من مرة.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الأول؟</summary>
+  <p>انظر إلى طول القائمة وموضع الطلب. هل الموضع موجود أصلًا؟</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p><code>get</code> لا تفشل، بل تعيد <code>None</code>. لذلك يُطبع <code>None</code> ولا يتوقف البرنامج.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الأول</summary>
+  <p><code>None</code>. القائمة فيها موضعان فقط، والطلب على الثالث.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب برنامجًا يقرأ أسماء من الطرفية حتى تكتب <code>stop</code>، ويحفظها في <code>Vec</code>، ثم يطبع الأسماء مرتّبة مع عدد مرات تكرار كل اسم.</p>
+  <p>إن احتجت أن تفتح الدرس الثالث لتعرف <code>entry</code>، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أي مجموعة تختار ومتى.</p>
+
+<div class="two">
+  <div><b><bdi>Vec</bdi></b><span>قائمة مرتّبة، تصل إليها بالموضع.</span></div>
+  <div><b>HashMap</b><span>جدول، تصل إليه بالمفتاح.</span></div>
+</div>
+
+<p>و<code>String</code> نص ينمو، وهو في جوهره <code>Vec</code> من البايتات مع قواعد نصية.</p>
+<p>وفي الفصل القادم تتعلم كيف تتعامل مع الخطأ كقيمة بدل أن يتوقف البرنامج.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="modules.html"><small>السابق</small><strong>الحزم والوحدات</strong></a>
+  <a href="errors-handling.html"><small>التالي</small><strong>معالجة الأخطاء</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#vec">1. Vec: قائمة تنمو</a></li>
+    <li><a href="#string">2. String: نص ينمو</a></li>
+    <li><a href="#hashmap">3. HashMap: اسم وقيمته</a></li>
+    <li><a href="#error">4. رسالة الخطأ: تعديل أثناء القراءة</a></li>
+    <li><a href="#exercises">5. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">6. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 12 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

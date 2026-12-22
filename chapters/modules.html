@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحزم والوحدات | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل التاسع: الحزمة والـ crate والـ module، وpub، والمسارات، ورسالة الوحدة الخاصة.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="الحزم والوحدات | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل التاسع: الحزمة والـ crate والـ module، وpub، والمسارات، ورسالة الوحدة الخاصة.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 09 · من الكتاب الرسمي (فصل 7 في الكتاب)</p>
+  <h1>الحزم والوحدات: كيف يُقسَّم المشروع</h1>
+  <p class="lede">
+    البرنامج الذي يكبر في ملف واحد يصير صعب القراءة. في هذا الفصل تقسّمه إلى وحدات لكل واحدة اسم وحدود،
+    وتتعلم من يستطيع أن يرى ماذا، وكيف تنادي ما بداخل الوحدة من خارجها.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html"><bdi>The Rust Programming Language — chapter 7</bdi></a></span>
+    <span>مستوى: أساسي</span>
+    <span>قراءة: 35 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="why">1. لماذا تُقسَّم الشيفرة؟<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> معنى الحزمة والـ crate والوحدة، والفرق بينها.</p>
+
+<p>الحزمة (package) مشروع له ملف إعدادات اسمه <code>Cargo.toml</code>، وفيه ما يحتاجه البناء.</p>
+<p>والـ crate وحدة بناء واحدة: مكتبة أو برنامج. حزمتك هذه crate واحد من نوع برنامج.</p>
+<p>والـ module (الوحدة) تقسيم داخل الـ crate: مجموعة دوال وأنواع تحت اسم واحد.</p>
+
+<div class="predict">
+  <p class="q">توقّع: هل تستطيع أن تنادي أي دالة في أي وحدة من أي مكان؟</p>
+  <details>
+    <summary>نعم، كل شيء في Rust متاح للجميع.</summary>
+    <p>لا. الوحدات لها حدود، والحدود هي الفائدة كلها.</p>
+  </details>
+  <details>
+    <summary>لا، بل ما يُعلَن <code>pub</code> فقط.</summary>
+    <p>نعم. وما لم يُعلَن <code>pub</code> يبقى داخل وحدته.</p>
+  </details>
+  <details>
+    <summary>يعتمد على نوع الملف.</summary>
+    <p>لا. القاعدة واحدة في كل ملف.</p>
+  </details>
+</div>
+
+<h2 id="module">2. الوحدة الأولى<a class="anchor" href="#module" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب وحدة داخل ملف واحد، وكيف تنادي ما بداخلها.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/06-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>mod front_of_house {
+    pub mod hosting {
+        pub fn add_to_waitlist() {
+            println!("added to the waitlist");
+        }
+    }
+}
+
+use front_of_house::hosting;
+
+fn main() {
+    hosting::add_to_waitlist();
+}</code></pre>
+  <div class="code__out">added to the waitlist</div>
+</figure>
+
+<p><code>mod front_of_house { ... }</code> ينشئ وحدة بهذا الاسم.</p>
+<p>و<code>pub mod hosting</code> وحدة داخلية معلنة للعموم، و<code>pub fn</code> دالة معلنة للعموم.</p>
+<p>و<code>use front_of_house::hosting;</code> اختصار: بدل أن تكتب المسار كاملًا كل مرة، تجلبه مرة.</p>
+
+<div class="two">
+  <div><b>mod</b><span>ينشئ وحدة، ويحدد ما بداخلها.</span></div>
+  <div><b>pub</b><span>يفتح الباب: بلا <code>pub</code> يبقى الشيء خاصًا.</span></div>
+</div>
+
+<h2 id="paths">3. المسارات<a class="anchor" href="#paths" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب مسارًا كاملًا إلى دالة داخل وحدات متداخلة.</p>
+
+<p>المسار يبدأ من <code>crate</code> أي من أصل هذا الـ crate، ثم ينزل درجة درجة.</p>
+<p>و<code>super</code> تعني الوحدة الأب، و<code>self</code> تعني الوحدة الحالية.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/06-paths.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>mod kitchen {
+    pub fn cook() {
+        println!("cooking");
+    }
+
+    pub mod staff {
+        pub fn count() -&gt; u8 {
+            3
+        }
+    }
+}
+
+fn main() {
+    crate::kitchen::cook();
+    let people = crate::kitchen::staff::count();
+    println!("staff = {people}");
+}</code></pre>
+  <div class="code__out">cooking
+staff = 3</div>
+</figure>
+
+<p><code>crate::kitchen::staff::count()</code> مسار كامل: من الأصل، إلى المطبخ، إلى الطاقم، ثم الدالة.</p>
+
+<div class="predict">
+  <p class="q">توقّع: لو نسيت <code>pub</code> على وحدة <code>staff</code> وحدها، ماذا يحدث؟</p>
+  <details>
+    <summary>يعمل، لأن الدالة داخلها معلنة <code>pub</code>.</summary>
+    <p>لا. الباب الأول مغلق، فلا يصل المسار إلى ما بعده.</p>
+  </details>
+  <details>
+    <summary>يرفض الـ compiler: الوحدة خاصة.</summary>
+    <p>نعم. وهذا الخطأ بالضبط هو الذي ستراه في الدرس التالي.</p>
+  </details>
+  <details>
+    <summary>يعمل مع تحذير.</summary>
+    <p>لا. الخصوصية ليست تحذيرًا، بل منع بناء.</p>
+  </details>
+</div>
+
+<h2 id="error">4. رسالة الخطأ: وحدة خاصة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُقرأ رسالة الخصوصية، وكيف تُصلحها.</p>
+
+<div class="errbox">
+  <div class="head">error[E0603]: module `hosting` is private</div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0603]</span>: module `hosting` is private
+  --&gt; src/main.rs:10:21
+   |
+10 |     front_of_house::hosting::add_to_waitlist();
+   |                     ^^^^^^^  --------------- function `add_to_waitlist` is not publicly re-exported
+   |                     |
+   |                     private module
+   |
+note: the module `hosting` is defined here
+  --&gt; src/main.rs:2:5
+   |
+ 2 |     mod hosting {
+   |     ^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0603`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس: الخصوصية تُعلَن بـ <code>pub</code> على كل درجة في المسار.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>الوحدة <code>hosting</code> بلا <code>pub</code>، فالمسار لا يعبر من خلالها.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>حين تنقل دالة إلى وحدة جديدة وتنسى فتح الطريق إليها.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>افتح كل درجة في المسار: <code>pub mod</code> ثم <code>pub mod</code> ثم <code>pub fn</code>. والرسالة تسمّي الدرجة المغلقة.</dd>
+    </dl>
+  </div>
+</div>
+
+<p>لاحظ الملاحظة في آخر الرسالة: <code>function add_to_waitlist is not publicly re-exported</code>. الرسالة لا تقول «خطأ في السطر»، بل تشرح الطريق المسدود.</p>
+
+<h2 id="exercises">5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين، من القراءة إلى بناء وحدتين متداخلتين.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هل يعمل هذا؟ <code>mod a { fn f() {} } fn main() { a::f(); }</code></span></li>
+  <li><b>اشرح</b><span>لماذا توجد الخصوصية أصلًا؟ ما الذي يمنعه وجودها؟</span></li>
+  <li><b>أصلح</b><span>أصلح مثال الوحدة الخاصة بأقل تغيير ممكن.</span></li>
+  <li><b>ابنِ</b><span>ابنِ وحدة <code>store</code> فيها وحدة <code>items</code> ودالة <code>count</code> تناديها.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الأول؟</summary>
+  <p>انظر إلى الدالة <code>f</code>: هل فُتح بابها للخارج؟</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p><code>fn f()</code> بلا <code>pub</code>، فـ <code>main</code> لا يراها. الحل في سطر التعريف لا في النداء.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الأول</summary>
+  <p>لا يعمل. الحل <code>pub fn f()</code>.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الرابع: <code>store</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex9-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>mod store {
+    pub mod items {
+        pub fn names() -&gt; Vec&lt;String&gt; {
+            vec![String::from("pen"), String::from("book")]
+        }
+    }
+
+    pub fn count() -&gt; usize {
+        items::names().len()
+    }
+}
+
+fn main() {
+    println!("items = {:?}", store::items::names());
+    println!("count = {}", store::count());
+}</code></pre>
+  <div class="code__out">items = ["pen", "book"]
+count = 2</div>
+</figure>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>قسّم برنامج اللعبة الذي كتبته في الفصل الخامس إلى وحدتين: وحدة للإدخال تقرأ السطر وتحوّله إلى عدد، ووحدة للعبة تقارن وتقرّر. واجعل <code>main</code> ينادي الاثنتين فقط.</p>
+  <p>إن احتجت أن تفتح الدرس الثالث لتعرف شكل المسار، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ثلاث كلمات تحمل الفصل كله.</p>
+
+<p>الحزمة مشروع، والـ crate وحدة بناء، والـ module تقسيم داخلها. و<code>pub</code> هو الباب، والمسار هو الطريق إليه.</p>
+<p>وفي الفصل القادم تتعلم أنواعًا تحفظ أكثر من قيمة واحدة: المجموعات.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="enums.html"><small>السابق</small><strong>enum و match</strong></a>
+  <a href="collections.html"><small>التالي</small><strong>المجموعات</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#why">1. لماذا تُقسَّم الشيفرة؟</a></li>
+    <li><a href="#module">2. الوحدة الأولى</a></li>
+    <li><a href="#paths">3. المسارات</a></li>
+    <li><a href="#error">4. رسالة الخطأ: وحدة خاصة</a></li>
+    <li><a href="#exercises">5. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">6. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 12 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

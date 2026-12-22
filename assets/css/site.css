@@ -801,3 +801,4 @@ details.hint p { margin: .6rem 0 0; font-size: .95rem; color: var(--ink-2); }
 .mastery .tag { color: var(--ok); background: transparent; border-color: var(--ok); }
 .mastery p { margin: 0 0 .7rem; font-size: .97rem; }
 .mastery p:last-child { margin-bottom: 0; color: var(--ink-2); font-size: .93rem; }
+.meta-line { font-size: .85rem; color: var(--muted); margin: -.6rem 0 1.2rem; }
