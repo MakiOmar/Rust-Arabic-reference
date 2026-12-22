@@ -100,6 +100,9 @@ fn main() {
     let Point { x: first, .. } = point;
     println!("first: {first}");
 }</code></pre>
+  <div class="code__out">x=3 y=4
+10 is ten
+first: 3</div>
 </figure>
 
 <p>الـ <code>..</code> في السطر الأخير لم تنسخ شيئًا ولم تنقل شيئًا: تجاهلت <code>y</code> فقط.</p>
@@ -163,6 +166,10 @@ fn main() {
     let value = if let Some(n) = maybe { n * 2 } else { -1 };
     println!("value: {value}");
 }</code></pre>
+  <div class="code__out">area: 3.141592653589793
+circle with radius 1
+area: 4
+value: 14</div>
 </figure>
 
 <p>لاحظ أن <code>if let</code> عمل هنا كنوع من <code>match</code> بذراع واحد، وأنه يصلح كتعبير أيضًا.</p>
@@ -185,6 +192,10 @@ fn main() {
 
     println!("left: {}", stack.len());
 }</code></pre>
+  <div class="code__out">popped 3
+popped 2
+popped 1
+left: 0</div>
 </figure>
 
 <p>كل دورة تسحب عنصرًا، وحين تفرغ القائمة يعيد <code>pop</code> قيمة <code>None</code> فيتوقف التكرار.</p>
@@ -212,6 +223,10 @@ fn main() {
         println!("{}", describe(n));
     }
 }</code></pre>
+  <div class="code__out">zero
+single digit: 7
+two digits: 42
+big: 1000</div>
 </figure>
 
 <p>بلا <code>@</code> كنت ستحتاج أن تعيد كتابة الرقم داخل الجواب، أو أن تنسخه إلى متغيّر أولًا.</p>
@@ -236,6 +251,10 @@ fn main() {
         println!("{code}: {kind}");
     }
 }</code></pre>
+  <div class="code__out">200: success
+301: redirect
+404: missing
+500: other</div>
 </figure>
 
 <p>لاحظ أن الـ <code>match</code> بقي كاملًا: كل قيمة لها ذراع، والأخيرة تغطي الباقي.</p>
@@ -313,6 +332,9 @@ fn main() {
         println!("{}", describe(place));
     }
 }</code></pre>
+  <div class="code__out">home at origin
+home at 5,2
+work on floor 3 at 1,1</div>
 </figure>
 </details>
 
@@ -333,6 +355,8 @@ fn main() {
     println!("total: {total}");
     println!("left: {}", queue.len());
 }</code></pre>
+  <div class="code__out">total: 10
+left: 0</div>
 </figure>
 </details>
 
@@ -372,7 +396,7 @@ fn main() {
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 22 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 24 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

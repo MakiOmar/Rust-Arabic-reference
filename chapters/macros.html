@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>macros: كود يكتب كودًا | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الثالث والعشرون: لماذا الـ macro لا دالة، وقواعد macro_rules، والتكرار، وعدة قواعد، وتوليد نوع كامل، بمخرجات تشغيل حقيقية.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="macros: كود يكتب كودًا | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الثالث والعشرون: لماذا الـ macro لا دالة، وقواعد macro_rules، والتكرار، وعدة قواعد، وتوليد نوع كامل، بمخرجات تشغيل حقيقية.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 23 · من الكتاب الرسمي (فصل 20 في الكتاب)</p>
+  <h1>macros: كود يكتب كودًا</h1>
+  <p class="lede">
+    كل <code>println!</code> كتبتها حتى الآن كانت <code>macro</code> لا دالة. هذا الفصل يشرح لماذا
+    احتجناها أصلًا، وكيف تكتب واحدة بنفسك بـ <code>macro_rules!</code>: قواعد، وتكرار، وحدود واضحة.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch20-05-macros.html"><bdi>The Rust Programming Language — chapter 20.5</bdi></a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/macros.html"><bdi>Rust by Example — macros</bdi></a></span>
+    <span>مستوى: متقدّم</span>
+    <span>قراءة: 28 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="why">1. لماذا macro لا دالة<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين ما تفعله الدالة وما يفعله الـ <code>macro</code>.</p>
+
+<p>الدالة تأخذ قيمًا وتعيد قيمة، والعدد معروف: <code>println!("{x}")</code> يقبل عددًا متغيّرًا من الوسائط، وهذا لا تقبله دالة عادية.</p>
+<p>الـ <code>macro</code> يعمل قبل الترجمة: يأخذ الكود كما كتبته ويكتب كودًا آخر مكانه.</p>
+<p>ولهذا يظهر <code>!</code> بعد الاسم: علامة أن ما بعدها <code>macro</code> لا دالة.</p>
+
+<div class="note">
+  <span class="note__label">من درس سابق</span>
+  <p>
+    الـ <code>vec!</code> في الفصل الثامن، والـ <code>format!</code>، والـ <code>assert_eq!</code> في فصل الاختبار:
+    كلها <code>macros</code>. كنت تستعملها بلا أن تعرف أنها من هذا الفصل.
+  </p>
+</div>
+
+<h2 id="rules">2. macro_rules: قواعد تُطابق كودك<a class="anchor" href="#rules" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب أول <code>macro</code>، وكيف تُطابق أجزاء الوسائط.</p>
+
+<p><code>macro_rules!</code> يعرّف <code>macro</code> بقواعد: كل قاعدة <code>pattern</code> على اليسار، والكود الذي يُكتب مكانه على اليمين.</p>
+<p><code>$n:expr</code> يعني «أي تعبير، وسمّه <code>n</code>»، والـ <code>$name:ident</code> يعني «اسم واحد».</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/140-macro-rule.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>macro_rules! square_all {
+    ($($n:expr),*) =&gt; {
+        vec![$( $n * $n ),*]
+    };
+}
+
+fn main() {
+    let squares = square_all!(1, 2, 3, 4);
+    println!("{squares:?}");
+
+    let empty: Vec&lt;i32&gt; = square_all!();
+    println!("{empty:?}");
+}</code></pre>
+</figure>
+
+<p>لاحظ <code>$( ... ),*</code>: التكرار. يقول «كرّر ما بين القوسين لكل عنصر، والفاصل بينها فاصلة».</p>
+<p>ولأن الـ <code>pattern</code> يقبل صفر عناصر، عمل النداء الفارغ وأعاد قائمة فارغة.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا يحدث لو نداء <code>square_all!(1, "two")</code>؟</p>
+  <details>
+    <summary>يعمل، ويطبع نصًا بدل رقم.</summary>
+    <p>لا. <code>$n * $n</code> يحتاج نوعًا يدعم الضرب، والنص لا يدعمه مع نفسه.</p>
+  </details>
+  <details>
+    <summary>يرفض المترجم الشيفرة عند الترجمة.</summary>
+    <p>نعم، لأن الكود المتولّد لا يترجم: الضرب على <code>&amp;str</code> غير معرّف.</p>
+  </details>
+  <details>
+    <summary>يُطبع الخطأ عند التشغيل.</summary>
+    <p>لا. الـ <code>macro</code> يوسّع قبل الترجمة، فالخطأ يظهر في الترجمة.</p>
+  </details>
+</div>
+
+<h2 id="multi">3. عدة قواعد: macro يفهم أكثر من شكل<a class="anchor" href="#multi" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يجرب الـ <code>macro</code> قواعده بالترتيب.</p>
+
+<p>كل قاعدة تبدأ بشكل مختلف، والمترجم يجرّبها من الأعلى إلى الأسفل ويأخذ أول قاعدة تنطبق.</p>
+<p>وهكذا يقبل <code>macro</code> واحد صيغتين مختلفتين في الكتابة.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/141-macro-multi.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>macro_rules! describe {
+    (number $n:expr) =&gt; {
+        format!("number {}", $n)
+    };
+    (text $t:expr) =&gt; {
+        format!("text {}", $t)
+    };
+}
+
+fn main() {
+    println!("{}", describe!(number 3));
+    println!("{}", describe!(text "hi"));
+}</code></pre>
+</figure>
+
+<p>لو عكست الترتيب أو جعلت القاعدتين متشابهتين، لصار بعض الكود لا يطابق شيئًا.</p>
+<p>والقاعدة العملية: ابدأ بالأخصّ، واترك العام آخرًا، كما في <code>match</code>.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>macro_rules! describe {
+    ($n:expr) => { format!("{n}") };
+    (number $n:expr) => { format!("number {n}") };
+}</code></pre>
+  <p>يبدو أنه سيميّز الحالتين. لكن القاعدة الأولى تقبل كل تعبير، فبها يطابق <code>number 3</code> أيضًا.</p>
+  <p>والمترجم ينبّهك إلى قاعدة لا تُستخدم أبدًا: <bdi>unused macro definition</bdi>.</p>
+  <p>القاعدة: الأخصّ أولًا، كما في <code>match</code> تمامًا.</p>
+</div>
+
+<h2 id="scope">4. macro يكتب نوعًا كاملًا<a class="anchor" href="#scope" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يولّد الـ <code>macro</code> تعريفًا كاملًا، لا تعبيرًا فقط.</p>
+
+<p>الـ <code>macro</code> لا يقف عند التعبيرات: يستطيع أن يكتب <code>struct</code> والـ <code>impl</code> كاملين.</p>
+<p>أما <code>$name:ident</code> فيجعله يسمّي ما يولّده بالاسم الذي تعطيه.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/142-macro-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>macro_rules! make_counter {
+    ($name:ident) =&gt; {
+        struct $name {
+            count: u32,
+        }
+
+        impl $name {
+            fn new() -&gt; Self {
+                Self { count: 0 }
+            }
+
+            fn bump(&amp;mut self) {
+                self.count += 1;
+            }
+        }
+    };
+}
+
+make_counter!(Counter);
+
+fn main() {
+    let mut counter = Counter::new();
+    counter.bump();
+    counter.bump();
+    println!("count: {}", counter.count);
+}</code></pre>
+</figure>
+
+<p>هذا الشكل هو الذي تستعمله المكتبات لتوفير تعريفات متكررة: تكتب أنت سطرًا واحدًا، وتُولَّد بقية الشيفرة.</p>
+<p>والثمن أن رسائل الخطأ تشير إلى الشيفرة المتولّدة، وقد تصعب قراءتها في الـ <code>macros</code> الكبيرة.</p>
+
+<div class="note">
+  <span class="note__label">حدود هذه الأداة</span>
+  <p>
+    الـ <code>macro_rules!</code> يعمل بالـ <code>match</code> النصي، لا بالأنواع. ولذلك لا يعرف نوع وسائطه، ويترك
+    الخطأ إلى الكود المتولّد. في Rust أداة أخرى تعمل بالأنواع تسمى <code>proc macro</code>، ونذكرها
+    هنا لتسمع الاسم فقط.
+  </p>
+</div>
+
+<h2 id="exercises">5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة قاعدة إلى كتابة <code>macro</code> بفاصل اختياري.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هل يعمل <code>square_all!(1, 2,)</code> بهذه القاعدة أم لا؟</span></li>
+  <li><b>اشرح</b><span>لماذا يسمح <code>println!</code> بعدد وسائط متغيّر بينما لا تسمح به الدالة؟</span></li>
+  <li><b>أصلح</b><span>هذا الـ <code>macro</code> يستعمل <code>{n}</code> بدل <code>{}</code>، فيرفضه المترجم. أصلحه.</span></li>
+  <li><b>عدّل</b><span>أضف إلى <code>describe</code> قاعدة ثالثة تقبل <code>(nothing)</code>.</span></li>
+  <li><b>ابنِ</b><span>اكتب <code>macro</code> يبني <code>HashMap</code> من أزواج <code>مفتاح =&gt; قيمة</code>.</span></li>
+  <li><b>انقل</b><span>اكتب <code>macro</code> يجمع أرقامًا مهما كان عددها، ويعمل برقم واحد أيضًا.</span></li>
+</ol>
+
+<p>التمرين الثالث، بشيفرته الخاطئة:</p>
+
+<pre class="snippet"><code>macro_rules! describe {
+    (number $n:expr) => {
+        format!("number {n}")   // error[E0425]: cannot find value `n`
+    };
+}</code></pre>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
+  <p>اسأل: أين يعيش <code>n</code>؟ هل هو متغيّر في الشيفرة، أم اسم في قاعدة الـ <code>macro</code>؟</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p>داخل الـ <code>macro</code>، الاسم يبدأ بعلامة دولار. وبلا تلك العلامة يبحث المترجم عن متغيّر عادي في الشيفرة المتولّدة.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>اكتب <code>format!("number {}", $n)</code>، أو أضف <code>let n = $n;</code> قبل <code>format!</code>.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الخامس: <code>HashMap</code> من أزواج</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex18-macro.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::collections::HashMap;
+
+macro_rules! map_of {
+    ($($key:expr =&gt; $value:expr),* $(,)?) =&gt; {{
+        let mut map = HashMap::new();
+        $( map.insert($key, $value); )*
+        map
+    }};
+}
+
+fn main() {
+    let ages = map_of!("Omar" =&gt; 40, "Sara" =&gt; 32,);
+    println!("Omar: {}", ages["Omar"]);
+    println!("entries: {}", ages.len());
+}</code></pre>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السادس: جمع بأي عدد</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex19-macro.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>macro_rules! total {
+    ($($n:expr),+ $(,)?) =&gt; {
+        0 $(+ $n)+
+    };
+}
+
+fn main() {
+    println!("{}", total!(1, 2, 3));
+    println!("{}", total!(5));
+}</code></pre>
+</figure>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب <code>macro</code> اسمه <code>table!</code> يقبل <code>tuples</code> من أرقام ويطبعها جدولًا: كل <code>tuple</code> بين قوسين، والصفوف مفصولة بفواصل. يجب أن يعمل بـ <code>tuple</code> واحد، وأن يرفض واحدًا فارغًا برسالة واضحة.</p>
+  <p>إن احتجت أن تفتح الدرس الثاني لتعرف كيف تكتب قاعدة لصفر عناصر، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> متى تكتب <code>macro</code> ومتى تكتب دالة.</p>
+
+<div class="two">
+  <div><b>دالة</b><span>قيم بأنواع معروفة، وتعمل وقت التشغيل. ابدأ بها دائمًا.</span></div>
+  <div><b>macro_rules</b><span>كود يكتب كودًا، ووسائط بأي عدد وأي شكل. حين لا تكفي الدالة.</span></div>
+  <div><b>التكرار</b><span><code>$( ... ),*</code> لكل عنصر، والـ <code>+</code> لعنصر واحد على الأقل.</span></div>
+  <div><b>الترتيب</b><span>الأخصّ أولًا، كما في <code>match</code>. القاعدة العامة آخرًا.</span></div>
+</div>
+
+<p>والقاعدة التي تجمعها: الـ <code>macro</code> أداة قوية، وثمنها أن الخطأ يظهر في كود لم تكتبه أنت. فلا تكتب واحدًا إلا حين تعجز الدالة.</p>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#why">1. لماذا macro لا دالة</a></li>
+    <li><a href="#rules">2. macro_rules: قواعد تُطابق كودك</a></li>
+    <li><a href="#multi">3. عدة قواعد: macro يفهم أكثر من شكل</a></li>
+    <li><a href="#scope">4. macro يكتب نوعًا كاملًا</a></li>
+    <li><a href="#exercises">5. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">6. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 24 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

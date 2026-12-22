@@ -51,7 +51,14 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/123-at-binding.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/124-or-pattern.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/13-string-slice.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/130-assoc-type.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/131-operator.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/132-newtype.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/133-supertrait.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/14-array-slice.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/140-macro-rule.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/141-macro-multi.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/142-macro-scope.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/15-struct-ownership.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/20-struct-basic.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/21-struct-methods.rs` | rustfmt + clippy + rustc + run | pass |
@@ -87,6 +94,10 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/exercises/ex13-mutex.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex14-patterns.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex15-while-let.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex16-assoc.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex17-newtype.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex18-macro.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex19-macro.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex2-append.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex3-longest-word.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex4-cart.rs` | rustfmt + clippy + rustc + run | pass |
@@ -138,4 +149,4 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0599-bad.rs` | must fail with E0599 | pass |
 | `code/errors/e0716-bad.rs` | must fail with E0716 | pass |
 
-Total: 129 files, 129 passing, 0 failing.
+Total: 140 files, 140 passing, 0 failing.

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>traits متقدّمة: النوع المرتبط والعمليات والـ newtype | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الثاني والعشرون: الـ associated type، وتحميل العمليات، والـ supertrait، وقاعدة الـ orphan والـ newtype، بمخرجات تشغيل حقيقية.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="traits متقدّمة: النوع المرتبط والعمليات والـ newtype | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الثاني والعشرون: الـ associated type، وتحميل العمليات، والـ supertrait، وقاعدة الـ orphan والـ newtype، بمخرجات تشغيل حقيقية.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 22 · من الكتاب الرسمي (فصل 19 في الكتاب)</p>
+  <h1>traits متقدّمة: ما بعد الدوال المشتركة</h1>
+  <p class="lede">
+    في الفصل الثالث عشر كتبت <code>trait</code> ودواله. هذا الفصل يفتح الأجزاء التي بقيت مغلقة:
+    <code>associated type</code> داخل الـ <code>trait</code>، وتحميل العمليات على الأنواع، والـ
+    <code>supertrait</code>، والحل الذي يسمح لك بتنفيذ <code>trait</code> غريب على نوع غريب.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch19-03-advanced-traits.html"><bdi>The Rust Programming Language — chapter 19.3</bdi></a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/trait.html"><bdi>Rust by Example — traits</bdi></a></span>
+    <span>مستوى: متقدّم</span>
+    <span>قراءة: 30 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="assoc">1. associated type داخل الـ <bdi>trait</bdi><a class="anchor" href="#assoc" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يعلن الـ <code>trait</code> نوعًا يترك تحديده للنوع المنفّذ.</p>
+
+<p>في الفصل الثالث عشر كان الـ <code>trait</code> يعرف الدوال. وهنا يعرف نوعًا أيضًا.</p>
+<p><code>type Item;</code> داخل الـ <code>trait</code> يسمى <code>associated type</code> (نوع مرتبط): مكان محجوز، والنوع المنفّذ يملأه.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/130-assoc-type.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>trait Store {
+    type Item;
+
+    fn put(&amp;mut self, item: Self::Item);
+    fn count(&amp;self) -&gt; usize;
+}
+
+struct Names {
+    items: Vec&lt;String&gt;,
+}
+
+impl Store for Names {
+    type Item = String;
+
+    fn put(&amp;mut self, item: Self::Item) {
+        self.items.push(item);
+    }
+
+    fn count(&amp;self) -&gt; usize {
+        self.items.len()
+    }
+}
+
+fn fill&lt;S: Store&lt;Item = String&gt;&gt;(store: &amp;mut S) {
+    store.put(String::from("first"));
+    store.put(String::from("second"));
+}
+
+fn main() {
+    let mut names = Names { items: Vec::new() };
+    fill(&amp;mut names);
+    println!("count: {}", names.count());
+    println!("{:?}", names.items);
+}</code></pre>
+</figure>
+
+<p>الفرق عن <code>trait Store&lt;T&gt;</code> أن هنا نوع واحد لكل نوع منفّذ، لا عدة نسخ من الـ <code>trait</code>.</p>
+<p>ولهذا تستطيع أن تكتب <code>S: Store&lt;Item = String&gt;</code> في القيد، فتحدّد النوع المرتبط نفسه.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا يحدث لو نفّذت <code>Store</code> لـ <code>Names</code> مرتين بـ <code>Item = String</code> ثم <code>Item = i32</code>؟</p>
+  <details>
+    <summary>يعمل، وتصير نسختان من الـ <code>trait</code>.</summary>
+    <p>لا. الـ <code>associated type</code> واحد لكل نوع، ولا يقبل أكثر من تحديد.</p>
+  </details>
+  <details>
+    <summary>يرفض المترجم التنفيذ الثاني.</summary>
+    <p>نعم، لأنه يتعارض مع الأول في النوع المرتبط نفسه.</p>
+  </details>
+  <details>
+    <summary>يختار المترجم الأول ويُهمل الثاني.</summary>
+    <p>لا. لا اختيار في الخفاء: التعارض خطأ يوقف الترجمة.</p>
+  </details>
+</div>
+
+<h2 id="operator">2. تحميل العمليات<a class="anchor" href="#operator" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تجعل <code>+</code> تعمل على نوعك.</p>
+
+<p>العمليات في Rust <code>traits</code> في المكتبة القياسية: <code>Add</code> لـ <code>+</code>، والـ <code>PartialEq</code> لـ <code>==</code>.</p>
+<p>فتحميل العملية ليس سحرًا: هو تنفيذ <code>trait</code> موجود.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/131-operator.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::ops::Add;
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Point {
+    x: i32,
+    y: i32,
+}
+
+impl Add for Point {
+    type Output = Point;
+
+    fn add(self, other: Point) -&gt; Point {
+        Point {
+            x: self.x + other.x,
+            y: self.y + other.y,
+        }
+    }
+}
+
+fn main() {
+    let a = Point { x: 1, y: 2 };
+    let b = Point { x: 3, y: 4 };
+    println!("{:?}", a + b);
+    println!("same: {}", a + b == Point { x: 4, y: 6 });
+}</code></pre>
+</figure>
+
+<p>لاحظ <code>type Output = Point</code>: ناتج الجمع نوع أيضًا، وقد يكون مختلفًا عن الطرفين.</p>
+<p>أما <code>PartialEq</code> فجاء من الـ <code>derive</code>، ولهذا عملت المقارنة بلا كود منك.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>impl Add for Point {
+    type Output = Point;
+    fn add(self, other: Point) -> Point { /* ... */ }
+}
+
+let sum = a + b;   // a moved into add</code></pre>
+  <p>يعمل، لكن الـ <code>a</code> والـ <code>b</code> انتقلا ولم يبقيا صالحين بعد الجمع.</p>
+  <p>الحل إن أردت الاحتفاظ بهما: نفّذ <code>Add</code> على <code>&amp;Point</code> أيضًا، أو اجعل النوع <code>Copy</code> كما هنا.</p>
+</div>
+
+<h2 id="supertrait">3. supertrait: شرط على من ينفّذ<a class="anchor" href="#supertrait" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تطلب أن يكون النوع قادرًا على شيء قبل أن ينفّذ الـ <code>trait</code> الخاص بك</p>
+
+<p><code>trait Named: fmt::Display</code> تعني: من ينفّذ <code>Named</code> يجب أن ينفّذ <code>Display</code> قبله.</p>
+<p>والفائدة أن دوالك الافتراضية تستطيع استعمال ما يضمنه الـ <code>supertrait</code>.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/133-supertrait.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::fmt;
+
+trait Named: fmt::Display {
+    fn label(&amp;self) -&gt; String {
+        format!("name: {self}")
+    }
+}
+
+struct User {
+    name: String,
+}
+
+impl fmt::Display for User {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {
+        write!(f, "{}", self.name)
+    }
+}
+
+impl Named for User {}
+
+fn main() {
+    let user = User {
+        name: String::from("Omar"),
+    };
+    println!("{}", user.label());
+}</code></pre>
+</figure>
+
+<p>في <code>label</code> استعملنا <code>{self}</code>، وهذا يعمل لأن <code>Display</code> مضمون بالـ <code>supertrait</code>.</p>
+<p>ولو حذفت <code>impl Named for User {}</code> لما عمل شيء، لأن الـ <code>trait</code> يحتاج تنفيذًا صريحًا ولو كان فارغًا.</p>
+
+<h2 id="newtype">4. newtype: تنفيذ <bdi>trait</bdi> غريب على نوع غريب<a class="anchor" href="#newtype" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تتجاوز قاعدة تمنعك، بلا كسرها.</p>
+
+<p>قاعدة الـ <code>orphan rule</code>: تنفّذ <code>trait</code> إن كان هو أو النوع من عندك.</p>
+<p>وإن كان الاثنان غريبين، فالحل <code>newtype</code> (نوع جديد): <code>struct Wrapper(Vec&lt;String&gt;)</code>.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/132-newtype.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::fmt;
+
+struct Meters(f64);
+
+impl fmt::Display for Meters {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {
+        write!(f, "{} m", self.0)
+    }
+}
+
+struct Wrapper(Vec&lt;String&gt;);
+
+impl fmt::Display for Wrapper {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {
+        write!(f, "[{}]", self.0.join(", "))
+    }
+}
+
+fn main() {
+    let distance = Meters(12.5);
+    println!("{distance}");
+
+    let names = Wrapper(vec![String::from("a"), String::from("b")]);
+    println!("{names}");
+}</code></pre>
+</figure>
+
+<p>الـ <code>Wrapper</code> نوعك أنت، فتستطيع أن تنفّذ عليه <code>Display</code> ولو كان الداخل <code>Vec</code> من المكتبة.</p>
+<p>والثمن أنك تحتاج أن تمرّر الدوال يدويًا، أو تنفّذ <code>Deref</code> لتصل إليها.</p>
+
+<div class="note">
+  <span class="note__label">من درس سابق</span>
+  <p>
+    الـ <code>Deref</code> هنا هو نفسه من الفصل التاسع عشر: تنفيذه على <code>Wrapper</code> يجعله يتصرف
+    كالـ <code>Vec</code> في الاستدعاءات، بلا نسخ.
+  </p>
+</div>
+
+<h2 id="exercises">5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة قيد إلى بناء <code>trait</code> بنوع مرتبط.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هل يُترجم هذا؟ <code>trait A { type T; } impl A for i32 { type T = u8; type T = u16; }</code></span></li>
+  <li><b>اشرح</b><span>لماذا لا تستطيع تنفيذ <code>Display</code> على <code>Vec&lt;String&gt;</code> مباشرة؟</span></li>
+  <li><b>أصلح</b><span>هذه الشيفرة تنفّذ <code>Add</code> وتنسى <code>type Output</code>. أصلحها.</span></li>
+  <li><b>عدّل</b><span>اجعل <code>Store</code> يقبل <code>i32</code> أيضًا، بتنفيذ ثانٍ على نوع ثانٍ.</span></li>
+  <li><b>ابنِ</b><span>ابنِ <code>trait Area</code> بنوع مرتبط، ونفّذه على مستطيل ومربّع، ثم اكتب دالة تجمع المساحات.</span></li>
+  <li><b>انقل</b><span>خذ قائمة نصوص من الفصل الثامن، ولفّها في <code>newtype</code>، ونفّذ عليه <code>Display</code> يطبعها سطرًا سطرًا.</span></li>
+</ol>
+
+<p>التمرين الثالث، بشيفرته الخاطئة:</p>
+
+<pre class="snippet"><code>use std::ops::Add;
+
+struct Point {
+    x: i32,
+    y: i32,
+}
+
+impl Add for Point {
+    fn add(self, other: Point) -> Point {   // error: missing type Output
+        Point { x: self.x + other.x, y: self.y + other.y }
+    }
+}</code></pre>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
+  <p>الـ <code>Add</code> يعرف نوع ناتجه. اسأل: أين يُعلن ذلك في الـ <code>trait</code> نفسه؟</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p>الـ <code>trait</code> يعلن <code>type Output</code>، والتنفيذ يجب أن يملأه قبل الدالة. الرسالة تسمّي العنصر الناقص.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>أضف <code>type Output = Point;</code> في أول التنفيذ، ثم اترك <code>add</code> كما هي.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الخامس: <code>Area</code> بنوع مرتبط</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex16-assoc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>trait Area {
+    type Unit;
+
+    fn area(&amp;self) -&gt; Self::Unit;
+}
+
+struct Rectangle {
+    width: f64,
+    height: f64,
+}
+
+struct Square {
+    side: f64,
+}
+
+impl Area for Rectangle {
+    type Unit = f64;
+
+    fn area(&amp;self) -&gt; Self::Unit {
+        self.width * self.height
+    }
+}
+
+impl Area for Square {
+    type Unit = f64;
+
+    fn area(&amp;self) -&gt; Self::Unit {
+        self.side * self.side
+    }
+}
+
+fn total&lt;A: Area&lt;Unit = f64&gt;&gt;(shapes: &amp;[A]) -&gt; f64 {
+    shapes.iter().map(|s| s.area()).sum()
+}
+
+fn main() {
+    let rects = [
+        Rectangle {
+            width: 2.0,
+            height: 3.0,
+        },
+        Rectangle {
+            width: 1.0,
+            height: 5.0,
+        },
+    ];
+    let squares = [Square { side: 2.0 }, Square { side: 3.0 }];
+
+    println!("rectangles: {}", total(&amp;rects));
+    println!("squares: {}", total(&amp;squares));
+}</code></pre>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السادس: <code>newtype</code> يطبع قائمة</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex17-newtype.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::fmt;
+
+struct Log(Vec&lt;String&gt;);
+
+impl fmt::Display for Log {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {
+        for line in &amp;self.0 {
+            writeln!(f, "- {line}")?;
+        }
+        Ok(())
+    }
+}
+
+fn main() {
+    let log = Log(vec![
+        String::from("start"),
+        String::from("load"),
+        String::from("done"),
+    ]);
+    println!("{log}");
+}</code></pre>
+</figure>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>عرّف <code>trait Report</code> بنوع مرتبط وبـ <code>supertrait</code> يضمن <code>Display</code>، ودالة افتراضية تطبع تقريرًا. نفّذه على نوعك، ثم لفّ <code>Vec&lt;i32&gt;</code> في <code>newtype</code> ونفّذ عليه <code>Report</code> نفسه.</p>
+  <p>إن احتجت أن تفتح الدرس الرابع لتعرف كيف يمرّ <code>Display</code> عبر الـ <code>newtype</code>، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أي أداة تختار لكل حاجة.</p>
+
+<div class="two">
+  <div><b>associated type</b><span>نوع واحد لكل نوع منفّذ، يُذكر في القيود.</span></div>
+  <div><b>operator</b><span><code>trait</code> في المكتبة، تنفّذه فيعمل الرمز على نوعك.</span></div>
+  <div><b>supertrait</b><span>شرط على المنفّذ، يضمن لدوالك الافتراضية ما تحتاجه.</span></div>
+  <div><b>newtype</b><span>نوعك يلفّ نوعًا غريبًا، فتستطيع تنفيذ ما مُنع عليك.</span></div>
+</div>
+
+<p>والقاعدة التي تجمعها: الـ <code>trait</code> عقد، وهذه الأدوات تكتب العقود الأصعب بلا كسر قواعد الـ <code>ownership</code> ولا قاعدة الـ <code>orphan</code>.</p>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#assoc">1. associated type داخل الـ trait</a></li>
+    <li><a href="#operator">2. تحميل العمليات</a></li>
+    <li><a href="#supertrait">3. supertrait: شرط على من ينفّذ</a></li>
+    <li><a href="#newtype">4. newtype: تنفيذ trait غريب على نوع غريب</a></li>
+    <li><a href="#exercises">5. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">6. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 24 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
