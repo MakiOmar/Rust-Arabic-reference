@@ -57,6 +57,9 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/53-trait-bound-largest.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/60-lifetime-longest.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/61-lifetime-struct.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/80-read-lines.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/81-search-fn.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/82-project.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex1-count-words.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex2-append.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex3-longest-word.rs` | rustfmt + clippy + rustc + run | pass |
@@ -78,6 +81,8 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0596-good.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/errors/e0597-good.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/errors/e0716-good.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/tests/70-test-basic.rs` | rustfmt + clippy + rustc --test + run | pass |
+| `code/tests/71-test-should-panic.rs` | rustfmt + clippy + rustc --test + run | pass |
 | `code/errors/01-missing-semi-bad.rs` | must fail to compile | pass |
 | `code/errors/02-type-mismatch-bad.rs` | must fail to compile | pass |
 | `code/errors/03-tail-semi-bad.rs` | must fail to compile | pass |
@@ -103,4 +108,4 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0599-bad.rs` | must fail with E0599 | pass |
 | `code/errors/e0716-bad.rs` | must fail with E0716 | pass |
 
-Total: 94 files, 94 passing, 0 failing.
+Total: 99 files, 99 passing, 0 failing.

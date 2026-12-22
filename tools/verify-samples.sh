@@ -52,6 +52,28 @@ for f in "$root"/code/chapters/*.rs "$root"/code/exercises/*.rs "$root"/code/err
 done
 
 echo
+# test files: compiled with --test, so the run prints the real test harness output
+for f in "$root"/code/tests/*.rs; do
+    [ -e "$f" ] || continue
+    rel="${f#"$root"/}"
+    stem="$(basename "$f" .rs)"
+    if ! rustfmt --edition $edition --check "$f" >"$out/fmt.txt" 2>&1; then
+        echo "FMT   $rel"; cat "$out/fmt.txt"; rows+=("| \`$rel\` | rustfmt | **fail** |"); fail=1; continue
+    fi
+    if ! clippy-driver $flags --test -D warnings "$f" -o "$out/bin" >"$out/clippy.txt" 2>&1; then
+        echo "CLIPPY $rel"; cat "$out/clippy.txt"; rows+=("| \`$rel\` | clippy -D warnings | **fail** |"); fail=1; continue
+    fi
+    if ! rustc $flags --test "$f" -o "$out/bin" >"$out/rustc.txt" 2>&1; then
+        echo "BUILD  $rel"; cat "$out/rustc.txt"; rows+=("| \`$rel\` | rustc --test | **fail** |"); fail=1; continue
+    fi
+    if ! "$out/bin" >"$build/run/$stem.txt" 2>&1; then
+        echo "RUN    $rel"; cat "$build/run/$stem.txt"; rows+=("| \`$rel\` | tests pass | **fail** |"); fail=1; continue
+    fi
+    rows+=("| \`$rel\` | rustfmt + clippy + rustc --test + run | pass |")
+    echo "ok     $rel"
+done
+
+echo
 for f in "$root"/code/errors/*-bad.rs; do
     rel="${f#"$root"/}"
     stem="$(basename "$f" .rs)"

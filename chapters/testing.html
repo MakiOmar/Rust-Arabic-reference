@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاختبارات: أن تُثبت أن البرنامج يعمل | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الخامس عشر: أول اختبار، وassert_eq!، وshould_panic، وأين تُكتب الاختبارات، وماذا تُختبر.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="الاختبارات: أن تُثبت أن البرنامج يعمل | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الخامس عشر: أول اختبار، وassert_eq!، وshould_panic، وأين تُكتب الاختبارات، وماذا تُختبر.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 15 · من الكتاب الرسمي (فصل 11 في الكتاب)</p>
+  <h1>الاختبارات: أن تُثبت أن البرنامج يعمل</h1>
+  <p class="lede">
+    جرّبت البرنامج مرة فطبع ما توقّعته، وفرحت. لكن البرنامج الذي جرّبته مرة سيتغيّر بعد أسبوع، ولن تعيد
+    التجربة نفسها. الاختبار هو تلك التجربة مكتوبةً، فتُعاد وحدها في كل مرة بلا أن تتذكّر شيئًا.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch11-00-testing.html"><bdi>The Rust Programming Language — chapter 11</bdi></a></span>
+    <span>مستوى: أساسي</span>
+    <span>قراءة: 30 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="problem">1. المشكلة: تجربة تُنسى<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يكفي أن تشغّل البرنامج وتنظر إلى المخرجات.</p>
+
+<p>التجربة اليدوية تعمل مرة واحدة. تغيّر سطرًا بعد شهر، فتعيد ثلاث تجارب كنت تحفظها، وتنسى الرابعة.</p>
+<p>والاختبار المكتوب يفعل ما لا تفعله الذاكرة: يشغّل التجربة نفسها، ويقارن النتيجة بالتوقّع، ويقول لك أي شيء انكسر.</p>
+
+<h2 id="first">2. أول اختبار<a class="anchor" href="#first" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> شكل دالة الاختبار، وكيف تُشغَّل.</p>
+
+<p>الاختبار دالة عادية، لكن فوقها سطر <code>#[test]</code> يخبر الأداة أن هذه دالة تُشغَّل وحدها.</p>
+<p>والشرط داخلها تحقّق: إن كان صحيحًا نجح الاختبار، وإن كان خاطئًا فشل ومعه سطر يقول أين.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/tests/70-test-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn add(a: i32, b: i32) -&gt; i32 {
+    a + b
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn adds_two_numbers() {
+        assert_eq!(add(2, 3), 5);
+    }
+
+    #[test]
+    fn adds_negatives() {
+        assert_eq!(add(-2, -3), -5);
+    }
+}</code></pre>
+  <div class="code__out">
+running 2 tests
+test tests::adds_two_numbers ... ok
+test tests::adds_negatives ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</div>
+</figure>
+
+<p>المخرجات أعلاه هي ما طبعه مشغّل الاختبارات فعلًا: عدّاد، ثم اسم كل اختبار ونتيجته.</p>
+<p>ولاحظ ما لم يحدث: لم نطبع شيئًا بأنفسنا، ولم نقرأ مخرجات بعيننا. المشغّل هو من قرّر النجاح.</p>
+
+<h2 id="assert">3. أداتا التحقق: <code>assert!</code> و<code>assert_eq!</code><a class="anchor" href="#assert" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أداتين للتحقق، والفرق بينهما حين يفشل الاختبار.</p>
+
+<div class="two">
+  <div><b>assert!(شرط)</b><span>يطلب أن يكون الشرط صحيحًا، ويقول فقط إنه لم يكن كذلك.</span></div>
+  <div><b>assert_eq!(قيمة، متوقّع)</b><span>يقارن قيمتين، ويعرض عند الفشل القيمة التي جاءت والتي توقّعتها.</span></div>
+</div>
+
+<p>ولهذا يكون <code>assert_eq!</code> أسرع في التشخيص: حين يفشل يعرض لك الرقمين معًا.</p>
+<p>وفي الاختبار الأول استُخدم في الموضعين، فلو تغيّر جمع الأعداد لظهر الفرق في سطر واحد.</p>
+
+<div class="predict">
+  <p class="q">توقّع: اختبار يتحقق من أن <code>add(2, 3)</code> تساوي 6. ماذا يحدث حين يُشغَّل؟</p>
+  <details>
+    <summary>يفشل، ويعرض القيمة التي جاءت والقيمة المتوقّعة.</summary>
+    <p>نعم. وهذا هو الفرق بين اختبار وتجربة: الفشل يصل إليك بنفسه.</p>
+  </details>
+  <details>
+    <summary>ينجح، لأن البرنامج لم ينهَر.</summary>
+    <p>لا. النجاح يعني أن التحقق صحيح، لا أن البرنامج لم ينهَر.</p>
+  </details>
+  <details>
+    <summary>لا يعمل الاختبار أصلًا لأن 2 و3 ليستا 6.</summary>
+    <p>لا. المترجم لا يحسب القيم، والمشغّل هو من يقارنها في وقت التشغيل.</p>
+  </details>
+</div>
+
+<h2 id="panic">4. اختبار ينتظر الانهيار<a class="anchor" href="#panic" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تختبر أن دالة ترفض ما يجب أن ترفضه.</p>
+
+<p>بعض الدوال صحيحة حين تنهار: القسمة على صفر ليست نتيجة تُعاد، بل خطأ في الاستخدام.</p>
+<p>لمثل هذه الحالة تكتب <code>#[should_panic]</code>، ومعناها: هذا الاختبار ينجح إن انهار البرنامج.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/tests/71-test-should-panic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn divide(a: i32, b: i32) -&gt; i32 {
+    if b == 0 {
+        panic!("لا قسمة على صفر");
+    }
+    a / b
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn divides_two_numbers() {
+        assert_eq!(divide(10, 2), 5);
+    }
+
+    #[test]
+    #[should_panic(expected = "لا قسمة على صفر")]
+    fn panics_on_zero() {
+        divide(1, 0);
+    }
+}</code></pre>
+  <div class="code__out">
+running 2 tests
+test tests::divides_two_numbers ... ok
+test tests::panics_on_zero - should panic ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</div>
+</figure>
+
+<p>لاحظ السطر <code>should panic ... ok</code> في المخرجات: الاختبار نجح لأن الانهيار حدث.</p>
+<p>و<code>expected</code> تجعل الشرط أدقّ: ينجح فقط إن كانت رسالة الانهيار هي المذكورة.</p>
+
+<h2 id="place">5. أين تُكتب الاختبارات<a class="anchor" href="#place" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> معنى الوحدة الخاصة بالاختبارات، ولماذا لا تدخل في البرنامج النهائي.</p>
+
+<p>الاختبارات تُجمع في <code>mod tests</code> في الملف نفسه، فوقه <code>#[cfg(test)]</code>.</p>
+<p><code>cfg</code> اختصار configuration، ومعناه هنا: هذا الجزء يُترجم في وضع الاختبار فقط، ولا يظهر في البرنامج الذي يشغّله المستخدم.</p>
+
+<ol class="rules">
+  <li><code>use super::*;</code> يجلب ما في الملف الأب، فتصل الاختبارات إلى الدوال التي تختبرها.</li>
+  <li>كل اختبار دالة مستقلة، ولا يعتمد على ترتيب تشغيل الآخرين.</li>
+  <li>الاختبار يرى الكود الخاص، فيمكن أن يختبر دالة لا تُرى من خارج الوحدة.</li>
+</ol>
+
+<p>وفي هذا الموقع تُترجم ملفات الاختبار بـ <code>rustc --test</code>، لأننا لم نصل بعد إلى <code>cargo</code>.</p>
+<p>وحين تصل إليه سيصير الأمر <code>cargo test</code>، وهو يفعل الشيء نفسه: يترجم في وضع الاختبار ويشغّل كل ما عليه <code>#[test]</code>.</p>
+
+<h2 id="what">6. ماذا تختبر<a class="anchor" href="#what" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما يستحق أن يُكتب اختبارًا، وما لا يستحق.</p>
+
+<p>اختبر السلوك: ماذا تُعيد الدالة في حالة حدّية، وماذا تفعل حين يكون المدخل فارغًا.</p>
+<p>ولا تختبر التفاصيل الداخلية، لأنها تتغيّر بلا أن يتغيّر السلوك، فيصير الاختبار عائقًا لا حارسًا.</p>
+
+<div class="two">
+  <div><b>اختبار مفيد</b><span>«بحث عن كلمة غير موجودة يعيد قائمة فارغة».</span></div>
+  <div><b>اختبار هشّ</b><span>«الدالة تستخدم حلقة <code>for</code> واحدة».</span></div>
+</div>
+
+<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من قراءة المخرجات إلى كتابة اختبار لدالتك.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>كم اختبارًا يشغّل الملف الأول، ولماذا هذا العدد؟</span></li>
+  <li><b>اشرح</b><span>لماذا لا يظهر <code>mod tests</code> في البرنامج النهائي؟</span></li>
+  <li><b>أصلح</b><span>اختبار في الملف الأول يتوقّع <code>add(2, 3) == 6</code>. أصلح التوقّع أو الدالة، وقل لماذا اخترت.</span></li>
+  <li><b>عدّل</b><span>أضف اختبارًا لحدّ: <code>add(0, 0)</code>، واختبارًا للأعداد السالبة.</span></li>
+  <li><b>ابنِ</b><span>اكتب دالة <code>first_word</code> واختبرها بثلاث حالات: جملة عادية، كلمة واحدة، ونص فارغ.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: من أين يبدأ التمرين الخامس؟</summary>
+  <p>ابدأ من الحالة الفارغة، فهي التي تكشف ما تُعيده الدالة حين لا يوجد ما تُعيده.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: ما نوع النتيجة؟</summary>
+  <p><code>Option&lt;&amp;str&gt;</code> تعبّر عن الحالتين بلا انهيار، وتُختبر بـ <code>assert_eq!</code> مع <code>Some</code> و<code>None</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>الاختبار هو الخطأ لا الدالة: <code>add(2, 3)</code> تساوي 5، فالتوقّع الصحيح 5. غيّر التوقّع لا الجمع.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>خذ دالة البحث من الفصل القادم، أو اكتب واحدة بنفسك، واكتب لها ثلاثة اختبارات: كلمة موجودة، كلمة غير موجودة، ونص فارغ. ثم أضف اختبارًا رابعًا بدالة تنهار على مدخل خاطئ، مع <code>#[should_panic]</code>.</p>
+  <p>وإن احتجت أن تعيد قراءة القسم الخامس لتعرف مكان <code>mod tests</code>، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الجملة التي تحمل الفصل كله.</p>
+
+<p>الاختبار تجربة مكتوبة تُعاد وحدها: دالة عليها <code>#[test]</code>، وتحقق بـ <code>assert_eq!</code>، ومشغّل يقول لك ما انكسر.</p>
+<p>وفي الفصل القادم تُستخدم هذه الأداة في برنامج كامل: أداة بحث صغيرة تُبنى قطعة قطعة.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="lifetimes.html"><small>السابق</small><strong>الـ lifetime</strong></a>
+  <a href="project.html"><small>التالي</small><strong>مشروع صغير</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#problem">1. المشكلة: تجربة تُنسى</a></li>
+    <li><a href="#first">2. أول اختبار</a></li>
+    <li><a href="#assert">3. أداتا التحقق: assert! وassert_eq!</a></li>
+    <li><a href="#panic">4. اختبار ينتظر الانهيار</a></li>
+    <li><a href="#place">5. أين تُكتب الاختبارات</a></li>
+    <li><a href="#what">6. ماذا تختبر</a></li>
+    <li><a href="#exercises">7. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">8. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 17 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

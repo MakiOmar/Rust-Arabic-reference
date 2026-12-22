@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشروع صغير: أداة بحث تُبنى قطعة قطعة | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل السادس عشر: مواصفات، ثم قراءة المدخل، ثم دالة البحث، ثم تجميع البرنامج، بمخرجات تشغيل حقيقية.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="مشروع صغير: أداة بحث تُبنى قطعة قطعة | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل السادس عشر: مواصفات، ثم قراءة المدخل، ثم دالة البحث، ثم تجميع البرنامج، بمخرجات تشغيل حقيقية.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 16 · من الكتاب الرسمي (فصل 12 في الكتاب)</p>
+  <h1>مشروع صغير: أداة بحث تُبنى قطعة قطعة</h1>
+  <p class="lede">
+    كل ما تعلّمته حتى الآن كان قطعًا منفصلة. هنا تُجمع في برنامج واحد يفعل ما يفعله إنسان حقيقي: يقرأ
+    نصًّا، ويبحث فيه عن كلمة، ويطبع ما وجده. والطريقة هي طريقة أي برنامج: قطعة تعمل، ثم تُضاف إليها التي
+    بعدها.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch12-00-an-io-project.html"><bdi>The Rust Programming Language — chapter 12</bdi></a></span>
+    <span>مستوى: متوسط</span>
+    <span>قراءة: 35 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="spec">1. المواصفات قبل الشيفرة<a class="anchor" href="#spec" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب ما يجب أن يفعله البرنامج قبل أن تكتب كيف يفعله.</p>
+
+<p>الأداة تقرأ من الإدخال: السطر الأول كلمة البحث، وما بعده النصّ الذي نبحث فيه.</p>
+<p>وتطبع كل سطر فيه الكلمة مع رقمه، ثم عددها. وإن كان المدخل أقل من سطرين، تطبع سطر استخدام وتخرج.</p>
+
+<div class="two">
+  <div><b>المدخل</b><span>سطر أول: كلمة البحث. وبعده: النصّ سطرًا سطرًا.</span></div>
+  <div><b>المخرج</b><span>الأسطر التي فيها الكلمة مرقّمة، ثم عددها.</span></div>
+</div>
+
+<p>لماذا نبدأ بالمواصفات؟ لأنها تحدّد القطع التي ستحتاجها: قراءة، وبحث، وطبع.</p>
+<p>ولو بدأت بالشيفرة لكتبت قطعة واحدة كبيرة، ثم قضيت ساعة في البحث عن الخطأ داخلها.</p>
+
+<h2 id="read">2. القطعة الأولى: قراءة المدخل<a class="anchor" href="#read" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تجمع الأسطر في <code>Vec&lt;String&gt;</code> وتتعامل مع خطأ القراءة.</p>
+
+<p>القراءة من الإدخال تُعيد <code>Result</code> لكل سطر، لأن السطر قد يصل وقد يفشل.</p>
+<p>فنجمع الناجح في قائمة، ونطبع الخطأ ونخرج عند أول فشل.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/80-read-lines.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::io::{self, BufRead};
+
+fn main() {
+    let stdin = io::stdin();
+    let mut lines: Vec&lt;String&gt; = Vec::new();
+
+    for line in stdin.lock().lines() {
+        match line {
+            Ok(text) =&gt; lines.push(text),
+            Err(error) =&gt; {
+                eprintln!("تعذّرت القراءة: {error}");
+                return;
+            }
+        }
+    }
+
+    println!("عدد الأسطر: {}", lines.len());
+}</code></pre>
+  <div class="code__out">عدد الأسطر: 3</div>
+</figure>
+
+<p>المخرجات حقيقية: المدخل كان ثلاثة أسطر، فطُبع العدد ثلاثة.</p>
+<p>وهذه القطعة تعمل وحدها، وهذا مهم: كل قطعة تُجرَّب قبل أن تُضاف إلى ما بعدها.</p>
+
+<h2 id="search">3. القطعة الثانية: دالة البحث<a class="anchor" href="#search" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُعيد <code>reference</code> إلى أسطر من النصّ بلا نسخها.</p>
+
+<p>البحث لا يحتاج أن يملك النصّ، بل أن يشير إلى الأسطر التي وجدها. وهذا ما تكتبه الـ <bdi>lifetime</bdi> التي تعلّمتها في الفصل الرابع عشر.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/81-search-fn.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn search&lt;'a&gt;(query: &amp;str, lines: &amp;'a [&amp;'a str]) -&gt; Vec&lt;&amp;'a str&gt; {
+    let mut found = Vec::new();
+    for line in lines {
+        if line.contains(query) {
+            found.push(*line);
+        }
+    }
+    found
+}
+
+fn main() {
+    let lines = [
+        "Rust تحمي الذاكرة",
+        "الـ ownership قلب اللغة",
+        "كل شيء يبدأ من Rust",
+    ];
+    let found = search("Rust", &amp;lines);
+
+    for line in &amp;found {
+        println!("{line}");
+    }
+    println!("عدد النتائج: {}", found.len());
+}</code></pre>
+  <div class="code__out">Rust تحمي الذاكرة
+كل شيء يبدأ من Rust
+عدد النتائج: 2</div>
+</figure>
+
+<p>التوقيع <code>&lt;'a&gt;</code> يقول: النتيجة تعيش ما دام النصّ يعيش، لأنها تشير إليه.</p>
+<p>ولو أعدنا <code>Vec&lt;String&gt;</code> بنسخ كل سطر لكان البرنامج صحيحًا، لكنه كان سينسخ نصًّا كاملًا بلا حاجة.</p>
+
+<h2 id="assemble">4. تجميع القطع<a class="anchor" href="#assemble" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تصير القطع الثلاث برنامجًا واحدًا بلا أن تُعاد كتابتها.</p>
+
+<p>الآن نجمع: قراءة، ثم أخذ كلمة البحث من السطر الأول، ثم بحث، ثم طبع مرقّم.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/82-project.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::io::{self, BufRead};
+
+fn search&lt;'a&gt;(query: &amp;str, lines: &amp;'a [String]) -&gt; Vec&lt;&amp;'a str&gt; {
+    let mut found = Vec::new();
+    for line in lines {
+        if line.contains(query) {
+            found.push(line.as_str());
+        }
+    }
+    found
+}
+
+fn main() {
+    let stdin = io::stdin();
+    let mut lines: Vec&lt;String&gt; = Vec::new();
+
+    for line in stdin.lock().lines() {
+        match line {
+            Ok(text) =&gt; lines.push(text),
+            Err(error) =&gt; {
+                eprintln!("تعذّرت القراءة: {error}");
+                return;
+            }
+        }
+    }
+
+    if lines.len() &lt; 2 {
+        eprintln!("الاستخدام: السطر الأول كلمة البحث، وما بعده النص.");
+        return;
+    }
+
+    let query = lines.remove(0);
+    let found = search(&amp;query, &amp;lines);
+
+    for (index, line) in found.iter().enumerate() {
+        println!("{}: {line}", index + 1);
+    }
+    println!("كلمة البحث: {query}");
+    println!("عدد النتائج: {}", found.len());
+}</code></pre>
+  <div class="code__out">1: Rust لغة تعطي الأمان بلا جامع مهملات.
+2: كل برنامج Rust يبدأ من دالة main.
+كلمة البحث: Rust
+عدد النتائج: 2</div>
+</figure>
+
+<p>المخرجات أعلاه من تشغيل حقيقي على ملف مدخل، وفيها السطران المطابقان وعددهما.</p>
+<p>ولاحظ أن كل جزء في مكانه: القراءة في <code>main</code>، والبحث في دالة مستقلة، والطبع في آخره.</p>
+
+<div class="predict">
+  <p class="q">توقّع: لو أرسلت سطرًا واحدًا فقط إلى البرنامج، ماذا يحدث؟</p>
+  <details>
+    <summary>يبحث عن كلمة في نصّ فارغ ويطبع صفرًا.</summary>
+    <p>لا. الشرط في <code>main</code> يفحص عدد الأسطر قبل البحث، فيطبع سطر الاستخدام.</p>
+  </details>
+  <details>
+    <summary>يطبع سطر الاستخدام ويخرج، لأن المدخل أقل من سطرين.</summary>
+    <p>نعم. وهذا هو الفحص الذي كتبناه في المواصفات قبل أي شيفرة.</p>
+  </details>
+  <details>
+    <summary>ينهار البرنامج لأن السطر الأول ليس نصًّا كافيًا.</summary>
+    <p>لا. لا يوجد انهيار هنا: الشرط يعالج الحالة قبل أن تصل إلى البحث.</p>
+  </details>
+</div>
+
+<h2 id="why">5. لماذا هذا الترتيب<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> القاعدة التي تجعل المشروع الكبير قابلًا للبناء.</p>
+
+<p>الترتيب الذي سِرنا به ليس تفصيلًا: مواصفات، ثم قطعة تعمل، ثم قطعة تعمل، ثم تجميع.</p>
+<p>وبهذا لا تُصحّح أخطاءً في عشرة أسطر معًا، بل في قطعة واحدة في كل مرة.</p>
+
+<div class="two">
+  <div><b>قطعة تعمل</b><span>تُترجم وتُشغَّل ويُرى ناتجها قبل أن تُضاف.</span></div>
+  <div><b>الاختبار</b><span>يكتب التجربة مرة، فتُعاد في كل تغيير، كما في الفصل السابق.</span></div>
+</div>
+
+<p>وفي الفصل القادم تنتقل الأداة من الإدخال إلى الملفات ومعاملات سطر الأوامر، وحينها تحتاج <code>cargo</code> لإدارة المشروع.</p>
+
+<h2 id="exercises">6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من القراءة إلى توسيع الأداة.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>ماذا يطبع البرنامج لو كانت كلمة البحث غير موجودة في النصّ؟</span></li>
+  <li><b>اشرح</b><span>لماذا يعيد <code>search</code> <code>Vec&lt;&amp;'a str&gt;</code> لا <code>Vec&lt;String&gt;</code>؟</span></li>
+  <li><b>أصلح</b><span>أصلح البرنامج بحيث يطبع سطر استخدام لو كان المدخل فارغًا تمامًا.</span></li>
+  <li><b>عدّل</b><span>اجعل البحث لا يفرّق بين الحروف الكبيرة والصغيرة.</span></li>
+  <li><b>ابنِ</b><span>أضف خيارًا يطبع أرقام الأسطر فقط، بلا نصوصها.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: أين يبدأ التمرين الرابع؟</summary>
+  <p>حوّل السطر وكلمة البحث إلى الشكل نفسه قبل <code>contains</code>، ثم فكّر في أثر ذلك على النصّ المطبوع.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: النصّ المطبوع</summary>
+  <p>ابحث في النسخة المحوّلة، واطبع السطر الأصلي، حتى لا يرى القارئ نصًّا غيّرته أنت.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>الشرط الحالي <code>lines.len() &lt; 2</code> يعالج الحالتين معًا: لا سطر ولا سطران. أضف رسالة مختلفة للفراغ إن أردت وضوحًا أكبر.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>وسّع الأداة بحيث تطبع، بعد كل سطر مطابق، رقمه في النصّ الأصلي. ثم اكتب لها اختبارين من الفصل السابق: نصّ فيه الكلمة، ونصّ بلا شيء.</p>
+  <p>وإن احتجت أن تعيد قراءة القسم الثالث لتعرف شكل التوقيع، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما بقي معك بعد أن يُنسى هذا البرنامج.</p>
+
+<p>البرنامج نفسه لن تستخدمه غدًا، لكن طريقته تبقى: مواصفات، ثم قطعة صغيرة تعمل، ثم تجميع.</p>
+<p>وكل ما استُخدم هنا سبق أن تعلّمته: <code>Vec</code>، و<code>Result</code>، و<code>Option</code>، والـ <bdi>lifetime</bdi>، والدوال.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="testing.html"><small>السابق</small><strong>الاختبارات</strong></a>
+  <a href="../index.html"><small>التالي</small><strong>الفهرس</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#spec">1. المواصفات قبل الشيفرة</a></li>
+    <li><a href="#read">2. القطعة الأولى: قراءة المدخل</a></li>
+    <li><a href="#search">3. القطعة الثانية: دالة البحث</a></li>
+    <li><a href="#assemble">4. تجميع القطع</a></li>
+    <li><a href="#why">5. لماذا هذا الترتيب</a></li>
+    <li><a href="#exercises">6. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">7. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 17 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
