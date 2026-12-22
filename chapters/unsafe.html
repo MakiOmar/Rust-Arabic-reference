@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unsafe، closures متقدّمة: ما بعد القواعد | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل السادس والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="unsafe، closures متقدّمة: ما بعد القواعد | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل السادس والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 26 · من الكتاب الرسمي (فصل 20 في الكتاب)</p>
+  <h1>unsafe، closures متقدّمة: حين تحتاج ما بعد القواعد</h1>
+  <p class="lede">
+    كل ما كتبته حتى الآن يمرّ على المترجم كاملًا. هذا الفصل يعطيك الباب الذي يفتح حين يعجز المترجم
+    عن إثبات ما تعرفه أنت: <code>unsafe</code> (الشيفرة غير الآمنة)، ثم <code>fn pointer</code> والـ <code>closures</code> التي تعيد <code>closures</code>.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch20-01-unsafe-rust.html"><bdi>The Rust Programming Language — chapter 20</bdi></a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/unsafe.html"><bdi>Rust by Example — unsafe</bdi></a></span>
+    <span>مستوى: متقدّم</span>
+    <span>قراءة: 30 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="unsafe">1. ماذا يعني unsafe بالضبط<a class="anchor" href="#unsafe" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما الذي يسمح به <code>unsafe</code>، وما الذي لا يغيّره.</p>
+
+<p><code>unsafe</code> لا تلغي قواعد Rust، ولا توقف فحص المترجم. تفتح خمسة أبواب فقط.</p>
+<p>منها: قراءة <code>raw pointer</code> (مؤشّر خام)، ونداء دالة معلّمة <code>unsafe</code>، والوصول إلى <code>static mut</code>.</p>
+<p>وكل ما عدا ذلك يبقى مفحوصًا كما هو: الـ <code>ownership</code>، والأنواع، والـ <code>lifetime</code>.</p>
+
+<div class="note">
+  <span class="note__label">القراءة الصحيحة للكلمة</span>
+  <p>
+    <code>unsafe</code> لا تعني «هذه الشيفرة خطرة»، بل «المترجم لا يستطيع أن يتحقق منها، فأنت تشهد».
+    ولذلك يبدأ كل <code>unsafe</code> جيد بتعليق <code>SAFETY</code> يقول لماذا الشهادة صحيحة.
+  </p>
+</div>
+
+<h2 id="raw">2. raw <bdi>pointer</bdi>: <bdi>address</bdi> بلا ضمان<a class="anchor" href="#raw" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ <code>address</code> وتكتب فيه، وماذا تخسر مقابل ذلك.</p>
+
+<p>الـ <code>raw pointer</code> مثل <code>*const T</code> أو <code>*mut T</code>: <code>address</code> لا يضمن أن ما يشير إليه حيّ.</p>
+<p>ولهذا لا يُقرأ إلا داخل <code>unsafe</code>، ولا يمنعك المترجم من أن تشير إلى قيمة ميتة.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/170-unsafe-raw.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let value = 41;
+    let pointer: *const i32 = &amp;value;
+
+    // SAFETY: the pointer came from a live local, and it is read before the
+    // value goes out of scope.
+    let read = unsafe { *pointer };
+    println!("read: {read}");
+
+    let mut number = 1;
+    let change: *mut i32 = &amp;mut number;
+    // SAFETY: the pointer is the only way this value is touched here.
+    unsafe {
+        *change += 1;
+    }
+    println!("number: {number}");
+}</code></pre>
+  <div class="code__out">read: 41
+number: 2</div>
+</figure>
+
+<p>لاحظ تعليقي <code>SAFETY</code>: كل واحد يقول لماذا القراءة صحيحة في هذه اللحظة.</p>
+<p>وهذا هو الفرق بين <code>unsafe</code> مسؤول والـ <code>unsafe</code> المتهوّر: الأول يشرح، والثاني يرجو.</p>
+
+<div class="predict" data-value="41">
+  <p class="q">توقّع: ماذا تُطبع قراءة <code>*pointer</code> في هذا المثال؟</p>
+  <details>
+    <summary><code>address</code> في الذاكرة.</summary>
+    <p>لا. علامة <code>*</code> تقرأ القيمة التي في الـ <code>address</code>، لا الـ <code>address</code> نفسه.</p>
+  </details>
+  <details>
+    <summary>القيمة 41.</summary>
+    <p>نعم، لأن الـ <code>address</code> أُخذ من <code>value</code> وهي حيّة عند القراءة.</p>
+  </details>
+  <details>
+    <summary>لا شيء، لأن الـ <code>unsafe</code> يمنع القراءة.</summary>
+    <p>لا. <code>unsafe</code> يسمح بالقراءة، ومسؤوليتك أن تكون صحيحة.</p>
+  </details>
+</div>
+
+<h2 id="fn-pointer">3. fn <bdi>pointer</bdi>: دالة كقيمة<a class="anchor" href="#fn-pointer" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تمرّر دالة كما تمرّر رقمًا.</p>
+
+<p>الدالة في Rust لها نوع: <code>fn(i32) -&gt; i32</code>، وهو غير نوع الـ <code>closure</code>.</p>
+<p>فتمرّرها كوسيط، وتضعها في <code>array</code>، وتختار واحدة بحسب شرط.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/171-fn-pointer.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn double(n: i32) -&gt; i32 {
+    n * 2
+}
+
+fn square(n: i32) -&gt; i32 {
+    n * n
+}
+
+fn apply(f: fn(i32) -&gt; i32, n: i32) -&gt; i32 {
+    f(n)
+}
+
+fn main() {
+    println!("double: {}", apply(double, 5));
+    println!("square: {}", apply(square, 5));
+
+    let operations: [fn(i32) -&gt; i32; 2] = [double, square];
+    for (i, operation) in operations.iter().enumerate() {
+        println!("op {i}: {}", operation(3));
+    }
+}</code></pre>
+  <div class="code__out">double: 10
+square: 25
+op 0: 6
+op 1: 9</div>
+</figure>
+
+<p>الفرق عن الـ <code>closure</code>: الـ <code>fn pointer</code> لا يحمل بيانات معه، والـ <code>closure</code> قد يحمل.</p>
+<p>ولذلك تقبل <code>fn</code> حيث لا تحتاج إلى التقاط شيء، وتقبل <code>impl Fn</code> حيث تحتاج.</p>
+
+<h2 id="closures">4. closures تعيد closures<a class="anchor" href="#closures" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تختار بين <code>Fn</code> والـ <code>FnMut</code>، وكيف تعيد <code>closure</code> من دالة.</p>
+
+<p>ثلاثة <code>traits</code> تصف الـ <code>closure</code>: <code>Fn</code> للقراءة، والـ <code>FnMut</code> للتعديل، والـ <code>FnOnce</code> للاستهلاك.</p>
+<p>وإعادة <code>closure</code> من دالة تحتاج <code>Box&lt;dyn Fn&gt;</code> أو <code>impl Fn</code>، لأن حجمه غير معروف.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/172-closure-trait.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn apply_twice&lt;F&gt;(f: F, n: i32) -&gt; i32
+where
+    F: Fn(i32) -&gt; i32,
+{
+    f(f(n))
+}
+
+fn make_adder(step: i32) -&gt; Box&lt;dyn Fn(i32) -&gt; i32&gt; {
+    Box::new(move |n| n + step)
+}
+
+fn main() {
+    let add_one = make_adder(1);
+    println!("twice: {}", apply_twice(add_one, 5));
+
+    let add_ten = make_adder(10);
+    println!("ten: {}", add_ten(5));
+
+    let mut calls = 0;
+    let mut count = |n: i32| {
+        calls += 1;
+        n + calls
+    };
+    println!("first: {}", count(0));
+    println!("second: {}", count(0));
+}</code></pre>
+  <div class="code__out">twice: 7
+ten: 15
+first: 1
+second: 2</div>
+</figure>
+
+<p><code>make_adder</code> تعيد <code>Box&lt;dyn Fn(i32) -&gt; i32&gt;</code>، لأن كل <code>closure</code> نوع مختلف ولو تشابهت أجسامها.</p>
+<p>أما <code>move</code> فهي تنقل <code>step</code> إلى الـ <code>closure</code>، لأن الدالة التي أنشأته ستنتهي قبله.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>fn make_adder(step: i32) -&gt; impl Fn(i32) -&gt; i32 {
+    |n| n + step   // error: borrowed value does not live long enough
+}</code></pre>
+  <p>يبدو أن <code>impl Fn</code> يكفي. لكن الـ <code>closure</code> يستعير <code>step</code>، والـ <code>step</code> يموت بنهاية الدالة.</p>
+  <p>الحل <code>move |n| n + step</code>: ينقل <code>step</code> إلى الـ <code>closure</code>، فيعيش معه.</p>
+</div>
+
+<h2 id="exercises">5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة <code>unsafe</code> إلى بناء غلاف آمن.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هل يُترجم هذا؟ <code>let p = &amp;5 as *const i32; let v = *p;</code></span></li>
+  <li><b>اشرح</b><span>لماذا لا يكفي <code>unsafe</code> ليجعل شيفرة خاطئة صحيحة؟</span></li>
+  <li><b>أصلح</b><span>هذه الدالة تعيد <code>closure</code> يستعير متغيّرًا محليًا. أصلحها بأقل تغيير.</span></li>
+  <li><b>عدّل</b><span>اجعل <code>array</code> من <code>fn pointer</code> في المثال الرابع يحتوي ثلاث عمليات.</span></li>
+  <li><b>ابنِ</b><span>ابنِ دالة آمنة تقسم <code>slice</code> نصفين وتعيد <code>reference</code> لكل نصف، بـ <code>unsafe</code> في الداخل فقط.</span></li>
+  <li><b>انقل</b><span>خذ <code>closure</code> يعدّ من الفصل السابع عشر، واجعله يعيد <code>closure</code> آخر بـ <code>impl FnMut</code>.</span></li>
+</ol>
+
+<p>التمرين الثالث، بشيفرته الخاطئة:</p>
+
+<pre class="snippet"><code>fn make_adder(step: i32) -&gt; impl Fn(i32) -&gt; i32 {
+    |n| n + step
+}
+
+fn main() {
+    let add = make_adder(1);
+    println!("{}", add(5));
+}</code></pre>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
+  <p>اسأل: من يملك <code>step</code> بعد أن تنتهي الدالة؟ الـ <code>closure</code> الذي يعيده يحتاجه بعدها.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p>الـ <code>closure</code> بلا <code>move</code> يستعير، والمستعار يموت مع الدالة. الرسالة تسمّي القيمة التي لا تعيش طويلًا.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>أضف <code>move</code>: <code>move |n| n + step</code>. فينتقل <code>step</code> إلى الـ <code>closure</code>.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الخامس: غلاف آمن حول <code>unsafe</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex24-unsafe.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn split_two(slice: &amp;mut [i32]) -&gt; (&amp;mut [i32], &amp;mut [i32]) {
+    let len = slice.len();
+    let mid = len / 2;
+    let ptr = slice.as_mut_ptr();
+
+    // SAFETY: mid is inside the slice, and the two ranges do not overlap, so no
+    // two mutable references ever point at the same element.
+    unsafe {
+        (
+            std::slice::from_raw_parts_mut(ptr, mid),
+            std::slice::from_raw_parts_mut(ptr.add(mid), len - mid),
+        )
+    }
+}
+
+fn main() {
+    let mut values = [1, 2, 3, 4, 5];
+    {
+        let (left, right) = split_two(&amp;mut values);
+        left[0] = 10;
+        right[0] = 40;
+    }
+    println!("{values:?}");
+}</code></pre>
+  <div class="code__out">[10, 2, 40, 4, 5]</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السادس: <code>closure</code> يعيد <code>closure</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex25-closures.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn make_counter(start: i32) -&gt; impl FnMut() -&gt; i32 {
+    let mut current = start;
+    move || {
+        current += 1;
+        current
+    }
+}
+
+fn main() {
+    let mut counter = make_counter(10);
+    println!("{}", counter());
+    println!("{}", counter());
+    println!("{}", counter());
+}</code></pre>
+  <div class="code__out">11
+12
+13</div>
+</figure>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب دالة آمنة تأخذ <code>&amp;mut [i32]</code> وتبدّل أول عنصر وآخر عنصر، مستعملة <code>raw pointer</code> في الداخل، مع تعليق <code>SAFETY</code> يشرح لماذا لا يتعارض الـ <code>references</code>. ثم اكتب دالة تعيد <code>closure</code> يحمل عدّادًا، وشغّله ثلاث مرات.</p>
+  <p>إن احتجت أن تفتح الدرس الثاني لتعرف ما الذي يضمنه الـ <code>raw pointer</code>، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> متى تفتح الباب ومتى تبقيه مغلقًا.</p>
+
+<div class="two">
+  <div><b>unsafe</b><span>خمسة أبواب فقط، والباقي مفحوص. اكتب <code>SAFETY</code> دائمًا.</span></div>
+  <div><b>raw <bdi>pointer</bdi></b><span><code>address</code> بلا ضمان حياة. للغلاف الداخلي لا للواجهة.</span></div>
+  <div><b>fn <bdi>pointer</bdi></b><span>دالة كقيمة، بلا بيانات معها.</span></div>
+  <div><b>Fn / FnMut / FnOnce</b><span>ثلاث درجات من الالتقاط، والـ <code>move</code> ينقل ما يُلتقط.</span></div>
+</div>
+
+<p>والقاعدة التي تجمعها: <code>unsafe</code> أداة بناء لا أسلوب كتابة. تُستعمل في غلاف صغير، وتُغلَّف بواجهة آمنة يعتمد عليها الباقي.</p>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#unsafe"><span class="rail__n">1.</span><span class="rail__t">ماذا يعني unsafe بالضبط</span></a></li>
+    <li><a href="#raw"><span class="rail__n">2.</span><span class="rail__t">raw pointer: address بلا ضمان</span></a></li>
+    <li><a href="#fn-pointer"><span class="rail__n">3.</span><span class="rail__t">fn pointer: دالة كقيمة</span></a></li>
+    <li><a href="#closures"><span class="rail__n">4.</span><span class="rail__t">closures تعيد closures</span></a></li>
+    <li><a href="#exercises"><span class="rail__n">5.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
+    <li><a href="#summary"><span class="rail__n">6.</span><span class="rail__t">خلاصة الفصل</span></a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 27 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
