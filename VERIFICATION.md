@@ -33,6 +33,12 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/08-result.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/09-borrow.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/10-mutable-borrow.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/100-box.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/101-deref.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/102-drop.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/103-rc.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/104-refcell.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/105-rc-refcell.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/11-borrow-scope.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/12-first-word.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/13-string-slice.rs` | rustfmt + clippy + rustc + run | pass |
@@ -66,6 +72,8 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/93-lazy.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/94-read-file.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex1-count-words.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex10-box.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex11-rc.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex2-append.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex3-longest-word.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex4-cart.rs` | rustfmt + clippy + rustc + run | pass |
@@ -117,4 +125,4 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0599-bad.rs` | must fail with E0599 | pass |
 | `code/errors/e0716-bad.rs` | must fail with E0716 | pass |
 
-Total: 108 files, 108 passing, 0 failing.
+Total: 116 files, 116 passing, 0 failing.

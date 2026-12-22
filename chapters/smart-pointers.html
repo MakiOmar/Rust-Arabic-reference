@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>smart pointers: قيمة معها سلوك | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل التاسع عشر: الـ Box، والـ Deref، والـ Drop، والـ Rc، والـ RefCell، والجمع بينهما، بمخرجات تشغيل حقيقية.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="smart pointers: قيمة معها سلوك | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل التاسع عشر: الـ Box، والـ Deref، والـ Drop، والـ Rc، والـ RefCell، والجمع بينهما، بمخرجات تشغيل حقيقية.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 19 · من الكتاب الرسمي (فصل 15 في الكتاب)</p>
+  <h1>smart pointers: قيمة معها سلوك</h1>
+  <p class="lede">
+    حتى الآن لكل قيمة مكان واحد: الـ <bdi>stack</bdi> (المكدس) حين يكون حجمها معلومًا وقت الترجمة، أو الـ <bdi>heap</bdi>
+    (الكومة) حين تكون داخل <code>String</code> أو <code>Vec</code>. هذا الفصل يعطيك أنواعًا تقرّر بنفسها
+    أين تعيش القيمة، ومتى تُحرَّر، ومن يملكها.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch15-00-smart-pointers.html"><bdi>The Rust Programming Language — chapter 15</bdi></a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/std/box.html"><bdi>Rust by Example — std::boxed</bdi></a></span>
+    <span>مستوى: متقدّم</span>
+    <span>قراءة: 35 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="idea">1. ما الذي يجعل الـ <bdi>pointer</bdi> ذكيًا<a class="anchor" href="#idea" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <code>address</code> (عنوان) يشير إلى قيمة، ونوع يملك القيمة التي يشير إليها.</p>
+
+<p>الـ <code>reference</code> في الفصول السابقة ليس إلا <code>address</code> في الذاكرة: يشير إلى قيمة يملكها غيره، ولا يملك شيئًا.</p>
+<p>الـ <code>smart pointer</code> (المؤشّر الذكي) نوع يشبه الـ <code>reference</code> في الاستعمال، ويزيد عليه شيئًا واحدًا: يملك القيمة، ويعرف متى يحرّرها.</p>
+<p>تعرفه من علامتين: ينفّذ <code>Deref</code> فيتصرف كالـ <code>reference</code>، وينفّذ <code>Drop</code> فينظّف عند الموت.</p>
+
+<div class="note">
+  <span class="note__label">من درس سابق</span>
+  <p>
+    الـ <code>String</code> والـ <code>Vec</code> نوعان من هذا القبيل، وقد استعملتهما منذ الفصل الثامن بلا
+    أن تسمّيهما بهذا الاسم.
+  </p>
+</div>
+
+<h2 id="box">2. Box: قيمة على الـ <bdi>heap</bdi><a class="anchor" href="#box" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تنقل قيمة إلى الـ <bdi>heap</bdi>، ومتى يكون ذلك ضروريًا لا اختياريًا.</p>
+
+<p><code>Box&lt;T&gt;</code> يضع قيمة واحدة على الـ <bdi>heap</bdi>، ويحمل على الـ <bdi>stack</bdi> الـ <code>address</code> الخاص بها فقط.</p>
+<p>والحجم على الـ <bdi>stack</bdi> صار معروفًا: حجم <code>address</code> واحد. وهذا يحلّ مشكلة النوع الذي لا يعرف حجمه.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/100-box.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>#[derive(Debug)]
+enum List {
+    Item(i32, Box&lt;List&gt;),
+    End,
+}
+
+fn total(list: &amp;List) -&gt; i32 {
+    match list {
+        List::Item(value, rest) =&gt; value + total(rest),
+        List::End =&gt; 0,
+    }
+}
+
+fn main() {
+    let list =
+        List::Item(1, Box::new(List::Item(2, Box::new(List::End))));
+    println!("{list:?}");
+    println!("total: {}", total(&amp;list));
+
+    let boxed = Box::new(41 + 1);
+    println!("{}", boxed);
+    println!("{}", *boxed + 1);
+}</code></pre>
+</figure>
+
+<p>الـ <code>enum</code> هنا يشير إلى نفسه، ولو حمله مباشرة لكان حجمه لا نهائيًا: كل <code>Item</code> يحتوي <code>List</code> التي تحتوي <code>Item</code>.</p>
+<p>الـ <code>Box</code> يقطع هذه السلسلة: الحجم صار <code>address</code> واحدًا، والقيمة نفسها على الـ <bdi>heap</bdi>.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا يحدث لو حذفت <code>Box</code> من تعريف <code>List</code>؟</p>
+  <details>
+    <summary>يعمل البرنامج، ويكون الحجم أصغر.</summary>
+    <p>لا. الحجم لا يمكن أن يكون أصغر مما يحتويه. الـ <code>enum</code> يتسع لأكبر <code>variant</code>، وهذا الـ <code>variant</code> يحتوي نفسه.</p>
+  </details>
+  <details>
+    <summary>يرفض المترجم النوع قبل أن يصل إلى <code>main</code>.</summary>
+    <p>نعم، برسالة عن نوع لا يعرف حجمه. المترجم يحتاج الحجم قبل التشغيل، ولا يستطيع حسابه.</p>
+  </details>
+  <details>
+    <summary>يُطبع <code>address</code> بدل القيمة.</summary>
+    <p>لا. الخطأ في التعريف نفسه، لا في الطباعة.</p>
+  </details>
+</div>
+
+<h2 id="deref">3. Deref: لماذا يتصرف Box كالـ <bdi>reference</bdi><a class="anchor" href="#deref" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعمل علامة <code>*</code>، ولماذا تقبل دالةٌ <code>&amp;str</code> والـ <code>&amp;Box&lt;String&gt;</code> معًا.</p>
+
+<p>الـ <code>Box</code> لا يعرف بنفسه كيف يُقرأ. الذي يعلّمه ذلك هو <code>Deref</code>.</p>
+<p>وحين ينفّذ النوع <code>Deref</code>، يبحث المترجم عنه تلقائيًا عند الحاجة، وهذا ما يسمى <bdi>deref coercion</bdi>.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/101-deref.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::ops::Deref;
+
+struct Wrapper(String);
+
+impl Deref for Wrapper {
+    type Target = String;
+
+    fn deref(&amp;self) -&gt; &amp;String {
+        &amp;self.0
+    }
+}
+
+fn shout(text: &amp;str) {
+    println!("{}!", text.to_uppercase());
+}
+
+fn main() {
+    let boxed = Box::new(String::from("hello"));
+    shout(&amp;boxed);
+
+    let wrapped = Wrapper(String::from("wrapped"));
+    println!("length: {}", wrapped.len());
+    shout(&amp;wrapped);
+}</code></pre>
+</figure>
+
+<p>النداء <code>shout(&amp;boxed)</code> مرّر <code>&amp;Box&lt;String&gt;</code> إلى دالة تطلب <code>&amp;str</code>، والمترجم نزل درجتين: من <code>Box</code> إلى <code>String</code>، ثم من <code>String</code> إلى <code>&amp;str</code>.</p>
+<p>أما <code>wrapped.len()</code> فيعمل لأن <code>Wrapper</code> ينفّذ <code>Deref</code>، فالدالة موجودة في <code>String</code> لا فيه.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>let text = String::from("hello");
+let borrowed: &amp;str = &amp;text;
+let owned: String = borrowed;   // لا يعمل</code></pre>
+  <p>يبدو أن Deref يجعل كل شيء متبادلًا. لكنه يعمل في اتجاه واحد: من النوع الأغنى إلى الأبسط.</p>
+  <p>النزول من <code>&amp;String</code> إلى <code>&amp;str</code> مجاني، والصعود من <code>&amp;str</code> إلى <code>String</code> يحتاج نسخًا، فلا يفعله المترجم في الخفاء.</p>
+</div>
+
+<h2 id="drop">4. Drop: متى تُحرَّر القيمة<a class="anchor" href="#drop" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ترتيب الموت في Rust، وكيف تكتب تنظيفًا خاصًا بنوعك.</p>
+
+<p>كل قيمة تُحرَّر عند خروجها من نطاقها، بترتيب معاكس لولادتها.</p>
+<p>أما <code>Drop</code> فيسمح لك أن تضع كودًا يعمل في تلك اللحظة: إغلاق ملف، أو طباعة، أو تسجيل.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/102-drop.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Noisy(&amp;'static str);
+
+impl Drop for Noisy {
+    fn drop(&amp;mut self) {
+        println!("dropping {}", self.0);
+    }
+}
+
+fn main() {
+    let _outer = Noisy("outer");
+    {
+        let _inner = Noisy("inner");
+        println!("inside the block");
+    }
+    println!("after the block");
+}</code></pre>
+</figure>
+
+<p>لاحظ الترتيب: <code>inner</code> مات عند قوس الإغلاق، أما <code>outer</code> فمات في نهاية <code>main</code>.</p>
+<p>وهذا هو نفسه ما يحرّر الـ <bdi>heap</bdi> في <code>Box</code> والـ <code>Vec</code>، لكنه مكتوب لك لا بقلمك.</p>
+
+<div class="errbox">
+  <div class="head">error[E0509]: cannot <bdi>move</bdi> out of type `Holder`, which implements the `Drop` <bdi>trait</bdi></div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0509]</span>: cannot <bdi>move</bdi> out of type `Holder`, which implements the `Drop` <bdi>trait</bdi>
+  --&gt; src/main.rs:15:17
+   |
+15 |     let taken = holder.value;
+   |                 ^^^^^^^^^^^^
+   |                 |
+   |                 cannot <bdi>move</bdi> out of here
+   |                 <bdi>move</bdi> occurs because `holder.value` has type `<bdi>String</bdi>`, which does not implement the `<bdi>Copy</bdi>` <bdi>trait</bdi>
+   |
+help: consider borrowing here
+   |
+15 |     let taken = &amp;holder.value;
+   |                 +
+help: consider cloning the value if the performance cost is acceptable
+   |
+15 |     let taken = holder.value.<bdi>clone</bdi>();
+   |                             ++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0509`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس: النوع الذي ينفّذ <code>Drop</code> له عقد عند الموت، فلا يُسحب منه <code>field</code>.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>الـ <code>Drop</code> يُنادى على القيمة كاملة. وسحب <code>field</code> منها يجعلها ناقصة عند النداء.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>كلما كتبت <code>impl Drop</code> لنوع، ثم حاولت أخذ أحد <code>fields</code> منه بالـ <code>move</code>.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>خذ <code>reference</code> أو <code>clone</code>، أو استخدم <code>std::mem::take</code> لتأخذ القيمة وتترك بديلًا.</dd>
+    </dl>
+  </div>
+</div>
+
+<h2 id="rc">5. Rc: مشاركة الـ <bdi>ownership</bdi><a class="anchor" href="#rc" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يملك أكثر من متغيّر قيمةً واحدة، وكيف يعرف المترجم متى يحرّرها.</p>
+
+<p>حتى الآن لكل قيمة <code>owner</code> (مالك) واحد. الـ <code>Rc&lt;T&gt;</code> يسمح بعدة <code>owners</code>، ويحتفظ بعددهم.</p>
+<p>العدّ يزيد مع كل <code>Rc::clone</code>، وينقص عند موت كل نسخة. وآخر نسخة تموت هي التي تحرّر القيمة.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/103-rc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::rc::Rc;
+
+fn main() {
+    let shared = Rc::new(String::from("shared text"));
+    println!("count before: {}", Rc::strong_count(&amp;shared));
+
+    let a = Rc::clone(&amp;shared);
+    let b = Rc::clone(&amp;shared);
+    println!("count after: {}", Rc::strong_count(&amp;shared));
+
+    println!("{} / {} / {}", shared, a, b);
+}</code></pre>
+</figure>
+
+<p><code>Rc::clone</code> لا ينسخ النص، بل ينسخ الـ <code>address</code> ويزيد العدّاد. ولذلك هو رخيص.</p>
+<p>والـ <code>Rc</code> ليس للخيوط المتوازية: عدّاده ليس آمنًا بينها. لذلك يبقى في خيط واحد حتى تصل إلى فصل الـ concurrency.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا تُطبع <code>Rc::strong_count</code> بعد خروج <code>a</code> من نطاقها؟</p>
+  <details>
+    <summary>تبقى 3.</summary>
+    <p>لا. العدّاد يتبع النسخ الحيّة، وموت نسخة ينقصه.</p>
+  </details>
+  <details>
+    <summary>تصير 2.</summary>
+    <p>نعم. الـ <code>shared</code> والـ <code>b</code> باقيتان، والـ <code>a</code> ماتت.</p>
+  </details>
+  <details>
+    <summary>تصير 0 وتُحرَّر القيمة.</summary>
+    <p>لا. القيمة تُحرَّر حين يصل العدّاد إلى صفر، ولا يصل قبل موت آخر نسخة.</p>
+  </details>
+</div>
+
+<h2 id="refcell">6. RefCell: قواعد الـ <bdi>borrow</bdi> وقت التشغيل<a class="anchor" href="#refcell" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تتجاوز قاعدة «<code>&amp;</code> أو <code>&amp;mut</code>» بلا كسرها، وما ثمن ذلك.</p>
+
+<p>قاعدة الفصل الرابع صارمة: إما <code>&amp;</code> واحد أو أكثر، وإما <code>&amp;mut</code> وحده.</p>
+<p><code>RefCell&lt;T&gt;</code> ينقل هذه القاعدة من وقت الترجمة إلى وقت التشغيل: يقبل الشيفرة، ويفحص عند التنفيذ.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/104-refcell.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::cell::RefCell;
+
+fn main() {
+    let cell = RefCell::new(0);
+    *cell.borrow_mut() += 1;
+    println!("after one change: {}", cell.borrow());
+
+    let held = cell.borrow_mut();
+    match cell.try_borrow_mut() {
+        Ok(_) =&gt; println!("second change allowed"),
+        Err(error) =&gt; println!("refused: {error}"),
+    }
+    drop(held);
+
+    println!("after release: {}", cell.borrow());
+}</code></pre>
+</figure>
+
+<p>حين يكون الـ <code>borrow</code> مشغولًا، يرفض <code>try_borrow_mut</code> ويعيد <code>Err</code>. ولو استعملت <code>borrow_mut</code> مباشرة لكان الرفض <bdi>panic</bdi> يوقف البرنامج.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>let cell = RefCell::new(0);
+let first = cell.borrow_mut();
+let second = cell.borrow_mut();   // panic at run time
+println!("{first} {second}");</code></pre>
+  <p>يُترجم بلا شكوى، ويسقط عند التنفيذ برسالة <bdi>already borrowed: BorrowMutError</bdi>.</p>
+  <p>الـ <code>RefCell</code> لا يلغي القاعدة، بل يؤجّل فحصها. والثمن أن الخطأ يظهر عند المستخدم لا عندك.</p>
+  <p>القاعدة: استخدمه حين تعرف أن الـ borrows لا تتعارض، وافحص بـ <code>try_borrow_mut</code> حين لا تعرف.</p>
+</div>
+
+<h2 id="combo">7. Rc مع RefCell<a class="anchor" href="#combo" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تجمع مشاركة الـ <bdi>ownership</bdi> مع التعديل، ولماذا هذا الجمع شائع.</p>
+
+<p>المشكلة التي يظهر بها هذا الجمع: أكثر من <code>owner</code>، وأحدهم يريد أن يعدّل.</p>
+<p>الـ <code>Rc&lt;T&gt;</code> يعطي <code>ownership</code> مشتركة لكنه للقراءة، أما <code>RefCell&lt;T&gt;</code> فيعطي تعديلًا لكنه لـ <code>owner</code> واحد. فنجمعهما.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/105-rc-refcell.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::cell::RefCell;
+use std::rc::Rc;
+
+fn main() {
+    let log = Rc::new(RefCell::new(Vec::new()));
+    let writer = Rc::clone(&amp;log);
+    let reader = Rc::clone(&amp;log);
+
+    writer.borrow_mut().push(String::from("first"));
+    writer.borrow_mut().push(String::from("second"));
+
+    println!("shared count: {}", Rc::strong_count(&amp;log));
+    for line in reader.borrow().iter() {
+        println!("line: {line}");
+    }
+}</code></pre>
+</figure>
+
+<p>الـ <code>Rc</code> في الخارج يوزّع الـ <code>ownership</code>، والـ <code>RefCell</code> في الداخل يسمح بالتعديل عبر <code>borrow_mut</code>.</p>
+<p>وهذا هو الشكل الذي ستراه كثيرًا في الشيفرة الواقعية: سجل مشترك، أو حالة مشتركة بين عدة أجزاء.</p>
+
+<div class="note">
+  <span class="note__label">تحذير من الكتاب</span>
+  <p>
+    الـ <code>Rc</code> لا يكتشف الدورات: إن أشارت قيمتان إلى بعضهما، فلن يصل العدّاد إلى صفر أبدًا،
+    وتبقى الذاكرة محجوزة. الحل في الكتاب هو <code>Weak</code>، ونحن نذكره هنا لتعرف الاسم فقط.
+  </p>
+</div>
+
+<h2 id="exercises">8. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة نوع إلى بناء شجرة تُقيَّم.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هذا السطر يعمل أم يرفضه المترجم؟ <code>let n: i32 = Box::new(5);</code></span></li>
+  <li><b>اشرح</b><span>لماذا يستطيع <code>Box&lt;List&gt;</code> أن يعرّف نوعًا يشير إلى نفسه، ولا يستطيع <code>List</code> وحده؟</span></li>
+  <li><b>أصلح</b><span>هذه الشيفرة تنقل <code>field</code> من نوع ينفّذ <code>Drop</code>. أصلحها بلا <code>clone</code>.</span></li>
+  <li><b>عدّل</b><span>اجعل عدّاد <code>Rc</code> في المثال الخامس يُطبع بعد موت <code>a</code>، وتحقّق من القيمة.</span></li>
+  <li><b>ابنِ</b><span>ابنِ شجرة حساب بـ <code>Box</code>: أرقام وجمع وضرب، ودالة تحسب قيمتها.</span></li>
+  <li><b>انقل</b><span>خذ <code>Config</code> من درس الـ modules، واجعل نسختين تشتركان فيه بـ <code>Rc</code>، واطبع العدّاد.</span></li>
+</ol>
+
+<p>التمرين الثالث، بشيفرته الخاطئة:</p>
+
+<pre class="snippet"><code>struct Holder {
+    value: String,
+}
+
+impl Drop for Holder {
+    fn drop(&amp;mut self) {
+        println!("dropping {}", self.value);
+    }
+}
+
+fn main() {
+    let holder = Holder { value: String::from("data") };
+    let taken = holder.value;   // error[E0509]
+    println!("{taken}");
+}</code></pre>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
+  <p>الـ <code>Drop</code> يحتاج القيمة كاملة عند الموت. اسأل نفسك: ماذا يبقى في <code>holder</code> بعد سحب <code>value</code>؟</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p>السحب بالـ <code>move</code> يفرّغ الـ <code>field</code>. والحل المطلوب يأخذ القيمة ويترك بديلًا صالحًا في مكانها.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>استخدم <code>std::mem::take(&amp;mut holder.value)</code> مع <code>let mut holder</code>: يأخذ النص ويترك <code>String</code> فارغة، فيبقى الـ <code>field</code> صالحًا للـ <code>drop</code>.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الخامس: شجرة الحساب</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex10-box.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>#[derive(Debug)]
+enum Expr {
+    Number(i32),
+    Add(Box&lt;Expr&gt;, Box&lt;Expr&gt;),
+    Times(Box&lt;Expr&gt;, Box&lt;Expr&gt;),
+}
+
+fn value(expr: &amp;Expr) -&gt; i32 {
+    match expr {
+        Expr::Number(n) =&gt; *n,
+        Expr::Add(left, right) =&gt; value(left) + value(right),
+        Expr::Times(left, right) =&gt; value(left) * value(right),
+    }
+}
+
+fn main() {
+    let expr = Expr::Add(
+        Box::new(Expr::Number(2)),
+        Box::new(Expr::Times(
+            Box::new(Expr::Number(3)),
+            Box::new(Expr::Number(4)),
+        )),
+    );
+    println!("{expr:?}");
+    println!("value: {}", value(&amp;expr));
+}</code></pre>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السادس: <code>Config</code> مشترك</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex11-rc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::rc::Rc;
+
+#[derive(Debug)]
+struct Config {
+    name: String,
+}
+
+fn main() {
+    let config = Rc::new(Config {
+        name: String::from("main"),
+    });
+    let first = Rc::clone(&amp;config);
+    println!("before: {}", Rc::strong_count(&amp;config));
+
+    {
+        let second = Rc::clone(&amp;config);
+        println!("inside: {}", Rc::strong_count(&amp;config));
+        println!("{} and {}", first.name, second.name);
+    }
+
+    println!("after: {}", Rc::strong_count(&amp;config));
+}</code></pre>
+</figure>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>ابنِ نوعًا يمثّل قائمة مهام، بحيث تشترك فيها قائمتان: واحدة تعرض المهام، وواحدة تضيف إليها. استخدم الـ <code>Rc</code> والـ <code>RefCell</code>، واطبع العدّاد بعد إضافة مهمة، ثم بعد إسقاط القائمة الثانية.</p>
+  <p>إن احتجت أن تفتح الدرس السادس لتعرف أي نوع يقبل التعديل، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">9. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أي نوع تختار من الأربعة، ومتى.</p>
+
+<div class="two">
+  <div><b>Box</b><span><code>owner</code> واحد، والقيمة على الـ <bdi>heap</bdi>. للحجم المجهول والتسلسل الطويل.</span></div>
+  <div><b>Rc</b><span>عدة <code>owners</code>، للقراءة. حين تحتاج القيمة في أكثر من مكان.</span></div>
+  <div><b>RefCell</b><span><code>owner</code> واحد، وتعديل يُفحص وقت التشغيل. حين تعرف أن الـ borrows لا تتعارض.</span></div>
+  <div><b>Rc&lt;RefCell&gt;</b><span>عدة <code>owners</code>، وأحدهم يعدّل. أشهر جمع في الشيفرة اليومية.</span></div>
+</div>
+
+<p>كل واحد منها يعطيك قوة، ويأخذ منك شيئًا: الـ <code>Box</code> يأخذ البساطة، والـ <code>Rc</code> يأخذ الخيط الواحد، والـ <code>RefCell</code> يأخذ ضمان وقت الترجمة.</p>
+<p>والقاعدة التي تجمعها: اختر أقل قوة تكفي. فإن كان الـ <code>reference</code> يكفي، فلا تحتاج شيئًا من هذا الفصل.</p>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#idea">1. ما الذي يجعل الـ pointer ذكيًا</a></li>
+    <li><a href="#box">2. Box: قيمة على الـ heap</a></li>
+    <li><a href="#deref">3. Deref: لماذا يتصرف Box كالـ reference</a></li>
+    <li><a href="#drop">4. Drop: متى تُحرَّر القيمة</a></li>
+    <li><a href="#rc">5. Rc: مشاركة الـ ownership</a></li>
+    <li><a href="#refcell">6. RefCell: قواعد الـ borrow وقت التشغيل</a></li>
+    <li><a href="#combo">7. Rc مع RefCell</a></li>
+    <li><a href="#exercises">8. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">9. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 20 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
