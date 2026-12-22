@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iterators و closures: حلقة مكتوبة في سطر | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل السابع عشر: الـ closure، والـ iterator، والسلسلة، والكسل المقصود، بمخرجات تشغيل حقيقية.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="iterators و closures: حلقة مكتوبة في سطر | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل السابع عشر: الـ closure، والـ iterator، والسلسلة، والكسل المقصود، بمخرجات تشغيل حقيقية.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 17 · من الكتاب الرسمي (فصل 13 في الكتاب)</p>
+  <h1>iterators و closures: حلقة مكتوبة في سطر</h1>
+  <p class="lede">
+    الحلقة التي تجمع في قائمة تعمل، لكنها تستهلك خمسة أسطر لتفعل شيئًا واحدًا. هنا أداتان تعملان معًا:
+    الـ closure (الدالة المُغلَقة) دالة بلا اسم تُكتب في مكانها، والـ iterator (المكرِّر) يعطي العناصر واحدًا واحدًا،
+    فتختصر الحلقة كلها في سطر.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch13-00-functional-features.html"><bdi>The Rust Programming Language — chapter 13</bdi></a></span>
+    <span>مستوى: متوسط</span>
+    <span>قراءة: 30 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="problem">1. المشكلة: حلقة لشيء واحد<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما الذي يجعلك تحتاج أداة غير الحلقة.</p>
+
+<p>تريد أن تضاعف أعدادًا في قائمة. تكتب قائمة جديدة، ثم حلقة، ثم <code>push</code>، ثم تُعيد النتيجة.</p>
+<p>أربعة أسطر لمعنى واحد: «ضاعف كل عنصر». والخطأ الشائع يقع في التفاصيل، لا في المعنى.</p>
+<p>ما تحتاجه أن تقول المعنى، لا أن تشرح كيف يُنفَّذ.</p>
+
+<h2 id="closure">2. closure: دالة بلا اسم<a class="anchor" href="#closure" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب دالة قصيرة في مكانها، وكيف تأخذ ما حولها.</p>
+
+<p>الـ closure تُكتب بين خطّين عموديين، وتُسند إلى متغيّر كأنها قيمة.</p>
+<p>وما يميّزها عن الدالة العادية أنها ترى المتغيّرات المحيطة بها بلا أن تُمرَّر لها.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/90-closures.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let add = |a: i32, b: i32| a + b;
+    println!("{}", add(2, 3));
+
+    let limit = 10;
+    let above_limit = |value: i32| value &gt; limit;
+    println!("{}", above_limit(12));
+
+    let mut count = 0;
+    let mut bump = || {
+        count += 1;
+        count
+    };
+    println!("{}", bump());
+    println!("{}", bump());
+}</code></pre>
+  <div class="code__out">5
+true
+1
+2</div>
+</figure>
+
+<p>الـ closure الثانية قرأت <code>limit</code> من الخارج، ولم تأخذه معاملًا.</p>
+<p>والثالثة عدّلت <code>count</code>، ولهذا احتاجت <code>mut</code>: هي تقرأ وتكتب في متغيّر خارجها.</p>
+
+<div class="two">
+  <div><b>دالة عادية</b><span>ترى ما يُمرَّر لها فقط.</span></div>
+  <div><b>closure</b><span>ترى ما حولها، وتأخذه عند الحاجة.</span></div>
+</div>
+
+<h2 id="iterator">3. iterator: العناصر واحدًا واحدًا<a class="anchor" href="#iterator" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تطلب من مجموعة أن تعطيك عناصرها بالترتيب.</p>
+
+<p><code>iter()</code> تعيد iterator: شيئًا يعرف كيف يعطيك العنصر التالي حتى ينتهي.</p>
+<p>وعليه دوال جاهزة: <code>map</code> تحوّل كل عنصر، و<code>filter</code> تُبقي بعضها، و<code>sum</code> تجمع.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/91-iterators.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let numbers = [1, 2, 3, 4, 5, 6];
+
+    let doubled: Vec&lt;i32&gt; = numbers.iter().map(|n| n * 2).collect();
+    println!("{:?}", doubled);
+
+    let even: Vec&lt;&amp;i32&gt; =
+        numbers.iter().filter(|n| **n % 2 == 0).collect();
+    println!("{:?}", even);
+
+    let total: i32 = numbers.iter().sum();
+    println!("{}", total);
+}</code></pre>
+  <div class="code__out">[2, 4, 6, 8, 10, 12]
+[2, 4, 6]
+21</div>
+</figure>
+
+<p>ثلاث مهام في ثلاثة أسطر، وكل سطر يقول ما يفعله لا كيف يفعله.</p>
+<p>و<code>collect</code> هي التي تحوّل النتيجة إلى <code>Vec</code>، لأن <code>map</code> و<code>filter</code> لا تجمعان شيئًا بنفسهما.</p>
+
+<h2 id="chain">4. السلسلة<a class="anchor" href="#chain" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُربط الخطوات، وكيف تحصل على رقم كل سطر.</p>
+
+<p>يمكن ربط ما تريد: <code>enumerate</code> يعطي الرقم مع العنصر، ثم <code>filter</code>، ثم <code>map</code>.</p>
+<p>والقراءة من أعلى إلى أسفل: من المجموعة، إلى الترقيم، إلى التصفية، إلى الشكل النهائي.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/92-iterator-chain.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let lines = [
+        "الـ ownership قلب اللغة",
+        "الـ iterators تختصر الحلقات",
+        "الـ ownership يمنع النسخ الخاطئ",
+    ];
+
+    let matches: Vec&lt;(usize, &amp;str)&gt; = lines
+        .iter()
+        .enumerate()
+        .filter(|(_, line)| line.contains("ownership"))
+        .map(|(index, line)| (index + 1, *line))
+        .collect();
+
+    for (number, line) in &amp;matches {
+        println!("{number}: {line}");
+    }
+    println!("{}", matches.len());
+}</code></pre>
+  <div class="code__out">1: الـ <bdi>ownership</bdi> قلب اللغة
+3: الـ <bdi>ownership</bdi> يمنع النسخ الخاطئ
+2</div>
+</figure>
+
+<p>المخرجات حقيقية: سطران فيهما الكلمة، ورقم كل واحد منهما في النصّ الأصلي.</p>
+<p>ولو كتبت هذا بحلقة لاحتجت متغيّرًا للرقم، وشرطًا، وقائمة، وخمسة أسطر.</p>
+
+<div class="predict">
+  <p class="q">توقّع: سلسلة فيها <code>map</code> يطبع شيئًا، ولم يُطلب منها <code>collect</code>. هل يُطبع شيء؟</p>
+  <details>
+    <summary>نعم، <code>map</code> تنفّذ فورًا.</summary>
+    <p>لا. الـ iterators كسولة: لا تعمل حتى يُطلب منها العنصر.</p>
+  </details>
+  <details>
+    <summary>لا، لأن الـ iterator لا يعمل حتى يُستهلك.</summary>
+    <p>نعم، وهذا ما ستراه في المثال التالي بالضبط.</p>
+  </details>
+  <details>
+    <summary>يُطبع مرة واحدة عند التعريف فقط.</summary>
+    <p>لا. التعريف لا ينفّذ شيئًا.</p>
+  </details>
+</div>
+
+<h2 id="lazy">5. الكسل المقصود<a class="anchor" href="#lazy" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يُحسب شيء قبل أن تطلبه.</p>
+
+<p>سلسلة الـ iterators لا تعمل عند كتابتها، بل عند طلب النتيجة.</p>
+<p>ولهذا يستطيع المترجم أن يحذف خطوات لم تُطلب، وأن يتوقف عند أول عنصر تحتاجه.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/93-lazy.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let numbers = [1, 2, 3];
+
+    let loud = numbers.iter().map(|n| {
+        println!("أحسب {n}");
+        n * 10
+    });
+
+    println!("لم يُحسب شيء بعد");
+    let taken: Vec&lt;i32&gt; = loud.take(2).collect();
+    println!("{:?}", taken);
+}</code></pre>
+  <div class="code__out">لم يُحسب شيء بعد
+أحسب 1
+أحسب 2
+[10, 20]</div>
+</figure>
+
+<p>لاحظ الترتيب في المخرجات: سطر «لم يُحسب شيء بعد» جاء أولًا، مع أن الـ <code>map</code> كُتب قبله.</p>
+<p>ثم حُسب عنصران فقط، لأن <code>take(2)</code> طلبت اثنين وتوقفت.</p>
+
+<h2 id="exercises">6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من القراءة إلى سلسلة كاملة.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>ماذا تعيد <code>numbers.iter().filter(|n| **n &gt; 10).count()</code> على <code>[1, 12, 30]</code>؟</span></li>
+  <li><b>اشرح</b><span>لماذا تحتاج <code>collect</code> بعد <code>map</code>؟</span></li>
+  <li><b>أصلح</b><span>سلسلة تُعيد أعدادًا بدل نصوص: أضف <code>to_string</code> في المكان الصحيح.</span></li>
+  <li><b>عدّل</b><span>اجعل المثال الثاني يطبع أرقام الأسطر التي فيها الكلمة فقط، بلا نصوصها.</span></li>
+  <li><b>ابنِ</b><span>اكتب دالة تأخذ <code>&amp;[&amp;str]</code> وتعيد عدد الكلمات التي تبدأ بحرف معيّن، بسلسلة واحدة.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: أين يبدأ التمرين الخامس؟</summary>
+  <p>كل سطر قد يحتوي كلمات كثيرة، فتحتاج خطوة تفصل الكلمات قبل أن تُصفّي.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الفصل والتصفية</summary>
+  <p><code>flat_map(|line| line.split_whitespace())</code> ثم <code>filter</code> على الحرف الأول.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p><code>.map(|n| n.to_string())</code> قبل <code>collect</code>، فيصير نوع النتيجة <code>Vec&lt;String&gt;</code>.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>خذ أداة البحث من الفصل السادس عشر، وأعد كتابة دالة البحث فيها بسلسلة من الـ iterators بدل الحلقة. ثم تحقق أن الاختبارات التي كتبتها في الفصل الخامس عشر ما زالت تنجح.</p>
+  <p>وإن احتجت أن تعيد قراءة القسم الرابع لتعرف ترتيب الخطوات، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الجملة التي تحمل الفصل كله.</p>
+
+<p>الـ closure تكتب الدالة القصيرة في مكانها، والـ iterator يعطي العناصر واحدًا واحدًا، والسلسلة تقول المعنى في سطر.</p>
+<p>ولا ثمن لها في السرعة: الكود المولَّد قريب مما كنت ستكتبه بحلقة.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="project.html"><small>السابق</small><strong>مشروع صغير</strong></a>
+  <a href="cargo.html"><small>التالي</small><strong>cargo والمشروع الحقيقي</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#problem">1. المشكلة: حلقة لشيء واحد</a></li>
+    <li><a href="#closure">2. closure: دالة بلا اسم</a></li>
+    <li><a href="#iterator">3. iterator: العناصر واحدًا واحدًا</a></li>
+    <li><a href="#chain">4. السلسلة</a></li>
+    <li><a href="#lazy">5. الكسل المقصود</a></li>
+    <li><a href="#exercises">6. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">7. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 19 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

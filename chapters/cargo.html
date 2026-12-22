@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cargo: من ملف إلى مشروع | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الثامن عشر: Cargo.toml، وأوامر البناء والتشغيل والاختبار، والمكتبات، والملفات ومعاملات سطر الأوامر.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="cargo: من ملف إلى مشروع | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الثامن عشر: Cargo.toml، وأوامر البناء والتشغيل والاختبار، والمكتبات، والملفات ومعاملات سطر الأوامر.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 18 · من الكتاب الرسمي (فصل 14 في الكتاب)</p>
+  <h1>cargo: من ملف إلى مشروع</h1>
+  <p class="lede">
+    كل ما كتبناه حتى الآن ملف واحد يُترجم بأمر واحد. المشروع الحقيقي فيه ملفات كثيرة، واختبارات، ومكتبات
+    تُجلب من الخارج، وإصدار يُبنى للسرعة. cargo هو الأداة التي تدير هذا كله بأمر واحد.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch14-00-more-about-cargo.html"><bdi>The Rust Programming Language — chapter 14</bdi></a></span>
+    <span>مستوى: متوسط</span>
+    <span>قراءة: 30 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="problem">1. المشكلة: ملف واحد لا يكفي<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما الذي يتولّاه cargo بدل أن تفعله بيدك.</p>
+
+<p>ملف واحد يكفي للتعلم. لكن المشروع يحتاج أن يعرف: ما اسمه، وما إصداره، وما المكتبات التي يستخدمها.</p>
+<p>ويحتاج أن يبني نسخة للتجربة ونسخة للسرعة، وأن يشغّل الاختبارات كلها بأمر، وأن ينشر إصدارًا مرقّمًا.</p>
+<p>كل هذا يعرفه cargo من ملف واحد في جذر المشروع، اسمه <code>Cargo.toml</code>.</p>
+
+<h2 id="new">2. ما ينشئه cargo new<a class="anchor" href="#new" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> شكل المشروع، ومعنى كل سطر في ملف الإعداد.</p>
+
+<p>الأمر <code>cargo new search-tool</code> ينشئ مجلدًا فيه ملف الإعداد، ومجلد <code>src</code> فيه <code>main.rs</code>.</p>
+<p>و<code>cargo</code> يسمّي هذا الشيء package، ويسمّي ما يُبنى منه crate، وهذا ما تعلّمته في فصل الوحدات.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/cargo/Cargo.toml</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>[package]
+name = "search-tool"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]</code></pre>
+</figure>
+
+<p>السطر <code>name</code> اسم الحزمة، و<code>version</code> إصدارها، و<code>edition</code> إصدار اللغة الذي تُبنى به.</p>
+<p>و<code>[dependencies]</code> قائمة فارغة الآن، وهي المكان الذي تُضاف فيه المكتبات.</p>
+
+<h2 id="commands">3. أوامر تعمل كل يوم<a class="anchor" href="#commands" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أربعة أوامر تكفي معظم الوقت.</p>
+
+<ol class="rules">
+  <li><code>cargo build</code> يبني نسخة للتجربة، ويضعها في <code>target/debug</code>.</li>
+  <li><code>cargo run</code> يبني إن لزم ثم يشغّل، فتكتب أمرًا واحدًا بدل اثنين.</li>
+  <li><code>cargo test</code> يترجم في وضع الاختبار ويشغّل كل ما عليه <code>#[test]</code>.</li>
+  <li><code>cargo build --release</code> يبني نسخة محسّنة للسرعة، في <code>target/release</code>.</li>
+</ol>
+
+<p>والفرق بين النسختين ليس تفصيلًا: نسخة التجربة تُبنى بسرعة وتعمل ببطء، ونسخة الإصدار تُبنى ببطء وتعمل بسرعة.</p>
+<p>ولهذا لا تُبنى نسخة الإصدار إلا حين تريد أن تُسلّم البرنامج أو تقيس سرعته.</p>
+
+<h2 id="deps">4. المكتبات<a class="anchor" href="#deps" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تضيف مكتبة جاهزة، وما الذي يضمنه cargo عنها.</p>
+
+<p>تحت <code>[dependencies]</code> تكتب اسم المكتبة وإصدارها، ثم يشغّل cargo البناء فيجلبها ويبنيها معك.</p>
+<p>والملف <code>Cargo.lock</code> يُثبّت الإصدارات التي استُخدمت فعلًا، فيبني زميلك النسخة نفسها لا نسخة أحدث.</p>
+
+<div class="two">
+  <div><b>Cargo.toml</b><span>ما تطلبه أنت: الاسم والإصدار والمكتبات.</span></div>
+  <div><b>Cargo.lock</b><span>ما استُخدم فعلًا: إصدارات مثبّتة للجميع.</span></div>
+</div>
+
+<p>ولا تُضف مكتبة لسطر واحد تكتبه بنفسك. كل مكتبة تدخل مشروعك تصير جزءًا من مسؤوليتك في التحديث والأمان.</p>
+
+<h2 id="files">5. الملفات ومعاملات سطر الأوامر<a class="anchor" href="#files" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ مسارًا من الأمر، وكيف تقرأ ملفًا وتتعامل مع فشله.</p>
+
+<p>هنا تكتمل أداة البحث: تقرأ المسار من سطر الأوامر، وتفتح الملف، وتطبع عدد أسطره وأولها.</p>
+<p>و<code>env::args()</code> تعطي الكلمات التي كُتبت مع الأمر، أولها اسم البرنامج نفسه، ولهذا نأخذ العنصر الثاني.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/94-read-file.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::env;
+use std::fs;
+
+fn main() {
+    let path = env::args()
+        .nth(1)
+        .unwrap_or_else(|| String::from("code/inputs/notes.txt"));
+
+    let text = match fs::read_to_string(&amp;path) {
+        Ok(content) =&gt; content,
+        Err(error) =&gt; {
+            eprintln!("تعذّرت قراءة {path}: {error}");
+            return;
+        }
+    };
+
+    println!("عدد الأسطر: {}", text.lines().count());
+    if let Some(first) = text.lines().next() {
+        println!("أول سطر: {first}");
+    }
+}</code></pre>
+  <div class="code__out">عدد الأسطر: 3
+أول سطر: Rust لغة تعطي الأمان بلا جامع مهملات.</div>
+</figure>
+
+<p>المخرجات حقيقية: لم يُمرَّر مسار، فأخذ البرنامج المسار الافتراضي وقرأ ثلاثة أسطر.</p>
+<p>ولو مرّرت مسارًا غير موجود لطبع رسالة الخطأ التي أعطاها النظام، ولم ينهَر.</p>
+
+<div class="predict">
+  <p class="q">توقّع: لو كان الملف موجودًا لكن لا صلاحية لك لقراءته، ماذا يحدث؟</p>
+  <details>
+    <summary>ينهار البرنامج، لأن القراءة فشلت.</summary>
+    <p>لا. القراءة تعيد <code>Result</code>، والبرنامج يطبع الخطأ ويخرج بهدوء.</p>
+  </details>
+  <details>
+    <summary>يطبع رسالة تعذّر القراءة، ويخرج بلا انهيار.</summary>
+    <p>نعم. وهذا هو الفرق بين برنامج يعالج الفشل وبرنامج يعتمد على ألا يحدث.</p>
+  </details>
+  <details>
+    <summary>يقرأ الملف فارغًا ويكمل.</summary>
+    <p>لا. الفشل في إذن القراءة خطأ صريح، لا نصّ فارغ.</p>
+  </details>
+</div>
+
+<h2 id="layout">6. متى يصير المشروع أكثر من ملف<a class="anchor" href="#layout" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> متى تفصل المنطق عن البرنامج، وأين يذهب كل ملف.</p>
+
+<p>حين يكبر المنطق، يُنقل إلى <code>src/lib.rs</code>، ويبقى في <code>src/main.rs</code> ما يقرأ المدخل ويطبع فقط.</p>
+<p>وبهذا تستطيع أن تختبر المنطق وحده، وأن تستخدمه في برنامج آخر بلا نسخ.</p>
+
+<div class="two">
+  <div><b>src/main.rs</b><span>يقرأ، ويطبع، ويتعامل مع الأخطاء.</span></div>
+  <div><b>src/lib.rs</b><span>المنطق وحده، بلا إدخال ولا طباعة، فيسهل اختباره.</span></div>
+</div>
+
+<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من القراءة إلى مشروع صغير كامل.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>ماذا يطبع <code>cargo build</code> في المرة الثانية بلا تغيير في الشيفرة؟</span></li>
+  <li><b>اشرح</b><span>لماذا يُحفظ <code>Cargo.lock</code> في مستودع برنامج تطبيقي، ولا يُحفظ عادة في مستودع مكتبة؟</span></li>
+  <li><b>أصلح</b><span>برنامج يقرأ المسار من <code>args().nth(0)</code> فيقرأ اسم البرنامج بدل الملف.</span></li>
+  <li><b>عدّل</b><span>اجعل البرنامج يطبع عدد الكلمات لا عدد الأسطر.</span></li>
+  <li><b>ابنِ</b><span>انقل دالة البحث من الفصل السادس عشر إلى <code>src/lib.rs</code>، وأبقِ القراءة في <code>main.rs</code>، واكتب اختبارًا للمنطق.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: أين يبدأ التمرين الخامس؟</summary>
+  <p>الدالة التي لا تقرأ ولا تطبع هي وحدها التي تنتقل، ومعها اختبارها.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: من يستدعي من؟</summary>
+  <p><code>main.rs</code> يستدعي ما في الـ lib باسم الحزمة: <code>use search_tool::search;</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الرابع</summary>
+  <p><code>text.split_whitespace().count()</code> يعطي عدد الكلمات بلا حلقات، كما في فصل الـ iterators.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>أنشئ مشروعًا بـ <code>cargo new</code>، وضع المنطق في <code>src/lib.rs</code>، والقراءة في <code>src/main.rs</code>، واكتب اختبارين للمنطق. ثم ابنِ نسخة الإصدار وشغّلها على ملف من اختيارك، واكتب في تعليق الفرق الذي لاحظته في زمن البناء.</p>
+  <p>وإن احتجت أن تعيد قراءة القسم السادس لتعرف أين يذهب كل ملف، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الجملة التي تحمل الفصل كله.</p>
+
+<p>cargo يعرف اسم مشروعك وإصداره ومكتباته، ويبني ويشغّل ويختبر بأمر واحد. وكل ما بقي في الكتاب مبنيّ عليه.</p>
+<p>وبهذا تكتمل الأدوات: أنت تعرف اللغة، وتعرف كيف تُبنى، وتعرف كيف تُختبر وتُنشر.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="iterators.html"><small>السابق</small><strong>iterators و closures</strong></a>
+  <a href="../index.html"><small>التالي</small><strong>الفهرس</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#problem">1. المشكلة: ملف واحد لا يكفي</a></li>
+    <li><a href="#new">2. ما ينشئه cargo new</a></li>
+    <li><a href="#commands">3. أوامر تعمل كل يوم</a></li>
+    <li><a href="#deps">4. المكتبات</a></li>
+    <li><a href="#files">5. الملفات ومعاملات سطر الأوامر</a></li>
+    <li><a href="#layout">6. متى يصير المشروع أكثر من ملف</a></li>
+    <li><a href="#exercises">7. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">8. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة قيد البناء، 19 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

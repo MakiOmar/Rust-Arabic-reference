@@ -70,6 +70,8 @@ GLOSSARY = {
     "generics": ("التعميم", "مذكر"),
     "elision": ("الإغفال", "مذكر"),
     "trait bound": ("القيد على النوع", "مذكر"),
+    "iterator": ("المكرِّر", "مذكر"),
+    "closure": ("الدالة المُغلَقة", "مؤنث"),
 }
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
