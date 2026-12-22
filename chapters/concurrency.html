@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>concurrency: خطوتان في الوقت نفسه | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل العشرون: الـ thread، والـ move، والـ channel، والـ Arc والـ Mutex، والـ scope، وخاصيتا Send والـ Sync، بمخرجات تشغيل حقيقية.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="concurrency: خطوتان في الوقت نفسه | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل العشرون: الـ thread، والـ move، والـ channel، والـ Arc والـ Mutex، والـ scope، وخاصيتا Send والـ Sync، بمخرجات تشغيل حقيقية.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 20 · من الكتاب الرسمي (فصل 16 في الكتاب)</p>
+  <h1>concurrency: خطوتان في الوقت نفسه</h1>
+  <p class="lede">
+    كل ما كتبته حتى الآن يعمل في خطوة واحدة: سطر بعد سطر. هذا الفصل يشغّل أكثر من <code>thread</code>
+    (خيط) في الوقت نفسه، ويعطيك الأنواع التي تجعل هذا آمنًا: <code>Arc</code> للـ <code>ownership</code>
+    المشترك، والـ <code>Mutex</code> للتعديل، والـ <code>channel</code> لتمرير القيم.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch16-00-concurrency.html"><bdi>The Rust Programming Language — chapter 16</bdi></a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/std/thread.html"><bdi>Rust by Example — std::thread</bdi></a></span>
+    <span>مستوى: متقدّم</span>
+    <span>قراءة: 35 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="why">1. لماذا يصير الـ thread خطرًا<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما الذي يفسد حين يقرأ خيطان قيمة واحدة ويكتبان فيها.</p>
+
+<p>الـ <code>thread</code> مسار تنفيذ مستقل داخل البرنامج نفسه: له مكدّسه، ويشارك بقية الذاكرة.</p>
+<p>والخطر يأتي من المشاركة: إن قرأ خيطان القيمة نفسها وكتبا فيها بلا ترتيب، فالنتيجة تعتمد على من يسبق.</p>
+<p>هذا ما يسمى <code>data race</code> (تسابق البيانات)، وهو خطأ لا يظهر في كل تشغيل، ولا يمسكه أي مترجم في اللغات التي تسمح به.</p>
+
+<div class="note">
+  <span class="note__label">وعد Rust</span>
+  <p>
+    Rust تجعل الـ <code>data race</code> خطأ ترجمة لا خطأ تشغيل. الطريق إلى ذلك أنواع: بعضها يُنقل بين
+    الخيوط، وبعضها لا، وسنراها في الدرس السادس.
+  </p>
+</div>
+
+<h2 id="spawn">2. thread::spawn مع join<a class="anchor" href="#spawn" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تشغّل عملًا في الخلفية، وكيف تنتظر نتيجته.</p>
+
+<p><code>thread::spawn</code> يأخذ <code>closure</code> ويشغّله في خيط جديد.</p>
+<p>أما <code>join</code> فينتظر انتهاءه ويعيد ما أعاده الـ <code>closure</code>، أو خطأً إن سقط الخيط.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/110-thread.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::thread;
+use std::time::Duration;
+
+fn main() {
+    let handle = thread::spawn(|| {
+        thread::sleep(Duration::from_millis(20));
+        21 * 2
+    });
+
+    println!("waiting");
+    let answer = handle.join().expect("thread panicked");
+    println!("answer: {answer}");
+}</code></pre>
+  <div class="code__out">waiting
+answer: 42</div>
+</figure>
+
+<p>لاحظ الترتيب: <code>waiting</code> طُبعت قبل النتيجة، لأن <code>main</code> لم ينتظر إلا عند <code>join</code>.</p>
+<p>ولو حذفت <code>join</code> لكان الخيط قد يموت مع نهاية البرنامج قبل أن يكمل عمله.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا يحدث لو أزلت <code>join</code> من هذا المثال؟</p>
+  <details>
+    <summary>لا تُطبع النتيجة أبدًا، أو تُطبع أحيانًا.</summary>
+    <p>نعم. بلا <code>join</code> لا أحد يضمن أن الخيط أكمل قبل أن ينتهي البرنامج.</p>
+  </details>
+  <details>
+    <summary>يرفض المترجم البرنامج.</summary>
+    <p>لا. الشيفرة صحيحة، والمشكلة في التوقيت لا في الأنواع.</p>
+  </details>
+  <details>
+    <summary>يعمل كما هو، لأن الخيوط تنتهي دائمًا.</summary>
+    <p>لا. نهاية البرنامج تقطع ما بقي من الخيوط بلا انتظار.</p>
+  </details>
+</div>
+
+<h2 id="move">3. <bdi>move</bdi>: نقل الـ <bdi>ownership</bdi> إلى الخيط<a class="anchor" href="#move" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يطلب المترجم <code>move</code>، وماذا يعني أن القيمة انتقلت.</p>
+
+<p>الـ <code>closure</code> في الـ <code>thread</code> قد يعيش أطول من الدالة التي أنشأته.</p>
+<p>ولذلك لا يسمح المترجم له أن يستعير متغيّرًا محليًا: العارية قد تموت قبله.</p>
+<p>الحل <code>move</code>: نقل الـ <code>ownership</code> إلى الـ <code>closure</code>، فيصير هو المسؤول.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>let name = String::from("Omar");
+let handle = thread::spawn(|| println!("{name}"));   // لا يعمل
+handle.join().unwrap();</code></pre>
+  <p>يبدو بريئًا: تقرأ فقط. لكن المترجم لا يعرف كم يعيش الـ <code>thread</code>، فيرفض الـ <code>borrow</code>.</p>
+  <p>الحل أن تكتب <code>move ||</code>، فتصير <code>name</code> ملكًا للخيط. وبعدها لا تستعملها في <code>main</code>، لأنها انتقلت.</p>
+</div>
+
+<h2 id="channel">4. channel: تمرير القيم بين الخيوط<a class="anchor" href="#channel" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يسلّم خيط قيمة إلى خيط آخر بلا ذاكرة مشتركة.</p>
+
+<p>بدل أن يتقاسم الخيطان متغيّرًا، يمرّر أحدهما رسالة إلى الآخر.</p>
+<p><code>mpsc::channel</code> يعطيك طرفين: <code>tx</code> للإرسال، والـ <code>rx</code> للاستقبال.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/111-channel.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::sync::mpsc;
+use std::thread;
+
+fn main() {
+    let (tx, rx) = mpsc::channel();
+    let sender = thread::spawn(move || {
+        for n in 1..=3 {
+            tx.send(n).expect("receiver dropped");
+        }
+    });
+
+    sender.join().expect("sender panicked");
+
+    let mut total = 0;
+    for value in rx {
+        total += value;
+    }
+    println!("total: {total}");
+}</code></pre>
+  <div class="code__out">total: 6</div>
+</figure>
+
+<p><code>rx</code> يعمل كـ <code>iterator</code>: يعطي القيم حتى تُغلق كل نسخ <code>tx</code>.</p>
+<p>ولذلك انتهت الحلقة وحدها حين مات <code>tx</code> داخل الخيط المرسل.</p>
+
+<div class="note">
+  <span class="note__label">من درس سابق</span>
+  <p>
+    الـ <code>move</code> هنا نقل <code>tx</code> إلى الـ <code>closure</code>، وهذا هو الفصل التاسع عشر
+    نفسه: من يملك القيمة يستطيع أن يستهلكها.
+  </p>
+</div>
+
+<h2 id="mutex">5. Arc مع Mutex: مشاركة مع تعديل<a class="anchor" href="#mutex" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يعدّل عدة خيوط قيمة واحدة بلا تسابق.</p>
+
+<p>الـ <code>Rc</code> من الفصل الماضي لا يعبر إلى خيط آخر: عدّاده ليس آمنًا بين الخيوط.</p>
+<p>بديله <code>Arc</code>: العدّ الذرّي الذي يتحمّل التعديل من أكثر من خيط.</p>
+<p>أما <code>Mutex</code> فيعطي حق التعديل لواحد في كل مرة: من يأخذ الـ <code>lock</code> يملك القيمة حتى يخرج من الـ <code>scope</code>.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/112-mutex.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::sync::{Arc, Mutex};
+use std::thread;
+
+fn main() {
+    let counter = Arc::new(Mutex::new(0));
+    let mut handles = Vec::new();
+
+    for _ in 0..4 {
+        let counter = Arc::clone(&amp;counter);
+        handles.push(thread::spawn(move || {
+            let mut guard = counter.lock().expect("poisoned");
+            *guard += 1;
+        }));
+    }
+
+    for handle in handles {
+        handle.join().expect("thread panicked");
+    }
+
+    println!("count: {}", *counter.lock().expect("poisoned"));
+}</code></pre>
+  <div class="code__out">count: 4</div>
+</figure>
+
+<p>الـ <code>guard</code> الذي يعيده <code>lock</code> هو الـ <code>ownership</code> المؤقت: ما دام حيًّا فالباب مغلق على غيره.</p>
+<p>ولهذا لا تحتاج أن تنسى فتح الباب: خروجه من الـ <code>scope</code> يفتحه.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا يحدث لو نسيت <code>Arc</code> واستعملت <code>Rc</code> مع <code>thread::spawn</code>؟</p>
+  <details>
+    <summary>يعمل البرنامج، لكن النتيجة قد تكون خطأ.</summary>
+    <p>لا. Rust لا تسمح بذلك أصلًا.</p>
+  </details>
+  <details>
+    <summary>يرفض المترجم الشيفرة.</summary>
+    <p>نعم، برسالة أن <code>Rc</code> لا يمكن إرساله إلى خيط آخر: لا ينفّذ <code>Send</code>.</p>
+  </details>
+  <details>
+    <summary>يسقط البرنامج عند التشغيل.</summary>
+    <p>لا. الرفض عند الترجمة، لا عند التنفيذ.</p>
+  </details>
+</div>
+
+<h2 id="scope">6. thread::<bdi>scope</bdi>: الـ <bdi>borrow</bdi> بلا Arc<a class="anchor" href="#scope" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعطي الخيوط <code>references</code> بأمان حين تعرف أنها ستنتهي قبلك.</p>
+
+<p>حين تشغّل خيوطًا وتنتظرها كلها داخل <code>scope</code> واحد، تعرف أنها لن تعيش بعدك.</p>
+<p><code>thread::scope</code> يستغل هذه المعرفة: يسمح للخيوط أن تستعير متغيّراتك بلا <code>move</code> ولا <code>Arc</code>.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/113-scoped.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::thread;
+
+fn main() {
+    let numbers = vec![1, 2, 3, 4];
+
+    let total = thread::scope(|scope| {
+        let handle = scope.spawn(|| numbers.iter().sum::&lt;i32&gt;());
+        handle.join().expect("thread panicked")
+    });
+
+    println!("total: {total}");
+    println!("numbers still here: {numbers:?}");
+}</code></pre>
+  <div class="code__out">total: 10
+numbers still here: [1, 2, 3, 4]</div>
+</figure>
+
+<p>لاحظ أن <code>numbers</code> استُعمل بعد الـ <code>scope</code>: لم يُنقل، ولم يُنسخ.</p>
+<p>وهذا يجعل <code>thread::scope</code> أسهل من <code>Arc</code> كلما كانت الخيوط مؤقتة داخل دالة واحدة.</p>
+
+<h2 id="send">7. Send مع Sync<a class="anchor" href="#send" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الخاصيتان اللتان يسأل عنهما المترجم قبل أن يسمح بخيط.</p>
+
+<p><code>Send</code> تعني أن النوع يمكن أن ينتقل إلى خيط آخر.</p>
+<p><code>Sync</code> تعني أن <code>reference</code> إليه يمكن أن يُشارك بين خيوط.</p>
+<p>معظم الأنواع تنفّذهما، ومن لا ينفّذهما يمنعه المترجم: الـ <code>Rc</code> والـ <code>RefCell</code> من الفصل الماضي مثالان.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>let cell = Rc::new(RefCell::new(0));
+let copy = Rc::clone(&amp;cell);
+thread::spawn(move || *copy.borrow_mut() += 1);   // لا يعمل</code></pre>
+  <p>يبدو أن الحل من الفصل الماضي يكفي: <code>ownership</code> مشتركة مع تعديل.</p>
+  <p>لكن <code>Rc</code> لا ينفّذ <code>Send</code>، والـ <code>RefCell</code> لا ينفّذ <code>Sync</code>، فالمترجم يوقفك.</p>
+  <p>القاعدة: كل ما بنيته للخيط الواحد يحتاج بديلًا آمنًا قبل أن يعبر إلى خيوط. هنا: <code>Arc&lt;Mutex&lt;T&gt;&gt;</code>.</p>
+</div>
+
+<h2 id="exercises">8. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة توقيت إلى تقسيم عمل على خيطين.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هذه الشيفرة تُترجم أم لا؟ <code>let n = 5; thread::spawn(|| println!("{n}"));</code></span></li>
+  <li><b>اشرح</b><span>لماذا لا يكفي <code>join</code> وحده لتمرير نتيجة من خيط إلى آخر؟</span></li>
+  <li><b>أصلح</b><span>هذه الشيفرة تستعمل <code>Rc</code> مع <code>thread</code>. أصلحها بأقل تغيير.</span></li>
+  <li><b>عدّل</b><span>اجعل مثال الـ <code>channel</code> يرسل نصوصًا بدل أرقام، واطبعها كما وصلت.</span></li>
+  <li><b>ابنِ</b><span>اقسم قائمة أرقام نصفين، واجمع كل نصف في <code>thread</code>، ثم اجمع النتيجتين.</span></li>
+  <li><b>انقل</b><span>خذ عدّاد الـ <code>Mutex</code> واجعله يجمع نتائج الخيوط في <code>Vec</code>، ثم رتّبها قبل الطباعة.</span></li>
+</ol>
+
+<p>التمرين الثالث، بشيفرته الخاطئة:</p>
+
+<pre class="snippet"><code>use std::rc::Rc;
+use std::thread;
+
+fn main() {
+    let counter = Rc::new(0);
+    let copy = Rc::clone(&amp;counter);
+    thread::spawn(move || println!("{copy}")).join().unwrap();
+    println!("{counter}");
+}</code></pre>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
+  <p>اسأل: هل يمكن لهذا النوع أن ينتقل إلى خيط آخر؟ الرسالة تسمّي الخاصية الناقصة.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p><code>Rc</code> يعدّ بلا حماية من خيطين في وقت واحد، فلا ينفّذ <code>Send</code>. البديل القياسي في المكتبة هو <code>Arc</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>استبدل <code>Rc</code> بـ <code>Arc</code>، وأبقِ <code>Rc::clone</code> كما هي لكن على <code>Arc</code>: <code>Arc::clone(&amp;counter)</code>.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الخامس: نصفان في خيطين</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex12-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::thread;
+
+fn main() {
+    let data = [1, 2, 3, 4, 5, 6];
+
+    let (first, second) = data.split_at(3);
+
+    let total = thread::scope(|scope| {
+        let left = scope.spawn(|| first.iter().sum::&lt;i32&gt;());
+        let right = scope.spawn(|| second.iter().sum::&lt;i32&gt;());
+        left.join().expect("left panicked")
+            + right.join().expect("right panicked")
+    });
+
+    println!("first half: {first:?}");
+    println!("second half: {second:?}");
+    println!("total: {total}");
+}</code></pre>
+  <div class="code__out">first half: [1, 2, 3]
+second half: [4, 5, 6]
+total: 21</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السادس: جمع النتائج في <code>Vec</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex13-mutex.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::sync::{Arc, Mutex};
+use std::thread;
+
+fn main() {
+    let results = Arc::new(Mutex::new(Vec::new()));
+    let mut handles = Vec::new();
+
+    for n in [3, 1, 2] {
+        let results = Arc::clone(&amp;results);
+        handles.push(thread::spawn(move || {
+            results.lock().expect("poisoned").push(n * 10);
+        }));
+    }
+
+    for handle in handles {
+        handle.join().expect("thread panicked");
+    }
+
+    let mut collected = results.lock().expect("poisoned").clone();
+    collected.sort_unstable();
+    println!("collected: {collected:?}");
+}</code></pre>
+  <div class="code__out">collected: [10, 20, 30]</div>
+</figure>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب برنامجًا يشغّل ثلاثة خيوط، كل واحد يحسب مربع رقم ويرسله في <code>channel</code>، ثم اجمع المربعات في <code>main</code> واطبع المجموع مرتّبًا. لا تستعمل <code>Mutex</code>.</p>
+  <p>إن احتجت أن تفتح الدرس الرابع لتعرف كيف تُغلق القناة، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">9. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أي أداة تختار لكل نوع من المشاركة.</p>
+
+<div class="two">
+  <div><b>thread + join</b><span>عمل في الخلفية بلا مشاركة. النتيجة تعود من <code>join</code>.</span></div>
+  <div><b>channel</b><span>تمرير قيم بين خيوط بلا ذاكرة مشتركة.</span></div>
+  <div><b>Arc&lt;Mutex&lt;T&gt;&gt;</b><span>قيمة واحدة يعدّلها عدة خيوط بترتيب.</span></div>
+  <div><b>thread::<bdi>scope</bdi></b><span>خيوط مؤقتة تستعير متغيّراتك بلا نسخ ولا عدّ.</span></div>
+</div>
+
+<p>والقاعدة التي تجمعها: لا تشارك ذاكرة إلا إذا احتجت، وشاركها بأنواع تقبل المشاركة.</p>
+<p>أما <code>Send</code> والـ <code>Sync</code> فليستا شروطًا تحفظها، بل سؤالان يسألهما المترجم عن كل نوع قبل أن يسمح له بعبور خيط.</p>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#why">1. لماذا يصير الـ thread خطرًا</a></li>
+    <li><a href="#spawn">2. thread::spawn مع join</a></li>
+    <li><a href="#move">3. move: نقل الـ ownership إلى الخيط</a></li>
+    <li><a href="#channel">4. channel: تمرير القيم بين الخيوط</a></li>
+    <li><a href="#mutex">5. Arc مع Mutex: مشاركة مع تعديل</a></li>
+    <li><a href="#scope">6. thread::scope: الـ borrow بلا Arc</a></li>
+    <li><a href="#send">7. Send مع Sync</a></li>
+    <li><a href="#exercises">8. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">9. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 22 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

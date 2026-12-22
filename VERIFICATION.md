@@ -40,7 +40,16 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/104-refcell.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/105-rc-refcell.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/11-borrow-scope.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/110-thread.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/111-channel.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/112-mutex.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/113-scoped.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/12-first-word.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/120-destructure.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/121-if-let.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/122-while-let.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/123-at-binding.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/124-or-pattern.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/13-string-slice.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/14-array-slice.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/15-struct-ownership.rs` | rustfmt + clippy + rustc + run | pass |
@@ -74,6 +83,10 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/exercises/ex1-count-words.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex10-box.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex11-rc.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex12-scope.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex13-mutex.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex14-patterns.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex15-while-let.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex2-append.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex3-longest-word.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex4-cart.rs` | rustfmt + clippy + rustc + run | pass |
@@ -125,4 +138,4 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0599-bad.rs` | must fail with E0599 | pass |
 | `code/errors/e0716-bad.rs` | must fail with E0716 | pass |
 
-Total: 116 files, 116 passing, 0 failing.
+Total: 129 files, 129 passing, 0 failing.

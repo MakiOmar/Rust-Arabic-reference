@@ -106,6 +106,10 @@ fn main() {
     println!("{}", boxed);
     println!("{}", *boxed + 1);
 }</code></pre>
+  <div class="code__out">Item(1, Item(2, End))
+total: 3
+42
+43</div>
 </figure>
 
 <p>الـ <code>enum</code> هنا يشير إلى نفسه، ولو حمله مباشرة لكان حجمه لا نهائيًا: كل <code>Item</code> يحتوي <code>List</code> التي تحتوي <code>Item</code>.</p>
@@ -159,6 +163,9 @@ fn main() {
     println!("length: {}", wrapped.len());
     shout(&amp;wrapped);
 }</code></pre>
+  <div class="code__out">HELLO!
+length: 7
+WRAPPED!</div>
 </figure>
 
 <p>النداء <code>shout(&amp;boxed)</code> مرّر <code>&amp;Box&lt;String&gt;</code> إلى دالة تطلب <code>&amp;str</code>، والمترجم نزل درجتين: من <code>Box</code> إلى <code>String</code>، ثم من <code>String</code> إلى <code>&amp;str</code>.</p>
@@ -197,6 +204,10 @@ fn main() {
     }
     println!("after the block");
 }</code></pre>
+  <div class="code__out">inside the block
+dropping inner
+after the block
+dropping outer</div>
 </figure>
 
 <p>لاحظ الترتيب: <code>inner</code> مات عند قوس الإغلاق، أما <code>outer</code> فمات في نهاية <code>main</code>.</p>
@@ -260,6 +271,9 @@ fn main() {
 
     println!("{} / {} / {}", shared, a, b);
 }</code></pre>
+  <div class="code__out">count before: 1
+count after: 3
+shared text / shared text / shared text</div>
 </figure>
 
 <p><code>Rc::clone</code> لا ينسخ النص، بل ينسخ الـ <code>address</code> ويزيد العدّاد. ولذلك هو رخيص.</p>
@@ -305,6 +319,9 @@ fn main() {
 
     println!("after release: {}", cell.borrow());
 }</code></pre>
+  <div class="code__out">after one change: 1
+refused: RefCell already borrowed
+after release: 1</div>
 </figure>
 
 <p>حين يكون الـ <code>borrow</code> مشغولًا، يرفض <code>try_borrow_mut</code> ويعيد <code>Err</code>. ولو استعملت <code>borrow_mut</code> مباشرة لكان الرفض <bdi>panic</bdi> يوقف البرنامج.</p>
@@ -344,6 +361,9 @@ fn main() {
         println!("line: {line}");
     }
 }</code></pre>
+  <div class="code__out">shared count: 3
+line: first
+line: second</div>
 </figure>
 
 <p>الـ <code>Rc</code> في الخارج يوزّع الـ <code>ownership</code>، والـ <code>RefCell</code> في الداخل يسمح بالتعديل عبر <code>borrow_mut</code>.</p>
@@ -430,6 +450,8 @@ fn main() {
     println!("{expr:?}");
     println!("value: {}", value(&amp;expr));
 }</code></pre>
+  <div class="code__out">Add(Number(2), Times(Number(3), Number(4)))
+value: 14</div>
 </figure>
 </details>
 
@@ -459,6 +481,10 @@ fn main() {
 
     println!("after: {}", Rc::strong_count(&amp;config));
 }</code></pre>
+  <div class="code__out">before: 2
+inside: 3
+main and main
+after: 2</div>
 </figure>
 </details>
 
@@ -500,7 +526,7 @@ fn main() {
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 20 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 22 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

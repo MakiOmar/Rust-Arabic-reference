@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>patterns: تفكيك القيمة وقراءة شكلها | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الحادي والعشرون: تفكيك الـ struct والـ tuple، والـ pattern القابل للرفض، والـ while let، والـ @ والمدى، وعلامة |، بمخرجات تشغيل حقيقية.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="patterns: تفكيك القيمة وقراءة شكلها | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الحادي والعشرون: تفكيك الـ struct والـ tuple، والـ pattern القابل للرفض، والـ while let، والـ @ والمدى، وعلامة |، بمخرجات تشغيل حقيقية.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 21 · من الكتاب الرسمي (فصل 18 في الكتاب)</p>
+  <h1>patterns: تفكيك القيمة وقراءة شكلها</h1>
+  <p class="lede">
+    الـ <code>pattern</code> (النمط) ليس شيئًا جديدًا عليك: كتبته في كل <code>match</code>، وفي كل
+    <code>let</code>. هذا الفصل يجمعه في فكرة واحدة، ويعطيك الأماكن التي يعمل فيها، والفرق بين
+    <code>pattern</code> يقبل كل قيمة وآخر يقبل بعضها.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch18-00-patterns.html"><bdi>The Rust Programming Language — chapter 18</bdi></a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/flow_control/match/destructuring.html"><bdi>Rust by Example — destructuring</bdi></a></span>
+    <span>مستوى: متقدّم</span>
+    <span>قراءة: 30 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="idea">1. pattern في كل مكان<a class="anchor" href="#idea" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أن الـ <code>let</code> والـ <code>match</code> يستعملان الشيء نفسه.</p>
+
+<p><code>let x = 5;</code> ليس تعريفًا فقط، بل <code>pattern</code> اسمه <code>x</code> يطابق أي قيمة.</p>
+<p>أما <code>let (a, b) = pair;</code> فيفكّك الـ <bdi>tuple</bdi>، ويُسمّي كل جزء باسم.</p>
+<p>والـ <code>match</code> يفعل الشيء نفسه، لكنه يجرب عدة <code>patterns</code> بالترتيب.</p>
+
+<div class="note">
+  <span class="note__label">من درس سابق</span>
+  <p>
+    الـ <code>match</code> ظهر في الفصل الثامن، والـ <code>if let</code> فيه أيضًا. هذا الفصل يعيد
+    ترتيب ما تعرفه حول فكرة واحدة، ويضيف الأجزاء التي لم تُذكر هناك.
+  </p>
+</div>
+
+<h2 id="destructure">2. تفكيك الـ <bdi>struct</bdi> والـ <bdi>tuple</bdi><a class="anchor" href="#destructure" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تستخرج <code>fields</code> من قيمة واحدة في سطر.</p>
+
+<p>حين يكون الاسم هو نفسه، يكتب التفكيك مرة واحدة: <code>Point { x, y }</code>.</p>
+<p>أما <code>..</code> فتعني «الباقي لا يهمّني»، فتحل محل ما لا تريد تسميته.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/120-destructure.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Point {
+    x: i32,
+    y: i32,
+}
+
+fn main() {
+    let point = Point { x: 3, y: 4 };
+    let Point { x, y } = point;
+    println!("x={x} y={y}");
+
+    let pair = (10, "ten");
+    let (number, word) = pair;
+    println!("{number} is {word}");
+
+    let Point { x: first, .. } = point;
+    println!("first: {first}");
+}</code></pre>
+</figure>
+
+<p>الـ <code>..</code> في السطر الأخير لم تنسخ شيئًا ولم تنقل شيئًا: تجاهلت <code>y</code> فقط.</p>
+<p>وهي مفيدة حين يكون في الـ <code>struct</code> عشرة <code>fields</code> وتحتاج واحدًا.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا يحدث لو كتبت <code>let Point { x } = point;</code> بلا <code>..</code>؟</p>
+  <details>
+    <summary>يعمل، ويُهمل <code>y</code> تلقائيًا.</summary>
+    <p>لا. الـ <code>pattern</code> يذكر ما تريد، والـ <code>..</code> هي التي تقول «والباقي».</p>
+  </details>
+  <details>
+    <summary>يرفض المترجم الشيفرة.</summary>
+    <p>نعم، لأن الـ <code>pattern</code> لم يغطّ الـ <code>fields</code> كلها ولم يقل إنه يترك الباقي.</p>
+  </details>
+  <details>
+    <summary>يُطبع <code>y</code> كما هو.</summary>
+    <p>لا. لا طباعة هنا، والسؤال عن الترجمة لا عن الطباعة.</p>
+  </details>
+</div>
+
+<h2 id="refutable">3. pattern يقبل الكل، وآخر يقبل البعض<a class="anchor" href="#refutable" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يصلح <code>let</code> لـ <code>pattern</code> ولا يصلح لآخر.</p>
+
+<p><code>pattern</code> غير قابل للرفض (irrefutable) يقبل كل قيمة ممكنة، مثل <code>x</code> أو <code>(a, b)</code>.</p>
+<p>أما الـ <code>pattern</code> القابل للرفض (refutable) يقبل بعض القيم ويرفض غيرها، مثل <code>Some(n)</code>.</p>
+<p>أما الـ <code>let</code> فيطلب النوع الأول: لو رفض الـ <code>pattern</code> قيمته، فماذا يفعل؟</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>let Some(n) = maybe_value;   // لا يعمل</code></pre>
+  <p>يبدو منطقيًا: خذ ما داخل <code>Some</code>. لكن <code>maybe_value</code> قد تكون <code>None</code>، وعندها لا يوجد <code>n</code>.</p>
+  <p>الحل <code>if let</code>، لأنه يقبل الفشل، أو <code>let else</code> الذي يخرج من الدالة عند الفشل.</p>
+</div>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/121-if-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>enum Shape {
+    Circle(f64),
+    Square(f64),
+}
+
+fn area(shape: &amp;Shape) -&gt; f64 {
+    match shape {
+        Shape::Circle(r) =&gt; std::f64::consts::PI * r * r,
+        Shape::Square(s) =&gt; s * s,
+    }
+}
+
+fn main() {
+    let shapes = [Shape::Circle(1.0), Shape::Square(2.0)];
+
+    for shape in &amp;shapes {
+        println!("area: {}", area(shape));
+        if let Shape::Circle(r) = shape {
+            println!("circle with radius {r}");
+        }
+    }
+
+    let maybe: Option&lt;i32&gt; = Some(7);
+    let value = if let Some(n) = maybe { n * 2 } else { -1 };
+    println!("value: {value}");
+}</code></pre>
+</figure>
+
+<p>لاحظ أن <code>if let</code> عمل هنا كنوع من <code>match</code> بذراع واحد، وأنه يصلح كتعبير أيضًا.</p>
+<p>ولو كان الـ <code>pattern</code> غير قابل للرفض، لكان <code>if let</code> تحذيرًا: لا فائدة من شرط لا يفشل.</p>
+
+<h2 id="while-let">4. while let: التكرار حتى ينتهي الشكل<a class="anchor" href="#while-let" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكرّر ما دام الـ <code>pattern</code> ينجح.</p>
+
+<p>حين يعيد الاستدعاء <code>Option</code>، فأنت تكرّر حتى يعيد <code>None</code>.</p>
+<p><code>while let</code> يكتب ذلك بلا <code>loop</code> ولا <code>match</code>.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/122-while-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let mut stack = vec![1, 2, 3];
+
+    while let Some(top) = stack.pop() {
+        println!("popped {top}");
+    }
+
+    println!("left: {}", stack.len());
+}</code></pre>
+</figure>
+
+<p>كل دورة تسحب عنصرًا، وحين تفرغ القائمة يعيد <code>pop</code> قيمة <code>None</code> فيتوقف التكرار.</p>
+<p>وهذا الشكل شائع مع قوائم الانتظار والملفات والمقابس، حيث النهاية ليست عددًا معلومًا.</p>
+
+<h2 id="at">5. @ والمدى: تسمية القيمة وفحصها<a class="anchor" href="#at" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تحتفظ بالقيمة وتختبر مداها في الـ <code>pattern</code> نفسه.</p>
+
+<p>المدى <code>1..=9</code> يقبل ما بين 1 و 9.</p>
+<p>أما <code>@</code> فيربط القيمة باسم في الوقت نفسه، فتستعملها في الجواب.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/123-at-binding.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn describe(n: i32) -&gt; String {
+    match n {
+        0 =&gt; String::from("zero"),
+        small @ 1..=9 =&gt; format!("single digit: {small}"),
+        large @ 10..=99 =&gt; format!("two digits: {large}"),
+        other =&gt; format!("big: {other}"),
+    }
+}
+
+fn main() {
+    for n in [0, 7, 42, 1000] {
+        println!("{}", describe(n));
+    }
+}</code></pre>
+</figure>
+
+<p>بلا <code>@</code> كنت ستحتاج أن تعيد كتابة الرقم داخل الجواب، أو أن تنسخه إلى متغيّر أولًا.</p>
+<p>والـ <code>pattern</code> الأخير <code>other</code> غير قابل للرفض، ولهذا يقبل كل ما تبقّى بلا <code>_</code>.</p>
+
+<h2 id="or">6. أو: pattern واحد لقيمتين<a class="anchor" href="#or" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تجمع قيمتين في ذراع واحدة.</p>
+
+<p>العلامة <code>|</code> تعني «هذه أو تلك»، وتعمل في أي <code>pattern</code>.</p>
+<p>وتختصر الأذرع التي تعطي الجواب نفسه.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/124-or-pattern.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    for code in [200, 301, 404, 500] {
+        let kind = match code {
+            200 | 204 =&gt; "success",
+            301 | 302 =&gt; "redirect",
+            404 | 410 =&gt; "missing",
+            _ =&gt; "other",
+        };
+        println!("{code}: {kind}");
+    }
+}</code></pre>
+</figure>
+
+<p>لاحظ أن الـ <code>match</code> بقي كاملًا: كل قيمة لها ذراع، والأخيرة تغطي الباقي.</p>
+<p>والاختصار هنا ليس تجميلًا: لو تغيّر معنى «نجاح» لاحقًا، فموضعه واحد لا اثنان.</p>
+
+<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة pattern إلى تفكيك نوع مركّب.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هذا السطر يُترجم أم لا؟ <code>let (a, b) = (1, 2, 3);</code></span></li>
+  <li><b>اشرح</b><span>لماذا يقبل <code>let</code> الـ <code>pattern</code> <code>x</code> ولا يقبل <code>Some(x)</code>؟</span></li>
+  <li><b>أصلح</b><span>هذه الشيفرة تستعمل <code>let</code> مع pattern قابل للرفض. أصلحها بأقل تغيير.</span></li>
+  <li><b>عدّل</b><span>اجعل مثال <code>while let</code> يجمع الأرقام بدل طباعتها، ثم اطبع المجموع.</span></li>
+  <li><b>ابنِ</b><span>فكّك <code>enum</code> فيه <code>struct</code> بداخله، واكتب دالة تصف كل حالة.</span></li>
+  <li><b>انقل</b><span>اكتب دالة تأخذ <code>VecDeque</code> وتفرّغه بـ <code>while let</code> وتعيد مجموعه.</span></li>
+</ol>
+
+<p>التمرين الثالث، بشيفرته الخاطئة:</p>
+
+<pre class="snippet"><code>let maybe = Some(3);
+let Some(n) = maybe;   // error: refutable pattern in local binding
+println!("{n}");</code></pre>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
+  <p>اسأل: هل يضمن هذا الـ <code>pattern</code> وجود قيمة دائمًا؟ الـ <code>Option</code> له حالتان، والـ <code>pattern</code> يذكر واحدة.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p>الـ <code>let</code> لا يعرف ماذا يفعل حين يفشل الـ <code>pattern</code>. الحل أداة تقبل الفشل وتتعامل معه.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>استبدل <code>let</code> بـ <code>if let</code>، أو استعمل <code>let Some(n) = maybe else { return; }</code> داخل دالة.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الخامس: تفكيك نوع مركّب</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex14-patterns.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Point {
+    x: i32,
+    y: i32,
+}
+
+enum Place {
+    Home(Point),
+    Work { floor: u8, desk: Point },
+}
+
+fn describe(place: &amp;Place) -&gt; String {
+    match place {
+        Place::Home(Point { x: 0, y: 0 }) =&gt; {
+            String::from("home at origin")
+        }
+        Place::Home(Point { x, y }) =&gt; format!("home at {x},{y}"),
+        Place::Work {
+            floor,
+            desk: Point { x, y },
+        } =&gt; format!("work on floor {floor} at {x},{y}"),
+    }
+}
+
+fn main() {
+    let places = [
+        Place::Home(Point { x: 0, y: 0 }),
+        Place::Home(Point { x: 5, y: 2 }),
+        Place::Work {
+            floor: 3,
+            desk: Point { x: 1, y: 1 },
+        },
+    ];
+
+    for place in &amp;places {
+        println!("{}", describe(place));
+    }
+}</code></pre>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السادس: تفريغ <code>VecDeque</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex15-while-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::collections::VecDeque;
+
+fn main() {
+    let mut queue = VecDeque::from([1, 2, 3, 4]);
+    let mut total = 0;
+
+    while let Some(item) = queue.pop_front() {
+        total += item;
+    }
+
+    println!("total: {total}");
+    println!("left: {}", queue.len());
+}</code></pre>
+</figure>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>عرّف <code>enum</code> فيه ثلاثة <code>variants</code>: واحد يحمل <code>struct</code>، وواحد يحمل <code>tuple</code> من قيمتين، وواحد بلا بيانات. اكتب دالة تفكّك الثلاثة في <code>match</code> واحد، وتستعمل <code>@</code> في واحدة والـ <code>..</code> في أخرى، وتعيد <code>String</code> لكل حالة.</p>
+  <p>إن احتجت أن تفتح الدرس الثالث لتعرف الفرق بين النوعين، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أي أداة تقبل أي <code>pattern</code>.</p>
+
+<div class="two">
+  <div><b>let</b><span><code>pattern</code> غير قابل للرفض فقط. لا يفشل أبدًا.</span></div>
+  <div><b>match</b><span>كل الأنماط، بشرط تغطية كل الحالات.</span></div>
+  <div><b>if let / while let</b><span><code>pattern</code> واحد قابل للرفض، بلا تغطية كاملة.</span></div>
+  <div><b>let else</b><span><code>pattern</code> قابل للرفض، والفشل يخرج من الدالة.</span></div>
+</div>
+
+<p>والفكرة التي تجمعها: الـ <code>pattern</code> سؤال عن شكل القيمة. والمكان الذي تكتبه فيه يحدّد ما يحدث حين يكون الجواب لا.</p>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#idea">1. pattern في كل مكان</a></li>
+    <li><a href="#destructure">2. تفكيك الـ struct والـ tuple</a></li>
+    <li><a href="#refutable">3. pattern يقبل الكل، وآخر يقبل البعض</a></li>
+    <li><a href="#while-let">4. while let: التكرار حتى ينتهي الشكل</a></li>
+    <li><a href="#at">5. @ والمدى: تسمية القيمة وفحصها</a></li>
+    <li><a href="#or">6. أو: pattern واحد لقيمتين</a></li>
+    <li><a href="#exercises">7. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">8. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 22 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
