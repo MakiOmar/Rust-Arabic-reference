@@ -10,6 +10,15 @@
 <meta property="og:description" content="الفصل التاسع: الحزمة والـ crate والـ module، و pub، والمسارات، ورسالة الوحدة الخاصة.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
+<link rel="canonical" href="https://rust.itqandev.com/chapters/modules.html">
+<meta property="og:url" content="https://rust.itqandev.com/chapters/modules.html">
+<meta property="og:site_name" content="مرجع Rust بالعربية">
+<meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الحزم والوحدات | مرجع Rust بالعربية">
+<meta name="twitter:description" content="الفصل التاسع: الحزمة والـ crate والـ module، و pub، والمسارات، ورسالة الوحدة الخاصة.">
+<meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "الحزم والوحدات", "description": "الفصل التاسع: الحزمة والـ crate والـ module، و pub، والمسارات، ورسالة الوحدة الخاصة.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/modules.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -279,6 +288,9 @@ fn main() {
     use outer::inner;
     println!("direct: {}", inner::value());
 }</code></pre>
+  <div class="code__out">value: 7
+doubled: 42
+direct: 7</div>
 </figure>
 </details>
 
@@ -322,6 +334,8 @@ fn main() {
     println!("count: {}", count(&amp;store));
     println!("items: {:?}", store.items);
 }</code></pre>
+  <div class="code__out">count: 2
+items: ["first", "second"]</div>
 </figure>
 </details>
 

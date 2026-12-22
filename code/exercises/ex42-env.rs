@@ -1,5 +1,7 @@
 use std::env;
 
+// In edition 2024, set_var and remove_var are unsafe: they can race with
+// other threads reading the environment. This sample stays on edition 2021.
 fn main() {
     env::set_var("RUST_AR_DEMO", "on");
     println!("value: {:?}", env::var("RUST_AR_DEMO"));

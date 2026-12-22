@@ -10,6 +10,15 @@
 <meta property="og:description" content="الفصل الثامن عشر: Cargo.toml، وأوامر البناء والتشغيل والاختبار، والمكتبات، والملفات ومعاملات سطر الأوامر.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
+<link rel="canonical" href="https://rust.itqandev.com/chapters/cargo.html">
+<meta property="og:url" content="https://rust.itqandev.com/chapters/cargo.html">
+<meta property="og:site_name" content="مرجع Rust بالعربية">
+<meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="cargo: من ملف إلى مشروع | مرجع Rust بالعربية">
+<meta name="twitter:description" content="الفصل الثامن عشر: Cargo.toml، وأوامر البناء والتشغيل والاختبار، والمكتبات، والملفات ومعاملات سطر الأوامر.">
+<meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "cargo: من ملف إلى مشروع", "description": "الفصل الثامن عشر: Cargo.toml، وأوامر البناء والتشغيل والاختبار، والمكتبات، والملفات ومعاملات سطر الأوامر.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/cargo.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -299,6 +308,8 @@ false status: false</div>
   <div class="code__bar"><span class="code__name">code/exercises/ex42-env.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::env;
 
+// In edition 2024, set_var and remove_var are unsafe: they can race with
+// other threads reading the environment. This sample stays on edition 2021.
 fn main() {
     env::set_var("RUST_AR_DEMO", "on");
     println!("value: {:?}", env::var("RUST_AR_DEMO"));
@@ -313,6 +324,11 @@ fn main() {
     let temp = env::temp_dir();
     println!("temp is absolute: {}", temp.is_absolute());
 }</code></pre>
+  <div class="code__out">value: Ok("on")
+after remove: true
+missing os: true
+args at least one: true
+temp is absolute: true</div>
 </figure>
 </details>
 
@@ -338,6 +354,14 @@ fn main() {
     println!("absolute: {}", joined.is_absolute());
     println!("ends with: {}", joined.ends_with("b.txt"));
 }</code></pre>
+  <div class="code__out">path: /tmp/reports/march.txt
+file name: Some("march.txt")
+stem: Some("march")
+extension: Some("txt")
+parent: Some("/tmp/reports")
+joined: /tmp/a/b.txt
+absolute: true
+ends with: true</div>
 </figure>
 </details>
 

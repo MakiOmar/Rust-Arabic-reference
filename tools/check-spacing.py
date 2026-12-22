@@ -14,6 +14,8 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from site_pages import pages as site_pages  # noqa: E402
 AR = "\u0621-\u064A"
 INLINE = "code|b|strong|em|bdi|i"
 
@@ -52,10 +54,7 @@ def quoted(text):
 
 
 def pages():
-    out = [ROOT / "index.html", ROOT / "about.html", ROOT / "glossary.html", ROOT / "exercises.html"]
-    out += sorted((ROOT / "chapters").glob("*.html"))
-    out += sorted((ROOT / "errors").glob("*.html"))
-    return [p for p in out if p.exists()]
+    return [ROOT / rel for rel in site_pages(ROOT)]
 
 
 def main():

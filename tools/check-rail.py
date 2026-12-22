@@ -14,9 +14,9 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ["exercises.html"]
-PAGES += [str(p.relative_to(ROOT)) for p in sorted((ROOT / "chapters").glob("*.html"))]
-PAGES += [str(p.relative_to(ROOT)) for p in sorted((ROOT / "errors").glob("*.html"))]
+sys.path.insert(0, str(ROOT / "tools"))
+from site_pages import pages as site_pages  # noqa: E402
+PAGES = site_pages(ROOT)
 
 WRAPPER = """<!doctype html><html><head><meta charset="utf-8">
 <style>html,body{{margin:0;padding:0}}iframe{{width:{w}px;height:1400px;border:0;display:block}}</style>

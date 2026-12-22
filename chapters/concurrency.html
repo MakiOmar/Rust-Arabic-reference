@@ -10,6 +10,15 @@
 <meta property="og:description" content="الفصل العشرون: الـ thread، والـ move، والـ channel، والـ Arc والـ Mutex، والـ scope، وخاصيتا Send والـ Sync، بمخرجات تشغيل حقيقية.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
+<link rel="canonical" href="https://rust.itqandev.com/chapters/concurrency.html">
+<meta property="og:url" content="https://rust.itqandev.com/chapters/concurrency.html">
+<meta property="og:site_name" content="مرجع Rust بالعربية">
+<meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="concurrency: خطوتان في الوقت نفسه | مرجع Rust بالعربية">
+<meta name="twitter:description" content="الفصل العشرون: الـ thread، والـ move، والـ channel، والـ Arc والـ Mutex، والـ scope، وخاصيتا Send والـ Sync، بمخرجات تشغيل حقيقية.">
+<meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "concurrency: خطوتان في الوقت نفسه", "description": "الفصل العشرون: الـ thread، والـ move، والـ channel، والـ Arc والـ Mutex، والـ scope، وخاصيتا Send والـ Sync، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/concurrency.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -393,6 +402,11 @@ fn main() {
         elapsed &gt;= Duration::from_millis(10)
     );
 }</code></pre>
+  <div class="code__out">sum ms: 1250
+longer: true
+secs part: 1
+millis part: 0
+waited at least 10ms: true</div>
 </figure>
 </details>
 

@@ -15,9 +15,9 @@ import sys
 
 WIDTH = sys.argv[1] if len(sys.argv) > 1 else "390"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "about.html", "glossary.html", "errors/index.html", "exercises.html"]
-PAGES += [str(p.relative_to(ROOT)) for p in sorted((ROOT / "chapters").glob("*.html"))]
-PAGES += [str(p.relative_to(ROOT)) for p in sorted((ROOT / "errors").glob("*.html"))]
+sys.path.insert(0, str(ROOT / "tools"))
+from site_pages import pages as site_pages  # noqa: E402
+PAGES = site_pages(ROOT)
 
 WRAPPER = """<!doctype html><html><head><meta charset="utf-8">
 <style>html,body{{margin:0;padding:0}}iframe{{width:{w}px;height:1200px;border:0;display:block}}</style>

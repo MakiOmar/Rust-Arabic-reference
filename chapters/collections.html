@@ -10,6 +10,15 @@
 <meta property="og:description" content="الفصل العاشر: Vec، String، HashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
+<link rel="canonical" href="https://rust.itqandev.com/chapters/collections.html">
+<meta property="og:url" content="https://rust.itqandev.com/chapters/collections.html">
+<meta property="og:site_name" content="مرجع Rust بالعربية">
+<meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="المجموعات: Vec، String، HashMap | مرجع Rust بالعربية">
+<meta name="twitter:description" content="الفصل العاشر: Vec، String، HashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
+<meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "المجموعات: Vec، String، HashMap", "description": "الفصل العاشر: Vec، String، HashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/collections.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -194,8 +203,8 @@ fn main() {
 }</code></pre>
   <div class="code__out">Omar = 90
 Omar: 90
-Sara: 85
-Lina: 75</div>
+Lina: 75
+Sara: 85</div>
 </figure>
 
 <p><code>get</code> تعيد <code>Option</code>، و <code>entry(...).or_insert(...)</code> تعني: إن لم يكن المفتاح موجودًا فأدخله بهذه القيمة، وأعطني مرجعًا إلى القيمة في الحالتين.</p>
