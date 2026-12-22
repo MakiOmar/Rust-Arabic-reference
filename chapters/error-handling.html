@@ -94,7 +94,7 @@
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب دالة قد تفشل، وكيف يقرأ المنادي نتيجتها.</p>
 
 <p><code>Result&lt;T, E&gt;</code> نوع له صيغتان: <code>Ok(T)</code> عند النجاح، و <code>Err(E)</code> عند الفشل.</p>
-<p>وهو <code>enum</code> كأي <code>enum</code>، فكل ما تعلّمته في الفصل الثامن يعمل عليه.</p>
+<p>وهو <code>enum</code> كأي <code>enum</code>، فكل ما تعلّمته في الفصل الثامن (<bdi>enum</bdi>، match) يعمل عليه.</p>
 
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/chapters/08-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -201,7 +201,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
   <div><b>Result</b><span>فشل متوقع من العالم الخارجي: ملف، شبكة، إدخال مستخدم.</span></div>
 </div>
 
-<p>وفي الفصل الخامس استخدمنا <code>expect</code>، وهو انهيار معلن. كان مؤقتًا، لأننا لم نكن نعرف <code>Result</code> بعد. الآن تعرفه.</p>
+<p>وفي الفصل الخامس (لعبة التخمين) استخدمنا <code>expect</code>، وهو انهيار معلن. كان مؤقتًا، لأننا لم نكن نعرف <code>Result</code> بعد. الآن تعرفه.</p>
 
 <h2 id="exercises">6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين، من القراءة إلى تحويل نوع الخطأ.</p>

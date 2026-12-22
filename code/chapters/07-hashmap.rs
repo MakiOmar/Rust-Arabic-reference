@@ -14,7 +14,9 @@ fn main() {
     let count = scores.entry(String::from("Lina")).or_insert(70);
     *count += 5;
 
-    for (name, score) in &scores {
+    let mut pairs: Vec<(&String, &u32)> = scores.iter().collect();
+    pairs.sort();
+    for (name, score) in pairs {
         println!("{name}: {score}");
     }
 }

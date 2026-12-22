@@ -58,7 +58,7 @@
   <p class="eyebrow">الفصل 22 · من الكتاب الرسمي (فصل 19 في الكتاب)</p>
   <h1>traits متقدّمة: ما بعد الدوال المشتركة</h1>
   <p class="lede">
-    في الفصل الثالث عشر كتبت <code>trait</code> ودواله. هذا الفصل يفتح الأجزاء التي بقيت مغلقة:
+    في الفصل الثالث عشر (<bdi>trait</bdi>) كتبت <code>trait</code> ودواله. هذا الفصل يفتح الأجزاء التي بقيت مغلقة:
     <code>associated type</code> داخل الـ <code>trait</code>، وتحميل العمليات على الأنواع، والـ
     <code>supertrait</code>، والحل الذي يسمح لك بتنفيذ <code>trait</code> غريب على نوع غريب.
   </p>
@@ -73,7 +73,7 @@
 <h2 id="assoc">1. associated type داخل الـ <bdi>trait</bdi><a class="anchor" href="#assoc" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف يعلن الـ <code>trait</code> نوعًا يترك تحديده للنوع المنفّذ.</p>
 
-<p>في الفصل الثالث عشر كان الـ <code>trait</code> يعرف الدوال. وهنا يعرف نوعًا أيضًا.</p>
+<p>في الفصل الثالث عشر (<bdi>trait</bdi>) كان الـ <code>trait</code> يعرف الدوال. وهنا يعرف نوعًا أيضًا.</p>
 <p><code>type Item;</code> داخل الـ <code>trait</code> يسمى <code>associated type</code> (نوع مرتبط): مكان محجوز، والنوع المنفّذ يملأه.</p>
 
 <figure class="code">
@@ -270,7 +270,7 @@ fn main() {
 <div class="note">
   <span class="note__label">من درس سابق</span>
   <p>
-    الـ <code>Deref</code> هنا هو نفسه من الفصل التاسع عشر: تنفيذه على <code>Wrapper</code> يجعله يتصرف
+    الـ <code>Deref</code> هنا هو نفسه من الفصل التاسع عشر (smart pointers): تنفيذه على <code>Wrapper</code> يجعله يتصرف
     كالـ <code>Vec</code> في الاستدعاءات، بلا نسخ.
   </p>
 </div>
@@ -284,7 +284,7 @@ fn main() {
   <li><b>أصلح</b><span>هذه الشيفرة تنفّذ <code>Add</code> وتنسى <code>type Output</code>. أصلحها.</span></li>
   <li><b>عدّل</b><span>اجعل <code>Store</code> يقبل <code>i32</code> أيضًا، بتنفيذ ثانٍ على نوع ثانٍ.</span></li>
   <li><b>ابنِ</b><span>ابنِ <code>trait Area</code> بنوع مرتبط، ونفّذه على مستطيل ومربّع، ثم اكتب دالة تجمع المساحات.</span></li>
-  <li><b>انقل</b><span>خذ قائمة نصوص من الفصل الثامن، ولفّها في <code>newtype</code>، ونفّذ عليه <code>Display</code> يطبعها سطرًا سطرًا.</span></li>
+  <li><b>انقل</b><span>خذ قائمة نصوص من الفصل العاشر (المجموعات)، ولفّها في <code>newtype</code>، ونفّذ عليه <code>Display</code> يطبعها سطرًا سطرًا.</span></li>
 </ol>
 
 <p>التمرين الثالث، بشيفرته الخاطئة:</p>

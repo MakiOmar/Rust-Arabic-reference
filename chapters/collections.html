@@ -129,7 +129,7 @@ no ninth item</div>
 <h2 id="string">2. <bdi>String</bdi>: نص ينمو<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تنمّي نصًا، وكيف تجمع نصوصًا بلا نسخ زائد.</p>
 
-<p>رأيت <code>&amp;str</code> في الفصل الثاني: نص ثابت. أما <code>String</code> فحجمها يتغيّر.</p>
+<p>رأيت <code>&amp;str</code> في الفصل الثاني (المتغيّرات والأنواع): نص ثابت. أما <code>String</code> فحجمها يتغيّر.</p>
 
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/chapters/07-string.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -197,14 +197,16 @@ fn main() {
     let count = scores.entry(String::from("Lina")).or_insert(70);
     *count += 5;
 
-    for (name, score) in &amp;scores {
+    let mut pairs: Vec&lt;(&amp;String, &amp;u32)&gt; = scores.iter().collect();
+    pairs.sort();
+    for (name, score) in pairs {
         println!("{name}: {score}");
     }
 }</code></pre>
   <div class="code__out">Omar = 90
 Lina: 75
-Sara: 85
-Omar: 90</div>
+Omar: 90
+Sara: 85</div>
 </figure>
 
 <p><code>get</code> تعيد <code>Option</code>، و <code>entry(...).or_insert(...)</code> تعني: إن لم يكن المفتاح موجودًا فأدخله بهذه القيمة، وأعطني مرجعًا إلى القيمة في الحالتين.</p>
@@ -248,7 +250,7 @@ For more information about this error, try `rustc --explain E0502`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>الدرس الذي يشرحه</dt>
-      <dd>هذا الدرس، وقاعدة الـ <bdi>borrow</bdi> في الفصل السادس.</dd>
+      <dd>هذا الدرس، وقاعدة الـ <code>borrow</code> في الفصل السادس (الملكية).</dd>
       <dt>القاعدة التي كُسرت</dt>
       <dd>لا يجتمع <code>&amp;</code> مع <code>&amp;mut</code> في اللحظة نفسها.</dd>
       <dt>متى تصطدم به</dt>
