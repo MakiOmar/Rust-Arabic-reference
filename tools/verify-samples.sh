@@ -40,7 +40,10 @@ for f in "$root"/code/chapters/*.rs "$root"/code/exercises/*.rs "$root"/code/err
     if ! rustc $flags "$f" -o "$out/bin" >"$out/rustc.txt" 2>&1; then
         echo "BUILD  $rel"; cat "$out/rustc.txt"; fail=1; continue
     fi
-    if ! "$out/bin" >"$build/run/$stem.txt" 2>&1; then
+    input="$root/code/inputs/$stem.txt"
+    if [ -f "$input" ]; then
+        "$out/bin" < "$input" >"$build/run/$stem.txt" 2>&1 || { echo "RUN    $rel"; cat "$build/run/$stem.txt"; fail=1; continue; }
+    elif ! "$out/bin" >"$build/run/$stem.txt" 2>&1; then
         echo "RUN    $rel"; cat "$build/run/$stem.txt"; fail=1; continue
     fi
     echo "ok     $rel"

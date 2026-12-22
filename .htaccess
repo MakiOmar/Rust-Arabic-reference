@@ -1,0 +1,5 @@
+DirectoryIndex index.html
+Options -Indexes
+RewriteEngine On
+RewriteRule (^|/)\.git(/|$) - [F,L]
+RewriteRule (^|/)\.ht - [F,L]

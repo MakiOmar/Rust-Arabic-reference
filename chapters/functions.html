@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدوال والكتل | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الثالث: تعريف الدالة، والمعاملات والقيمة المُعادة، والكتل والتعبيرات، ورسالة اختلاف النوع.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="الدوال والكتل | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الثالث: تعريف الدالة، والمعاملات والقيمة المُعادة، والكتل والتعبيرات، ورسالة اختلاف النوع.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 03 · الدوال</p>
+  <h1>الدوال والكتل</h1>
+  <p class="lede">
+    البرنامج يكبر حين تقسّمه إلى قطع صغيرة لكل واحدة اسم. في هذا الفصل تتعلم كيف تُعرّف دالة، وكيف تعطيها
+    ما تحتاجه، وكيف تستلم منها نتيجة، ولماذا تفصل الفاصلة المنقوطة بين نتيجة وبين لا شيء.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch03-03-how-functions-work.html"><bdi>The Rust Programming Language — chapter 3.3</bdi></a></span>
+    <span>مستوى: من الصفر</span>
+    <span>قراءة: 30 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="what">1. الدالة: قطعة عمل لها اسم<a class="anchor" href="#what" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُعرّف دالة، وكيف تُناديها من <code>main</code>.</p>
+
+<p>الدالة (function) مجموعة تعليمات لها اسم. تكتبها مرة، وتناديها كلما احتجتها.</p>
+<p>رأيت واحدة في الفصل الأول: <code>main</code>. والآن تكتب دوالك.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/03-functions.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let sum = add(2, 3);
+    println!("sum = {sum}");
+
+    let doubled = double(sum);
+    println!("doubled = {doubled}");
+
+    greet("Omar");
+}
+
+fn add(a: i32, b: i32) -&gt; i32 {
+    a + b
+}
+
+fn double(n: i32) -&gt; i32 {
+    n * 2
+}
+
+fn greet(name: &amp;str) {
+    println!("hello {name}");
+}</code></pre>
+  <div class="code__out">sum = 5
+doubled = 10
+hello Omar</div>
+</figure>
+
+<p><code>add</code> و<code>double</code> و<code>greet</code> ثلاث دوال، وكل واحدة تعمل شيئًا واحدًا واضحًا.</p>
+<p>و<code>main</code> هي التي تناديهن، بالترتيب الذي كُتبت فيه النداءات.</p>
+
+<div class="predict">
+  <p class="q">توقّع: هل يمكن أن ينادي <code>add</code> نفسه قبل أن تُكتب؟ أي هل ترتيب الدوال في الملف مهم؟</p>
+  <details>
+    <summary>مهم، ولا بد أن تُكتب الدالة قبل استعمالها.</summary>
+    <p>لا. الـ compiler يقرأ الملف كله أولًا، فترتيب الدوال لا يهمّ.</p>
+  </details>
+  <details>
+    <summary>لا يهمّ، ويمكن أن تنادي دالة مكتوبة في آخر الملف.</summary>
+    <p>نعم. الترتيب للقارئ، لا للـ compiler.</p>
+  </details>
+  <details>
+    <summary>يعمل فقط إذا كانت الدالة في ملف آخر.</summary>
+    <p>لا علاقة للملفات بالأمر هنا.</p>
+  </details>
+</div>
+
+<h2 id="params">2. المعاملات والقيمة المُعادة<a class="anchor" href="#params" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين الوسيط والمعامل، وكيف تُعيد الدالة قيمة.</p>
+
+<p>بين قوسي الدالة تكتب ما تحتاجه من قيم: <code>a: i32, b: i32</code>. كل واحدة تسمى parameter (معاملًا).</p>
+<p>وحين تناديها تعطيها قيمًا فعلية: <code>add(2, 3)</code>. كل قيمة تسمى argument (وسيطًا).</p>
+<p>والسهم <code>-&gt;</code> ثم النوع يقول إن الدالة تعيد قيمة من ذلك النوع. هذه القيمة المُعادة (return value).</p>
+
+<div class="two">
+  <div><b>parameter</b><span>الاسم والنوع في تعريف الدالة: <code>a: i32</code>.</span></div>
+  <div><b>argument</b><span>القيمة التي تعطيها عند النداء: <code>2</code>.</span></div>
+</div>
+
+<p><code>greet</code> لا تعيد شيئًا: لا سهم بعد قوسيها. هذه دالة تفعل ولا تُعيد.</p>
+
+<h2 id="blocks">3. الكتل والتعبيرات<a class="anchor" href="#blocks" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا الفاصلة المنقوطة تغيّر معنى السطر الأخير.</p>
+
+<p>الكتلة (block) هي ما بين قوسين <code>{ }</code>، وقيمتها هي قيمة آخر تعبير فيها.</p>
+<p>والتعبير (expression) شيء يعطي قيمة. والتعليمة (statement) أمر لا يعطي قيمة.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/03-blocks.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let x = {
+        let a = 2;
+        let b = 3;
+        a * b
+    };
+
+    println!("x = {x}");
+}</code></pre>
+  <div class="code__out">x = 6</div>
+</figure>
+
+<p>لاحظ السطر <code>a * b</code> بلا فاصلة منقوطة: هو قيمة الكتلة، فصارت <code>x</code> تساوي ستة.</p>
+<p>ولو كتبت <code>a * b;</code> بالفاصلة، لصارت الكتلة بلا قيمة، ولرفض الـ compiler الإسناد.</p>
+
+<div class="predict">
+  <p class="q">توقّع: دالة تقول إنها تعيد <code>i32</code>، وآخر سطر فيها <code>a + b;</code> بفاصلة. ماذا يحدث؟</p>
+  <details>
+    <summary>يعمل، والفاصلة لا تؤثر.</summary>
+    <p>لا. الفاصلة تحوّل التعبير إلى تعليمة، والتعليمة لا تعطي قيمة.</p>
+  </details>
+  <details>
+    <summary>يرفض الـ compiler الملف: النوع الذي وعدت به ليس هو ما تُعيده.</summary>
+    <p>نعم. وسترى الرسالة نفسها في الدرس التالي، بأرقامها.</p>
+  </details>
+  <details>
+    <summary>تُطبع قيمة الدالة مكان السطر.</summary>
+    <p>لا. لا طباعة تلقائية في Rust.</p>
+  </details>
+</div>
+
+<h2 id="error">4. رسالة الخطأ: تعبير أو تعليمة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ أشهر خطأ في الفصل الثالث.</p>
+
+<div class="errbox">
+  <div class="head">error[E0308]: mismatched types</div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0308]</span>: mismatched types
+ --&gt; src/main.rs:1:27
+  |
+1 | fn add(a: i32, b: i32) -&gt; i32 {
+  |    ---                    ^^^ expected `i32`, found `()`
+  |    |
+  |    implicitly returns `()` as its body has no tail or `return` expression
+2 |     a + b;
+  |          - help: remove this semicolon to return this value
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس: الكتلة تعطي قيمة آخر تعبير فيها، والفاصلة تُلغي ذلك.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>الدالة وعدت بـ <code>i32</code>، وأعطت <code>()</code>، أي لا شيء.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>كل مرة تكتب فاصلة منقوطة بعد آخر سطر في دالة تُعيد قيمة.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>انظر إلى آخر سطر: إن كانت الدالة تعيد قيمة، فلا فاصلة منقوطة عليه.</dd>
+    </dl>
+  </div>
+</div>
+
+<p>الرسالة تقول <code>expected i32, found ()</code>. الأقواس الفارغة <code>()</code> تعني «لا قيمة»، وهي نتيجة التعليمة.</p>
+
+<h2 id="exercises">5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين، من القراءة إلى الكتابة الكاملة.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>ما الذي تطبعه هذه الدالة؟ <code>fn f() -&gt; i32 { 3 }</code> ثم <code>println!("{}", f());</code></span></li>
+  <li><b>اشرح</b><span>ما الفرق بين parameter وargument بجملتك، بلا اقتباس من الدرس؟</span></li>
+  <li><b>أصلح</b><span>هذه الدالة ترفضها رسالة الخطأ أعلاه. أصلحها بأقل تغيير.</span></li>
+  <li><b>ابنِ</b><span>اكتب دالة <code>max</code> تأخذ عددين صحيحين وتعيد الأكبر.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
+  <p>انظر إلى آخر سطر داخل الدالة. هل هو تعبير يعطي قيمة، أم تعليمة لا تعطي شيئًا؟</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p>الفاصلة المنقوطة بعد <code>a + b</code> هي الخطأ. احذفها فقط، ولا تغيّر السطر نفسه.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p><code>a + b</code> بلا فاصلة منقوطة. هكذا تصبح قيمة الكتلة، فتُعاد كما وعدت الدالة.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب ثلاث دوال: واحدة تحسب مربع عدد، وواحدة تحسب مجموع عددين، وواحدة تطبع النتيجة ولا تعيد شيئًا. ثم اكتب <code>main</code> ينادي الثلاثة ويطبع النتيجة النهائية في سطر واحد.</p>
+  <p>إن احتجت أن تفتح الدرس الثالث لتعرف أين توضع الفاصلة، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ثلاث قواعد تحمل الفصل كله.</p>
+
+<p>الدالة لها اسم ومعاملات وقد تعيد قيمة، والكتلة قيمتها آخر تعبير فيها، والفاصلة المنقوطة تحوّل التعبير إلى تعليمة.</p>
+<p>وفي الفصل القادم تجعل البرنامج يقرّر ويتكرّر.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="variables.html"><small>السابق</small><strong>المتغيّرات والأنواع</strong></a>
+  <a href="control-flow.html"><small>التالي</small><strong>التحكّم في المسار</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#what">1. الدالة: قطعة عمل لها اسم</a></li>
+    <li><a href="#params">2. المعاملات والقيمة المُعادة</a></li>
+    <li><a href="#blocks">3. الكتل والتعبيرات</a></li>
+    <li><a href="#error">4. رسالة الخطأ: تعبير أو تعليمة</a></li>
+    <li><a href="#exercises">5. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">6. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة أولية، فصل واحد مكتمل.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

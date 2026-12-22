@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحكّم في المسار | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الرابع: الشرط، وif كتعبير، والحلقات loop وwhile وfor، وbreak وcontinue.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="التحكّم في المسار | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الرابع: الشرط، وif كتعبير، والحلقات loop وwhile وfor، وbreak وcontinue.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 04 · التحكّم في المسار</p>
+  <h1>التحكّم في المسار</h1>
+  <p class="lede">
+    حتى الآن يعمل البرنامج سطرًا بعد سطر، من أوله إلى آخره. في هذا الفصل تجعله يقرّر: إن تحقق شيء فعل
+    شيئًا، وإلا فعل غيره. وتجعله يتكرّر: مرة، أو مئة مرة، أو حتى تتحقق حالة.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch03-05-control-flow.html"><bdi>The Rust Programming Language — chapter 3.5</bdi></a></span>
+    <span>مستوى: من الصفر</span>
+    <span>قراءة: 30 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="if">1. الشرط: إن وإلا<a class="anchor" href="#if" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب شرطًا، وما الذي يجب أن يكون صحيحًا فيه.</p>
+
+<p>الشرط (condition) تعبير قيمته <code>true</code> أو <code>false</code>. هذا النوع يسمى boolean (قيمة منطقية).</p>
+<p>والمقارنات هي التي تعطيك هذه القيمة: <code>==</code> يساوي، <code>!=</code> لا يساوي، <code>&gt;</code> أكبر، <code>&lt;</code> أصغر.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/04-if.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let number = 7;
+
+    if number % 2 == 0 {
+        println!("even");
+    } else {
+        println!("odd");
+    }
+
+    let label = if number &gt; 5 { "big" } else { "small" };
+    println!("label = {label}");
+}</code></pre>
+  <div class="code__out">odd
+label = big</div>
+</figure>
+
+<p>لاحظ <code>number % 2 == 0</code>: العلامة <code>%</code> تعطي باقي القسمة. فإذا كان الباقي صفرًا فالعدد زوجي.</p>
+
+<div class="predict">
+  <p class="q">توقّع: لو كتبت <code>if number { ... }</code> بدل المقارنة، ماذا يحدث؟</p>
+  <details>
+    <summary>يعمل، لأن أي عدد يُعتبر صحيحًا.</summary>
+    <p>لا. Rust لا تعتبر الصفر خطأً وغيره صحيحًا كما تفعل لغات أخرى.</p>
+  </details>
+  <details>
+    <summary>يرفض الـ compiler: الشرط يجب أن يكون <code>bool</code>.</summary>
+    <p>نعم. الشرط نوعه <code>bool</code> لا غير، فلا مكان للالتباس.</p>
+  </details>
+  <details>
+    <summary>يعمل إن كان العدد أكبر من صفر.</summary>
+    <p>لا. لا تحويل تلقائي من عدد إلى <code>bool</code>.</p>
+  </details>
+</div>
+
+<h2 id="if-expr">2. if كتعبير<a class="anchor" href="#if-expr" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تأخذ قيمة من فرعين، ولماذا يجب أن يتفقا في النوع.</p>
+
+<p>في Rust كل شيء تقريبًا تعبير، حتى <code>if</code>.</p>
+<p>فيمكن أن تسند نتيجته إلى اسم: <code>let label = if ... { "big" } else { "small" };</code>.</p>
+<p>والشرط أن يعطي الفرعان النوع نفسه.</p>
+
+<div class="errbox">
+  <div class="head">error[E0308]: `if` and `else` have incompatible types</div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0308]</span>: `if` and `else` have incompatible types
+ --&gt; src/main.rs:3:43
+  |
+3 |     let label = if n &gt; 5 { "big" } else { 0 };
+  |                            -----          ^ expected `&amp;str`, found integer
+  |                            |
+  |                            expected because of this
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس: نتيجة <code>if</code> قيمة واحدة، فلا بد أن يكون للفرعين نوع واحد.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd>فرع يعطي نصًا وفرع يعطي عددًا، والقيمة الناتجة يجب أن تكون نوعًا واحدًا.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>حين تكتب <code>let x = if ...</code> وتنسى أن الفرعين يجب أن يتفقا.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>اجعل الفرعين من النوع نفسه، أو اطبع داخل الفرعين بدل أن تأخذ منهما قيمة.</dd>
+    </dl>
+  </div>
+</div>
+
+<h2 id="loops">3. الحلقات: loop و while و for<a class="anchor" href="#loops" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ثلاث طرق للتكرار، ومتى تكون كل واحدة هي الأنسب.</p>
+
+<p>الحلقة (loop) تكرار لكتلة من التعليمات. وفي Rust ثلاث صيغ.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/04-loops.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let mut count = 0;
+    loop {
+        count += 1;
+        if count == 3 {
+            break;
+        }
+    }
+    println!("count = {count}");
+
+    let mut n = 3;
+    while n &gt; 0 {
+        println!("n = {n}");
+        n -= 1;
+    }
+
+    for i in 1..=3 {
+        println!("i = {i}");
+    }
+
+    let mut total = 0;
+    for i in [1, 2, 3, 4] {
+        if i == 3 {
+            continue;
+        }
+        total += i;
+    }
+    println!("total = {total}");
+}</code></pre>
+  <div class="code__out">count = 3
+n = 3
+n = 2
+n = 1
+i = 1
+i = 2
+i = 3
+total = 7</div>
+</figure>
+
+<div class="two">
+  <div><b>loop</b><span>تكرّر بلا شرط، وتخرج بـ <code>break</code>.</span></div>
+  <div><b>while</b><span>تكرّر ما دام الشرط صحيحًا.</span></div>
+</div>
+
+<p>و<b>for</b> تمرّ على مجموعة أو مدى: <code>1..=3</code> يعني من واحد إلى ثلاثة شاملًا الثلاثة.</p>
+<p>و<b>continue</b> تتخطّى بقية هذه الدورة وتنتقل إلى التي بعدها.</p>
+
+<div class="predict">
+  <p class="q">توقّع: في المثال، لماذا صار <code>total</code> عشرة وليس أحد عشر؟</p>
+  <details>
+    <summary>لأن المجموع 1+2+3+4 يساوي عشرة.</summary>
+    <p>ليست هذه القصة كاملة: العدد ثلاثة موجود في المجموعة، لكنه لم يُجمع.</p>
+  </details>
+  <details>
+    <summary>لأن <code>continue</code> تخطّت الجمع حين كان العدد ثلاثة.</summary>
+    <p>نعم. تخطّت السطر الذي بعده، فلم يُضف ثلاثة إلى المجموع.</p>
+  </details>
+  <details>
+    <summary>لأن الحلقة توقفت عند ثلاثة.</summary>
+    <p>لا. الحلقة أكملت إلى أربعة، والشاهد أن المجموع تغيّر.</p>
+  </details>
+</div>
+
+<h2 id="exercises">4. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من التتبّع إلى الكتابة.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>ماذا يطبع <code>for i in 1..4 { print!("{i}"); }</code>؟</span></li>
+  <li><b>اشرح</b><span>لماذا يرفض الـ compiler شرطًا ليس من نوع <code>bool</code>؟</span></li>
+  <li><b>أصلح</b><span>أصلح مثال الفرعين المختلفين بأقل تغيير.</span></li>
+  <li><b>عدّل</b><span>اجعل حلقة <code>for</code> تطبع الأعداد الزوجية من 2 إلى 10 فقط.</span></li>
+  <li><b>ابنِ</b><span>اكتب برنامجًا يعدّ من عشرة إلى واحد، ويطبع كلمة <code>done</code> بعدها.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الأول؟</summary>
+  <p>انتبه إلى الفرق بين <code>1..4</code> و<code>1..=4</code>. أحدهما يشمل آخر رقم، والآخر لا.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p><code>1..4</code> تنتهي قبل أربعة، فالأرقام هي واحد واثنان وثلاثة.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الأول</summary>
+  <p><code>123</code>. ولو كتبت <code>1..=4</code> لصار <code>1234</code>.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب برنامجًا يطبع الأعداد من واحد إلى عشرين، ويضع كلمة <code>three</code> مكان كل عدد يقبل القسمة على ثلاثة، وكلمة <code>five</code> مكان كل عدد يقبل القسمة على خمسة، وكلمتين معًا <code>three-five</code> مكان كل عدد يقبل القسمة على الاثنين.</p>
+  <p>إن احتجت أن تفتح الدرس الأول لتعرف علامة الباقي، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">5. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ثلاث قواعد تحمل الفصل كله.</p>
+
+<p>الشرط نوعه <code>bool</code> لا غيره، و<code>if</code> يعطي قيمة إذا اتفق فرعاه، والحلقات ثلاث: <code>loop</code> و<code>while</code> و<code>for</code>.</p>
+<p>وفي الفصل القادم تجمع كل ما تعلمته في برنامج واحد يلعب معك.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="functions.html"><small>السابق</small><strong>الدوال والكتل</strong></a>
+  <a href="guessing-game.html"><small>التالي</small><strong>لعبة التخمين</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#if">1. الشرط: إن وإلا</a></li>
+    <li><a href="#if-expr">2. if كتعبير</a></li>
+    <li><a href="#loops">3. الحلقات: loop و while و for</a></li>
+    <li><a href="#exercises">4. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">5. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة أولية، فصل واحد مكتمل.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

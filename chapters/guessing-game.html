@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لعبة التخمين | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الخامس: لعبة كاملة بأدوات الفصول السابقة فقط، مع مخرجات حقيقية من تشغيل فعلي.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="لعبة التخمين | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الخامس: لعبة كاملة بأدوات الفصول السابقة فقط، مع مخرجات حقيقية من تشغيل فعلي.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 05 · لعبة التخمين</p>
+  <h1>لعبة التخمين</h1>
+  <p class="lede">
+    كل ما تعلّمته حتى الآن يكفي لبناء برنامج يلعب معك: يحتفظ بعدد سري، يقرأ تخمينك من الطرفية، يقارنه،
+    ويعيد السؤال حتى تصيب. لا شيء في هذا الفصل يحتاج فكرة لم تُعلَّم بعد.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch02-00-guessing-game-tutorial.html"><bdi>The Rust Programming Language — chapter 2</bdi></a></span>
+    <span>مستوى: من الصفر</span>
+    <span>قراءة: 35 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="whole">1. البرنامج كله<a class="anchor" href="#whole" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُقرأ لعبة كاملة قبل أن نفصّلها سطرًا سطرًا.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/05-guess.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::io;
+
+fn main() {
+    let secret = 7;
+    let mut attempts = 0;
+
+    loop {
+        println!("guess a number between 1 and 10");
+
+        let mut input = String::new();
+        io::stdin()
+            .read_line(&amp;mut input)
+            .expect("could not read the line");
+
+        let guess: u32 =
+            input.trim().parse().expect("that is not a number");
+        attempts += 1;
+
+        if guess == secret {
+            println!("you got it in {attempts} attempts");
+            break;
+        } else if guess &lt; secret {
+            println!("too low");
+        } else {
+            println!("too high");
+        }
+    }
+}</code></pre>
+  <div class="code__out">guess a number between 1 and 10
+too low
+guess a number between 1 and 10
+too high
+guess a number between 1 and 10
+you got it in 3 attempts</div>
+</figure>
+
+<p>شغّلناه فعلًا بتخمينات ثلاثة وتسعة وسبعة. هذه المخرجات الحقيقية، لا مكتوبة بيدي.</p>
+<p>الآن نفصّل كل قطعة فيه، وكل قطعة تعود إلى فصل سبق.</p>
+
+<h2 id="input">2. قراءة سطر من الطرفية<a class="anchor" href="#input" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يقرأ البرنامج ما تكتبه، ولماذا يحتاج متغيّرًا قابلًا للتغيير.</p>
+
+<p>سطر <code>use std::io;</code> يجلب أداة الإدخال والإخراج من المكتبة القياسية.</p>
+<p><code>String::new()</code> ينشئ سلسلة نصية فارغة، و<code>read_line(&amp;mut input)</code> يضع فيها ما تكتبه.</p>
+<p>لاحظ <code>mut</code>: السلسلة تتغيّر حين تُقرأ فيها، فلولا <code>mut</code> لرفض الـ compiler.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا يوجد في <code>input</code> بعد أن تكتب <code>7</code> وتضغط Enter؟</p>
+  <details>
+    <summary>العدد سبعة.</summary>
+    <p>لا. ما وصل نص، لا عدد. الفرق سيظهر بعد قليل.</p>
+  </details>
+  <details>
+    <summary>النص <code>"7"</code> ومعه سطر جديد في آخره.</summary>
+    <p>نعم. ولهذا نستخدم <code>trim()</code> بعدها: يزيل المسافات والسطر الجديد من الطرفين.</p>
+  </details>
+  <details>
+    <summary>لا شيء، لأن البرنامج لم يبدأ بعد.</summary>
+    <p>لا. البرنامج بدأ، والسطر وصل فعلًا.</p>
+  </details>
+</div>
+
+<h2 id="parse">3. من نص إلى عدد<a class="anchor" href="#parse" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف نحوّل النص إلى عدد، وماذا نفعل حين يفشل التحويل.</p>
+
+<p><code>input.trim().parse()</code> يقرأ النص ويحاول أن يجعله عددًا.</p>
+<p>لكن التحويل قد يفشل: من كتب <code>seven</code> لا يُحوَّل إلى عدد. وRust لا تتجاهل هذا الاحتمال.</p>
+<p>في هذا الفصل نستخدم <code>expect</code>: إن فشل التحويل يتوقف البرنامج برسالة تقول لماذا.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>let guess: u32 = input.trim().parse().expect("not a number");</code></pre>
+  <p>هذا ما كتبناه، ويعمل. لكن انتبه: <code>expect</code> ليس معالجة للأخطاء، بل توقّف معلن.</p>
+  <p>إن كتب المستخدم حرفًا، ينتهي البرنامج برسالة بدل أن يسأله من جديد.</p>
+  <p>هذا مقبول هنا لأننا لم نتعلّم بعد كيف نتعامل مع الخطأ كقيمة. وسيأتي فصله.</p>
+</div>
+
+<div class="predict">
+  <p class="q">توقّع: كتب المستخدم <code>seven</code> بدل رقم. ماذا يحدث؟</p>
+  <details>
+    <summary>يُعتبر صفرًا ويُقارن.</summary>
+    <p>لا. Rust لا تخترع قيمة عند الفشل.</p>
+  </details>
+  <details>
+    <summary>يتوقف البرنامج برسالة <code>that is not a number</code>.</summary>
+    <p>نعم. هذه رسالة <code>expect</code> التي كتبناها بأنفسنا.</p>
+  </details>
+  <details>
+    <summary>يعيد السؤال تلقائيًا.</summary>
+    <p>لا. إعادة السؤال تحتاج كودًا لم نكتبه بعد.</p>
+  </details>
+</div>
+
+<h2 id="compare">4. المقارنة والتكرار<a class="anchor" href="#compare" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُقارن تخمينك بالعدد السري، وكيف تعيد السؤال.</p>
+
+<p><code>if guess == secret</code> يفحص الإصابة، و<code>else if guess &lt; secret</code> يفحص الاتجاه.</p>
+<p>والـ <code>loop</code> يعيد كل شيء من أوله حتى يصل البرنامج إلى <code>break</code>.</p>
+<p>و<code>attempts</code> يعدّ المحاولات، ويزيد واحدًا في كل دورة.</p>
+
+<div class="errbox">
+  <div class="head">error[E0308]: mismatched types</div>
+  <div class="body">
+    <div class="out rust"><span class="e-code">error[E0308]</span>: mismatched types
+  --&gt; src/main.rs:10:17
+   |
+10 |     if guess == secret {
+   |        -----    ^^^^^^ expected `u32`, found `i32`
+   |        |
+   |        expected because this is `u32`
+   |
+help: you can convert an `i32` to a `u32` and panic if the converted value doesn't fit
+   |
+10 |     if guess == secret.try_into().unwrap() {
+   |                       ++++++++++++++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>الدرس الذي يشرحه</dt>
+      <dd>هذا الدرس، وفصل الأنواع قبله: لا مقارنة بين نوعين مختلفين.</dd>
+      <dt>القاعدة التي كُسرت</dt>
+      <dd><code>guess</code> من نوع <code>u32</code> و<code>secret</code> من نوع <code>i32</code>، فلا تجتمعان في <code>==</code>.</dd>
+      <dt>متى تصطدم به</dt>
+      <dd>حين تكتب نوعًا صريحًا لأحد الطرفين وتترك الآخر يُستنتج.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>اترك النوعين يُستنتجان معًا، أو اكتب النوع نفسه للطرفين.</dd>
+    </dl>
+  </div>
+</div>
+
+<p>في برنامجنا لم نكتب نوع <code>secret</code>، فاستنتجه الـ compiler من المقارنة نفسها، فصار <code>u32</code> مثل <code>guess</code>.</p>
+
+<h2 id="next">5. ما ينتظر هذه اللعبة<a class="anchor" href="#next" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما الذي سيُبنى في هذه اللعبة حين تصل إلى الفصول التالية.</p>
+
+<p>ثلاثة أشياء في هذه اللعبة مكتوبة بأدوات مؤقتة:</p>
+<p>العدد السري ثابت، والخطأ يتوقف بالبرنامج، والمقارنة مكتوبة بـ <code>if</code> طويل.</p>
+<p>حين تصل إلى <code>match</code> ستُكتب المقارنة في أسطر أقل، وحين تصل إلى <code>Result</code> سيُعالج الخطأ بدل أن يُوقف البرنامج.</p>
+
+<h2 id="exercises">6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين تجعل اللعبة لعبتك.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>ماذا يحدث لو حذفت <code>trim()</code> من السطر؟</span></li>
+  <li><b>اشرح</b><span>لماذا <code>input</code> معلَن بـ <code>mut</code> بينما <code>secret</code> ليس؟</span></li>
+  <li><b>عدّل</b><span>اجعل اللعبة تقول للمستخدم كم بقي من محاولات، بحد أقصى خمس.</span></li>
+  <li><b>ابنِ</b><span>اجعل العدد السري يتغيّر في كل تشغيل بلا مكتبات خارجية.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الأول؟</summary>
+  <p>تذكّر ما في <code>input</code> بعد Enter: النص ومعه سطر جديد. ماذا يفعل <code>parse</code> بسطر جديد في آخره؟</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p>التحويل يفشل لأن النص ليس عددًا خالصًا. الحل ليس في <code>parse</code> بل في تنظيف النص قبله.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الأول</summary>
+  <p>يفشل التحويل، ويتوقف البرنامج برسالة <code>that is not a number</code>، مع أنك كتبت رقمًا.</p>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>أضف إلى اللعبة: حدًّا أقصى للمحاولات، ورسالة مختلفة عند الفوز في المحاولة الأولى، ورسالة عند الخسارة تذكر العدد السري. ثم شغّلها ثلاث مرات واكتب ما رأيته في كل مرة.</p>
+  <p>إن احتجت أن تفتح الدرس الرابع لتعرف كيف تخرج من <code>loop</code>، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا كانت هذه اللعبة هي الخلاصة.</p>
+
+<p>فيها متغيّرات وأنواع، ودوال، وشرط، وحلقة، وإدخال من الطرفية.</p>
+<p>وكل سطر فيها يعود إلى فصل سبق، وهذا هو معنى أن تتعلم لغة: لا فكرة تُستخدم قبل أن تُعلَّم.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="control-flow.html"><small>السابق</small><strong>التحكّم في المسار</strong></a>
+  <a href="ownership.html"><small>التالي</small><strong>ownership: من يملك البيانات</strong></a>
+</nav>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#whole">1. البرنامج كله</a></li>
+    <li><a href="#input">2. قراءة سطر من الطرفية</a></li>
+    <li><a href="#parse">3. من نص إلى عدد</a></li>
+    <li><a href="#compare">4. المقارنة والتكرار</a></li>
+    <li><a href="#next">5. ما ينتظر هذه اللعبة</a></li>
+    <li><a href="#exercises">6. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">7. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة أولية، فصل واحد مكتمل.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code> و<code>clippy</code> و<code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
