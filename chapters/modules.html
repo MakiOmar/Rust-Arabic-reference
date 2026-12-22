@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الحزم والوحدات | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل التاسع: الحزمة والـ crate والـ module، وpub، والمسارات، ورسالة الوحدة الخاصة.">
+<meta name="description" content="الفصل التاسع: الحزمة والـ crate والـ module، و pub، والمسارات، ورسالة الوحدة الخاصة.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="الحزم والوحدات | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل التاسع: الحزمة والـ crate والـ module، وpub، والمسارات، ورسالة الوحدة الخاصة.">
+<meta property="og:description" content="الفصل التاسع: الحزمة والـ crate والـ module، و pub، والمسارات، ورسالة الوحدة الخاصة.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -105,8 +105,8 @@ fn main() {
 </figure>
 
 <p><code>mod front_of_house { ... }</code> ينشئ وحدة بهذا الاسم.</p>
-<p>و <code>pub mod hosting</code> وحدة داخلية معلنة للعموم، و <code>pub fn</code> دالة معلنة للعموم.</p>
-<p>و <code>use front_of_house::hosting;</code> اختصار: بدل أن تكتب المسار كاملًا كل مرة، تجلبه مرة.</p>
+<p><code>pub mod hosting</code> وحدة داخلية معلنة للعموم، و <code>pub fn</code> دالة معلنة للعموم.</p>
+<p><code>use front_of_house::hosting;</code> اختصار: بدل أن تكتب المسار كاملًا كل مرة، تجلبه مرة.</p>
 
 <div class="two">
   <div><b>mod</b><span>ينشئ وحدة، ويحدد ما بداخلها.</span></div>
@@ -117,7 +117,7 @@ fn main() {
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب مسارًا كاملًا إلى دالة داخل وحدات متداخلة.</p>
 
 <p>المسار يبدأ من <code>crate</code> أي من أصل هذا الـ crate، ثم ينزل درجة درجة.</p>
-<p>و <code>super</code> تعني الوحدة الأب، و <code>self</code> تعني الوحدة الحالية.</p>
+<p><code>super</code> تعني الوحدة الأب، و <code>self</code> تعني الوحدة الحالية.</p>
 
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/chapters/06-paths.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -256,11 +256,11 @@ count = 2</div>
 <h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ثلاث كلمات تحمل الفصل كله.</p>
 
-<p>الحزمة مشروع، والـ crate وحدة بناء، والـ module تقسيم داخلها. و <code>pub</code> هو الباب، والمسار هو الطريق إليه.</p>
+<p>الحزمة مشروع، والـ crate وحدة بناء، والـ module تقسيم داخلها. <code>pub</code> هو الباب، والمسار هو الطريق إليه.</p>
 <p>وفي الفصل القادم تتعلم أنواعًا تحفظ أكثر من قيمة واحدة: المجموعات.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
-  <a href="enums.html"><small>السابق</small><strong>enum و match</strong></a>
+  <a href="enums.html"><small>السابق</small><strong>enum، match</strong></a>
   <a href="collections.html"><small>التالي</small><strong>المجموعات</strong></a>
 </nav>
 

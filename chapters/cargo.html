@@ -71,7 +71,7 @@
 <p class="learn"><b>ماذا ستتعلّم:</b> شكل المشروع، ومعنى كل سطر في ملف الإعداد.</p>
 
 <p>الأمر <code>cargo new search-tool</code> ينشئ مجلدًا فيه ملف الإعداد، ومجلد <code>src</code> فيه <code>main.rs</code>.</p>
-<p>و <code>cargo</code> يسمّي هذا الشيء package، ويسمّي ما يُبنى منه crate، وهذا ما تعلّمته في فصل الوحدات.</p>
+<p><code>cargo</code> يسمّي هذا الشيء package، ويسمّي ما يُبنى منه crate، وهذا ما تعلّمته في فصل الوحدات.</p>
 
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/cargo/Cargo.toml</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -84,7 +84,7 @@ edition = "2021"
 </figure>
 
 <p>السطر <code>name</code> اسم الحزمة، و <code>version</code> إصدارها، و <code>edition</code> إصدار اللغة الذي تُبنى به.</p>
-<p>و <code>[dependencies]</code> قائمة فارغة الآن، وهي المكان الذي تُضاف فيه المكتبات.</p>
+<p><code>[dependencies]</code> قائمة فارغة الآن، وهي المكان الذي تُضاف فيه المكتبات.</p>
 
 <h2 id="commands">3. أوامر تعمل كل يوم<a class="anchor" href="#commands" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أربعة أوامر تكفي معظم الوقت.</p>
@@ -116,7 +116,7 @@ edition = "2021"
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ مسارًا من الأمر، وكيف تقرأ ملفًا وتتعامل مع فشله.</p>
 
 <p>هنا تكتمل أداة البحث: تقرأ المسار من سطر الأوامر، وتفتح الملف، وتطبع عدد أسطره وأولها.</p>
-<p>و <code>env::args()</code> تعطي الكلمات التي كُتبت مع الأمر، أولها اسم البرنامج نفسه، ولهذا نأخذ العنصر الثاني.</p>
+<p><code>env::args()</code> تعطي الكلمات التي كُتبت مع الأمر، أولها اسم البرنامج نفسه، ولهذا نأخذ العنصر الثاني.</p>
 
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/chapters/94-read-file.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -212,7 +212,7 @@ fn main() {
 <p>وبهذا تكتمل الأدوات: أنت تعرف اللغة، وتعرف كيف تُبنى، وتعرف كيف تُختبر وتُنشر.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
-  <a href="iterators.html"><small>السابق</small><strong>iterators و closures</strong></a>
+  <a href="iterators.html"><small>السابق</small><strong>iterators، closures</strong></a>
   <a href="../index.html"><small>التالي</small><strong>الفهرس</strong></a>
 </nav>
 

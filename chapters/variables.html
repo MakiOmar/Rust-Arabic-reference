@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المتغيّرات والأنواع | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل الثاني: المتغيّر، وmut، والأنواع، والنص، والتظليل، ورسالة اختلاف الأنواع.">
+<meta name="description" content="الفصل الثاني: المتغيّر، و mut، والأنواع، والنص، والتظليل، ورسالة اختلاف الأنواع.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="المتغيّرات والأنواع | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل الثاني: المتغيّر، وmut، والأنواع، والنص، والتظليل، ورسالة اختلاف الأنواع.">
+<meta property="og:description" content="الفصل الثاني: المتغيّر، و mut، والأنواع، والنص، والتظليل، ورسالة اختلاف الأنواع.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -164,9 +164,9 @@ age as a float = 40</div>
   <div><b>f64</b><span>عدد عشري: float (عدد عشري) بفاصلة.</span></div>
 </div>
 
-<p>و <b>bool</b> قيمته <code>true</code> أو <code>false</code> فقط، وهي boolean (قيمة منطقية).</p>
-<p>و <b>char</b> حرف واحد بين علامتي تنصيص مفردتين، مثل <code>'R'</code>.</p>
-<p>و <b>&amp;str</b> نص ثابت، و <b><bdi>String</bdi></b> نص يمكن أن ينمو. سنعود إلى الفرق بينهما حين نحتاج التعديل.</p>
+<p><b>bool</b> قيمته <code>true</code> أو <code>false</code> فقط، وهي boolean (قيمة منطقية).</p>
+<p><b>char</b> حرف واحد بين علامتي تنصيص مفردتين، مثل <code>'R'</code>.</p>
+<p><b>&amp;str</b> نص ثابت، و <b><bdi>String</bdi></b> نص يمكن أن ينمو. سنعود إلى الفرق بينهما حين نحتاج التعديل.</p>
 
 <h2 id="shadowing">4. shadowing: اسم جديد فوق الاسم<a class="anchor" href="#shadowing" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تُعيد استخدام اسم متغيّر بقيمة جديدة، وكيف يختلف ذلك عن mut.</p>
@@ -175,7 +175,7 @@ age as a float = 40</div>
 <p>هذا ليس تعديلًا للقيمة، بل اسم جديد يغطي القديم. يسمى shadowing (التظليل).</p>
 
 <div class="predict">
-  <p class="q">توقّع: ما الفرق بين shadowing و mut؟</p>
+  <p class="q">توقّع: ما الفرق بين shadowing، mut؟</p>
   <details>
     <summary>لا فرق، كلاهما يغيّر القيمة.</summary>
     <p>لا. الاثنان يبدوان متشابهين في الطباعة، والفرق في النوع والنية.</p>

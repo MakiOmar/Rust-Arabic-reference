@@ -91,7 +91,7 @@ let s2 = s1;</code></pre>
 
 <div class="two">
   <div><b>في C</b><span>أنت تحرّر بيدك. حرية كاملة، وثمنها خطأ واحد يفسد كل شيء.</span></div>
-  <div><b>في Java و Go</b><span><code>garbage collector</code> يعمل أثناء التشغيل. أمان أكبر، وثمنها توقّف لا تتحكّم فيه.</span></div>
+  <div><b>في Java، Go</b><span><code>garbage collector</code> يعمل أثناء التشغيل. أمان أكبر، وثمنها توقّف لا تتحكّم فيه.</span></div>
 </div>
 
 <p>Rust سلكت طريقًا ثالثًا: حوّلت السؤال إلى شيء يستطيع المترجم الإجابة عنه قبل التشغيل.</p>
@@ -190,9 +190,9 @@ For more information about this error, try `rustc --explain E0382`.</div>
 <p>هنا لا: لحظة أن يصبح للقيمة <code>owner</code> ثانٍ، يتوقف الأول عن كونه الـ <code>owner</code>. هذا الانتقال هو <code>move</code> (نقل الملكية).</p>
 
 <h2 id="stack">5. أين تعيش القيمة؟<a class="anchor" href="#stack" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <bdi>stack</bdi> و <bdi>heap</bdi>، ولماذا يهمّك هذا الفرق أصلًا.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <bdi>stack</bdi>، <bdi>heap</bdi>، ولماذا يهمّك هذا الفرق أصلًا.</p>
 
-<p>لكل قيمة مكان في الذاكرة. المكانان اثنان: <code>stack</code> (المكدس) و <code>heap</code> (الكومة).</p>
+<p>لكل قيمة مكان في الذاكرة. المكانان اثنان: <code>stack</code> (المكدس)، <code>heap</code> (الكومة).</p>
 
 <div class="two">
   <div><b><bdi>stack</bdi></b><span>مرتّب وسريع، وحجم كل قيمة فيه معروف وقت الترجمة.</span></div>
@@ -436,7 +436,7 @@ dropping first</div>
 
 <p><code>second</code> حُرِّرت قبل <code>first</code> رغم أنهما خرجا من البلوك في اللحظة نفسها.</p>
 
-<h2 id="clone-copy">9. <bdi>clone</bdi> و <bdi>Copy</bdi>: متى تُنسخ القيمة فعلًا؟<a class="anchor" href="#clone-copy" aria-hidden="true">#</a></h2>
+<h2 id="clone-copy">9. <bdi>clone</bdi>، <bdi>Copy</bdi>: متى تُنسخ القيمة فعلًا؟<a class="anchor" href="#clone-copy" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تطلب نسخة مستقلة بيدك، وأي الأنواع تُنسخ وحدها بلا طلب.</p>
 
 <p>إن أردت نسختين مستقلتين، اطلب ذلك صراحة بـ <code>clone</code>.</p>
@@ -923,7 +923,7 @@ fn main() {
     <tr><th>الخطأ</th><th>متى يظهر</th><th>الدرس</th></tr>
   </thead>
   <tbody>
-    <tr><td><a href="../errors/e0382.html">E0382</a></td><td>استخدام قيمة بعد الـ <bdi>move</bdi></td><td>1 و 7</td></tr>
+    <tr><td><a href="../errors/e0382.html">E0382</a></td><td>استخدام قيمة بعد الـ <bdi>move</bdi></td><td>، 7</td></tr>
     <tr><td><a href="../errors/e0505.html">E0505</a></td><td>عمل <bdi>move</bdi> لقيمة وهي مُستعارة</td><td>7</td></tr>
     <tr><td><a href="../errors/e0507.html">E0507</a></td><td>سحب عنصر من داخل مجموعة كأنه نسخ</td><td>14</td></tr>
     <tr><td><a href="../errors/e0384.html">E0384</a></td><td>إسناد ثانٍ إلى متغيّر غير معلَن بـ <code>mut</code></td><td>9</td></tr>
@@ -944,7 +944,7 @@ fn main() {
   <li><b>اشرح</b><span>لماذا نجح التمرين الأول بينما رفض المترجم <code>let s2 = s1;</code> في الدرس الأول؟ اكتب السبب بجملتك.</span></li>
   <li><b>أصلح</b><span>هذه الدالة ترفض النص بعد ندائها. أصلحها بأقل تغيير ممكن.</span></li>
   <li><b>عدّل</b><span>اجعل <code>add_tag</code> ترفض الوسم المكرّر بدل أن تضيفه مرتين.</span></li>
-  <li><b>ابنِ</b><span>ابنِ <code>struct Cart</code> بوسمين: <code>add</code> و <code>count</code>، واختر لكل واحدة ما تأخذه من الكائن.</span></li>
+  <li><b>ابنِ</b><span>ابنِ <code>struct Cart</code> بوسمين: <code>add، <code>count</code>، واختر لكل واحدة ما تأخذه من الكائن.</span></li>
   <li><b>انقل</b><span>اكتب <code>longest_word</code> تعيد أطول كلمة كـ <code>&amp;str</code> مرتبط بالنص الأصلي، بلا نسخ.</span></li>
 </ol>
 
@@ -991,7 +991,7 @@ fn main() {
 
     println!("{tags:?}");
 }</code></pre>
-  <div class="code__out">["rust", "<bdi>ownership</bdi>", "<bdi>borrow</bdi>"]</div>
+  <div class="code__out">["rust", "ownership", "borrow"]</div>
 </figure>
 </details>
 
@@ -1047,11 +1047,11 @@ fn main() {
 
     println!("{}", longest_word(&amp;s));
 }</code></pre>
-  <div class="code__out"><bdi>ownership</bdi></div>
+  <div class="code__out">ownership</div>
 </figure>
 </details>
 
-<p>و <b>توقّع</b> و <b>اشرح</b> جوابهما في سطر: <code>i32</code> من نوع <code>Copy</code>، فالنسخ لا ينقل الـ <code>owner</code>؛ و <code>String</code> يملك ذاكرة على الـ <bdi>heap</bdi>، فنسخه التافه يفتح باب التحرير المزدوج.</p>
+<p><b>توقّع</b>، <b>اشرح</b> جوابهما في سطر: <code>i32</code> من نوع <code>Copy</code>، فالنسخ لا ينقل الـ <code>owner</code>؛ <code>String</code> يملك ذاكرة على الـ heap، فنسخه التافه يفتح باب التحرير المزدوج.</p>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
@@ -1059,7 +1059,7 @@ fn main() {
   <p>إن احتجت أن تفتح الدرس لتعرف كيف، فالدرس لم يصل بعد. أعد قراءة الدرس الحادي عشر ثم عُد.</p>
 </div>
 
-<h2 id="summary">18. كيف تختار: <bdi>move</bdi> أم <bdi>clone</bdi> أم <bdi>borrow</bdi>؟<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<h2 id="summary">18. كيف تختار: move أم clone أم borrow؟<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> قرار واحد يتكرر في كل سطر، وقاعدة عملية تُغنيك عن حفظ جدول.</p>
 
 <p>السؤال الذي يتكرر في كل سطر تقريبًا: أنقل هذه القيمة، أم أنسخها، أم أستعيرها؟</p>
@@ -1070,11 +1070,11 @@ fn main() {
     <tr><th>الحالة</th><th>الاختيار</th><th>السبب</th></tr>
   </thead>
   <tbody>
-    <tr><td>الدالة تحتاج أن تقرأ فقط</td><td><code>&amp;T</code> أو <code>&amp;str</code></td><td>لا <bdi>move</bdi>، ولا <bdi>clone</bdi>، ولا تكلفة</td></tr>
-    <tr><td>الدالة تحتاج أن تعدّل</td><td><code>&amp;mut T</code></td><td>الـ <bdi>ownership</bdi> تبقى عند المتصل</td></tr>
-    <tr><td>الدالة تحتفظ بالقيمة أو تخزّنها</td><td><code>T</code> (<bdi>move</bdi>)</td><td>الـ <bdi>ownership</bdi> تنتقل مع المسؤولية</td></tr>
+    <tr><td>الدالة تحتاج أن تقرأ فقط</td><td><code>&amp;T</code> أو <code>&amp;str</code></td><td>لا move، ولا clone، ولا تكلفة</td></tr>
+    <tr><td>الدالة تحتاج أن تعدّل</td><td><code>&amp;mut T</code></td><td>الـ ownership تبقى عند المتصل</td></tr>
+    <tr><td>الدالة تحتفظ بالقيمة أو تخزّنها</td><td><code>T</code> (move)</td><td>الـ ownership تنتقل مع المسؤولية</td></tr>
     <tr><td>تحتاج نسختين مستقلتين</td><td><code>clone()</code></td><td>الثمن مكتوب في الكود، لا مخفي</td></tr>
-    <tr><td>النوع صغير و <code>Copy</code></td><td><code>Copy</code></td><td>لا <bdi>ownership</bdi> تُنقل أصلًا</td></tr>
+    <tr><td>النوع صغير و <code>Copy</code></td><td><code>Copy</code></td><td>لا ownership تُنقل أصلًا</td></tr>
   </tbody>
 </table>
 </div>
@@ -1113,7 +1113,7 @@ fn main() {
     <li><a href="#string">6. أين تسكن حروف String؟</a></li>
     <li><a href="#move">7. ماذا يحدث في move؟</a></li>
     <li><a href="#scope">8. متى تموت القيمة؟</a></li>
-    <li><a href="#clone-copy">9. clone و Copy: متى تُنسخ القيمة فعلًا؟</a></li>
+    <li><a href="#clone-copy">9. clone، Copy: متى تُنسخ القيمة فعلًا؟</a></li>
     <li><a href="#functions">10. ماذا يحدث حين تمرّر القيمة إلى دالة؟</a></li>
     <li><a href="#borrow">11. الـ borrow: كيف تقرأ قيمة دون أن تملكها</a></li>
     <li><a href="#mut-borrow">12. لماذا reference واحد فقط في كل لحظة؟</a></li>

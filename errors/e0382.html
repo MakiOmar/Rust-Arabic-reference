@@ -134,7 +134,7 @@ hello</div>
     <p>
   الإصلاح أعلاه يستخدم <code>clone</code>، وهو صحيح إن كنت تحتاج فعلًا قيمتين مستقلتين تُعدَّل كل واحدة
   على حدة. أما إن كنت تقرأ فقط، فالأرخص أن تأخذ <code>reference</code>: <code>let t = &amp;s;</code>،
-  فيبقى <code>s</code> هو الـ <bdi>owner</bdi> و<code>t</code> يشير إليه. الفرق في الثمن: <code>clone</code> تنسخ
+  فيبقى <code>s</code> هو الـ <bdi>owner</bdi>، و<code>t</code> يشير إليه. الفرق في الثمن: <code>clone</code> تنسخ
   البيانات على الـ <bdi>heap</bdi>، والـ <code>reference</code> لا تنسخ شيئًا.
 </p>
 <div class="note">

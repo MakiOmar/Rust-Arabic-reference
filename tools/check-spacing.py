@@ -26,7 +26,10 @@ STRIP = [
     re.compile(r"<!--.*?-->", re.S),
 ]
 
+LAT = r"(?:</(?:code|b|strong|em|bdi)>|[A-Za-z0-9_!\]\)])"
 CHECKS = [
+    # a lone waw between two Latin runs reads as a Latin "g" in Cairo
+    ("waw between two Latin runs", re.compile(LAT + r"\s*و\s*(?=<(?:code|b|strong|em|bdi)\b|[A-Za-z])")),
     ("Arabic letter touches an inline element", re.compile(r"[%s]<(?:%s)\b" % (AR, INLINE))),
     ("inline element touches an Arabic letter", re.compile(r"</(?:%s)>[%s]" % (INLINE, AR))),
     ("Arabic letter touches a Latin word", re.compile(r"[%s][A-Za-z]" % AR)),
@@ -61,6 +64,13 @@ def main():
         text = m.group(0) if m else raw
         for rx in STRIP:
             text = rx.sub(" ", text)
+        # meta descriptions are what a search result or a link preview shows
+        for tag in re.finditer(r'<meta[^>]+(?:name="description"|property="og:description")[^>]*content="([^"]*)"', raw):
+            content = tag.group(1)
+            for label, rx in CHECKS:
+                for hit in rx.finditer(content):
+                    problems.append((page.relative_to(ROOT), "meta: " + label,
+                                     content[max(0, hit.start() - 30):hit.end() + 30]))
         spans = quoted(text)
         for label, rx in CHECKS:
             for hit in rx.finditer(text):

@@ -220,7 +220,7 @@ point = (3, 4)</div>
 </div>
 
 <h2 id="methods">4. <bdi>method</bdi>: من يأخذ الكائن، وكيف<a class="anchor" href="#methods" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <code>&amp;self</code> و <code>&amp;mut self</code> و <code>self</code>، ولماذا يختار كل <bdi>method</bdi> واحدة منها.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <code>&amp;self، <code>&amp;mut self، <code>self</code>، ولماذا يختار كل method واحدة منها.</p>
 
 <p>الدوال التي تعمل على النوع تُكتب في <code>impl</code>.</p>
 <p>وكل واحدة تختار ما تأخذه: قراءة، أو تعديلًا، أو استهلاكًا كاملًا.</p>
@@ -274,27 +274,27 @@ square = 8x8</div>
   <div><b>&amp;mut self</b><span>تعدّل. تحتاج متغيّرًا معلَنًا بـ <code>mut</code>.</span></div>
 </div>
 
-<p>و <code>self</code> وحدها تستهلك الكائن: بعده لا يبقى للمتصل شيء.</p>
+<p><code>self</code> وحدها تستهلك الكائن: بعده لا يبقى للمتصل شيء.</p>
 <p>لهذا السطر المعلَّق في المثال كان سيرفض الملف: <code>into_square</code> أخذت <code>self</code> كاملة.</p>
 
 <div class="predict">
   <p class="q">توقّع: لماذا لا تُعلن كل الـ methods بـ <code>&amp;self</code> وتنتهي المشكلة؟</p>
   <details>
     <summary>لأن التعديل يحتاج <code>&amp;mut self</code>، وإلا لم يتغيّر شيء.</summary>
-    <p>نعم، هذه واحدة. لكن هناك سببًا آخر يتعلق بالـ <bdi>ownership</bdi>.</p>
+    <p>نعم، هذه واحدة. لكن هناك سببًا آخر يتعلق بالـ ownership.</p>
   </details>
   <details>
-    <summary>لأن بعض الـ methods تُعيد جزءًا من الكائن، فلا يصح أن تبقى الـ <bdi>ownership</bdi> عند المتصل.</summary>
+    <summary>لأن بعض الـ methods تُعيد جزءًا من الكائن، فلا يصح أن تبقى الـ ownership عند المتصل.</summary>
     <p>نعم. <code>into_title</code> في المثال التالي تنقل النص إلى المتصل، فلا معنى لإبقاء الكائن.</p>
   </details>
   <details>
     <summary>لأن <code>&amp;self</code> أبطأ من <code>self</code>.</summary>
-    <p>لا. الفرق في الـ <bdi>ownership</bdi> لا في السرعة.</p>
+    <p>لا. الفرق في الـ ownership لا في السرعة.</p>
   </details>
 </div>
 
 <h2 id="ownership">5. من يملك الـ fields؟<a class="anchor" href="#ownership" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تنتقل الـ <bdi>ownership</bdi> على الـ fields، ومتى يصبح الكائن كله غير صالح.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تنتقل الـ ownership على الـ fields، ومتى يصبح الكائن كله غير صالح.</p>
 
 <p>الـ <code>struct</code> الذي يحمل <code>String</code> يملك ذلك النص.</p>
 <p>فإذا خرج من نطاقه حُرِّر معه، وإذا استُهلك انتهى معه.</p>
@@ -337,9 +337,9 @@ fn main() {
     let owned = article.into_title();
     println!("{owned}");
 }</code></pre>
-  <div class="code__out"><bdi>ownership</bdi> (1200 words)
-<bdi>borrow</bdi>
-<bdi>borrow</bdi></div>
+  <div class="code__out">ownership (1200 words)
+borrow
+borrow</div>
 </figure>
 
 <p><code>title</code> تقرأ، و <code>rename</code> تعدّل، و <code>into_title</code> تنقل النص إلى المتصل.</p>
@@ -356,9 +356,9 @@ fn main() {
 <p class="learn"><b>ماذا ستتعلّم:</b> ثلاثة أخطاء من هذا الفصل، ورسالة كل واحد منها كما هي.</p>
 
 <div class="errbox">
-  <div class="head">error[E0560]: <bdi>struct</bdi> `User` has no field named `years`</div>
+  <div class="head">error[E0560]: struct `User` has no field named `years`</div>
   <div class="body">
-    <div class="out rust"><span class="e-code">error[E0560]</span>: <bdi>struct</bdi> `User` has no field named `years`
+    <div class="out rust"><span class="e-code">error[E0560]</span>: struct `User` has no field named `years`
  --&gt; src/main.rs:9:9
   |
 9 |         years: 40,
@@ -378,22 +378,22 @@ For more information about this error, try `rustc --explain E0560`.</div>
       <dt>متى تصطدم به</dt>
       <dd>حين تكتب اسم field من ذاكرتك بدل أن تنظر إلى تعريف النوع.</dd>
       <dt>كيف تتجنّبه</dt>
-      <dd>اقرأ تعريف الـ <bdi>struct</bdi> قبل الكتابة، أو استخدم اختصار التحديث <code>..</code> لتأخذ البقية من قيمة موجودة.</dd>
+      <dd>اقرأ تعريف الـ struct قبل الكتابة، أو استخدم اختصار التحديث <code>..</code> لتأخذ البقية من قيمة موجودة.</dd>
     </dl>
   </div>
 </div>
 
 <div class="errbox">
-  <div class="head">error[E0509]: cannot <bdi>move</bdi> out of type `Holder`, which implements the `Drop` <bdi>trait</bdi></div>
+  <div class="head">error[E0509]: cannot move out of type `Holder`, which implements the `Drop` trait</div>
   <div class="body">
-    <div class="out rust"><span class="e-code">error[E0509]</span>: cannot <bdi>move</bdi> out of type `Holder`, which implements the `Drop` <bdi>trait</bdi>
+    <div class="out rust"><span class="e-code">error[E0509]</span>: cannot move out of type `Holder`, which implements the `Drop` trait
   --&gt; src/main.rs:15:17
    |
 15 |     let taken = holder.value;
    |                 ^^^^^^^^^^^^
    |                 |
-   |                 cannot <bdi>move</bdi> out of here
-   |                 <bdi>move</bdi> occurs because `holder.value` has type `<bdi>String</bdi>`, which does not implement the `<bdi>Copy</bdi>` <bdi>trait</bdi>
+   |                 cannot move out of here
+   |                 move occurs because `holder.value` has type `String`, which does not implement the `Copy` trait
    |
 help: consider borrowing here
    |
@@ -401,7 +401,7 @@ help: consider borrowing here
    |                 +
 help: consider cloning the value if the performance cost is acceptable
    |
-15 |     let taken = holder.value.<bdi>clone</bdi>();
+15 |     let taken = holder.value.clone();
    |                             ++++++++
 
 error: aborting due to 1 previous error
@@ -410,7 +410,7 @@ For more information about this error, try `rustc --explain E0509`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>الدرس الذي يشرحه</dt>
-      <dd>الـ <bdi>ownership</bdi> على الـ fields في الدرس الخامس.</dd>
+      <dd>الـ ownership على الـ fields في الدرس الخامس.</dd>
       <dt>القاعدة التي كُسرت</dt>
       <dd>النوع الذي يطبّق <code>Drop</code> يُحرَّر كاملًا، فلا يجوز سحب field منه وترك الباقي.</dd>
       <dt>متى تصطدم به</dt>
@@ -422,16 +422,16 @@ For more information about this error, try `rustc --explain E0509`.</div>
 </div>
 
 <div class="errbox">
-  <div class="head">error[E0599]: no <bdi>method</bdi> named `increment` found for <bdi>struct</bdi> `Counter`</div>
+  <div class="head">error[E0599]: no method named `increment` found for struct `Counter`</div>
   <div class="body">
-    <div class="out rust"><span class="e-code">error[E0599]</span>: no <bdi>method</bdi> named `increment` found for <bdi>struct</bdi> `Counter` in the current <bdi>scope</bdi>
+    <div class="out rust"><span class="e-code">error[E0599]</span>: no method named `increment` found for struct `Counter` in the current scope
   --&gt; src/main.rs:17:13
    |
- 1 | <bdi>struct</bdi> Counter {
-   | -------------- <bdi>method</bdi> `increment` not found for this <bdi>struct</bdi>
+ 1 | struct Counter {
+   | -------------- method `increment` not found for this struct
 ...
 17 |     counter.increment();
-   |             ^^^^^^^^^ <bdi>method</bdi> not found in `Counter`
+   |             ^^^^^^^^^ method not found in `Counter`
 
 error: aborting due to 1 previous error
 
@@ -443,7 +443,7 @@ For more information about this error, try `rustc --explain E0599`.</div>
       <dt>القاعدة التي كُسرت</dt>
       <dd>لا يُنادى إلا ما كُتب في <code>impl</code>، بالاسم نفسه.</dd>
       <dt>متى تصطدم به</dt>
-      <dd>حين تتوقع <bdi>method</bdi> من مكتبة أو من ذاكرتك، ولم تُكتب أصلًا.</dd>
+      <dd>حين تتوقع method من مكتبة أو من ذاكرتك، ولم تُكتب أصلًا.</dd>
       <dt>كيف تتجنّبه</dt>
       <dd>اقرأ الـ <code>impl</code> أولًا، والرسالة نفسها تعرض الـ methods الموجودة في النوع.</dd>
     </dl>
@@ -456,9 +456,9 @@ For more information about this error, try `rustc --explain E0599`.</div>
 <ol class="ladder">
   <li><b>توقّع</b><span>هذا الكود يعمل أم يرفضه المترجم؟ <code>let a = User { name: String::from("x"), age: 1, active: true }; let b = a; println!("{}", a.name);</code></span></li>
   <li><b>اشرح</b><span>لماذا يبقى <code>base</code> صالحًا في مثال اختصار التحديث، مع أننا أخذنا منه الحقول الباقية؟</span></li>
-  <li><b>أصلح</b><span>هذه الـ <bdi>method</bdi> لا تستطيع التعديل. أصلحها بأقل تغيير ممكن.</span></li>
+  <li><b>أصلح</b><span>هذه الـ method لا تستطيع التعديل. أصلحها بأقل تغيير ممكن.</span></li>
   <li><b>عدّل</b><span>أضف إلى <code>Rectangle</code> دالة <code>square</code> تُنشئ مربعًا من ضلع واحد، بلا <code>self</code>.</span></li>
-  <li><b>ابنِ</b><span>ابنِ <code>struct Inventory</code> بثلاث دوال: <code>add</code> و <code>remove</code> و <code>count</code>.</span></li>
+  <li><b>ابنِ</b><span>ابنِ <code>struct Inventory</code> بثلاث دوال: <code>add، <code>remove، <code>count</code>.</span></li>
   <li><b>انقل</b><span>استخدم <code>can_hold</code> لتحديد أي مستطيل يحوي الآخر، بلا نسخ أي مستطيل.</span></li>
 </ol>
 
@@ -472,7 +472,7 @@ For more information about this error, try `rustc --explain E0599`.</div>
 
 <details class="hint">
   <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
-  <p>الـ <bdi>method</bdi> تختار ما تأخذه من الكائن. اسأل نفسك: هل هذه الـ <bdi>method</bdi> تقرأ أم تعدّل؟</p>
+  <p>الـ method تختار ما تأخذه من الكائن. اسأل نفسك: هل هذه الـ method تقرأ أم تعدّل؟</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
@@ -572,7 +572,7 @@ small holds big: false</div>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>ابنِ <code>struct Library</code> تحمل <code>Vec&lt;Book&gt;</code>، حيث <code>Book</code> فيه title ومؤلف. أضف <code>add</code> و <code>by_author</code> التي تعيد <code>Vec&lt;&amp;Book&gt;</code>، ودالة <code>take</code> التي تنقل كتابًا إلى المتصل وتزيله من المكتبة.</p>
+  <p>ابنِ <code>struct Library</code> تحمل <code>Vec&lt;Book&gt;</code>، حيث <code>Book</code> فيه title ومؤلف. أضف <code>add، <code>by_author</code> التي تعيد <code>Vec&lt;&amp;Book&gt;</code>، ودالة <code>take</code> التي تنقل كتابًا إلى المتصل وتزيله من المكتبة.</p>
   <p>إن احتجت أن تفتح الدرس الرابع لتعرف أي <code>self</code> تختار، فارجع إليه ثم عُد.</p>
 </div>
 
@@ -580,16 +580,16 @@ small holds big: false</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> قرار واحد يتكرر مع كل نوع تكتبه.</p>
 
 <p>الـ <code>struct</code> يجمع بيانات لها معنى واحد، والـ field يملك قيمته كما يملكها المتغيّر.</p>
-<p>وكل <bdi>method</bdi> تقول بلسانها: أقرأ، أو أعدّل، أو أستهلك.</p>
+<p>وكل method تقول بلسانها: أقرأ، أو أعدّل، أو أستهلك.</p>
 
 <div class="ask"><strong>سؤال:</strong> وكيف تختار؟</div>
-<p>اسأل: هل أحتاج الكائن بعد هذه الـ <bdi>method</bdi>؟ إن نعم فـ <code>&amp;self</code> أو <code>&amp;mut self</code>. وإن لا، فـ <code>self</code> هي الصادقة.</p>
+<p>اسأل: هل أحتاج الكائن بعد هذه الـ method؟ إن نعم فـ <code>&amp;self</code> أو <code>&amp;mut self</code>. وإن لا، فـ <code>self</code> هي الصادقة.</p>
 
-<p class="foot">هذا الفصل كله تركيب: بيانات صارت نوعًا، ونوع صار له سلوك، والـ <bdi>ownership</bdi> لم تتغيّر قواعدها.</p>
+<p class="foot">هذا الفصل كله تركيب: بيانات صارت نوعًا، ونوع صار له سلوك، والـ ownership لم تتغيّر قواعدها.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="ownership.html"><small>السابق</small><strong>ownership: من يملك البيانات</strong></a>
-  <a href="enums.html"><small>التالي</small><strong>enum و match: قيمة من عدة احتمالات</strong></a>
+  <a href="enums.html"><small>التالي</small><strong>enum، match: قيمة من عدة احتمالات</strong></a>
 </nav>
 
 </main>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التحكّم في المسار | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل الرابع: الشرط، وif كتعبير، والحلقات loop وwhile وfor، وbreak وcontinue.">
+<meta name="description" content="الفصل الرابع: الشرط، و if كتعبير، والحلقات loop، while، for، و break، continue.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="التحكّم في المسار | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل الرابع: الشرط، وif كتعبير، والحلقات loop وwhile وfor، وbreak وcontinue.">
+<meta property="og:description" content="الفصل الرابع: الشرط، و if كتعبير، والحلقات loop، while، for، و break، continue.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -137,7 +137,7 @@ For more information about this error, try `rustc --explain E0308`.</div>
   </div>
 </div>
 
-<h2 id="loops">3. الحلقات: loop و while و for<a class="anchor" href="#loops" aria-hidden="true">#</a></h2>
+<h2 id="loops">3. الحلقات: loop، while، for<a class="anchor" href="#loops" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ثلاث طرق للتكرار، ومتى تكون كل واحدة هي الأنسب.</p>
 
 <p>الحلقة (loop) تكرار لكتلة من التعليمات. وفي Rust ثلاث صيغ.</p>
@@ -188,8 +188,8 @@ total = 7</div>
   <div><b>while</b><span>تكرّر ما دام الشرط صحيحًا.</span></div>
 </div>
 
-<p>و <b>for</b> تمرّ على مجموعة أو مدى: <code>1..=3</code> يعني من واحد إلى ثلاثة شاملًا الثلاثة.</p>
-<p>و <b>continue</b> تتخطّى بقية هذه الدورة وتنتقل إلى التي بعدها.</p>
+<p><b>for</b> تمرّ على مجموعة أو مدى: <code>1..=3</code> يعني من واحد إلى ثلاثة شاملًا الثلاثة.</p>
+<p><b>continue</b> تتخطّى بقية هذه الدورة وتنتقل إلى التي بعدها.</p>
 
 <div class="predict">
   <p class="q">توقّع: في المثال، لماذا صار <code>total</code> عشرة وليس أحد عشر؟</p>
@@ -220,7 +220,7 @@ total = 7</div>
 
 <details class="hint">
   <summary>تلميح أول: أي فكرة يحتاجها التمرين الأول؟</summary>
-  <p>انتبه إلى الفرق بين <code>1..4</code> و <code>1..=4</code>. أحدهما يشمل آخر رقم، والآخر لا.</p>
+  <p>انتبه إلى الفرق بين <code>1..4، <code>1..=4</code>. أحدهما يشمل آخر رقم، والآخر لا.</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
@@ -240,7 +240,7 @@ total = 7</div>
 <h2 id="summary">5. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ثلاث قواعد تحمل الفصل كله.</p>
 
-<p>الشرط نوعه <code>bool</code> لا غيره، و <code>if</code> يعطي قيمة إذا اتفق فرعاه، والحلقات ثلاث: <code>loop</code> و <code>while</code> و <code>for</code>.</p>
+<p>الشرط نوعه <code>bool</code> لا غيره، و <code>if</code> يعطي قيمة إذا اتفق فرعاه، والحلقات ثلاث: <code>loop، <code>while، <code>for</code>.</p>
 <p>وفي الفصل القادم تجمع كل ما تعلمته في برنامج واحد يلعب معك.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
@@ -254,7 +254,7 @@ total = 7</div>
   <ol>
     <li><a href="#if">1. الشرط: إن وإلا</a></li>
     <li><a href="#if-expr">2. if كتعبير</a></li>
-    <li><a href="#loops">3. الحلقات: loop و while و for</a></li>
+    <li><a href="#loops">3. الحلقات: loop، while، for</a></li>
     <li><a href="#exercises">4. تمارين على سلّم واحد</a></li>
     <li><a href="#summary">5. خلاصة الفصل</a></li>
   </ol>

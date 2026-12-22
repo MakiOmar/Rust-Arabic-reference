@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>معالجة الأخطاء | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل الحادي عشر: Result، و?، وpanic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.">
+<meta name="description" content="الفصل الحادي عشر: Result، و?، و panic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="معالجة الأخطاء | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل الحادي عشر: Result، و?، وpanic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.">
+<meta property="og:description" content="الفصل الحادي عشر: Result، و?، و panic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -199,7 +199,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين، من القراءة إلى تحويل نوع الخطأ.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>ماذا يعيد <code>Ok(5)</code> عند مطابقته بـ <code>match</code> فيه <code>Ok(v)</code> و <code>Err(_)</code>؟</span></li>
+  <li><b>توقّع</b><span>ماذا يعيد <code>Ok(5)</code> عند مطابقته بـ <code>match</code> فيه <code>Ok(v)، <code>Err(_)</code>؟</span></li>
   <li><b>اشرح</b><span>لماذا لا يكفي <code>expect</code> في برنامج يُستخدم فعلًا؟</span></li>
   <li><b>أصلح</b><span>أصلح مثال نوع الخطأ بتحويل صريح.</span></li>
   <li><b>ابنِ</b><span>اكتب دالة تقرأ عددًا من نص، وتعيد <code>Result&lt;u32, String&gt;</code> برسالة عربية عند الفشل.</span></li>
@@ -227,7 +227,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
 <h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> القاعدة التي تحمل الفصل كله.</p>
 
-<p>الخطأ المتوقع قيمة تعود إلى من طلبه، والخطأ المستحيل انهيار معلن. و <code>?</code> تنقل الخطأ إلى الأعلى بسطر.</p>
+<p>الخطأ المتوقع قيمة تعود إلى من طلبه، والخطأ المستحيل انهيار معلن. <code>?</code> تنقل الخطأ إلى الأعلى بسطر.</p>
 <p>وفي الفصل القادم تتعلم كيف تكتب دالة تعمل مع أنواع لم تُكتب بعد: الـ generics.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">

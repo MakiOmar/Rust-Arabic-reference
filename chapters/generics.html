@@ -153,7 +153,7 @@ fn main() {
 0 0</div>
 </figure>
 
-<p>في المثال نوعان مختلفان: <code>Point&lt;i32&gt;</code> و <code>Point&lt;f64&gt;</code>، ولكل منهما قيمه.</p>
+<p>في المثال نوعان مختلفان: <code>Point&lt;i32&gt;، <code>Point&lt;f64&gt;</code>، ولكل منهما قيمه.</p>
 <p>والـ <code>impl</code> الأول يعمل مع أي <code>T</code>، والثاني مكتوب لـ <code>f64</code> وحده، فلا يظهر إلا عليها.</p>
 
 <div class="two">
@@ -163,8 +163,8 @@ fn main() {
 
 <p>وهنا يظهر شيء لم يكن ممكنًا قبل هذا الفصل: نوعان مختلفان، ولهما الـ <code>method</code> نفسها بالاسم نفسه.</p>
 
-<h2 id="enum">4. generic في <bdi>enum</bdi><a class="anchor" href="#enum" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> أن <code>Option</code> و <code>Result</code> لم تكونا استثناءً.</p>
+<h2 id="enum">4. generic في enum<a class="anchor" href="#enum" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أن <code>Option، <code>Result</code> لم تكونا استثناءً.</p>
 
 <p>الـ <code>enum</code> يقبل النوع المفتوح كذلك، وتحمل الـ variant القيمة من ذلك النوع.</p>
 
@@ -192,11 +192,11 @@ fn main() {
 لا شيء</div>
 </figure>
 
-<p>قارن هذا بـ <code>Option&lt;T&gt;</code> الذي تستخدمه منذ الفصل الثامن: هو هذا بالضبط، <code>Some(T)</code> و <code>None</code>.</p>
-<p>و <code>Result&lt;T, E&gt;</code> فيه نوعان مفتوحان لا نوع واحد: نوع النجاح ونوع الخطأ.</p>
+<p>قارن هذا بـ <code>Option&lt;T&gt;</code> الذي تستخدمه منذ الفصل الثامن: هو هذا بالضبط، <code>Some(T)، <code>None</code>.</p>
+<p><code>Result&lt;T, E&gt;</code> فيه نوعان مفتوحان لا نوع واحد: نوع النجاح ونوع الخطأ.</p>
 
 <div class="predict">
-  <p class="q">توقّع: <code>enum Pair&lt;T&gt;</code> فيه <code>Same(T, T)</code> و <code>Left(T)</code>. هل يجوز أن يكون أحد الطرفين عددًا والآخر نصًّا داخل <code>Same</code>؟</p>
+  <p class="q">توقّع: <code>enum Pair&lt;T&gt;</code> فيه <code>Same(T, T)، <code>Left(T)</code>. هل يجوز أن يكون أحد الطرفين عددًا والآخر نصًّا داخل <code>Same</code>؟</p>
   <details>
     <summary>نعم، لأن <code>T</code> حرّ في كل موضع.</summary>
     <p>لا. <code>T</code> اسم واحد، فحيثما ظهر في التعريف كان النوع نفسه.</p>
@@ -227,7 +227,7 @@ fn main() {
   |            |
   |            &amp;T
   |
-help: consider restricting type parameter `T` with <bdi>trait</bdi> `PartialOrd`
+help: consider restricting type parameter `T` with trait `PartialOrd`
   |
 1 | fn largest&lt;T: std::cmp::PartialOrd&gt;(list: &amp;[T]) -&gt; &amp;T {
   |             ++++++++++++++++++++++
@@ -244,13 +244,13 @@ For more information about this error, try `rustc --explain E0369`.</div>
       <dt>متى تصطدم به</dt>
       <dd>في أول دالة عامة تُقارن أو تجمع أو تطبع قيمًا من نوع مفتوح.</dd>
       <dt>كيف تتجنّبه</dt>
-      <dd>تكتب في الزاوية ما يلزم النوع أن يعرفه: <code>&lt;T: PartialOrd&gt;</code>. وهذا وعد اسمه <bdi>trait</bdi> bound (القيد على النوع)، وتفصيله في الفصل القادم.</dd>
+      <dd>تكتب في الزاوية ما يلزم النوع أن يعرفه: <code>&lt;T: PartialOrd&gt;</code>. وهذا وعد اسمه trait bound (القيد على النوع)، وتفصيله في الفصل القادم.</dd>
     </dl>
   </div>
 </div>
 
 <p>لاحظ أن المترجم كتب لك الإصلاح في سطر <code>help</code>: أضف <code>PartialOrd</code> إلى الزاوية.</p>
-<p>و <code>PartialOrd</code> ليس كلمة سحرية: هو وعد بأن النوع يقبل الترتيب. ومن أين يأتي هذا الوعد، وكيف تعطيه لنوعك، هو الفصل القادم كله.</p>
+<p><code>PartialOrd</code> ليس كلمة سحرية: هو وعد بأن النوع يقبل الترتيب. ومن أين يأتي هذا الوعد، وكيف تعطيه لنوعك، هو الفصل القادم كله.</p>
 
 <h2 id="cost">6. الثمن: لا شيء في وقت التشغيل<a class="anchor" href="#cost" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف يعمل الكود العام بسرعة الكود المكتوب لنوع واحد.</p>
@@ -290,7 +290,7 @@ For more information about this error, try `rustc --explain E0369`.</div>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب <code>struct Stack&lt;T&gt;</code> فيه <code>Vec&lt;T&gt;</code>، ودالتين: <code>push</code> و <code>pop</code> تعيد <code>Option&lt;T&gt;</code>. ثم استخدمه مرة مع <code>i32</code> ومرة مع <code>String</code>، واشرح في تعليق لماذا لم تحتج إلى أي قيد.</p>
+  <p>اكتب <code>struct Stack&lt;T&gt;</code> فيه <code>Vec&lt;T&gt;</code>، ودالتين: <code>push، <code>pop</code> تعيد <code>Option&lt;T&gt;</code>. ثم استخدمه مرة مع <code>i32</code> ومرة مع <code>String</code>، واشرح في تعليق لماذا لم تحتج إلى أي قيد.</p>
   <p>وإن احتجت أن تعيد قراءة القسم الثاني لتعرف أين تُكتب الزاوية، فارجع إليه ثم عُد.</p>
 </div>
 
@@ -298,7 +298,7 @@ For more information about this error, try `rustc --explain E0369`.</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> الجملة التي تحمل الفصل كله.</p>
 
 <p>الـ generics تكتب الجسم مرة، وتترك النوع معاملًا، ويثبّته المترجم في كل استدعاء. وما تحتاج النوع أن يعرفه يُكتب في الزاوية قيدًا.</p>
-<p>وفي الفصل القادم تتعلم ما هذا القيد بالضبط: الـ <bdi>trait</bdi>، وهو ما يجعل وعدًا كهذا ممكنًا.</p>
+<p>وفي الفصل القادم تتعلم ما هذا القيد بالضبط: الـ trait، وهو ما يجعل وعدًا كهذا ممكنًا.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="error-handling.html"><small>السابق</small><strong>معالجة الأخطاء</strong></a>

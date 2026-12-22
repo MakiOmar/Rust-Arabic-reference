@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المجموعات: Vec و String و HashMap | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل العاشر: Vec وString وHashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
+<meta name="description" content="الفصل العاشر: Vec، String، HashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="المجموعات: Vec و String و HashMap | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل العاشر: Vec وString وHashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
+<meta property="og:description" content="الفصل العاشر: Vec، String، HashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -48,7 +48,7 @@
 <main id="main">
 <header class="chapter-head">
   <p class="eyebrow">الفصل 10 · من الكتاب الرسمي (فصل 8 في الكتاب)</p>
-  <h1>المجموعات: <bdi>Vec</bdi> و <bdi>String</bdi> و HashMap</h1>
+  <h1>المجموعات: <bdi>Vec</bdi>، <bdi>String</bdi>، HashMap</h1>
   <p class="lede">
     كل ما حفظته حتى الآن قيمة واحدة في اسم واحد. في هذا الفصل تحفظ قائمة، ونصًا ينمو، وجدولًا يربط اسمًا
     بقيمة. وكل واحدة تعيد قواعد الـ <bdi>ownership</bdi> التي تعلّمتها، على مستوى أكبر.
@@ -100,7 +100,7 @@ no ninth item</div>
 </figure>
 
 <p>القراءة المباشرة <code>numbers[0]</code> تعمل، لكنها تتوقف بعنف إن كان الموضع غير موجود.</p>
-<p>و <code>get(9)</code> تعيد <code>Option</code>: إمّا القيمة، وإمّا <code>None</code>. هذا هو الفرق بين طريقين للقراءة.</p>
+<p><code>get(9)</code> تعيد <code>Option</code>: إمّا القيمة، وإمّا <code>None</code>. هذا هو الفرق بين طريقين للقراءة.</p>
 
 <div class="predict">
   <p class="q">توقّع: لماذا يعيد <code>get</code> قيمة من نوع <code>Option</code> بدلًا من القيمة نفسها؟</p>
@@ -148,7 +148,7 @@ word = world!</div>
 </figure>
 
 <p><code>push_str</code> تضيف نصًا، و <code>push</code> تضيف حرفًا واحدًا، و <code>format!</code> تجمع نصوصًا في نص جديد.</p>
-<p>و <code>len</code> تعيد عدد البايتات لا عدد الحروف، وهذا فرق يظهر مع العربية.</p>
+<p><code>len</code> تعيد عدد البايتات لا عدد الحروف، وهذا فرق يظهر مع العربية.</p>
 
 <div class="predict">
   <p class="q">توقّع: كم <code>len</code> للنص <code>"عمر"</code>؟</p>
@@ -290,7 +290,7 @@ For more information about this error, try `rustc --explain E0502`.</div>
   <div><b>HashMap</b><span>جدول، تصل إليه بالمفتاح.</span></div>
 </div>
 
-<p>و <code>String</code> نص ينمو، وهو في جوهره <code>Vec</code> من البايتات مع قواعد نصية.</p>
+<p><code>String</code> نص ينمو، وهو في جوهره <code>Vec</code> من البايتات مع قواعد نصية.</p>
 <p>وفي الفصل القادم تتعلم كيف تتعامل مع الخطأ كقيمة بدل أن يتوقف البرنامج.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
