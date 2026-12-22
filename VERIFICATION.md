@@ -39,6 +39,7 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/103-rc.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/104-refcell.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/105-rc-refcell.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/106-weak.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/11-borrow-scope.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/110-thread.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/111-channel.rs` | rustfmt + clippy + rustc + run | pass |
@@ -63,6 +64,8 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/150-trait-object.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/151-encapsulation.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/152-state-pattern.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/160-async-first.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/161-async-await.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/20-struct-basic.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/21-struct-methods.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/22-struct-tuple.rs` | rustfmt + clippy + rustc + run | pass |
@@ -104,6 +107,8 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/exercises/ex2-append.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex20-trait-object.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex21-state.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex22-async.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex23-async-result.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex3-longest-word.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex4-cart.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex5-rectangle.rs` | rustfmt + clippy + rustc + run | pass |
@@ -154,4 +159,4 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0599-bad.rs` | must fail with E0599 | pass |
 | `code/errors/e0716-bad.rs` | must fail with E0716 | pass |
 
-Total: 145 files, 145 passing, 0 failing.
+Total: 150 files, 150 passing, 0 failing.

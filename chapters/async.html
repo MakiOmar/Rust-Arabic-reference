@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>async: انتظار بلا خيط إضافي | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الخامس والعشرون: لماذا async، والـ Future الذي لا يعمل حتى يُسأل، ومشغّل block_on مكتوب بخط اليد، والـ await، والـ Result داخله، وحدود المكتبة القياسية.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="async: انتظار بلا خيط إضافي | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الخامس والعشرون: لماذا async، والـ Future الذي لا يعمل حتى يُسأل، ومشغّل block_on مكتوب بخط اليد، والـ await، والـ Result داخله، وحدود المكتبة القياسية.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 25 · من الكتاب الرسمي (فصل 18 في الكتاب)</p>
+  <h1>async: عمل ينتظر بلا أن يوقف البرنامج</h1>
+  <p class="lede">
+    الـ <code>thread</code> في الفصل العشرين ينتظر على حساب نظام التشغيل. والـ <code>async</code>
+    ينتظر بلا <code>thread</code> إضافي: يترك العمل عند نقطة الانتظار ويعود إليه حين يجهز. هذا الفصل
+    يبني المشغّل الصغير بنفسك، لترى أن الـ <code>async</code> ليس سحرًا.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch17-00-async-await.html"><bdi>The Rust Programming Language — chapter 17</bdi></a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/async.html"><bdi>Rust by Example — async</bdi></a></span>
+    <span>مستوى: متقدّم</span>
+    <span>قراءة: 32 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="why">1. المشكلة التي يحلّها async<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين الانتظار بخيط والانتظار بـ <code>async</code>.</p>
+
+<p>حين تنتظر الشبكة أو القرص، البرنامج لا يعمل شيئًا، ومع ذلك يشغل <code>thread</code> كاملًا.</p>
+<p>والـ <code>async</code> (البرمجة غير المتزامنة) يعطيك انتظارًا بلا خيط: العمل يتوقف عند نقطة، ويعود إليها حين يجهز ما ينتظره.</p>
+<p>والثمن أنك تحتاج مشغّلًا (<code>executor</code>) يدير هذه العودة، أما Rust فلا تعطيك واحدًا في المكتبة القياسية.</p>
+
+<div class="note">
+  <span class="note__label">من درس سابق</span>
+  <p>
+    الـ <code>Future</code> يشبه <code>Option</code> في أنه حالة: إما جاهز وإما لا. والفرق أن
+    <code>Option</code> قيمة ساكنة، والـ <code>Future</code> يُسأل عن حالته.
+  </p>
+</div>
+
+<h2 id="async-fn">2. async fn يعيد future لا قيمة<a class="anchor" href="#async-fn" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا ينفّذ نداء <code>async fn</code> شيئًا.</p>
+
+<p>حين تكتب <code>async fn double(n: u32) -&gt; u32</code>، فالنداء لا يعيد <code>u32</code>، بل <code>Future</code> قيمته <code>u32</code>.</p>
+<p>والـ <code>Future</code> لا يعمل حتى يُسأل: هذه أول فكرة يجب أن تستقر.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/160-async-first.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::future::Future;
+use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
+
+fn noop_waker() -&gt; Waker {
+    fn clone(_: *const ()) -&gt; RawWaker {
+        RawWaker::new(std::ptr::null(), &amp;VTABLE)
+    }
+    fn nothing(_: *const ()) {}
+    static VTABLE: RawWakerVTable =
+        RawWakerVTable::new(clone, nothing, nothing, nothing);
+    unsafe { Waker::from_raw(RawWaker::new(std::ptr::null(), &amp;VTABLE)) }
+}
+
+fn block_on&lt;F: Future&gt;(future: F) -&gt; F::Output {
+    let waker = noop_waker();
+    let mut cx = Context::from_waker(&amp;waker);
+    let mut future = Box::pin(future);
+    loop {
+        match future.as_mut().poll(&amp;mut cx) {
+            Poll::Ready(value) =&gt; return value,
+            Poll::Pending =&gt; std::thread::yield_now(),
+        }
+    }
+}
+
+async fn double(n: u32) -&gt; u32 {
+    n * 2
+}
+
+fn main() {
+    let future = double(21);
+    println!("created, nothing has run yet");
+    let value = block_on(future);
+    println!("value: {value}");
+}</code></pre>
+  <div class="code__out">created, nothing has run yet
+value: 42</div>
+</figure>
+
+<p>لاحظ السطر الأول من المخرجات: الـ <code>future</code> أُنشئ ولم يُنفَّذ. والقيمة ظهرت بعد <code>block_on</code> فقط.</p>
+<p>هذا هو الفرق بين <code>double(21)</code> والـ <code>double(21).await</code>: الأول يبني العمل، والثاني يشغّله وينتظر نتيجته.</p>
+
+<div class="predict" data-value="42">
+  <p class="q">توقّع: ماذا تُطبع في هذا المثال، وهل يُنفَّذ <code>double</code> قبل <code>block_on</code>؟</p>
+  <details>
+    <summary>يُطبع 42 قبل السطر الأول، لأن <code>async</code> يعمل فورًا.</summary>
+    <p>لا. الـ <code>async</code> لا يعمل فورًا، والسطر الأول يُطبع قبل أي حساب.</p>
+  </details>
+  <details>
+    <summary>يُطبع السطر الأول، ثم 42 بعد <code>block_on</code>.</summary>
+    <p>نعم. هذا ما تراه في المخرجات أعلاه بالترتيب نفسه.</p>
+  </details>
+  <details>
+    <summary>لا يُطبع شيء، لأن الـ <code>Future</code> لا يعمل أبدًا.</summary>
+    <p>لا. <code>block_on</code> هو الذي يشغّله، وهو مكتوب في المثال نفسه.</p>
+  </details>
+</div>
+
+<h2 id="executor">3. block_on: مشغّل في ثلاثين سطرًا<a class="anchor" href="#executor" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يسأل المشغّل الـ <code>Future</code> عن حالته.</p>
+
+<p>المشغّل حلقة: يسأل الـ <code>Future</code> بـ <code>poll</code>، فإن كان <code>Poll::Ready</code> أخذ القيمة وانتهى، وإن كان <code>Poll::Pending</code> انتظر وأعاد السؤال.</p>
+<p>أما <code>poll</code> فيحتاج <code>Context</code>، والـ <code>Context</code> يحتاج <code>Waker</code>: من ينبّه المشغّل حين يجهز العمل.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/161-async-await.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::future::Future;
+use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
+
+fn noop_waker() -&gt; Waker {
+    fn clone(_: *const ()) -&gt; RawWaker {
+        RawWaker::new(std::ptr::null(), &amp;VTABLE)
+    }
+    fn nothing(_: *const ()) {}
+    static VTABLE: RawWakerVTable =
+        RawWakerVTable::new(clone, nothing, nothing, nothing);
+    unsafe { Waker::from_raw(RawWaker::new(std::ptr::null(), &amp;VTABLE)) }
+}
+
+fn block_on&lt;F: Future&gt;(future: F) -&gt; F::Output {
+    let waker = noop_waker();
+    let mut cx = Context::from_waker(&amp;waker);
+    let mut future = Box::pin(future);
+    loop {
+        match future.as_mut().poll(&amp;mut cx) {
+            Poll::Ready(value) =&gt; return value,
+            Poll::Pending =&gt; std::thread::yield_now(),
+        }
+    }
+}
+
+async fn fetch(id: u32) -&gt; String {
+    format!("item {id}")
+}
+
+async fn parse(text: &amp;str) -&gt; Result&lt;u32, String&gt; {
+    text.parse::&lt;u32&gt;().map_err(|_| format!("bad: {text}"))
+}
+
+async fn report() -&gt; String {
+    let first = fetch(1).await;
+    let second = fetch(2).await;
+    let number = parse("41").await.unwrap_or(0);
+    format!("{first} / {second} / {}", number + 1)
+}
+
+fn main() {
+    println!("{}", block_on(report()));
+}</code></pre>
+  <div class="code__out">item 1 / item 2 / 42</div>
+</figure>
+
+<p><code>noop_waker</code> في المثال لا ينبّه أحدًا، ولهذا تكرّرت الحلقة بـ <code>yield_now</code>. وهذا مقبول في الأمثلة التي تنتهي فورًا، ولا يصلح لعمل حقيقي ينتظر.</p>
+<p>أما <code>Box::pin</code> فيثبّت الـ <code>Future</code> في مكانه، لأن <code>poll</code> يطلب <code>Pin</code>: الـ <code>Future</code> قد يحمل <code>reference</code> إلى نفسه، فلا يجوز أن يتحرك بعد أن بدأ.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>async fn work() -> u32 { 7 }
+
+fn main() {
+    let value: u32 = work();   // expected u32, found future
+}</code></pre>
+  <p>يبدو أن <code>async fn</code> دالة عادية. لكن نوعها مختلف، والمترجم يقول ذلك بوضوح.</p>
+  <p>والحل أن تشغّلها: <code>work().await</code> داخل دالة <code>async</code>، أو <code>block_on(work())</code> في <code>main</code>.</p>
+</div>
+
+<h2 id="await">4. await: نقطة الانتظار<a class="anchor" href="#await" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تنتظر داخل <code>async fn</code>، ولماذا لا تحتاج مشغّلًا يدويًا هناك.</p>
+
+<p><code>.await</code> تعني: شغّل هذا الـ <code>Future</code> حتى يجهز، وأعطني قيمته.</p>
+<p>وإن لم يكن جاهزًا، أعاد الـ <code>Pending</code> إلى المشغّل، وعاد إليه حين يُنبَّه.</p>
+
+<p>في المثال السابق انتظر <code>report</code> ثلاثة أعمال واحدًا بعد الآخر: <code>fetch(1)</code> ثم <code>fetch(2)</code> ثم <code>parse</code>.</p>
+<p>لاحظ أن <code>?</code> يعمل داخل <code>async</code> كما يعمل في أي دالة تعيد <code>Result</code>، لأن <code>.await</code> لا يغيّر قاعدة الانتشار.</p>
+
+<div class="note">
+  <span class="note__label">تسلسل لا توازٍ</span>
+  <p>
+    <code>.await</code> واحدًا بعد آخر يعني تسلسلًا، لا توازيًا. وتشغيل اثنين معًا يحتاج أداة تجميع
+    مثل <code>join</code>، وهي في مكتبات مثل <code>tokio</code> لا في المكتبة القياسية.
+  </p>
+</div>
+
+<h2 id="result">5. Result داخل async<a class="anchor" href="#result" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعيد <code>async fn</code> خطأً، وكيف ينتقل بـ <code>?</code>.</p>
+
+<p>الـ <code>async fn</code> قد تعيد <code>Result&lt;T, E&gt;</code>، فتصير قيمة الـ <code>Future</code> هي <code>Result</code> نفسها.</p>
+<p>أما <code>?</code> فيعمل في الداخل كما تعوّدت: يخرج من الدالة عند الخطأ، ويعيد القيمة عند النجاح.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex23-async-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::future::Future;
+use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
+
+fn noop_waker() -&gt; Waker {
+    fn clone(_: *const ()) -&gt; RawWaker {
+        RawWaker::new(std::ptr::null(), &amp;VTABLE)
+    }
+    fn nothing(_: *const ()) {}
+    static VTABLE: RawWakerVTable =
+        RawWakerVTable::new(clone, nothing, nothing, nothing);
+    unsafe { Waker::from_raw(RawWaker::new(std::ptr::null(), &amp;VTABLE)) }
+}
+
+fn block_on&lt;F: Future&gt;(future: F) -&gt; F::Output {
+    let waker = noop_waker();
+    let mut cx = Context::from_waker(&amp;waker);
+    let mut future = Box::pin(future);
+    loop {
+        match future.as_mut().poll(&amp;mut cx) {
+            Poll::Ready(value) =&gt; return value,
+            Poll::Pending =&gt; std::thread::yield_now(),
+        }
+    }
+}
+
+async fn first_number(text: &amp;str) -&gt; Result&lt;i32, String&gt; {
+    let word = text
+        .split_whitespace()
+        .next()
+        .ok_or_else(|| String::from("empty"))?;
+    word.parse::&lt;i32&gt;().map_err(|_| format!("bad: {word}"))
+}
+
+fn main() {
+    println!("{:?}", block_on(first_number("42 rest")));
+    println!("{:?}", block_on(first_number("no numbers")));
+    println!("{:?}", block_on(first_number("")));
+}</code></pre>
+  <div class="code__out">Ok(42)
+Err("bad: no")
+Err("empty")</div>
+</figure>
+
+<p>النداء الثاني والثالث أعادا <code>Err</code>، ولم يوقفا البرنامج: الخطأ قيمة، والمشغّل يعيدها كما يعيد النجاح.</p>
+<p>وهذا هو نفسه درس الفصل الحادي عشر، مطبَّقًا على نوع جديد من الدوال.</p>
+
+<h2 id="runtime">6. ما لا تفعله المكتبة القياسية<a class="anchor" href="#runtime" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> حدود <code>async</code> بلا مكتبة، ولماذا يذكر كل مثال <code>tokio</code>.</p>
+
+<p>المكتبة القياسية تعطيك الـ <code>Future</code> والـ <code>async</code> والـ <code>Waker</code>، ولا تعطيك مشغّلًا ولا انتظارًا للشبكة.</p>
+<p>ولهذا ترى <code>tokio</code> أو <code>async-std</code> في كل مثال حقيقي: هي التي توفّر المشغّل ومؤقّتات وقراءة الملفات.</p>
+<p>والفكرة التي تعلمتها هنا لا تتغيّر: <code>Future</code> يُسأل، والمشغّل هو من يسأل.</p>
+
+<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة نوع إلى بناء سلسلة <code>await</code>.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>ما نوع <code>work()</code> إذا كانت <code>async fn work() -&gt; u32</code>؟</span></li>
+  <li><b>اشرح</b><span>لماذا يحتاج <code>poll</code> إلى <code>Pin</code>، ولا تحتاج الدالة العادية إليه؟</span></li>
+  <li><b>أصلح</b><span>هذه الشيفرة تنتظر خارج دالة <code>async</code>. أصلحها.</span></li>
+  <li><b>عدّل</b><span>اجعل <code>report</code> تطبع كل نتيجة قبل الانتقال إلى التالية.</span></li>
+  <li><b>ابنِ</b><span>اكتب <code>async fn total(numbers: &amp;[i32]) -&gt; i32</code> وشغّلها بـ <code>block_on</code>.</span></li>
+  <li><b>انقل</b><span>خذ دالة تعيد <code>Result</code> من الفصل الحادي عشر، واجعلها <code>async</code>، واستعمل <code>?</code> داخلها.</span></li>
+</ol>
+
+<p>التمرين الثالث، بشيفرته الخاطئة:</p>
+
+<pre class="snippet"><code>async fn work() -> u32 { 7 }
+
+fn main() {
+    let value = work().await;   // error: await outside async fn
+    println!("{value}");
+}</code></pre>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
+  <p>اسأل: من يشغّل الـ <code>Future</code>؟ في <code>main</code> لا أحد يفعل ذلك ما لم تكتبه.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p><code>.await</code> لا يعمل إلا داخل دالة <code>async</code>، لأنها هي التي يعود إليها الـ <code>Pending</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>شغّل الـ <code>Future</code> بمشغّل: <code>let value = block_on(work());</code>، مع نسخ <code>block_on</code> من الدرس الثالث إلى الملف.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الخامس: جمع قائمة</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex22-async.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::future::Future;
+use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
+
+fn noop_waker() -&gt; Waker {
+    fn clone(_: *const ()) -&gt; RawWaker {
+        RawWaker::new(std::ptr::null(), &amp;VTABLE)
+    }
+    fn nothing(_: *const ()) {}
+    static VTABLE: RawWakerVTable =
+        RawWakerVTable::new(clone, nothing, nothing, nothing);
+    unsafe { Waker::from_raw(RawWaker::new(std::ptr::null(), &amp;VTABLE)) }
+}
+
+fn block_on&lt;F: Future&gt;(future: F) -&gt; F::Output {
+    let waker = noop_waker();
+    let mut cx = Context::from_waker(&amp;waker);
+    let mut future = Box::pin(future);
+    loop {
+        match future.as_mut().poll(&amp;mut cx) {
+            Poll::Ready(value) =&gt; return value,
+            Poll::Pending =&gt; std::thread::yield_now(),
+        }
+    }
+}
+
+async fn total(numbers: &amp;[i32]) -&gt; i32 {
+    numbers.iter().sum()
+}
+
+fn main() {
+    let numbers = [3, 4, 5];
+    println!("total: {}", block_on(total(&amp;numbers)));
+}</code></pre>
+  <div class="code__out">total: 12</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السادس: <code>Result</code> داخل <code>async</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex23-async-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::future::Future;
+use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
+
+fn noop_waker() -&gt; Waker {
+    fn clone(_: *const ()) -&gt; RawWaker {
+        RawWaker::new(std::ptr::null(), &amp;VTABLE)
+    }
+    fn nothing(_: *const ()) {}
+    static VTABLE: RawWakerVTable =
+        RawWakerVTable::new(clone, nothing, nothing, nothing);
+    unsafe { Waker::from_raw(RawWaker::new(std::ptr::null(), &amp;VTABLE)) }
+}
+
+fn block_on&lt;F: Future&gt;(future: F) -&gt; F::Output {
+    let waker = noop_waker();
+    let mut cx = Context::from_waker(&amp;waker);
+    let mut future = Box::pin(future);
+    loop {
+        match future.as_mut().poll(&amp;mut cx) {
+            Poll::Ready(value) =&gt; return value,
+            Poll::Pending =&gt; std::thread::yield_now(),
+        }
+    }
+}
+
+async fn first_number(text: &amp;str) -&gt; Result&lt;i32, String&gt; {
+    let word = text
+        .split_whitespace()
+        .next()
+        .ok_or_else(|| String::from("empty"))?;
+    word.parse::&lt;i32&gt;().map_err(|_| format!("bad: {word}"))
+}
+
+fn main() {
+    println!("{:?}", block_on(first_number("42 rest")));
+    println!("{:?}", block_on(first_number("no numbers")));
+    println!("{:?}", block_on(first_number("")));
+}</code></pre>
+  <div class="code__out">Ok(42)
+Err("bad: no")
+Err("empty")</div>
+</figure>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب <code>async fn</code> تعيد <code>Result&lt;String, String&gt;</code>، وتنتظر داخلها دالتين أخريين، وتستعمل <code>?</code> في واحدة منهما. ثم شغّلها بـ <code>block_on</code> واطبع النتيجة في الحالتين: نجاح وخطأ.</p>
+  <p>إن احتجت أن تفتح الدرس الثالث لتعرف كيف يثبّت <code>Box::pin</code> الـ <code>Future</code>، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أي أداة تختار للانتظار.</p>
+
+<div class="two">
+  <div><b>thread</b><span>انتظار على حساب نظام التشغيل. بسيط، وثقيل.</span></div>
+  <div><b>async</b><span>انتظار بلا خيط، ويحتاج مشغّلًا يديره.</span></div>
+  <div><b>Future</b><span>عمل لم يبدأ. لا يعمل حتى يُسأل بـ <code>poll</code>.</span></div>
+  <div><b>Waker</b><span>من ينبّه المشغّل أن العمل جاهز للمتابعة.</span></div>
+</div>
+
+<p>والفكرة التي تجمعها: الـ <code>async</code> ليس سرعة، بل طريقة لانتظار أشياء كثيرة بخيط واحد. وإن كان عملك يحسب فقط ولا ينتظر، فلا تحتاج هذا الفصل.</p>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#why"><span class="rail__n">1.</span><span class="rail__t">المشكلة التي يحلّها async</span></a></li>
+    <li><a href="#async-fn"><span class="rail__n">2.</span><span class="rail__t">async fn يعيد future لا قيمة</span></a></li>
+    <li><a href="#executor"><span class="rail__n">3.</span><span class="rail__t">block_on: مشغّل في ثلاثين سطرًا</span></a></li>
+    <li><a href="#await"><span class="rail__n">4.</span><span class="rail__t">await: نقطة الانتظار</span></a></li>
+    <li><a href="#result"><span class="rail__n">5.</span><span class="rail__t">Result داخل async</span></a></li>
+    <li><a href="#runtime"><span class="rail__n">6.</span><span class="rail__t">ما لا تفعله المكتبة القياسية</span></a></li>
+    <li><a href="#exercises"><span class="rail__n">7.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
+    <li><a href="#summary"><span class="rail__n">8.</span><span class="rail__t">خلاصة الفصل</span></a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 26 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

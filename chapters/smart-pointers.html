@@ -369,15 +369,77 @@ line: second</div>
 <p>الـ <code>Rc</code> في الخارج يوزّع الـ <code>ownership</code>، والـ <code>RefCell</code> في الداخل يسمح بالتعديل عبر <code>borrow_mut</code>.</p>
 <p>وهذا هو الشكل الذي ستراه كثيرًا في الشيفرة الواقعية: سجل مشترك، أو حالة مشتركة بين عدة أجزاء.</p>
 
-<div class="note">
-  <span class="note__label">تحذير من الكتاب</span>
-  <p>
-    الـ <code>Rc</code> لا يكتشف الدورات: إن أشارت قيمتان إلى بعضهما، فلن يصل العدّاد إلى صفر أبدًا،
-    وتبقى الذاكرة محجوزة. الحل في الكتاب هو <code>Weak</code>، ونحن نذكره هنا لتعرف الاسم فقط.
-  </p>
+<h2 id="weak">8. الدورات والـ Weak<a class="anchor" href="#weak" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تصير قيمتان تشير كل واحدة إلى الأخرى، ولماذا لا تموت.</p>
+
+<p>الـ <code>Rc</code> يحرّر القيمة حين يصل عدّاده إلى صفر. لكن إن أشارت قيمتان إلى بعضهما، فكل واحدة تحمل عدّاد الأخرى.</p>
+<p>فلا يصل عدّاد أي منهما إلى صفر، وتبقى الذاكرة محجوزة إلى نهاية البرنامج. هذا يسمى <code>reference cycle</code> (دورة مراجع).</p>
+<p>والحل <code>Weak&lt;T&gt;</code>: <code>reference</code> لا يملك، ولا يزيد عدّاد الـ <code>strong</code>. والـ <code>upgrade</code> يحوّله إلى <code>Rc</code> إن كانت القيمة حيّة.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/106-weak.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::cell::RefCell;
+use std::rc::{Rc, Weak};
+
+struct Parent {
+    name: String,
+    child: RefCell&lt;Option&lt;Weak&lt;Child&gt;&gt;&gt;,
+}
+
+struct Child {
+    name: String,
+    parent: RefCell&lt;Option&lt;Weak&lt;Parent&gt;&gt;&gt;,
+}
+
+fn main() {
+    let parent = Rc::new(Parent {
+        name: String::from("parent"),
+        child: RefCell::new(None),
+    });
+    let child = Rc::new(Child {
+        name: String::from("child"),
+        parent: RefCell::new(None),
+    });
+
+    *parent.child.borrow_mut() = Some(Rc::downgrade(&amp;child));
+    *child.parent.borrow_mut() = Some(Rc::downgrade(&amp;parent));
+
+    println!("parent strong: {}", Rc::strong_count(&amp;parent));
+    println!("child strong: {}", Rc::strong_count(&amp;child));
+    println!("child name: {}", child.name);
+
+    let back = child.parent.borrow().as_ref().and_then(Weak::upgrade);
+    match back {
+        Some(parent) =&gt; println!("child sees {}", parent.name),
+        None =&gt; println!("parent is gone"),
+    }
+}</code></pre>
+  <div class="code__out">parent strong: 1
+child strong: 1
+child name: child
+child sees parent</div>
+</figure>
+
+<p>لاحظ أن عدّاد الـ <code>strong</code> بقي واحدًا في الطرفين، لأن كل إشارة راجعة هي <code>Weak</code> لا <code>Rc</code>.</p>
+<p>أما <code>upgrade</code> فتعيد <code>Option</code>: الـ <code>Some</code> ما دامت القيمة حيّة، والـ <code>None</code> بعد موتها. وهذا هو الفرق بين <code>ownership</code> مشتركة وإشارة عابرة.</p>
+
+<div class="predict" data-value="1">
+  <p class="q">توقّع: كم يكون عدّاد الـ <code>strong</code> في الطرفين لو استعملت <code>Rc</code> بدل <code>Weak</code> للإشارة الراجعة؟</p>
+  <details>
+    <summary>يبقى واحدًا، لأن الإشارة الراجعة لا تُحسب.</summary>
+    <p>لا. كل <code>Rc</code> يزيد العدّاد، ومن هنا تأتي الدورة.</p>
+  </details>
+  <details>
+    <summary>يصير اثنين، ولا يصل إلى صفر أبدًا.</summary>
+    <p>نعم. هذا هو الـ <code>reference cycle</code> بعينه: كل قيمة تحمل الأخرى، فلا تُحرَّر واحدة.</p>
+  </details>
+  <details>
+    <summary>يصير صفرًا عند نهاية <code>main</code>.</summary>
+    <p>لا. العدّاد لا ينزل لأن كل طرف يمنع موت الآخر.</p>
+  </details>
 </div>
 
-<h2 id="exercises">8. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<h2 id="exercises">9. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة نوع إلى بناء شجرة تُقيَّم.</p>
 
 <ol class="ladder">
@@ -387,6 +449,7 @@ line: second</div>
   <li><b>عدّل</b><span>اجعل عدّاد <code>Rc</code> في المثال الخامس يُطبع بعد موت <code>a</code>، وتحقّق من القيمة.</span></li>
   <li><b>ابنِ</b><span>ابنِ شجرة حساب بـ <code>Box</code>: أرقام وجمع وضرب، ودالة تحسب قيمتها.</span></li>
   <li><b>انقل</b><span>خذ <code>Config</code> من درس الـ modules، واجعل نسختين تشتركان فيه بـ <code>Rc</code>، واطبع العدّاد.</span></li>
+  <li><b>انقل</b><span>خذ نوعين يشيران إلى بعضهما بـ <code>Rc</code>، وحوّل إحدى الإشارتين إلى <code>Weak</code>، ثم اطبع عدّاد الـ <code>strong</code> في الطرفين.</span></li>
 </ol>
 
 <p>التمرين الثالث، بشيفرته الخاطئة:</p>
@@ -456,6 +519,53 @@ value: 14</div>
 </details>
 
 <details>
+  <summary>حل التمرين السابع: إشارة راجعة بـ <code>Weak</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/106-weak.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::cell::RefCell;
+use std::rc::{Rc, Weak};
+
+struct Parent {
+    name: String,
+    child: RefCell&lt;Option&lt;Weak&lt;Child&gt;&gt;&gt;,
+}
+
+struct Child {
+    name: String,
+    parent: RefCell&lt;Option&lt;Weak&lt;Parent&gt;&gt;&gt;,
+}
+
+fn main() {
+    let parent = Rc::new(Parent {
+        name: String::from("parent"),
+        child: RefCell::new(None),
+    });
+    let child = Rc::new(Child {
+        name: String::from("child"),
+        parent: RefCell::new(None),
+    });
+
+    *parent.child.borrow_mut() = Some(Rc::downgrade(&amp;child));
+    *child.parent.borrow_mut() = Some(Rc::downgrade(&amp;parent));
+
+    println!("parent strong: {}", Rc::strong_count(&amp;parent));
+    println!("child strong: {}", Rc::strong_count(&amp;child));
+    println!("child name: {}", child.name);
+
+    let back = child.parent.borrow().as_ref().and_then(Weak::upgrade);
+    match back {
+        Some(parent) =&gt; println!("child sees {}", parent.name),
+        None =&gt; println!("parent is gone"),
+    }
+}</code></pre>
+  <div class="code__out">parent strong: 1
+child strong: 1
+child name: child
+child sees parent</div>
+</figure>
+</details>
+
+<details>
   <summary>حل التمرين السادس: <code>Config</code> مشترك</summary>
   <figure class="code">
   <div class="code__bar"><span class="code__name">code/exercises/ex11-rc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -494,7 +604,7 @@ after: 2</div>
   <p>إن احتجت أن تفتح الدرس السادس لتعرف أي نوع يقبل التعديل، فارجع إليه ثم عُد.</p>
 </div>
 
-<h2 id="summary">9. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<h2 id="summary">10. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أي نوع تختار من الأربعة، ومتى.</p>
 
 <div class="two">
@@ -518,15 +628,16 @@ after: 2</div>
     <li><a href="#rc"><span class="rail__n">5.</span><span class="rail__t">Rc: مشاركة الـ ownership</span></a></li>
     <li><a href="#refcell"><span class="rail__n">6.</span><span class="rail__t">RefCell: قواعد الـ borrow وقت التشغيل</span></a></li>
     <li><a href="#combo"><span class="rail__n">7.</span><span class="rail__t">Rc مع RefCell</span></a></li>
-    <li><a href="#exercises"><span class="rail__n">8.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
-    <li><a href="#summary"><span class="rail__n">9.</span><span class="rail__t">خلاصة الفصل</span></a></li>
+    <li><a href="#weak"><span class="rail__n">8.</span><span class="rail__t">الدورات والـ Weak</span></a></li>
+    <li><a href="#exercises"><span class="rail__n">9.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
+    <li><a href="#summary"><span class="rail__n">10.</span><span class="rail__t">خلاصة الفصل</span></a></li>
   </ol>
 </nav>
 </div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 25 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 26 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>
