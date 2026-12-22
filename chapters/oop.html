@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOP في Rust: التغليف والـ dyn وما سقط من الوراثة | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل الرابع والعشرون: التغليف، والـ trait object، والإرسال الديناميكي، ونمط الحالات، ولماذا لا وراثة، بمخرجات تشغيل حقيقية.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="OOP في Rust: التغليف والـ dyn وما سقط من الوراثة | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل الرابع والعشرون: التغليف، والـ trait object، والإرسال الديناميكي، ونمط الحالات، ولماذا لا وراثة، بمخرجات تشغيل حقيقية.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 24 · من الكتاب الرسمي (فصل 17 في الكتاب)</p>
+  <h1>OOP في Rust: ما بقي منها وما سقط</h1>
+  <p class="lede">
+    Rust ليست لغة كائنية، ومع ذلك فيها ثلاثة من أربعة: تغليف، ووراثة سلوك عبر <code>traits</code>،
+    وتعدد أشكال عبر <code>dyn</code>. وما ليس فيها هو الوراثة بالمعنى الذي تعرفه من Java أو C++،
+    وهذا الفصل يشرح لماذا، وما البديل.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch17-00-oop.html"><bdi>The Rust Programming Language — chapter 17</bdi></a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/trait/dyn.html"><bdi>Rust by Example — dyn</bdi></a></span>
+    <span>مستوى: متقدّم</span>
+    <span>قراءة: 30 دقيقة</span>
+  </div>
+</header>
+
+<h2 id="objects">1. كائن بلا class<a class="anchor" href="#objects" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما الذي يجعل قيمة «كائنًا» في Rust.</p>
+
+<p>الكائن في اللغات الأخرى بيانات وأساليب معًا. وفي Rust البيانات في <code>struct</code>، والأساليب في <code>impl</code>.</p>
+<p>والـ <code>trait</code> يقوم بدور الواجهة: يعرّف ما يمكن فعله، ويترك التفاصيل لكل نوع.</p>
+<p>هذا كل ما تحتاجه لتقول إن في Rust كائنات: بيانات مخفية، وسلوك معروف من الخارج.</p>
+
+<h2 id="encapsulation">2. التغليف: ما لا يُرى من الخارج<a class="anchor" href="#encapsulation" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تخفي <code>fields</code> وتبقي الدوال وحدها ظاهرة.</p>
+
+<p>كل شيء خاص افتراضيًا في Rust، إلا ما علّمته بـ <code>pub</code>.</p>
+<p>والـ <code>field</code> الخاص لا يُقرأ من خارج الـ <code>module</code>، ولو كان الـ <code>struct</code> نفسه عامًّا.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/151-encapsulation.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>mod bank {
+    pub struct Account {
+        owner: String,
+        balance: u32,
+    }
+
+    impl Account {
+        pub fn new(owner: &amp;str) -&gt; Self {
+            Self {
+                owner: owner.to_string(),
+                balance: 0,
+            }
+        }
+
+        pub fn deposit(&amp;mut self, amount: u32) {
+            self.balance += amount;
+        }
+
+        pub fn balance(&amp;self) -&gt; u32 {
+            self.balance
+        }
+
+        pub fn owner(&amp;self) -&gt; &amp;str {
+            &amp;self.owner
+        }
+    }
+}
+
+fn main() {
+    let mut account = bank::Account::new("Omar");
+    account.deposit(50);
+    println!("{} has {}", account.owner(), account.balance());
+}</code></pre>
+  <div class="code__out">Omar has 50</div>
+</figure>
+
+<p>لاحظ أن <code>bank::Account</code> ظاهر، لكن <code>balance</code> غير ظاهر: لا تستطيع أن تكتب <code>account.balance = 1000</code>.</p>
+<p>وكل تغيير يمرّ عبر <code>deposit</code>، وهذا هو معنى التغليف: الشكل الداخلي حرّ، والعقد الخارجي ثابت.</p>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا يحدث لو حاولت قراءة <code>account.balance</code> في <code>main</code>؟</p>
+  <details>
+    <summary>يعمل، لأن الـ <code>struct</code> عام.</summary>
+    <p>لا. الـ <code>pub</code> على النوع لا ينزل إلى الـ <code>fields</code>.</p>
+  </details>
+  <details>
+    <summary>يرفض المترجم الشيفرة.</summary>
+    <p>نعم، برسالة أن الـ <code>field</code> خاص، مع اقتراح أن تجعله <code>pub</code> إن أردت ذلك.</p>
+  </details>
+  <details>
+    <summary>يُطبع صفر لأن القيمة لم تُغيَّر.</summary>
+    <p>لا. لا قراءة أصلًا، فالخطأ في الترجمة.</p>
+  </details>
+</div>
+
+<h2 id="dyn">3. <bdi>trait</bdi> object: أنواع مختلفة في قائمة واحدة<a class="anchor" href="#dyn" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تجمع أنواعًا مختلفة في <code>Vec</code> واحد، وما ثمن ذلك.</p>
+
+<p><code>Vec&lt;Circle&gt;</code> يقبل دوائر فقط. والـ <code>Vec&lt;Box&lt;dyn Shape&gt;&gt;</code> يقبل كل ما ينفّذ <code>Shape</code>.</p>
+<p><code>dyn</code> تعني أن النوع الحقيقي غير معروف وقت الترجمة، ويُعرف وقت التشغيل.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/150-trait-object.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>trait Shape {
+    fn area(&amp;self) -&gt; f64;
+    fn name(&amp;self) -&gt; &amp;'static str;
+}
+
+struct Circle {
+    r: f64,
+}
+
+struct Square {
+    side: f64,
+}
+
+impl Shape for Circle {
+    fn area(&amp;self) -&gt; f64 {
+        std::f64::consts::PI * self.r * self.r
+    }
+
+    fn name(&amp;self) -&gt; &amp;'static str {
+        "circle"
+    }
+}
+
+impl Shape for Square {
+    fn area(&amp;self) -&gt; f64 {
+        self.side * self.side
+    }
+
+    fn name(&amp;self) -&gt; &amp;'static str {
+        "square"
+    }
+}
+
+fn main() {
+    let shapes: Vec&lt;Box&lt;dyn Shape&gt;&gt; = vec![
+        Box::new(Circle { r: 1.0 }),
+        Box::new(Square { side: 2.0 }),
+    ];
+
+    for shape in &amp;shapes {
+        println!("{}: {:.2}", shape.name(), shape.area());
+    }
+}</code></pre>
+  <div class="code__out">circle: 3.14
+square: 4.00</div>
+</figure>
+
+<p>النداء <code>shape.area()</code> يعمل على أنواع مختلفة لأن الـ <code>trait object</code> يحمل معه جدول الدوال المناسبة.</p>
+<p>وهذا يسمى <code>dynamic dispatch</code> (الإرسال الديناميكي): البحث عن الدالة عند التشغيل لا عند الترجمة.</p>
+
+<div class="wrong">
+  <span class="tag">طريق مغري</span>
+  <pre><code>let shapes: Vec&lt;dyn Shape&gt; = vec![Circle { r: 1.0 }];   // لا يعمل</code></pre>
+  <p>يبدو أن <code>dyn</code> يكفي. لكن حجم النوع الحقيقي غير معروف، فلا يمكن أن يوضع مباشرة في قائمة ثابتة الحجم.</p>
+  <p>الحل <code>Box&lt;dyn Shape&gt;</code> أو <code>&amp;dyn Shape</code>: <code>address</code> بحجم معروف يشير إلى القيمة.</p>
+</div>
+
+<h2 id="generics-vs-dyn">4. generic أو dyn: أي الطريقين<a class="anchor" href="#generics-vs-dyn" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين الإرسال الثابت والديناميكي، ومتى تختار كل واحد.</p>
+
+<p>مع <code>fn draw&lt;S: Shape&gt;(s: S)</code> يعرف المترجم النوع، فيكتب نسخة لكل نوع: <code>static dispatch</code>.</p>
+<p>ومع <code>fn draw(s: &amp;dyn Shape)</code> يبقى نوع واحد في الشيفرة، والبحث عند التشغيل.</p>
+<p>الثابت أسرع، والديناميكي يسمح بقائمة أنواع مختلفة في مكان واحد.</p>
+
+<div class="note">
+  <span class="note__label">من درس سابق</span>
+  <p>
+    هذا هو الفصل الثالث عشر نفسه: القيود على الـ <code>traits</code> تنتج نسخًا متعددة. والـ <code>dyn</code>
+    يوقف تلك النسخ، ويأخذ الثمن من السرعة لا من المرونة.
+  </p>
+</div>
+
+<h2 id="state">5. state pattern: حالة تتغيّر بسلوكها<a class="anchor" href="#state" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تنتقل الحالة بين أنواع، بدل <code>if</code> طويل.</p>
+
+<p>في اللغات الكائنية يكتب هذا بـ <code>class</code> لكل حالة، وكل واحدة تعرف الحالة التالية.</p>
+<p>وفي Rust يكتب بـ <code>trait</code> لكل حالة، والـ <code>Box&lt;dyn State&gt;</code> يحمل الحالة الحالية.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/152-state-pattern.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>trait State {
+    fn next(&amp;self) -&gt; Box&lt;dyn State&gt;;
+    fn name(&amp;self) -&gt; &amp;'static str;
+}
+
+struct Draft;
+struct Review;
+struct Published;
+
+impl State for Draft {
+    fn next(&amp;self) -&gt; Box&lt;dyn State&gt; {
+        Box::new(Review)
+    }
+
+    fn name(&amp;self) -&gt; &amp;'static str {
+        "draft"
+    }
+}
+
+impl State for Review {
+    fn next(&amp;self) -&gt; Box&lt;dyn State&gt; {
+        Box::new(Published)
+    }
+
+    fn name(&amp;self) -&gt; &amp;'static str {
+        "review"
+    }
+}
+
+impl State for Published {
+    fn next(&amp;self) -&gt; Box&lt;dyn State&gt; {
+        Box::new(Published)
+    }
+
+    fn name(&amp;self) -&gt; &amp;'static str {
+        "published"
+    }
+}
+
+struct Post {
+    state: Box&lt;dyn State&gt;,
+}
+
+impl Post {
+    fn new() -&gt; Self {
+        Self {
+            state: Box::new(Draft),
+        }
+    }
+
+    fn advance(&amp;mut self) {
+        self.state = self.state.next();
+    }
+
+    fn state(&amp;self) -&gt; &amp;'static str {
+        self.state.name()
+    }
+}
+
+fn main() {
+    let mut post = Post::new();
+    println!("{}", post.state());
+    post.advance();
+    println!("{}", post.state());
+    post.advance();
+    println!("{}", post.state());
+    post.advance();
+    println!("{}", post.state());
+}</code></pre>
+  <div class="code__out">draft
+review
+published
+published</div>
+</figure>
+
+<p>كل حالة تعرف من يليها، أما <code>Post</code> فلا يعرف إلا أن هناك حالة الآن.</p>
+<p>ولو أضفت حالة رابعة، لأضفت <code>struct</code> والـ <code>impl</code>، ولم تلمس <code>Post</code>.</p>
+
+<h2 id="inheritance">6. لماذا لا وراثة<a class="anchor" href="#inheritance" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما تخسره الوراثة، وما الذي تعطيه Rust بدلًا منها.</p>
+
+<p>الوراثة تربط الأب بالابن: تغيير في الأب قد يكسر الأبناء، وترتيب التهيئة يصير لغزًا.</p>
+<p>أما Rust فتعطي <code>trait</code> للسلوك المشترك، والـ <code>composition</code> (التركيب) للبيانات المشتركة: <code>struct</code> يحتوي <code>struct</code>.</p>
+<p>وهذا يجعل التغيير محليًا: تعدّل النوع الذي تستعمله، لا سلسلة كاملة فوقه.</p>
+
+<div class="note">
+  <span class="note__label">الاستثناء الوحيد</span>
+  <p>
+    الوراثة الوحيدة في Rust هي <code>trait</code> يرث <code>trait</code> آخر، وهذا ما رأيته في الفصل
+    الثاني والعشرين باسم <code>supertrait</code>. وهي وراثة سلوك لا بيانات.
+  </p>
+</div>
+
+<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة نوع إلى بناء آلة حالات.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هل يقبل <code>Vec&lt;dyn Shape&gt;</code> عناصر مباشرة؟ ولماذا؟</span></li>
+  <li><b>اشرح</b><span>لماذا يكون <code>Box&lt;dyn Shape&gt;</code> أبطأ من <code>&amp;impl Shape</code>؟</span></li>
+  <li><b>أصلح</b><span>هذه الشيفرة تقرأ <code>field</code> خاصًا من خارج الـ <code>module</code>. أصلحها بلا جعله <code>pub</code>.</span></li>
+  <li><b>عدّل</b><span>أضف إلى <code>Post</code> حالة رابعة، واربطها بالنهاية.</span></li>
+  <li><b>ابنِ</b><span>ابنِ <code>Vec&lt;Box&lt;dyn Summary&gt;&gt;</code> من نوعين مختلفين، واطبع اسم كل واحد وعدد أسطره.</span></li>
+  <li><b>انقل</b><span>اكتب آلة حالات بثلاث حالات، وعدّ الخطوات حتى النهاية، واطبعها.</span></li>
+</ol>
+
+<p>التمرين الثالث، بشيفرته الخاطئة:</p>
+
+<pre class="snippet"><code>mod bank {
+    pub struct Account {
+        balance: u32,   // private field
+    }
+}
+
+fn main() {
+    let account = bank::Account { balance: 10 };   // error: field is private
+}</code></pre>
+
+<details class="hint">
+  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
+  <p>اسأل: من يسمح له بالوصول إلى الـ <code>field</code>؟ التعريف في <code>mod</code>، والاستعمال في <code>main</code> خارجه.</p>
+</details>
+<details class="hint">
+  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
+  <p>الخصوصية على مستوى الـ <code>module</code>. فإما أن تعطي دالة عامة داخل الـ <code>module</code>، وإما أن تنقل الاستعمال إلى داخله.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>أضف داخل <code>mod bank</code> دالة <code>pub fn new(balance: u32) -&gt; Account</code>، واستعملها في <code>main</code> بدل البناء المباشر.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الخامس: قائمة أنواع مختلفة</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex20-trait-object.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>trait Summary {
+    fn title(&amp;self) -&gt; &amp;'static str;
+    fn lines(&amp;self) -&gt; usize;
+}
+
+struct Article {
+    body: String,
+}
+
+struct Note {
+    body: String,
+}
+
+impl Summary for Article {
+    fn title(&amp;self) -&gt; &amp;'static str {
+        "article"
+    }
+
+    fn lines(&amp;self) -&gt; usize {
+        self.body.lines().count()
+    }
+}
+
+impl Summary for Note {
+    fn title(&amp;self) -&gt; &amp;'static str {
+        "note"
+    }
+
+    fn lines(&amp;self) -&gt; usize {
+        self.body.lines().count()
+    }
+}
+
+fn main() {
+    let items: Vec&lt;Box&lt;dyn Summary&gt;&gt; = vec![
+        Box::new(Article {
+            body: String::from("one\ntwo\nthree"),
+        }),
+        Box::new(Note {
+            body: String::from("only one"),
+        }),
+    ];
+
+    let mut total = 0;
+    for item in &amp;items {
+        println!("{}: {}", item.title(), item.lines());
+        total += item.lines();
+    }
+    println!("total lines: {total}");
+}</code></pre>
+  <div class="code__out">article: 3
+note: 1
+total lines: 4</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السادس: آلة حالات</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex21-state.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>trait Phase {
+    fn next(&amp;self) -&gt; Box&lt;dyn Phase&gt;;
+    fn name(&amp;self) -&gt; &amp;'static str;
+}
+
+struct Start;
+struct Middle;
+struct End;
+
+impl Phase for Start {
+    fn next(&amp;self) -&gt; Box&lt;dyn Phase&gt; {
+        Box::new(Middle)
+    }
+
+    fn name(&amp;self) -&gt; &amp;'static str {
+        "start"
+    }
+}
+
+impl Phase for Middle {
+    fn next(&amp;self) -&gt; Box&lt;dyn Phase&gt; {
+        Box::new(End)
+    }
+
+    fn name(&amp;self) -&gt; &amp;'static str {
+        "middle"
+    }
+}
+
+impl Phase for End {
+    fn next(&amp;self) -&gt; Box&lt;dyn Phase&gt; {
+        Box::new(End)
+    }
+
+    fn name(&amp;self) -&gt; &amp;'static str {
+        "end"
+    }
+}
+
+fn main() {
+    let mut phase: Box&lt;dyn Phase&gt; = Box::new(Start);
+    let mut steps = 0;
+
+    while phase.name() != "end" {
+        println!("{}", phase.name());
+        phase = phase.next();
+        steps += 1;
+    }
+
+    println!("last: {}", phase.name());
+    println!("steps: {steps}");
+}</code></pre>
+  <div class="code__out">start
+middle
+last: end
+steps: 2</div>
+</figure>
+</details>
+
+<div class="mastery">
+  <span class="tag">اختبار الإتقان · بلا تلميحات</span>
+  <p>اكتب <code>trait</code> فيه دالتان، ونفّذه على نوعين مختلفين، ثم ضع قيمًا من النوعين في <code>Vec&lt;Box&lt;dyn Trait&gt;&gt;</code> واطبع نتيجة كل عنصر. ثم أضف حالة ثالثة إلى آلة الحالات من التمرين السادس بلا تعديل دالة الحلقة.</p>
+  <p>إن احتجت أن تفتح الدرس الثالث لتعرف لماذا يحتاج الـ <code>dyn</code> إلى <code>Box</code>، فارجع إليه ثم عُد.</p>
+</div>
+
+<h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما الذي بقي من الـ OOP في Rust، وما الذي أخذ مكانه.</p>
+
+<div class="two">
+  <div><b>تغليف</b><span>موجود: <code>pub</code> على ما تريد، والباقي خاص.</span></div>
+  <div><b>تعدد أشكال</b><span>موجود: <code>trait</code> مع <code>dyn</code> أو مع القيود.</span></div>
+  <div><b>وراثة بيانات</b><span>غير موجودة: التركيب يقوم مقامها.</span></div>
+  <div><b>وراثة سلوك</b><span>موجودة عبر <code>supertrait</code> فقط.</span></div>
+</div>
+
+<p>والفكرة التي تجمعها: Rust تأخذ من الـ OOP ما يخدم التغيير الآمن، وتترك ما يربط الأنواع ببعضها إلى الأبد.</p>
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#objects">1. كائن بلا class</a></li>
+    <li><a href="#encapsulation">2. التغليف: ما لا يُرى من الخارج</a></li>
+    <li><a href="#dyn">3. trait object: أنواع مختلفة في قائمة واحدة</a></li>
+    <li><a href="#generics-vs-dyn">4. generic أو dyn: أي الطريقين</a></li>
+    <li><a href="#state">5. state pattern: حالة تتغيّر بسلوكها</a></li>
+    <li><a href="#inheritance">6. لماذا لا وراثة</a></li>
+    <li><a href="#exercises">7. تمارين على سلّم واحد</a></li>
+    <li><a href="#summary">8. خلاصة الفصل</a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 25 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

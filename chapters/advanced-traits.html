@@ -102,6 +102,8 @@ fn main() {
     println!("count: {}", names.count());
     println!("{:?}", names.items);
 }</code></pre>
+  <div class="code__out">count: 2
+["first", "second"]</div>
 </figure>
 
 <p>الفرق عن <code>trait Store&lt;T&gt;</code> أن هنا نوع واحد لكل نوع منفّذ، لا عدة نسخ من الـ <code>trait</code>.</p>
@@ -156,6 +158,8 @@ fn main() {
     println!("{:?}", a + b);
     println!("same: {}", a + b == Point { x: 4, y: 6 });
 }</code></pre>
+  <div class="code__out">Point { x: 4, y: 6 }
+same: true</div>
 </figure>
 
 <p>لاحظ <code>type Output = Point</code>: ناتج الجمع نوع أيضًا، وقد يكون مختلفًا عن الطرفين.</p>
@@ -207,6 +211,7 @@ fn main() {
     };
     println!("{}", user.label());
 }</code></pre>
+  <div class="code__out">name: Omar</div>
 </figure>
 
 <p>في <code>label</code> استعملنا <code>{self}</code>، وهذا يعمل لأن <code>Display</code> مضمون بالـ <code>supertrait</code>.</p>
@@ -245,6 +250,8 @@ fn main() {
     let names = Wrapper(vec![String::from("a"), String::from("b")]);
     println!("{names}");
 }</code></pre>
+  <div class="code__out">12.5 m
+[a, b]</div>
 </figure>
 
 <p>الـ <code>Wrapper</code> نوعك أنت، فتستطيع أن تنفّذ عليه <code>Display</code> ولو كان الداخل <code>Vec</code> من المكتبة.</p>
@@ -353,6 +360,8 @@ fn main() {
     println!("rectangles: {}", total(&amp;rects));
     println!("squares: {}", total(&amp;squares));
 }</code></pre>
+  <div class="code__out">rectangles: 11
+squares: 13</div>
 </figure>
 </details>
 
@@ -381,6 +390,9 @@ fn main() {
     ]);
     println!("{log}");
 }</code></pre>
+  <div class="code__out">- start
+- load
+- done</div>
 </figure>
 </details>
 
@@ -418,7 +430,7 @@ fn main() {
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 24 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 25 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

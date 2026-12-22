@@ -95,6 +95,8 @@ fn main() {
     let empty: Vec&lt;i32&gt; = square_all!();
     println!("{empty:?}");
 }</code></pre>
+  <div class="code__out">[1, 4, 9, 16]
+[]</div>
 </figure>
 
 <p>لاحظ <code>$( ... ),*</code>: التكرار. يقول «كرّر ما بين القوسين لكل عنصر، والفاصل بينها فاصلة».</p>
@@ -137,6 +139,8 @@ fn main() {
     println!("{}", describe!(number 3));
     println!("{}", describe!(text "hi"));
 }</code></pre>
+  <div class="code__out">number 3
+text hi</div>
 </figure>
 
 <p>لو عكست الترتيب أو جعلت القاعدتين متشابهتين، لصار بعض الكود لا يطابق شيئًا.</p>
@@ -187,6 +191,7 @@ fn main() {
     counter.bump();
     println!("count: {}", counter.count);
 }</code></pre>
+  <div class="code__out">count: 2</div>
 </figure>
 
 <p>هذا الشكل هو الذي تستعمله المكتبات لتوفير تعريفات متكررة: تكتب أنت سطرًا واحدًا، وتُولَّد بقية الشيفرة.</p>
@@ -253,6 +258,8 @@ fn main() {
     println!("Omar: {}", ages["Omar"]);
     println!("entries: {}", ages.len());
 }</code></pre>
+  <div class="code__out">Omar: 40
+entries: 2</div>
 </figure>
 </details>
 
@@ -270,6 +277,8 @@ fn main() {
     println!("{}", total!(1, 2, 3));
     println!("{}", total!(5));
 }</code></pre>
+  <div class="code__out">6
+5</div>
 </figure>
 </details>
 
@@ -307,7 +316,7 @@ fn main() {
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 24 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 25 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 22 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>
