@@ -184,6 +184,7 @@ fn main() {
   <li><b>ابنِ</b><span>انقل دالة البحث من الفصل السادس عشر إلى <code>src/lib.rs</code>، وأبقِ القراءة في <code>main.rs</code>، واكتب اختبارًا للمنطق.</span></li>
   <li><b>انقل</b><span>اقرأ أرقامًا من <code>stdin</code>، وتجاهل السطر غير الرقمي برسالة، واطبع المجموع.</span></li>
   <li><b>انقل</b><span>اكتب ملفًا في مجلد مؤقّت، واقرأه، واطبع عدد أسطره وحجمه، ثم احذفه.</span></li>
+  <li><b>انقل</b><span>شغّل عملية خارجية بـ <code>std::process::Command</code>، واطبع حالتها ومخرجاتها.</span></li>
 </ol>
 
 <details class="hint">
@@ -251,6 +252,36 @@ fn main() {
 
     fs::remove_file(&amp;path).expect("remove");
     println!("removed: {}", !path.exists());
+}</code></pre>
+  <div class="code__out">lines: 2
+bytes: 18
+contains: true
+removed: true</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السابع: عملية خارجية</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex39-process.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::process::Command;
+
+fn main() {
+    let output = Command::new("echo")
+        .arg("hello from a child process")
+        .output()
+        .expect("failed to run echo");
+
+    println!("status: {}", output.status.success());
+    println!(
+        "stdout: {}",
+        String::from_utf8_lossy(&amp;output.stdout).trim()
+    );
+    println!("empty stderr: {}", output.stderr.is_empty());
+
+    let failing =
+        Command::new("false").status().expect("failed to run false");
+    println!("false status: {}", failing.success());
 }</code></pre>
 </figure>
 </details>

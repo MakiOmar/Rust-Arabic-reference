@@ -202,6 +202,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
   <li><b>أصلح</b><span>أصلح مثال نوع الخطأ بتحويل صريح.</span></li>
   <li><b>ابنِ</b><span>اكتب دالة تقرأ عددًا من نص، وتعيد <code>Result&lt;u32, String&gt;</code> برسالة عربية عند الفشل.</span></li>
   <li><b>انقل</b><span>اكتب دالة تعيد <code>Option&lt;usize&gt;</code>، وحوّل <code>None</code> إلى <code>Result</code> بـ <code>ok_or_else</code>.</span></li>
+  <li><b>انقل</b><span>عرّف <code>enum</code> للأخطاء، واستعمل <code>?</code> مع <code>map_err</code>، ثم <code>match</code> على كل حالة.</span></li>
 </ol>
 
 <details class="hint">
@@ -258,6 +259,41 @@ flattened: Some(5)
 inside: Some("value")
 after: None
 result: Err("no word")</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين الثامن: نوع خطأ من عندك</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex38-errors.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::num::ParseIntError;
+
+#[derive(Debug)]
+enum ConfigError {
+    Missing,
+    BadNumber(ParseIntError),
+}
+
+fn read_port(text: &amp;str) -&gt; Result&lt;u16, ConfigError&gt; {
+    let value =
+        text.strip_prefix("port=").ok_or(ConfigError::Missing)?;
+    let port = value.parse::&lt;u16&gt;().map_err(ConfigError::BadNumber)?;
+    Ok(port)
+}
+
+fn main() {
+    println!("{:?}", read_port("port=8080"));
+    println!("{:?}", read_port("host=local"));
+    println!("{:?}", read_port("port=abc").is_err());
+
+    match read_port("port=99999") {
+        Ok(port) =&gt; println!("ok: {port}"),
+        Err(ConfigError::Missing) =&gt; println!("missing prefix"),
+        Err(ConfigError::BadNumber(error)) =&gt; {
+            println!("bad number: {error}")
+        }
+    }
+}</code></pre>
 </figure>
 </details>
 
