@@ -222,6 +222,7 @@ true
   <li><b>أصلح</b><span>سلسلة تُعيد أعدادًا بدل نصوص: أضف <code>to_string</code> في المكان الصحيح.</span></li>
   <li><b>عدّل</b><span>اجعل المثال الثاني يطبع أرقام الأسطر التي فيها الكلمة فقط، بلا نصوصها.</span></li>
   <li><b>ابنِ</b><span>اكتب دالة تأخذ <code>&amp;[&amp;str]</code> وتعيد عدد الكلمات التي تبدأ بحرف معيّن، بسلسلة واحدة.</span></li>
+  <li><b>انقل</b><span>رتّب <code>Vec</code>، واحذف المكرّر، وصفِّ العناصر بـ <code>retain</code>، ثم اطبع <code>windows</code>.</span></li>
 </ol>
 
 <details class="hint">
@@ -235,6 +236,36 @@ true
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
   <p><code>.map(|n| n.to_string())</code> قبل <code>collect</code>، فيصير نوع النتيجة <code>Vec&lt;String&gt;</code>.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الرابع: عمليات على <code>Vec</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex34-vec.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let mut numbers = vec![3, 1, 2, 2, 5];
+    numbers.sort_unstable();
+    println!("sorted: {numbers:?}");
+
+    numbers.dedup();
+    println!("deduped: {numbers:?}");
+
+    numbers.retain(|n| *n &gt; 1);
+    println!("retained: {numbers:?}");
+
+    let sum: i32 = numbers.iter().sum();
+    println!("sum: {sum}");
+
+    let windows: Vec&lt;&amp;[i32]&gt; = numbers.windows(2).collect();
+    println!("windows: {windows:?}");
+
+    let mut extended = numbers.clone();
+    extended.extend([8, 9]);
+    println!("extended: {extended:?}");
+
+    println!("contains 9: {}", extended.contains(&amp;9));
+}</code></pre>
+</figure>
 </details>
 
 <div class="mastery">

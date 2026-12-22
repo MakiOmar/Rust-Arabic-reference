@@ -183,6 +183,7 @@ fn main() {
   <li><b>عدّل</b><span>اجعل البرنامج يطبع عدد الكلمات لا عدد الأسطر.</span></li>
   <li><b>ابنِ</b><span>انقل دالة البحث من الفصل السادس عشر إلى <code>src/lib.rs</code>، وأبقِ القراءة في <code>main.rs</code>، واكتب اختبارًا للمنطق.</span></li>
   <li><b>انقل</b><span>اقرأ أرقامًا من <code>stdin</code>، وتجاهل السطر غير الرقمي برسالة، واطبع المجموع.</span></li>
+  <li><b>انقل</b><span>اكتب ملفًا في مجلد مؤقّت، واقرأه، واطبع عدد أسطره وحجمه، ثم احذفه.</span></li>
 </ol>
 
 <details class="hint">
@@ -224,6 +225,32 @@ fn main() {
 
     println!("lines: {lines}");
     println!("total: {total}");
+}</code></pre>
+  <div class="code__out">skipped: not a number
+lines: 4
+total: 12</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين السادس: ملف على القرص</summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex35-fs.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::fs;
+use std::path::PathBuf;
+
+fn main() {
+    let mut path: PathBuf = std::env::temp_dir();
+    path.push("rust-ar-example.txt");
+
+    fs::write(&amp;path, "line one\nline two\n").expect("write");
+    let read = fs::read_to_string(&amp;path).expect("read");
+    println!("lines: {}", read.lines().count());
+    println!("bytes: {}", fs::metadata(&amp;path).expect("metadata").len());
+    println!("contains: {}", read.contains("two"));
+
+    fs::remove_file(&amp;path).expect("remove");
+    println!("removed: {}", !path.exists());
 }</code></pre>
 </figure>
 </details>

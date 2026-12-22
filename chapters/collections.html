@@ -192,9 +192,9 @@ fn main() {
     }
 }</code></pre>
   <div class="code__out">Omar = 90
-Lina: 75
+Omar: 90
 Sara: 85
-Omar: 90</div>
+Lina: 75</div>
 </figure>
 
 <p><code>get</code> تعيد <code>Option</code>، و <code>entry(...).or_insert(...)</code> تعني: إن لم يكن المفتاح موجودًا فأدخله بهذه القيمة، وأعطني مرجعًا إلى القيمة في الحالتين.</p>
@@ -260,6 +260,7 @@ For more information about this error, try `rustc --explain E0502`.</div>
   <li><b>أصلح</b><span>أصلح مثال التعديل أثناء القراءة بأقل تغيير.</span></li>
   <li><b>ابنِ</b><span>ابنِ جدولًا يعدّ تكرار كل كلمة في نص، واطبع الكلمات التي تكررت أكثر من مرة.</span></li>
   <li><b>انقل</b><span>اعدد تكرار كل كلمة في نص بـ <code>entry</code>، ثم رتّب النتائج قبل الطباعة.</span></li>
+  <li><b>انقل</b><span>جرّب <code>String</code>: الـ <code>push_str</code>، والـ <code>chars</code>، والـ <code>split</code>، والـ <code>join</code>، والـ <code>parse</code>.</span></li>
 </ol>
 
 <details class="hint">
@@ -299,6 +300,41 @@ fn main() {
     println!("upper: {}", text.trim().to_uppercase());
     println!("contains: {}", text.contains("beta"));
     println!("replaced: {}", text.trim().replace("beta", "gamma"));
+}</code></pre>
+  <div class="code__out">[("a", 3), ("b", 1), ("c", 1)]
+trimmed: "alpha beta"
+parts: ["alpha", "beta"]
+upper: ALPHA BETA
+contains: true
+replaced: alpha gamma</div>
+</figure>
+</details>
+
+<details>
+  <summary>حل التمرين الخامس: <code>String</code> والـ <code>&amp;str</code></summary>
+  <figure class="code">
+  <div class="code__bar"><span class="code__name">code/exercises/ex33-strings.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let mut text = String::from("alpha");
+    text.push_str(" beta");
+    text.push('!');
+    println!("text: {text}");
+
+    println!("chars: {}", text.chars().count());
+    println!("bytes: {}", text.len());
+    println!("first: {:?}", text.chars().next());
+
+    let parts: Vec&lt;&amp;str&gt; = text.split(' ').collect();
+    println!("parts: {parts:?}");
+
+    let upper = text.to_uppercase();
+    println!("upper: {upper}");
+
+    let number: i32 = "42".trim().parse().unwrap_or(0);
+    println!("number: {}", number + 1);
+
+    let joined = parts.join("-");
+    println!("joined: {joined}");
 }</code></pre>
 </figure>
 </details>

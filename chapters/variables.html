@@ -269,6 +269,13 @@ For more information about this error, try `rustc --explain E0308`.</div>
     println!("trunc: {}", float as i32);
     println!("rounded: {}", float.round());
 }</code></pre>
+  <div class="code__out">cast: 300
+parsed: Ok(42)
+bad: true
+overflow safe: None
+wrapping: -2147483648
+trunc: 2
+rounded: 3</div>
 </figure>
 </details>
 

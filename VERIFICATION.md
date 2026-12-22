@@ -126,6 +126,10 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/exercises/ex3-longest-word.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex30-map.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex31-stdin.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex32-flow.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex33-strings.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex34-vec.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/exercises/ex35-fs.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex4-cart.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex5-rectangle.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex6-inventory.rs` | rustfmt + clippy + rustc + run | pass |
@@ -175,4 +179,4 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0599-bad.rs` | must fail with E0599 | pass |
 | `code/errors/e0716-bad.rs` | must fail with E0716 | pass |
 
-Total: 166 files, 166 passing, 0 failing.
+Total: 170 files, 170 passing, 0 failing.

@@ -250,6 +250,14 @@ fn main() {
         length_of_first(empty).ok_or_else(|| String::from("no word"));
     println!("result: {result:?}");
 }</code></pre>
+  <div class="code__out">Some("alpha")
+Some(5)
+None
+0
+flattened: Some(5)
+inside: Some("value")
+after: None
+result: Err("no word")</div>
 </figure>
 </details>
 
