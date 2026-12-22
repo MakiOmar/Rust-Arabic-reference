@@ -118,7 +118,7 @@ color 120,40,19</div>
   </details>
   <details>
     <summary>لا يمكن معرفته.</summary>
-    <p>يمكن، و<code>std::mem::size_of</code> يخبرك به بالضبط. جرّبه على هذا النوع.</p>
+    <p>يمكن، و <code>std::mem::size_of</code> يخبرك به بالضبط. جرّبه على هذا النوع.</p>
   </details>
 </div>
 
@@ -202,7 +202,7 @@ For more information about this error, try `rustc --explain E0004`.</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تعبّر Rust عن الغياب بلا قيمة فارغة صامتة.</p>
 
 <p>في لغات أخرى تعود الدالة بـ <code>null</code> حين لا تجد شيئًا، وينسى المتصل أن يفحصه.</p>
-<p>Rust تجعل الغياب نوعًا: <code>Option&lt;T&gt;</code>، وهو <code>enum</code> بصيغتين: <code>Some(T)</code> و<code>None</code>.</p>
+<p>Rust تجعل الغياب نوعًا: <code>Option&lt;T&gt;</code>، وهو <code>enum</code> بصيغتين: <code>Some(T)</code> و <code>None</code>.</p>
 
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/chapters/32-option.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -230,7 +230,7 @@ nothing to show
 len = 5</div>
 </figure>
 
-<p>المثال يوضّح ثلاث طرق للتعامل معه: <code>match</code> كامل، و<code>if let</code> حين يهمّك احتمال واحد، و<code>map</code> و<code>unwrap_or</code> حين تريد قيمة بديلة.</p>
+<p>المثال يوضّح ثلاث طرق للتعامل معه: <code>match</code> كامل، و <code>if let</code> حين يهمّك احتمال واحد، و <code>map</code> و <code>unwrap_or</code> حين تريد قيمة بديلة.</p>
 
 <div class="predict">
   <p class="q">توقّع: ماذا يحدث لو نسيت حالة <code>None</code> في <code>match</code>؟</p>
@@ -252,7 +252,7 @@ len = 5</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تضيف شرطًا إلى الـ pattern، وكيف تلتقط القيمة وتختبرها في سطر واحد.</p>
 
 <p>الـ <code>pattern</code> (النمط) قد يحمل شرطًا: <code>if</code> بعده يسمى حارسًا.</p>
-<p>و<code>@</code> تلتقط القيمة وتختبرها في الوقت نفسه.</p>
+<p>و <code>@</code> تلتقط القيمة وتختبرها في الوقت نفسه.</p>
 
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/chapters/33-match-guards.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -348,8 +348,8 @@ fn main() {
 done? true</div>
 </figure>
 
-<p><code>start</code> تأخذ <code>&amp;mut self</code> لأنها تعدّل الحالة، و<code>is_done</code> تأخذ <code>&amp;self</code> لأنها تقرأ.</p>
-<p>و<code>matches!</code> اختصار لـ <code>match</code> يعيد <code>bool</code>.</p>
+<p><code>start</code> تأخذ <code>&amp;mut self</code> لأنها تعدّل الحالة، و <code>is_done</code> تأخذ <code>&amp;self</code> لأنها تقرأ.</p>
+<p>و <code>matches!</code> اختصار لـ <code>match</code> يعيد <code>bool</code>.</p>
 
 <div class="note">
   <span class="note__label">من درس سابق</span>
@@ -487,8 +487,8 @@ open tasks: 1</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> متى تختار <code>struct</code> ومتى تختار <code>enum</code>.</p>
 
 <div class="two">
-  <div><b><bdi>struct</bdi></b><span>كل الـ fields معًا في كل قيمة. مثل <code>User</code> و<code>Rectangle</code>.</span></div>
-  <div><b><bdi>enum</bdi></b><span>واحد من عدة variants. مثل <code>Message</code> و<code>Option</code>.</span></div>
+  <div><b><bdi>struct</bdi></b><span>كل الـ fields معًا في كل قيمة. مثل <code>User</code> و <code>Rectangle</code>.</span></div>
+  <div><b><bdi>enum</bdi></b><span>واحد من عدة variants. مثل <code>Message</code> و <code>Option</code>.</span></div>
 </div>
 
 <p>والـ <code>match</code> هو الذي يجعل الـ <code>enum</code> مفيدًا: يفرض عليك أن تقول ماذا يحدث في كل حالة.</p>

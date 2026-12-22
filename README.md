@@ -48,6 +48,7 @@ code/errors/*-good.rs      the fix each error page recommends
 tools/verify-samples.sh    re-checks every code file and rewrites VERIFICATION.md
 tools/audit-arabic.py      fails if Arabic prose stands in for an English term
 tools/check-mobile.py      fails if any page is wider than a 390px phone screen
+tools/check-spacing.py     fails if Arabic text touches a Latin word or an inline element
 rustfmt.toml               max_width = 72, so samples fit the page column
 ```
 

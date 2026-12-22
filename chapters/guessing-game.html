@@ -108,7 +108,7 @@ you got it in 3 attempts</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف يقرأ البرنامج ما تكتبه، ولماذا يحتاج متغيّرًا قابلًا للتغيير.</p>
 
 <p>سطر <code>use std::io;</code> يجلب أداة الإدخال والإخراج من المكتبة القياسية.</p>
-<p><code>String::new()</code> ينشئ سلسلة نصية فارغة، و<code>read_line(&amp;mut input)</code> يضع فيها ما تكتبه.</p>
+<p><code>String::new()</code> ينشئ سلسلة نصية فارغة، و <code>read_line(&amp;mut input)</code> يضع فيها ما تكتبه.</p>
 <p>لاحظ <code>mut</code>: السلسلة تتغيّر حين تُقرأ فيها، فلولا <code>mut</code> لرفض الـ compiler.</p>
 
 <div class="predict">
@@ -131,7 +131,7 @@ you got it in 3 attempts</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف نحوّل النص إلى عدد، وماذا نفعل حين يفشل التحويل.</p>
 
 <p><code>input.trim().parse()</code> يقرأ النص ويحاول أن يجعله عددًا.</p>
-<p>لكن التحويل قد يفشل: من كتب <code>seven</code> لا يُحوَّل إلى عدد. وRust لا تتجاهل هذا الاحتمال.</p>
+<p>لكن التحويل قد يفشل: من كتب <code>seven</code> لا يُحوَّل إلى عدد. و Rust لا تتجاهل هذا الاحتمال.</p>
 <p>في هذا الفصل نستخدم <code>expect</code>: إن فشل التحويل يتوقف البرنامج برسالة تقول لماذا.</p>
 
 <div class="wrong">
@@ -161,9 +161,9 @@ you got it in 3 attempts</div>
 <h2 id="compare">4. المقارنة والتكرار<a class="anchor" href="#compare" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تُقارن تخمينك بالعدد السري، وكيف تعيد السؤال.</p>
 
-<p><code>if guess == secret</code> يفحص الإصابة، و<code>else if guess &lt; secret</code> يفحص الاتجاه.</p>
+<p><code>if guess == secret</code> يفحص الإصابة، و <code>else if guess &lt; secret</code> يفحص الاتجاه.</p>
 <p>والـ <code>loop</code> يعيد كل شيء من أوله حتى يصل البرنامج إلى <code>break</code>.</p>
-<p>و<code>attempts</code> يعدّ المحاولات، ويزيد واحدًا في كل دورة.</p>
+<p>و <code>attempts</code> يعدّ المحاولات، ويزيد واحدًا في كل دورة.</p>
 
 <div class="errbox">
   <div class="head">error[E0308]: mismatched types</div>
@@ -189,7 +189,7 @@ For more information about this error, try `rustc --explain E0308`.</div>
       <dt>الدرس الذي يشرحه</dt>
       <dd>هذا الدرس، وفصل الأنواع قبله: لا مقارنة بين نوعين مختلفين.</dd>
       <dt>القاعدة التي كُسرت</dt>
-      <dd><code>guess</code> من نوع <code>u32</code> و<code>secret</code> من نوع <code>i32</code>، فلا تجتمعان في <code>==</code>.</dd>
+      <dd><code>guess</code> من نوع <code>u32</code> و <code>secret</code> من نوع <code>i32</code>، فلا تجتمعان في <code>==</code>.</dd>
       <dt>متى تصطدم به</dt>
       <dd>حين تكتب نوعًا صريحًا لأحد الطرفين وتترك الآخر يُستنتج.</dd>
       <dt>كيف تتجنّبه</dt>

@@ -192,7 +192,7 @@ For more information about this error, try `rustc --explain E0382`.</div>
 <h2 id="stack">5. أين تعيش القيمة؟<a class="anchor" href="#stack" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <bdi>stack</bdi> و <bdi>heap</bdi>، ولماذا يهمّك هذا الفرق أصلًا.</p>
 
-<p>لكل قيمة مكان في الذاكرة. المكانان اثنان: <code>stack</code> (المكدس) و<code>heap</code> (الكومة).</p>
+<p>لكل قيمة مكان في الذاكرة. المكانان اثنان: <code>stack</code> (المكدس) و <code>heap</code> (الكومة).</p>
 
 <div class="two">
   <div><b><bdi>stack</bdi></b><span>مرتّب وسريع، وحجم كل قيمة فيه معروف وقت الترجمة.</span></div>
@@ -296,7 +296,7 @@ i32      = 4 bytes</div>
 <pre class="snippet"><code>let s2 = s1;</code></pre>
 
 <p>الحروف لا تُنسخ. لا يزال هناك نص واحد على الـ <bdi>heap</bdi>.</p>
-<p>الآن <code>s2</code> يشير إليه، و<code>s1</code> لا يشير إلى شيء.</p>
+<p>الآن <code>s2</code> يشير إليه، و <code>s1</code> لا يشير إلى شيء.</p>
 
 <figure class="diagram">
   <div class="fig">
@@ -540,7 +540,7 @@ n is still 5
 from the function has 17 bytes</div>
 </figure>
 
-<p>المثال يوضّح الحالتين معًا: <code>takes_ownership</code> تأخذ <code>String</code> فتُحرَّر القيمة عند نهاية الدالة، و<code>makes_copy</code> تأخذ <code>i32</code> فيبقى الأصل صالحًا.</p>
+<p>المثال يوضّح الحالتين معًا: <code>takes_ownership</code> تأخذ <code>String</code> فتُحرَّر القيمة عند نهاية الدالة، و <code>makes_copy</code> تأخذ <code>i32</code> فيبقى الأصل صالحًا.</p>
 
 <div class="predict">
   <p class="q">توقّع: دالة تحتاج أن تعيد طول نص وتحتفظ بالنص نفسه. ما الحل المتاح قبل أن نتعلّم الـ <bdi>borrow</bdi>؟</p>
@@ -645,7 +645,7 @@ fn change(some_string: &amp;mut String) {
   </details>
   <details>
     <summary>لأن القارئ قد يرى نصف بيانات قديمة ونصف بيانات جديدة.</summary>
-    <p>نعم. وهذا بالضبط ما يسمى <bdi>data race</bdi> حين يحدث بين threads، وRust تمنعه وقت الترجمة.</p>
+    <p>نعم. وهذا بالضبط ما يسمى <bdi>data race</bdi> حين يحدث بين threads، و Rust تمنعه وقت الترجمة.</p>
   </details>
   <details>
     <summary>لأن المترجم لا يستطيع تتبّع أكثر من <bdi>reference</bdi> واحد.</summary>
@@ -908,8 +908,8 @@ fn main() {
 <bdi>ownership</bdi>, revisited</div>
 </figure>
 
-<p>الدوال التابعة تختار: <code>&amp;self</code> للقراءة، و<code>&amp;mut self</code> للتعديل، و<code>self</code> للاستهلاك.</p>
-<p><code>rename</code> تأخذ <code>&amp;mut self</code>، و<code>title</code> تأخذ <code>&amp;self</code>.</p>
+<p>الدوال التابعة تختار: <code>&amp;self</code> للقراءة، و <code>&amp;mut self</code> للتعديل، و <code>self</code> للاستهلاك.</p>
+<p><code>rename</code> تأخذ <code>&amp;mut self</code>، و <code>title</code> تأخذ <code>&amp;self</code>.</p>
 <p>ولو أخذت <code>title</code> الـ <code>self</code> كاملة لاستهلكت الكائن كله من أجل قراءة نص.</p>
 
 <h2 id="errors">16. الأخطاء التسعة التي ستصطدم بها هنا<a class="anchor" href="#errors" aria-hidden="true">#</a></h2>
@@ -944,7 +944,7 @@ fn main() {
   <li><b>اشرح</b><span>لماذا نجح التمرين الأول بينما رفض المترجم <code>let s2 = s1;</code> في الدرس الأول؟ اكتب السبب بجملتك.</span></li>
   <li><b>أصلح</b><span>هذه الدالة ترفض النص بعد ندائها. أصلحها بأقل تغيير ممكن.</span></li>
   <li><b>عدّل</b><span>اجعل <code>add_tag</code> ترفض الوسم المكرّر بدل أن تضيفه مرتين.</span></li>
-  <li><b>ابنِ</b><span>ابنِ <code>struct Cart</code> بوسمين: <code>add</code> و<code>count</code>، واختر لكل واحدة ما تأخذه من الكائن.</span></li>
+  <li><b>ابنِ</b><span>ابنِ <code>struct Cart</code> بوسمين: <code>add</code> و <code>count</code>، واختر لكل واحدة ما تأخذه من الكائن.</span></li>
   <li><b>انقل</b><span>اكتب <code>longest_word</code> تعيد أطول كلمة كـ <code>&amp;str</code> مرتبط بالنص الأصلي، بلا نسخ.</span></li>
 </ol>
 
@@ -1051,7 +1051,7 @@ fn main() {
 </figure>
 </details>
 
-<p>و<b>توقّع</b> و<b>اشرح</b> جوابهما في سطر: <code>i32</code> من نوع <code>Copy</code>، فالنسخ لا ينقل الـ <code>owner</code>؛ و<code>String</code> يملك ذاكرة على الـ <bdi>heap</bdi>، فنسخه التافه يفتح باب التحرير المزدوج.</p>
+<p>و <b>توقّع</b> و <b>اشرح</b> جوابهما في سطر: <code>i32</code> من نوع <code>Copy</code>، فالنسخ لا ينقل الـ <code>owner</code>؛ و <code>String</code> يملك ذاكرة على الـ <bdi>heap</bdi>، فنسخه التافه يفتح باب التحرير المزدوج.</p>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
@@ -1074,7 +1074,7 @@ fn main() {
     <tr><td>الدالة تحتاج أن تعدّل</td><td><code>&amp;mut T</code></td><td>الـ <bdi>ownership</bdi> تبقى عند المتصل</td></tr>
     <tr><td>الدالة تحتفظ بالقيمة أو تخزّنها</td><td><code>T</code> (<bdi>move</bdi>)</td><td>الـ <bdi>ownership</bdi> تنتقل مع المسؤولية</td></tr>
     <tr><td>تحتاج نسختين مستقلتين</td><td><code>clone()</code></td><td>الثمن مكتوب في الكود، لا مخفي</td></tr>
-    <tr><td>النوع صغير و<code>Copy</code></td><td><code>Copy</code></td><td>لا <bdi>ownership</bdi> تُنقل أصلًا</td></tr>
+    <tr><td>النوع صغير و <code>Copy</code></td><td><code>Copy</code></td><td>لا <bdi>ownership</bdi> تُنقل أصلًا</td></tr>
   </tbody>
 </table>
 </div>

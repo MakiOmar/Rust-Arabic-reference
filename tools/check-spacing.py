@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Fails when Arabic text touches a Latin word or an inline element with no space.
+
+The browser lays an Arabic conjunction and a following Latin word as one visual
+run: «و<code>for</code>» renders as «forg», because the isolated و beside the
+Latin word reads like a Latin letter. The same happens in the other direction
+with an Arabic ending glued to an English term.
+
+Scans the prose of every built page and reports, for each hit, the page and the
+offending text. Exit code 1 means at least one page has the defect.
+"""
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+AR = "\u0621-\u064A"
+INLINE = "code|b|strong|em|bdi|i"
+
+STRIP = [
+    re.compile(r"<pre\b.*?</pre>", re.S | re.I),
+    re.compile(r"<code\b[^>]*>.*?</code>", re.S | re.I),
+    re.compile(r"<script\b.*?</script>", re.S | re.I),
+    re.compile(r"<style\b.*?</style>", re.S | re.I),
+    re.compile(r"<svg\b.*?</svg>", re.S | re.I),
+    re.compile(r"<!--.*?-->", re.S),
+]
+
+CHECKS = [
+    ("Arabic letter touches an inline element", re.compile(r"[%s]<(?:%s)\b" % (AR, INLINE))),
+    ("inline element touches an Arabic letter", re.compile(r"</(?:%s)>[%s]" % (INLINE, AR))),
+    ("Arabic letter touches a Latin word", re.compile(r"[%s][A-Za-z]" % AR)),
+    ("Latin letter touches an Arabic letter", re.compile(r"[A-Za-z][%s]" % AR)),
+]
+
+
+def quoted(text):
+    """Spans inside «» are examples, quoted on purpose."""
+    spans, start = [], None
+    for i, ch in enumerate(text):
+        if ch == "«":
+            start = i
+        elif ch == "»" and start is not None:
+            spans.append((start, i))
+            start = None
+    return spans
+
+
+def pages():
+    out = [ROOT / "index.html", ROOT / "about.html", ROOT / "glossary.html"]
+    out += sorted((ROOT / "chapters").glob("*.html"))
+    out += sorted((ROOT / "errors").glob("*.html"))
+    return [p for p in out if p.exists()]
+
+
+def main():
+    problems = []
+    for page in pages():
+        raw = page.read_text(encoding="utf-8")
+        m = re.search(r"<main\b.*?</main>", raw, re.S | re.I)
+        text = m.group(0) if m else raw
+        for rx in STRIP:
+            text = rx.sub(" ", text)
+        spans = quoted(text)
+        for label, rx in CHECKS:
+            for hit in rx.finditer(text):
+                if any(a <= hit.start() <= b for a, b in spans):
+                    continue
+                around = re.sub(r"\s+", " ", text[max(0, hit.start() - 40):hit.end() + 40])
+                problems.append((page.relative_to(ROOT), label, around))
+    if problems:
+        print("spacing check: %d problem(s)" % len(problems))
+        for rel, label, around in problems[:40]:
+            print("  %s  %s  ...%s..." % (rel, label, around))
+        return 1
+    print("spacing check: clean (%d pages)" % len(pages()))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

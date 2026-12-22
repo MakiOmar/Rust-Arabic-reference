@@ -110,7 +110,7 @@ For more information about this error, try `rustc --explain E0106`.</pre>
     <h3>ما الذي يقوله المترجم</h3>
     <p>
   التوقيع <code>fn dangle() -&gt; &amp;String</code> يقول: سأعيد <code>reference</code>. لكنه إلى ماذا؟
-  لا يوجد معامل <code>reference</code>ي في التوقيع يمكن ربط النتيجة به، والـ <code>reference</code>
+  لا يوجد في التوقيع معامل من نوع <code>reference</code> يمكن ربط النتيجة به، والـ <code>reference</code>
   الوحيد في الجسم يشير إلى <code>s</code>، وهو متغيّر محلي يُحرَّر عند نهاية الدالة.
 </p>
 <p>

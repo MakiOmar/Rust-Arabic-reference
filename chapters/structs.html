@@ -124,7 +124,7 @@ Sara is 33</div>
 <h2 id="update">2. تحديث قيمة من قيمة أخرى<a class="anchor" href="#update" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تأخذ معظم الـ fields من قيمة قديمة، وتغيّر واحدًا، وتعرف ثمن ذلك.</p>
 
-<p>كتابة كل الـ fields من جديد متعب، وRust تعطيك اختصارًا.</p>
+<p>كتابة كل الـ fields من جديد متعب، و Rust تعطيك اختصارًا.</p>
 
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/chapters/24-struct-update.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -220,7 +220,7 @@ point = (3, 4)</div>
 </div>
 
 <h2 id="methods">4. <bdi>method</bdi>: من يأخذ الكائن، وكيف<a class="anchor" href="#methods" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <code>&amp;self</code> و<code>&amp;mut self</code> و<code>self</code>، ولماذا يختار كل <bdi>method</bdi> واحدة منها.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <code>&amp;self</code> و <code>&amp;mut self</code> و <code>self</code>، ولماذا يختار كل <bdi>method</bdi> واحدة منها.</p>
 
 <p>الدوال التي تعمل على النوع تُكتب في <code>impl</code>.</p>
 <p>وكل واحدة تختار ما تأخذه: قراءة، أو تعديلًا، أو استهلاكًا كاملًا.</p>
@@ -274,7 +274,7 @@ square = 8x8</div>
   <div><b>&amp;mut self</b><span>تعدّل. تحتاج متغيّرًا معلَنًا بـ <code>mut</code>.</span></div>
 </div>
 
-<p>و<code>self</code> وحدها تستهلك الكائن: بعده لا يبقى للمتصل شيء.</p>
+<p>و <code>self</code> وحدها تستهلك الكائن: بعده لا يبقى للمتصل شيء.</p>
 <p>لهذا السطر المعلَّق في المثال كان سيرفض الملف: <code>into_square</code> أخذت <code>self</code> كاملة.</p>
 
 <div class="predict">
@@ -342,7 +342,7 @@ fn main() {
 <bdi>borrow</bdi></div>
 </figure>
 
-<p><code>title</code> تقرأ، و<code>rename</code> تعدّل، و<code>into_title</code> تنقل النص إلى المتصل.</p>
+<p><code>title</code> تقرأ، و <code>rename</code> تعدّل، و <code>into_title</code> تنقل النص إلى المتصل.</p>
 
 <div class="note">
   <span class="note__label">من درس سابق</span>
@@ -458,7 +458,7 @@ For more information about this error, try `rustc --explain E0599`.</div>
   <li><b>اشرح</b><span>لماذا يبقى <code>base</code> صالحًا في مثال اختصار التحديث، مع أننا أخذنا منه الحقول الباقية؟</span></li>
   <li><b>أصلح</b><span>هذه الـ <bdi>method</bdi> لا تستطيع التعديل. أصلحها بأقل تغيير ممكن.</span></li>
   <li><b>عدّل</b><span>أضف إلى <code>Rectangle</code> دالة <code>square</code> تُنشئ مربعًا من ضلع واحد، بلا <code>self</code>.</span></li>
-  <li><b>ابنِ</b><span>ابنِ <code>struct Inventory</code> بثلاث دوال: <code>add</code> و<code>remove</code> و<code>count</code>.</span></li>
+  <li><b>ابنِ</b><span>ابنِ <code>struct Inventory</code> بثلاث دوال: <code>add</code> و <code>remove</code> و <code>count</code>.</span></li>
   <li><b>انقل</b><span>استخدم <code>can_hold</code> لتحديد أي مستطيل يحوي الآخر، بلا نسخ أي مستطيل.</span></li>
 </ol>
 
@@ -572,7 +572,7 @@ small holds big: false</div>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>ابنِ <code>struct Library</code> تحمل <code>Vec&lt;Book&gt;</code>، حيث <code>Book</code> فيه title ومؤلف. أضف <code>add</code> و<code>by_author</code> التي تعيد <code>Vec&lt;&amp;Book&gt;</code>، ودالة <code>take</code> التي تنقل كتابًا إلى المتصل وتزيله من المكتبة.</p>
+  <p>ابنِ <code>struct Library</code> تحمل <code>Vec&lt;Book&gt;</code>، حيث <code>Book</code> فيه title ومؤلف. أضف <code>add</code> و <code>by_author</code> التي تعيد <code>Vec&lt;&amp;Book&gt;</code>، ودالة <code>take</code> التي تنقل كتابًا إلى المتصل وتزيله من المكتبة.</p>
   <p>إن احتجت أن تفتح الدرس الرابع لتعرف أي <code>self</code> تختار، فارجع إليه ثم عُد.</p>
 </div>
 

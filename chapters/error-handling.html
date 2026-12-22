@@ -63,7 +63,7 @@
 <h2 id="two">1. نوعان من الخطأ<a class="anchor" href="#two" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين خطأ لا يُعالج وخطأ يُعاد إلى من طلبه.</p>
 
-<p>في Rust نوعان: <code>panic</code> (الانهيار) حين يصل البرنامج إلى حالة لا يصحّ أن يكمل فيها، و<code>Result</code> حين يكون الفشل احتمالًا متوقعًا.</p>
+<p>في Rust نوعان: <code>panic</code> (الانهيار) حين يصل البرنامج إلى حالة لا يصحّ أن يكمل فيها، و <code>Result</code> حين يكون الفشل احتمالًا متوقعًا.</p>
 <p>الانهيار ليس عيبًا: هو اعتراف صريح بأن شيئًا لم يكن ينبغي أن يحدث.</p>
 
 <div class="predict">
@@ -85,7 +85,7 @@
 <h2 id="result">2. Result: نجاح أو خطأ<a class="anchor" href="#result" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب دالة قد تفشل، وكيف يقرأ المنادي نتيجتها.</p>
 
-<p><code>Result&lt;T, E&gt;</code> نوع له صيغتان: <code>Ok(T)</code> عند النجاح، و<code>Err(E)</code> عند الفشل.</p>
+<p><code>Result&lt;T, E&gt;</code> نوع له صيغتان: <code>Ok(T)</code> عند النجاح، و <code>Err(E)</code> عند الفشل.</p>
 <p>وهو <code>enum</code> كأي <code>enum</code>، فكل ما تعلّمته في الفصل الثامن يعمل عليه.</p>
 
 <figure class="code">
@@ -199,7 +199,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين، من القراءة إلى تحويل نوع الخطأ.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>ماذا يعيد <code>Ok(5)</code> عند مطابقته بـ <code>match</code> فيه <code>Ok(v)</code> و<code>Err(_)</code>؟</span></li>
+  <li><b>توقّع</b><span>ماذا يعيد <code>Ok(5)</code> عند مطابقته بـ <code>match</code> فيه <code>Ok(v)</code> و <code>Err(_)</code>؟</span></li>
   <li><b>اشرح</b><span>لماذا لا يكفي <code>expect</code> في برنامج يُستخدم فعلًا؟</span></li>
   <li><b>أصلح</b><span>أصلح مثال نوع الخطأ بتحويل صريح.</span></li>
   <li><b>ابنِ</b><span>اكتب دالة تقرأ عددًا من نص، وتعيد <code>Result&lt;u32, String&gt;</code> برسالة عربية عند الفشل.</span></li>
@@ -227,7 +227,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
 <h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> القاعدة التي تحمل الفصل كله.</p>
 
-<p>الخطأ المتوقع قيمة تعود إلى من طلبه، والخطأ المستحيل انهيار معلن. و<code>?</code> تنقل الخطأ إلى الأعلى بسطر.</p>
+<p>الخطأ المتوقع قيمة تعود إلى من طلبه، والخطأ المستحيل انهيار معلن. و <code>?</code> تنقل الخطأ إلى الأعلى بسطر.</p>
 <p>وفي الفصل القادم تتعلم كيف تكتب دالة تعمل مع أنواع لم تُكتب بعد: الـ generics.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">

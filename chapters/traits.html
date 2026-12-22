@@ -184,7 +184,7 @@ fn main() {
 ملاحظة: لا تنسَ التمرين</div>
 </figure>
 
-<p><code>Article</code> أخذ <code>summarize</code> كما هي، و<code>Note</code> كتبها بنفسه.</p>
+<p><code>Article</code> أخذ <code>summarize</code> كما هي، و <code>Note</code> كتبها بنفسه.</p>
 <p>ولاحظ الشرط الخفي: الجسم الافتراضي يستدعي <code>headline</code>، فيجب أن ينفّذها النوع، وإلا لم يبقَ للافتراضي ما يبنى عليه.</p>
 
 <h2 id="bound">4. <bdi>trait</bdi> كقيد في التوقيع<a class="anchor" href="#bound" aria-hidden="true">#</a></h2>
@@ -321,7 +321,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
       <dt>الدرس الذي يشرحه</dt>
       <dd>هذا الدرس: القيد وعد، والوعد لا يُفترض، بل يُكتب بـ <code>impl</code>.</dd>
       <dt>القاعدة التي كُسرت</dt>
-      <dd>الدالة تقبل كل نوع ينفّذ <code>Summary</code>، و<code>Note</code> لم ينفّذها.</dd>
+      <dd>الدالة تقبل كل نوع ينفّذ <code>Summary</code>، و <code>Note</code> لم ينفّذها.</dd>
       <dt>متى تصطدم به</dt>
       <dd>حين تضيف <code>#[derive(...)]</code> أو تنفّذ <bdi>trait</bdi> ناقصًا، أو تمرّر نوعًا لم تفكر فيه.</dd>
       <dt>كيف تتجنّبه</dt>
@@ -381,7 +381,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب <bdi>trait</bdi> اسمه <code>Inventory</code> فيه <code>count</code> و<code>is_empty</code> بجسم افتراضي، ونفّذه لـ <code>struct Cart</code> و<code>struct Store</code>. ثم اكتب دالة عامة تطبع تقريرًا لأي نوع ينفّذ <code>Inventory</code>، واستدعها على النوعين.</p>
+  <p>اكتب <bdi>trait</bdi> اسمه <code>Inventory</code> فيه <code>count</code> و <code>is_empty</code> بجسم افتراضي، ونفّذه لـ <code>struct Cart</code> و <code>struct Store</code>. ثم اكتب دالة عامة تطبع تقريرًا لأي نوع ينفّذ <code>Inventory</code>، واستدعها على النوعين.</p>
   <p>وإن احتجت أن تعيد قراءة القسم الرابع لتعرف شكل القيد، فارجع إليه ثم عُد.</p>
 </div>
 
