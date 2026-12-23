@@ -413,7 +413,7 @@
 "p": "chapters/ownership.html",
 "s": "3. صفحة الخطأ",
 "k": "",
-"x": "ماذا ستتعلّم: كيف تُقرأ رسالة المترجم، ومن أي درس جاءت. error[E0382]: borrow of moved value: `s1` error[E0382] : borrow of moved value: `s` --> src/main.rs:5:16 | 2 | let s = String ::from(\"hello\"); | - move occurs because `s` has type ` St"
+"x": "ماذا ستتعلّم: كيف تُقرأ رسالة المترجم، ومن أي درس جاءت. error[E0382]: borrow of moved value: `s1` error[E0382] : borrow of moved value: `s1` --> src/main.rs:5:16 | 2 | let s1 = String ::from(\"hello\"); | -- move occurs because `s1` has type "
 },
 {
 "t": "الملكية: من يملك البيانات، ومتى تُحرَّر",
@@ -1037,7 +1037,7 @@
 "p": "chapters/lifetimes.html",
 "s": "5. رسالة الخطأ: عمر ناقص في التوقيع",
 "k": "",
-"x": "ماذا ستتعلّم: كيف تقرأ طلب المترجم حين يجد reference بلا عمر مكتوب. error[E0106]: missing lifetime specifier error[E0106] : missing lifetime specifier --> src/main.rs:1:16 | 1 | fn dangle() -> & String { | ^ expected named lifetime paramete"
+"x": "ماذا ستتعلّم: كيف تقرأ طلب المترجم حين يجد reference بلا عمر مكتوب. المثال التالي يعرّف دالة صغيرة اسمها dangle ، لأن الخطأ في توقيع دالة لا في متغيّر. error[E0106]: missing lifetime specifier error[E0106] : missing lifetime specifier --> s"
 },
 {
 "t": "lifetime: إلى متى يظل الـ reference صالحًا",

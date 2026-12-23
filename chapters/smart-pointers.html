@@ -223,6 +223,8 @@ dropping outer</div>
 <p>لاحظ الترتيب: <code>inner</code> مات عند قوس الإغلاق، أما <code>outer</code> فمات في نهاية <code>main</code>.</p>
 <p>وهذا هو نفسه ما يحرّر الـ <bdi>heap</bdi> في <code>Box</code> والـ <code>Vec</code>، لكنه مكتوب لك لا بقلمك.</p>
 
+<p>المثال التالي يعرّف نوعًا صغيرًا اسمه <code>Holder</code> يطبّق <code>Drop</code>، ليظهر منع السحب من نوع يحرّر نفسه.</p>
+
 <div class="errbox">
   <div class="head">error[E0509]: cannot <bdi>move</bdi> out of type `Holder`, which implements the `Drop` <bdi>trait</bdi></div>
   <div class="body">

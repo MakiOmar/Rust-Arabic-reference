@@ -127,21 +127,21 @@ println!("{s1} {s2}");</code></pre>
 <div class="errbox">
   <div class="head">error[E0382]: <bdi>borrow</bdi> of moved value: `s1`</div>
   <div class="body">
-    <div class="out rust"><span class="e-code">error[E0382]</span>: <bdi>borrow</bdi> of moved value: `s`
+    <div class="out rust"><span class="e-code">error[E0382]</span>: <bdi>borrow</bdi> of moved value: `s1`
  --&gt; src/main.rs:5:16
   |
-2 |     let s = <bdi>String</bdi>::from("hello");
-  |         - <bdi>move</bdi> occurs because `s` has type `<bdi>String</bdi>`, which does not implement the `<bdi>Copy</bdi>` <bdi>trait</bdi>
-3 |     let t = s;
-  |             - value moved here
+2 |     let s1 = <bdi>String</bdi>::from("hello");
+  |         -- <bdi>move</bdi> occurs because `s1` has type `<bdi>String</bdi>`, which does not implement the `<bdi>Copy</bdi>` <bdi>trait</bdi>
+3 |     let s2 = s1;
+  |              -- value moved here
 4 |
-5 |     println!("{s}");
-  |                ^ value borrowed here after <bdi>move</bdi>
+5 |     println!("{s1}");
+  |                ^^ value borrowed here after <bdi>move</bdi>
   |
 help: consider cloning the value if the performance cost is acceptable
   |
-3 |     let t = s.<bdi>clone</bdi>();
-  |              ++++++++
+3 |     let s2 = s1.<bdi>clone</bdi>();
+  |                ++++++++
 
 error: aborting due to 1 previous error
 
@@ -346,26 +346,25 @@ i32      = 4 bytes</div>
 <p>والاسم <code>move</code> دقيق: الشيء الواحد انتقل من مكان إلى آخر، ولم يصر شيئين.</p>
 
 <div class="errbox">
-  <div class="head">error[E0505]: cannot <bdi>move</bdi> out of `s` because it is borrowed</div>
+  <div class="head">error[E0505]: cannot <bdi>move</bdi> out of `s1` because it is borrowed</div>
   <div class="body">
-    <div class="out rust"><span class="e-code">error[E0505]</span>: cannot <bdi>move</bdi> out of `s` because it is borrowed
- --&gt; src/main.rs:5:13
+    <div class="out rust"><span class="e-code">error[E0505]</span>: cannot <bdi>move</bdi> out of `s1` because it is borrowed
+ --&gt; src/main.rs:4:14
   |
-2 |     let s = <bdi>String</bdi>::from("hello");
-  |         - binding `s` declared here
-3 |     let r = &amp;s;
-  |             -- <bdi>borrow</bdi> of `s` occurs here
-4 |
-5 |     let t = s;
-  |             ^ <bdi>move</bdi> out of `s` occurs here
-6 |
-7 |     println!("{r} {t}");
+2 |     let s1 = <bdi>String</bdi>::from("hello");
+  |         -- binding `s1` declared here
+3 |     let r = &amp;s1;
+  |             --- <bdi>borrow</bdi> of `s1` occurs here
+4 |     let s2 = s1;
+  |              ^^ <bdi>move</bdi> out of `s1` occurs here
+5 |
+6 |     println!("{r} {s2}");
   |                - <bdi>borrow</bdi> later used here
   |
 help: consider cloning the value if the performance cost is acceptable
   |
-3 |     let r = &amp;s.<bdi>clone</bdi>();
-  |               ++++++++
+3 |     let r = &amp;s1.<bdi>clone</bdi>();
+  |                ++++++++
 
 error: aborting due to 1 previous error
 
@@ -664,17 +663,17 @@ fn change(some_string: &amp;mut String) {
 <p>ومحاولة الجمع بين النوعين تُرفض بالخطأ <a href="../errors/e0499.html">E0499</a> أو <a href="../errors/e0502.html">E0502</a>.</p>
 
 <div class="errbox">
-  <div class="head">error[E0499]: cannot <bdi>borrow</bdi> `s` as <bdi>mutable</bdi> more than once at a time</div>
+  <div class="head">error[E0499]: cannot <bdi>borrow</bdi> `s1` as <bdi>mutable</bdi> more than once at a time</div>
   <div class="body">
-    <div class="out rust"><span class="e-code">error[E0499]</span>: cannot <bdi>borrow</bdi> `s` as <bdi>mutable</bdi> more than once at a time
- --&gt; src/main.rs:5:14
+    <div class="out rust"><span class="e-code">error[E0499]</span>: cannot <bdi>borrow</bdi> `s1` as <bdi>mutable</bdi> more than once at a time
+ --&gt; src/main.rs:4:14
   |
-4 |     let r1 = &amp;mut s;
-  |              ------ first <bdi>mutable</bdi> <bdi>borrow</bdi> occurs here
-5 |     let r2 = &amp;mut s;
-  |              ^^^^^^ second <bdi>mutable</bdi> <bdi>borrow</bdi> occurs here
-6 |
-7 |     println!("{r1} {r2}");
+3 |     let r1 = &amp;mut s1;
+  |              ------- first <bdi>mutable</bdi> <bdi>borrow</bdi> occurs here
+4 |     let r2 = &amp;mut s1;
+  |              ^^^^^^^ second <bdi>mutable</bdi> <bdi>borrow</bdi> occurs here
+5 |
+6 |     println!("{r1} {r2}");
   |                -- first <bdi>borrow</bdi> later used here
 
 error: aborting due to 1 previous error

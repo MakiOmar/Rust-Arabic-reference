@@ -391,6 +391,8 @@ For more information about this error, try `rustc --explain E0560`.</div>
   </div>
 </div>
 
+<p>هذا المثال يعرّف نوعًا صغيرًا جديدًا اسمه <code>Holder</code>، لأن سحب field من نوع يحرّر نفسه لا يظهر في <code>User</code>.</p>
+
 <div class="errbox">
   <div class="head">error[E0509]: cannot <bdi>move</bdi> out of type `Holder`, which implements the `Drop` <bdi>trait</bdi></div>
   <div class="body">
