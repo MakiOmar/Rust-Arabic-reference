@@ -116,7 +116,7 @@ fn main() {
 <p>التوقيع يقول: المعاملان يعيشان في المدة <code>'a</code>، والنتيجة تعيش فيها كذلك.</p>
 <p>معناه العملي: النتيجة صالحة ما دام المعاملان صالحين، وتنتهي بانتهاء أقصرهما.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: <code>longest</code> تعيد <code>&amp;'a str</code>. لو استُخدمت نتيجتها بعد أن تموت إحدى القيمتين، ماذا يحدث؟</p>
   <details>
     <summary>يعمل، لأن النتيجة تأخذ العمر الأطول.</summary>
@@ -130,9 +130,7 @@ fn main() {
     <summary>يُطبع النص القديم بلا مشكلة.</summary>
     <p>لا. Rust لا تسمح بقراءة ذاكرة حُرِّرت، وتمنعها في وقت البناء.</p>
   </details>
-</div>
-
-<h2 id="struct">4. الكتابة في <bdi>struct</bdi><a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
+</div><h2 id="struct">4. الكتابة في <bdi>struct</bdi><a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف يحمل <code>struct</code> <bdi>reference</bdi>، وما الشرط الذي يقبله المترجم.</p>
 
 <p>الـ <code>struct</code> الذي يحمل <bdi>reference</bdi> يحمل عمره معه، مكتوبًا في تعريفه.</p>

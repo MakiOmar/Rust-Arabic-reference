@@ -166,7 +166,7 @@ fn main() {
 <p>لاحظ <code>type Job = Box&lt;dyn FnOnce() + Send + 'static&gt;</code>: مهمة تُنفَّذ مرة واحدة، وتنتقل إلى خيط آخر، وتعيش ما شاءت.</p>
 <p>أما <code>Drop</code> ف على الـ <code>Pool</code> يغلق القناة أولًا ثم ينتظر العمال، وإلا لبقي برنامجك معلّقًا في نهايته.</p>
 
-<div class="predict" data-value="9">
+<div class="predict" data-kind="concept" data-value="9">
   <p class="q">توقّع: ما أكبر مربّع في المخرجات أعلاه؟</p>
   <details>
     <summary>3.</summary>
@@ -180,9 +180,7 @@ fn main() {
     <summary>لا يمكن معرفته، لأن ترتيب العمال غير ثابت.</summary>
     <p>الترتيب غير ثابت، لكن المخرجات رُتّبت قبل الطباعة، فالقيمة ثابتة.</p>
   </details>
-</div>
-
-<h2 id="request">3. request: نص يصل من الشبكة<a class="anchor" href="#request" aria-hidden="true">#</a></h2>
+</div><h2 id="request">3. request: نص يصل من الشبكة<a class="anchor" href="#request" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ أول سطر من طلب <bdi>HTTP</bdi> وتحوّله إلى بيانات.</p>
 
 <p>الطلب يصل نصًّا: سطر أول فيه ثلاثة أجزاء، ثم <bdi>headers</bdi>، ثم سطر فارغ.</p>

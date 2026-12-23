@@ -120,7 +120,7 @@ you got it in 3 attempts</div>
 <p>لاحظ <code>mut</code>: السلسلة تتغيّر حين تُقرأ فيها، فلولا <code>mut</code> لرفض الـ compiler.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يوجد في <code>input</code> بعد أن تكتب <code>7</code> وتضغط Enter؟</p>
+  <p class="q">توقّع: ماذا يوجد في <code>input</code> بعد أن تكتب <code>7</code> وتضغط Enter؟ (انظر الكتلة <code>code/chapters/05-guess.rs</code>)</p>
   <details>
     <summary>العدد سبعة.</summary>
     <p>لا. ما وصل نص، لا عدد. الفرق سيظهر بعد قليل.</p>
@@ -133,9 +133,7 @@ you got it in 3 attempts</div>
     <summary>لا شيء، لأن البرنامج لم يبدأ بعد.</summary>
     <p>لا. البرنامج بدأ، والسطر وصل فعلًا.</p>
   </details>
-</div>
-
-<h2 id="parse">3. من نص إلى عدد<a class="anchor" href="#parse" aria-hidden="true">#</a></h2>
+</div><h2 id="parse">3. من نص إلى عدد<a class="anchor" href="#parse" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف نحوّل النص إلى عدد، وماذا نفعل حين يفشل التحويل.</p>
 
 <p><code>input.trim().parse()</code> يقرأ النص ويحاول أن يجعله عددًا.</p>
@@ -150,7 +148,7 @@ you got it in 3 attempts</div>
   <p>هذا مقبول هنا لأننا لم نتعلّم بعد كيف نتعامل مع الخطأ كقيمة. وسيأتي فصله.</p>
 </div>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: كتب المستخدم <code>seven</code> بدل رقم. ماذا يحدث؟</p>
   <details>
     <summary>يُعتبر صفرًا ويُقارن.</summary>
@@ -164,9 +162,7 @@ you got it in 3 attempts</div>
     <summary>يعيد السؤال تلقائيًا.</summary>
     <p>لا. إعادة السؤال تحتاج كودًا لم نكتبه بعد.</p>
   </details>
-</div>
-
-<h2 id="compare">4. المقارنة والتكرار<a class="anchor" href="#compare" aria-hidden="true">#</a></h2>
+</div><h2 id="compare">4. المقارنة والتكرار<a class="anchor" href="#compare" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تُقارن تخمينك بالعدد السري، وكيف تعيد السؤال.</p>
 
 <p><code>if guess == secret</code> يفحص الإصابة، و <code>else if guess &lt; secret</code> يفحص الاتجاه.</p>

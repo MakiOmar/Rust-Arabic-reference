@@ -114,7 +114,7 @@ Sara is 33</div>
 <p>الآن للبيانات اسم: <code>User</code>. والدالة تأخذ نوعًا واحدًا وتعيد نوعًا واحدًا.</p>
 
 <div class="predict" data-value="none">
-  <p class="q">توقّع: ماذا يحدث لو نسيت field واحدًا عند إنشاء قيمة <code>User</code>؟</p>
+  <p class="q">توقّع: ماذا يحدث لو نسيت field واحدًا عند إنشاء قيمة <code>User</code>؟ (انظر الكتلة <code>code/chapters/20-struct-basic.rs</code>)</p>
   <details>
     <summary>يُعطى الـ field قيمة افتراضية تلقائيًا.</summary>
     <p>لا. Rust لا تخترع قيمة افتراضية بالخفاء. لا بد أن تقول لكل field ما هو.</p>
@@ -127,9 +127,7 @@ Sara is 33</div>
     <summary>يُقبل، ويصبح الـ field <code>None</code>.</summary>
     <p>لا. <code>None</code> من عالم <code>Option</code>، ولا يدخل هنا. غياب field خطأ بناء لا قيمة ناقصة.</p>
   </details>
-</div>
-
-<h2 id="update">2. تحديث قيمة من قيمة أخرى<a class="anchor" href="#update" aria-hidden="true">#</a></h2>
+</div><h2 id="update">2. تحديث قيمة من قيمة أخرى<a class="anchor" href="#update" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تأخذ معظم الـ fields من قيمة قديمة، وتغيّر واحدًا، وتعرف ثمن ذلك.</p>
 
 <p>كتابة كل الـ fields من جديد متعب، و Rust تعطيك اختصارًا.</p>
@@ -212,7 +210,7 @@ point = (3, 4)</div>
 <p>والـ <code>unit struct</code> لا يحمل بيانات أصلًا، ووجوده وحده معناه.</p>
 
 <div class="predict">
-  <p class="q">توقّع: لماذا لا نستخدم <code>(f64, f64)</code> مباشرة بدل <code>Point(f64, f64)</code>؟</p>
+  <p class="q">توقّع: لماذا لا نستخدم <code>(f64, f64)</code> مباشرة بدل <code>Point(f64, f64)</code>؟ (انظر الكتلة <code>code/chapters/22-struct-tuple.rs</code>)</p>
   <details>
     <summary>لأن الصفّ لا يمكن طباعته.</summary>
     <p>لا، الصفّ يُطبع لو أضفت الـ derive المناسب. المشكلة ليست في الطباعة.</p>
@@ -225,9 +223,7 @@ point = (3, 4)</div>
     <summary>لأن الصفّ أبطأ في الذاكرة.</summary>
     <p>لا. التمثيل في الذاكرة واحد تقريبًا، والفرق في المعنى لا في السرعة.</p>
   </details>
-</div>
-
-<h2 id="methods">4. <bdi>method</bdi>: من يأخذ الكائن، وكيف<a class="anchor" href="#methods" aria-hidden="true">#</a></h2>
+</div><h2 id="methods">4. <bdi>method</bdi>: من يأخذ الكائن، وكيف<a class="anchor" href="#methods" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <code>&amp;self</code>، <code>&amp;mut self</code>، <code>self</code>، ولماذا يختار كل <bdi>method</bdi> واحدة منها.</p>
 
 <p>الدوال التي تعمل على النوع تُكتب في <code>impl</code>.</p>
@@ -285,7 +281,7 @@ square = 8x8</div>
 <p><code>self</code> وحدها تستهلك الكائن: بعده لا يبقى للمتصل شيء.</p>
 <p>لهذا السطر المعلَّق في المثال كان سيرفض الملف: <code>into_square</code> أخذت <code>self</code> كاملة.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: لماذا لا تُعلن كل الـ methods بـ <code>&amp;self</code> وتنتهي المشكلة؟</p>
   <details>
     <summary>لأن التعديل يحتاج <code>&amp;mut self</code>، وإلا لم يتغيّر شيء.</summary>
@@ -299,9 +295,7 @@ square = 8x8</div>
     <summary>لأن <code>&amp;self</code> أبطأ من <code>self</code>.</summary>
     <p>لا. الفرق في الـ <bdi>ownership</bdi> لا في السرعة.</p>
   </details>
-</div>
-
-<h2 id="ownership">5. من يملك الـ fields؟<a class="anchor" href="#ownership" aria-hidden="true">#</a></h2>
+</div><h2 id="ownership">5. من يملك الـ fields؟<a class="anchor" href="#ownership" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تنتقل الـ <bdi>ownership</bdi> على الـ fields، ومتى يصبح الكائن كله غير صالح.</p>
 
 <p>الـ <code>struct</code> الذي يحمل <code>String</code> يملك ذلك النص.</p>

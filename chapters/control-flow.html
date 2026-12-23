@@ -94,7 +94,7 @@ label = big</div>
 
 <p>لاحظ <code>number % 2 == 0</code>: العلامة <code>%</code> تعطي باقي القسمة. فإذا كان الباقي صفرًا فالعدد زوجي.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: لو كتبت <code>if number { ... }</code> بدل المقارنة، ماذا يحدث؟</p>
   <details>
     <summary>يعمل، لأن أي عدد يُعتبر صحيحًا.</summary>
@@ -108,9 +108,7 @@ label = big</div>
     <summary>يعمل إن كان العدد أكبر من صفر.</summary>
     <p>لا. لا تحويل تلقائي من عدد إلى <code>bool</code>.</p>
   </details>
-</div>
-
-<h2 id="if-expr">2. if كتعبير<a class="anchor" href="#if-expr" aria-hidden="true">#</a></h2>
+</div><h2 id="if-expr">2. if كتعبير<a class="anchor" href="#if-expr" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تأخذ قيمة من فرعين، ولماذا يجب أن يتفقا في النوع.</p>
 
 <p>في Rust كل شيء تقريبًا تعبير، حتى <code>if</code>.</p>
@@ -200,7 +198,7 @@ total = 7</div>
 <p><b>continue</b> تتخطّى بقية هذه الدورة وتنتقل إلى التي بعدها.</p>
 
 <div class="predict" data-value="7">
-  <p class="q">توقّع: في المثال، لماذا صار <code>total</code> سبعة وليس عشرة؟</p>
+  <p class="q">توقّع: في المثال، لماذا صار <code>total</code> سبعة وليس عشرة؟ (انظر الكتلة <code>code/chapters/04-loops.rs</code>)</p>
   <details>
     <summary>لأن الحلقة توقفت عند ثلاثة، فلم يبقَ في المجموع إلا 1+2+4.</summary>
     <p>لا. الحلقة أكملت إلى أربعة، والشاهد أن <code>total</code> صار سبعة لا ستة.</p>
@@ -213,9 +211,7 @@ total = 7</div>
     <summary>لأن المجموع 1+2+3+4 يساوي سبعة.</summary>
     <p>لا. هذا المجموع عشرة، ولو جُمعت الأربعة لطُبع عشرة. المطبوعة سبعة لأن أحدها لم يُجمع.</p>
   </details>
-</div>
-
-<h2 id="exercises">4. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+</div><h2 id="exercises">4. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من التتبّع إلى الكتابة.</p>
 
 <ol class="ladder">

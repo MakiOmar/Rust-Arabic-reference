@@ -114,7 +114,7 @@ answer: 42</div>
 <p>ولو حذفت <code>join</code> لكان الخيط قد يموت مع نهاية البرنامج قبل أن يكمل عمله.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو أزلت <code>join</code> من هذا المثال؟</p>
+  <p class="q">توقّع: ماذا يحدث لو أزلت <code>join</code> من هذا المثال؟ (انظر الكتلة <code>code/chapters/110-thread.rs</code>)</p>
   <details>
     <summary>لا تُطبع النتيجة أبدًا، أو تُطبع أحيانًا.</summary>
     <p>نعم. بلا <code>join</code> لا أحد يضمن أن الخيط أكمل قبل أن ينتهي البرنامج.</p>
@@ -127,9 +127,7 @@ answer: 42</div>
     <summary>يعمل كما هو، لأن الخيوط تنتهي دائمًا.</summary>
     <p>لا. نهاية البرنامج تقطع ما بقي من الخيوط بلا انتظار.</p>
   </details>
-</div>
-
-<h2 id="move">3. <bdi>move</bdi>: نقل الـ <bdi>ownership</bdi> إلى الخيط<a class="anchor" href="#move" aria-hidden="true">#</a></h2>
+</div><h2 id="move">3. <bdi>move</bdi>: نقل الـ <bdi>ownership</bdi> إلى الخيط<a class="anchor" href="#move" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يطلب المترجم <code>move</code>، وماذا يعني أن القيمة انتقلت.</p>
 
 <p>الـ <code>closure</code> في الـ <code>thread</code> قد يعيش أطول من الدالة التي أنشأته.</p>
@@ -222,7 +220,7 @@ fn main() {
 <p>الـ <code>guard</code> الذي يعيده <code>lock</code> هو الـ <code>ownership</code> المؤقت: ما دام حيًّا فالباب مغلق على غيره.</p>
 <p>ولهذا لا تحتاج أن تنسى فتح الباب: خروجه من الـ <code>scope</code> يفتحه.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: ماذا يحدث لو نسيت <code>Arc</code> واستعملت <code>Rc</code> مع <code>thread::spawn</code>؟</p>
   <details>
     <summary>يعمل البرنامج، لكن النتيجة قد تكون خطأ.</summary>
@@ -236,9 +234,7 @@ fn main() {
     <summary>يسقط البرنامج عند التشغيل.</summary>
     <p>لا. الرفض عند الترجمة، لا عند التنفيذ.</p>
   </details>
-</div>
-
-<h2 id="scope">6. thread::<bdi>scope</bdi>: الـ <bdi>borrow</bdi> بلا Arc<a class="anchor" href="#scope" aria-hidden="true">#</a></h2>
+</div><h2 id="scope">6. thread::<bdi>scope</bdi>: الـ <bdi>borrow</bdi> بلا Arc<a class="anchor" href="#scope" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تعطي الخيوط <code>references</code> بأمان حين تعرف أنها ستنتهي قبلك.</p>
 
 <p>حين تشغّل خيوطًا وتنتظرها كلها داخل <code>scope</code> واحد، تعرف أنها لن تعيش بعدك.</p>

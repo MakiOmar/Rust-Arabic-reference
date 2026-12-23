@@ -347,7 +347,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
 <p>بدون ذلك يبحث المترجم عن دالة عادية بالاسم، فلا يجدها، ويقول إنها غير موجودة مع أن التنفيذ موجود.</p>
 <p>وهذا هو معنى الخطأ <code>E0599</code>: <code class="wrap">items from traits can only be used if the trait is in scope</code>.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: نفّذت <code>Summary</code> لـ <code>Article</code> داخل وحدة، واستدعيت <code>a.summarize()</code> خارجها بلا <code>use</code>. ماذا يحدث؟</p>
   <details>
     <summary>يعمل، لأن التنفيذ موجود والـ <bdi>trait</bdi> معروف للمترجم.</summary>
@@ -361,9 +361,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
     <summary>ينهار البرنامج عند التشغيل.</summary>
     <p>لا. المشكلة كلها في وقت البناء.</p>
   </details>
-</div>
-
-<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+</div><h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من القراءة إلى عقد كامل بين نوعين.</p>
 
 <ol class="ladder">

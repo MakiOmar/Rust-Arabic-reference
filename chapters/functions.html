@@ -106,7 +106,7 @@ hello Omar</div>
 <p><code>main</code> هي التي تناديهن، بالترتيب الذي كُتبت فيه النداءات.</p>
 
 <div class="predict">
-  <p class="q">توقّع: هل يمكن أن ينادي <code>add</code> نفسه قبل أن تُكتب؟ أي هل ترتيب الدوال في الملف مهم؟</p>
+  <p class="q">توقّع: هل يمكن أن ينادي <code>add</code> نفسه قبل أن تُكتب؟ أي هل ترتيب الدوال في الملف مهم؟ (انظر الكتلة <code>code/chapters/03-functions.rs</code>)</p>
   <details>
     <summary>مهم، ولا بد أن تُكتب الدالة قبل استعمالها.</summary>
     <p>لا. الـ compiler يقرأ الملف كله أولًا، فترتيب الدوال لا يهمّ.</p>
@@ -119,9 +119,7 @@ hello Omar</div>
     <summary>يعمل فقط إذا كانت الدالة في ملف آخر.</summary>
     <p>لا علاقة للملفات بالأمر هنا.</p>
   </details>
-</div>
-
-<h2 id="params">2. المعاملات والقيمة المُعادة<a class="anchor" href="#params" aria-hidden="true">#</a></h2>
+</div><h2 id="params">2. المعاملات والقيمة المُعادة<a class="anchor" href="#params" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين الوسيط والمعامل، وكيف تُعيد الدالة قيمة.</p>
 
 <p>بين قوسي الدالة تكتب ما تحتاجه من قيم: <code>a: i32, b: i32</code>. كل واحدة تسمى parameter (معاملًا).</p>
@@ -158,7 +156,7 @@ hello Omar</div>
 <p>لاحظ السطر <code>a * b</code> بلا فاصلة منقوطة: هو قيمة الكتلة، فصارت <code>x</code> تساوي ستة.</p>
 <p>ولو كتبت <code>a * b;</code> بالفاصلة، لصارت الكتلة بلا قيمة، ولرفض الـ compiler الإسناد.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: دالة تقول إنها تعيد <code>i32</code>، وآخر سطر فيها <code>a + b;</code> بفاصلة. ماذا يحدث؟</p>
   <details>
     <summary>يعمل، والفاصلة لا تؤثر.</summary>
@@ -172,9 +170,7 @@ hello Omar</div>
     <summary>تُطبع قيمة الدالة مكان السطر.</summary>
     <p>لا. لا طباعة تلقائية في Rust.</p>
   </details>
-</div>
-
-<h2 id="error">4. رسالة الخطأ: تعبير أو تعليمة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+</div><h2 id="error">4. رسالة الخطأ: تعبير أو تعليمة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ أشهر خطأ في هذا الفصل.</p>
 
 <div class="errbox">

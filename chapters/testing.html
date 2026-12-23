@@ -123,7 +123,7 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <p>وفي الاختبار الأول استُخدم في الموضعين، فلو تغيّر جمع الأعداد لظهر الفرق في سطر واحد.</p>
 
 <div class="predict" data-value="none">
-  <p class="q">توقّع: اختبار يتحقق من أن <code>add(2, 3)</code> تساوي 6. ماذا يحدث حين يُشغَّل؟</p>
+  <p class="q">توقّع: اختبار يتحقق من أن <code>add(2, 3)</code> تساوي 6. ماذا يحدث حين يُشغَّل؟ (انظر الكتلة <code>code/tests/70-test-basic.rs</code>)</p>
   <details>
     <summary>يفشل، ويعرض القيمة التي جاءت والقيمة المتوقّعة.</summary>
     <p>نعم. وهذا هو الفرق بين اختبار وتجربة: الفشل يصل إليك بنفسه.</p>
@@ -136,9 +136,7 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
     <summary>لا يعمل الاختبار أصلًا لأن ، 3 ليستا 6.</summary>
     <p>لا. المترجم لا يحسب القيم، والمشغّل هو من يقارنها في وقت التشغيل.</p>
   </details>
-</div>
-
-<h2 id="panic">4. اختبار ينتظر الانهيار<a class="anchor" href="#panic" aria-hidden="true">#</a></h2>
+</div><h2 id="panic">4. اختبار ينتظر الانهيار<a class="anchor" href="#panic" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تختبر أن دالة ترفض ما يجب أن ترفضه.</p>
 
 <p>بعض الدوال صحيحة حين تنهار: القسمة على صفر ليست نتيجة تُعاد، بل خطأ في الاستخدام.</p>

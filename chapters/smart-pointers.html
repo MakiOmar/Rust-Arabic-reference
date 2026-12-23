@@ -126,7 +126,7 @@ total: 3
 <p>الـ <code>Box</code> يقطع هذه السلسلة: الحجم صار <code>address</code> واحدًا، والقيمة نفسها على الـ <bdi>heap</bdi>.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو حذفت <code>Box</code> من تعريف <code>List</code>؟</p>
+  <p class="q">توقّع: ماذا يحدث لو حذفت <code>Box</code> من تعريف <code>List</code>؟ (انظر الكتلة <code>code/chapters/100-box.rs</code>)</p>
   <details>
     <summary>يعمل البرنامج، ويكون الحجم أصغر.</summary>
     <p>لا. الحجم لا يمكن أن يكون أصغر مما يحتويه. الـ <code>enum</code> يتسع لأكبر <code>variant</code>، وهذا الـ <code>variant</code> يحتوي نفسه.</p>
@@ -139,9 +139,7 @@ total: 3
     <summary>يُطبع <code>address</code> بدل القيمة.</summary>
     <p>لا. الخطأ في التعريف نفسه، لا في الطباعة.</p>
   </details>
-</div>
-
-<h2 id="deref">3. Deref: لماذا يتصرف Box كالـ <bdi>reference</bdi><a class="anchor" href="#deref" aria-hidden="true">#</a></h2>
+</div><h2 id="deref">3. Deref: لماذا يتصرف Box كالـ <bdi>reference</bdi><a class="anchor" href="#deref" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تعمل علامة <code>*</code>، ولماذا تقبل دالةٌ <code>&amp;str</code> والـ <code>&amp;Box&lt;String&gt;</code> معًا.</p>
 
 <p>الـ <code>Box</code> لا يعرف بنفسه كيف يُقرأ. الذي يعلّمه ذلك هو <code>Deref</code>.</p>
@@ -315,7 +313,7 @@ shared text / shared text / shared text</div>
 <p>والـ <code>Rc</code> ليس للخيوط المتوازية: عدّاده ليس آمنًا بينها. لذلك يبقى في خيط واحد حتى تصل إلى فصل الـ concurrency.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا تُطبع <code>Rc::strong_count</code> بعد خروج <code>a</code> من نطاقها؟</p>
+  <p class="q">توقّع: ماذا تُطبع <code>Rc::strong_count</code> بعد خروج <code>a</code> من نطاقها؟ (انظر الكتلة <code>code/chapters/104-rc.rs</code>)</p>
   <details>
     <summary>تبقى 3.</summary>
     <p>لا. العدّاد يتبع النسخ الحيّة، وموت نسخة ينقصه.</p>
@@ -328,9 +326,7 @@ shared text / shared text / shared text</div>
     <summary>تصير 0 وتُحرَّر القيمة.</summary>
     <p>لا. القيمة تُحرَّر حين يصل العدّاد إلى صفر، ولا يصل قبل موت آخر نسخة.</p>
   </details>
-</div>
-
-<h2 id="refcell">6. RefCell: قواعد الـ <bdi>borrow</bdi> وقت التشغيل<a class="anchor" href="#refcell" aria-hidden="true">#</a></h2>
+</div><h2 id="refcell">6. RefCell: قواعد الـ <bdi>borrow</bdi> وقت التشغيل<a class="anchor" href="#refcell" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تتجاوز قاعدة «<code>&amp;</code> أو <code>&amp;mut</code>» بلا كسرها، وما ثمن ذلك.</p>
 
 <p>قاعدة الفصل السادس (الملكية) صارمة: إما <code>&amp;</code> واحد أو أكثر، وإما <code>&amp;mut</code> وحده.</p>
@@ -459,7 +455,7 @@ child sees parent</div>
 <p>أما <code>upgrade</code> فتعيد <code>Option</code>: الـ <code>Some</code> ما دامت القيمة حيّة، والـ <code>None</code> بعد موتها. وهذا هو الفرق بين <code>ownership</code> مشتركة وإشارة عابرة.</p>
 
 <div class="predict" data-value="1">
-  <p class="q">توقّع: كم يكون عدّاد الـ <code>strong</code> في الطرفين لو استعملت <code>Rc</code> بدل <code>Weak</code> للإشارة الراجعة؟</p>
+  <p class="q">توقّع: كم يكون عدّاد الـ <code>strong</code> في الطرفين لو استعملت <code>Rc</code> بدل <code>Weak</code> للإشارة الراجعة؟ (انظر الكتلة <code>code/chapters/107-weak.rs</code>)</p>
   <details>
     <summary>يبقى واحدًا، لأن الإشارة الراجعة لا تُحسب.</summary>
     <p>لا. كل <code>Rc</code> يزيد العدّاد، ومن هنا تأتي الدورة.</p>
@@ -472,9 +468,7 @@ child sees parent</div>
     <summary>يصير صفرًا عند نهاية <code>main</code>.</summary>
     <p>لا. العدّاد لا ينزل لأن كل طرف يمنع موت الآخر.</p>
   </details>
-</div>
-
-<h2 id="exercises">9. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+</div><h2 id="exercises">9. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة نوع إلى بناء شجرة تُقيَّم.</p>
 
 <ol class="ladder">

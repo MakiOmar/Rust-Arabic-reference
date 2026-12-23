@@ -119,7 +119,7 @@ fn main() {
 <p>الفرق عن <code>trait Store&lt;T&gt;</code> أن هنا نوع واحد لكل نوع منفّذ، لا عدة نسخ من الـ <code>trait</code>.</p>
 <p>ولهذا تستطيع أن تكتب <code>S: Store&lt;Item = String&gt;</code> في القيد، فتحدّد النوع المرتبط نفسه.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: ماذا يحدث لو نفّذت <code>Store</code> لـ <code>Names</code> مرتين بـ <code>Item = String</code> ثم <code>Item = i32</code>؟</p>
   <details>
     <summary>يعمل، وتصير نسختان من الـ <code>trait</code>.</summary>
@@ -133,9 +133,7 @@ fn main() {
     <summary>يختار المترجم الأول ويُهمل الثاني.</summary>
     <p>لا. لا اختيار في الخفاء: التعارض خطأ يوقف الترجمة.</p>
   </details>
-</div>
-
-<h2 id="operator">2. تحميل العمليات<a class="anchor" href="#operator" aria-hidden="true">#</a></h2>
+</div><h2 id="operator">2. تحميل العمليات<a class="anchor" href="#operator" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تجعل <code>+</code> تعمل على نوعك.</p>
 
 <p>العمليات في Rust <code>traits</code> في المكتبة القياسية: <code>Add</code> لـ <code>+</code>، والـ <code>PartialEq</code> لـ <code>==</code>.</p>

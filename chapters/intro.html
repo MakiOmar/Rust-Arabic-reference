@@ -75,7 +75,7 @@
 <p>التعليمات مكتوبة كنص عادي في ملف، ويمكنك قراءتها وتعديلها متى شئت.</p>
 <p>لكن الجهاز لا يفهم هذا النص. يفهم شيئًا آخر: أرقامًا وتعليمات بسيطة جدًا.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: ما الذي تحتاجه حتى يتحوّل النص الذي كتبته إلى شيء يعمل؟</p>
   <details>
     <summary>لا شيء، الملف يعمل بمجرد حفظه.</summary>
@@ -89,9 +89,7 @@
     <summary>أن يكون الملف بامتداد معيّن.</summary>
     <p>لا. الامتداد يساعد المحرر على تلوين النص، ولا يغيّر شيئًا عند التشغيل.</p>
   </details>
-</div>
-
-<h2 id="compiler">2. كيف يصير النص برنامجًا يعمل؟<a class="anchor" href="#compiler" aria-hidden="true">#</a></h2>
+</div><h2 id="compiler">2. كيف يصير النص برنامجًا يعمل؟<a class="anchor" href="#compiler" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> رحلة الملف من نص تكتبه إلى برنامج يعمل، ومعنى كل خطوة فيها.</p>
 
 <p>الملف (file) هو الوعاء الذي يحمل النص. والمسار (path) هو مكانه في الجهاز.</p>
@@ -120,7 +118,7 @@
 
 <p>وثلاث كلمات ستسمعها كثيرًا: الـ build (البناء) هو تشغيل الـ compiler، والـ run (التشغيل) هو تشغيل الـ binary.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: إذا عدّلت ملفك ولم تعِد الـ build، ماذا يعمل؟</p>
   <details>
     <summary>النسخة الجديدة، لأن الملف تغيّر.</summary>
@@ -134,9 +132,7 @@
     <summary>لا شيء، لأن الملف غير سليم.</summary>
     <p>لا. الملف سليم، لكن النسخة التي تعمل قديمة.</p>
   </details>
-</div>
-
-<h2 id="terminal">3. الطرفية: المكان الذي تكتب فيه الأوامر<a class="anchor" href="#terminal" aria-hidden="true">#</a></h2>
+</div><h2 id="terminal">3. الطرفية: المكان الذي تكتب فيه الأوامر<a class="anchor" href="#terminal" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تفتح الطرفية، وكيف تكتب فيها أمرًا، وكيف تقرأ جوابها.</p>
 
 <p>الـ terminal (الطرفية) نافذة تكتب فيها أوامر بدل أن تنقر على أزرار.</p>
@@ -156,7 +152,7 @@
 <p>الـ terminal دائمًا «داخل» مجلد واحد. الأمر <code>pwd</code> يخبرك أي مجلد.</p>
 <p>والـ path (المسار) يحدد مكان الملف: إمّا كاملًا من أول الجهاز، أو نسبيًا من مكانك الحالي.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: كتبت <code>cargo run</code> في المجلد الخطأ، فماذا يحدث؟</p>
   <details>
     <summary>يعمل البرنامج على أي حال.</summary>
@@ -170,9 +166,7 @@
     <summary>يُحذف المشروع.</summary>
     <p>لا. لا شيء يُحذف. الأمر لم يجد ما يبحث عنه فقط.</p>
   </details>
-</div>
-
-<h2 id="install">5. تثبيت Rust<a class="anchor" href="#install" aria-hidden="true">#</a></h2>
+</div><h2 id="install">5. تثبيت Rust<a class="anchor" href="#install" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تثبّت Rust على جهازك، وكيف تتأكد أن التثبيت نجح.</p>
 
 <p>وتُثبَّت Rust بأداة واحدة اسمها <bdi>rustup</bdi>، وهي تنزّل الـ compiler (وهو <code>rustc</code>) وأداة إدارة المشاريع (<code>cargo</code>).</p>

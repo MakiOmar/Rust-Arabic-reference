@@ -118,7 +118,7 @@ first: 3</div>
 <p>الـ <code>..</code> في السطر الأخير لم تنسخ شيئًا ولم تنقل شيئًا: تجاهلت <code>y</code> فقط.</p>
 <p>وهي مفيدة حين يكون في الـ <code>struct</code> عشرة <code>fields</code> وتحتاج واحدًا.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: ماذا يحدث لو كتبت <code>let Point { x } = point;</code> بلا <code>..</code>؟</p>
   <details>
     <summary>يعمل، ويُهمل <code>y</code> تلقائيًا.</summary>
@@ -132,9 +132,7 @@ first: 3</div>
     <summary>يُطبع <code>y</code> كما هو.</summary>
     <p>لا. لا طباعة هنا، والسؤال عن الترجمة لا عن الطباعة.</p>
   </details>
-</div>
-
-<h2 id="refutable">3. pattern يقبل الكل، وآخر يقبل البعض<a class="anchor" href="#refutable" aria-hidden="true">#</a></h2>
+</div><h2 id="refutable">3. pattern يقبل الكل، وآخر يقبل البعض<a class="anchor" href="#refutable" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يصلح <code>let</code> لـ <code>pattern</code> ولا يصلح لآخر.</p>
 
 <p><code>pattern</code> غير قابل للرفض (irrefutable) يقبل كل قيمة ممكنة، مثل <code>x</code> أو <code>(a, b)</code>.</p>

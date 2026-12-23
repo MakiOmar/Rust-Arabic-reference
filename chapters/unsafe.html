@@ -117,7 +117,7 @@ number: 2</div>
 <p>وهذا هو الفرق بين <code>unsafe</code> مسؤول والـ <code>unsafe</code> المتهوّر: الأول يشرح، والثاني يرجو.</p>
 
 <div class="predict" data-value="41">
-  <p class="q">توقّع: ماذا تُطبع قراءة <code>*pointer</code> في هذا المثال؟</p>
+  <p class="q">توقّع: ماذا تُطبع قراءة <code>*pointer</code> في هذا المثال؟ (انظر الكتلة <code>code/chapters/170-unsafe-raw.rs</code>)</p>
   <details>
     <summary><code>address</code> في الذاكرة.</summary>
     <p>لا. علامة <code>*</code> تقرأ القيمة التي في الـ <code>address</code>، لا الـ <code>address</code> نفسه.</p>
@@ -130,9 +130,7 @@ number: 2</div>
     <summary>لا شيء، لأن الـ <code>unsafe</code> يمنع القراءة.</summary>
     <p>لا. <code>unsafe</code> يسمح بالقراءة، ومسؤوليتك أن تكون صحيحة.</p>
   </details>
-</div>
-
-<h2 id="fn-pointer">3. fn <bdi>pointer</bdi>: دالة كقيمة<a class="anchor" href="#fn-pointer" aria-hidden="true">#</a></h2>
+</div><h2 id="fn-pointer">3. fn <bdi>pointer</bdi>: دالة كقيمة<a class="anchor" href="#fn-pointer" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تمرّر دالة كما تمرّر رقمًا.</p>
 
 <p>الدالة في Rust لها نوع: <code>fn(i32) -&gt; i32</code>، وهو غير نوع الـ <code>closure</code>.</p>

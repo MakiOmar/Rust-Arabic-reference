@@ -22,12 +22,14 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT.parent / "_src"
 
-PREDICT = re.compile(r'<div class="predict"[^>]*>(.*?)</div>\s*(?=<)', re.S)
+PREDICT = re.compile(r'<div class="predict"([^>]*)>(.*?)</div>\s*(?=<)', re.S)
 QUESTION = re.compile(r'<p class="q">(.*?)</p>', re.S)
 CODE_IN_Q = re.compile(r"<code>(.*?)</code>", re.S)
 PRE = re.compile(r"<pre[^>]*>(.*?)</pre>", re.S)
 SAMPLE = re.compile(r"\{\{CODE:([^}|]+)")
 POINT = re.compile(r"\{\{BLOCK:([a-z0-9-]+)\}\}")
+# In a built page the pointer is already rendered, so the marker is its text.
+POINT_RENDERED = re.compile(r"انظر الكتلة")
 
 
 def text_of(html):
@@ -57,21 +59,30 @@ def pages():
 
 def main():
     problems = []
-    total = with_code = with_point = 0
+    total = 0
+    kinds = {}
     for path, src in pages():
         for m in PREDICT.finditer(src):
-            block = m.group(1)
+            attrs, block = m.group(1), m.group(2)
             q = QUESTION.search(block)
             if not q:
                 continue
             total += 1
+            kind = None
+            if "<pre" in block:
+                kind = "own"
+            elif POINT.search(block) or POINT_RENDERED.search(block):
+                kind = "pointer"
+            elif "concept" in attrs:
+                kind = "concept"
+            if kind is None:
+                problems.append((path.name, "no kind declared",
+                                 text_of(QUESTION.search(block).group(1))[:70]))
+                continue
+            kinds[kind] = kinds.get(kind, 0) + 1
             shown_before = " ".join(PRE.findall(src[: m.start()], re.S))
             for rel in SAMPLE.findall(src[: m.start()]):
                 shown_before += " " + sample_source(rel)
-            if "<pre" in block:
-                with_code += 1
-            if POINT.search(q.group(1)):
-                with_point += 1
             for name in CODE_IN_Q.findall(q.group(1)):
                 name = text_of(name)
                 if not name or len(name) < 2:
@@ -96,13 +107,13 @@ def main():
         print("questions that name code the reader cannot see:")
         for name, token, q in problems:
             print("  %-26s `%s`  in: %s" % (name, token, q))
-        print("\n%d question(s) checked, %d carry their own code, %d point at a block."
-              % (total, with_code, with_point))
+        print("\n%d question(s) checked: %d carry their own code, %d point at a block, %d are concept questions."
+              % (total, kinds.get("own", 0), kinds.get("pointer", 0), kinds.get("concept", 0)))
         print("%d problem(s)." % len(problems))
         return 1
-    print("check-questions: %d questions, all name code the page has shown; "
-          "%d carry their own code block, %d point at a named block."
-          % (total, with_code, with_point))
+    print("check-questions: %d questions, every one declares its kind: "
+          "%d carry their own code block, %d point at a named block, %d are concept questions."
+          % (total, kinds.get("own", 0), kinds.get("pointer", 0), kinds.get("concept", 0)))
     return 0
 
 

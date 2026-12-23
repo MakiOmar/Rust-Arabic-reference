@@ -94,7 +94,7 @@ count after shadowing = 10</div>
 
 <p>بعد السطر الأول صار للاسم <code>name</code> قيمة، وكل ذكر له بعد ذلك يعني تلك القيمة.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: لو كتبت <code>count = 5;</code> بلا <code>let</code> في برنامج جديد، ماذا يحدث؟</p>
   <details>
     <summary>يُنشئ متغيّرًا جديدًا باسم count.</summary>
@@ -108,9 +108,7 @@ count after shadowing = 10</div>
     <summary>يعمل، وتُطبع 5.</summary>
     <p>لا. لا شيء يُطبع، لأن البرنامج لا يُبنى أصلًا.</p>
   </details>
-</div>
-
-<h2 id="mut">2. mut: لماذا يجب أن تطلب التغيير؟<a class="anchor" href="#mut" aria-hidden="true">#</a></h2>
+</div><h2 id="mut">2. mut: لماذا يجب أن تطلب التغيير؟<a class="anchor" href="#mut" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا القيمة ثابتة افتراضيًا، وكيف تسمح بتغييرها.</p>
 
 <p>القيمة بعد <code>let</code> لا تتغيّر. وإن حاولت، يرفض الـ compiler.</p>
@@ -118,7 +116,7 @@ count after shadowing = 10</div>
 
 <p>السبب ليس التشديد: أكثر القيم في البرنامج لا يُقصد تغييرها، والخطأ الشائع أن يتغيّر شيء لم ترد تغييره.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: ما فائدة أن يكون الشيء ثابتًا افتراضيًا؟</p>
   <details>
     <summary>لا فائدة، بل تعقيد إضافي.</summary>
@@ -132,9 +130,7 @@ count after shadowing = 10</div>
     <summary>يجعل البرنامج أسرع.</summary>
     <p>ليس هذا السبب. السبب في وضوح النية ومنع الخطأ.</p>
   </details>
-</div>
-
-<h2 id="types">3. الأنواع<a class="anchor" href="#types" aria-hidden="true">#</a></h2>
+</div><h2 id="types">3. الأنواع<a class="anchor" href="#types" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ما النوع، وما الأنواع الأولى التي ستستخدمها.</p>
 
 <p>الـ type (النوع) يقول للـ compiler ما شكل القيمة: عدد صحيح، أم عدد عشري، أم حرف، أم نص.</p>
@@ -182,7 +178,7 @@ age as a float = 40</div>
 <p>في المثال الأول كتبنا <code>let count = count * 10;</code> بعد قيمة سابقة.</p>
 <p>هذا ليس تعديلًا للقيمة، بل اسم جديد يغطي القديم. يسمى shadowing (التظليل).</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: ما الفرق بين shadowing، mut؟</p>
   <details>
     <summary>لا فرق، كلاهما يغيّر القيمة.</summary>
@@ -196,9 +192,7 @@ age as a float = 40</div>
     <summary>الـ shadowing أبطأ.</summary>
     <p>لا علاقة للسرعة بالموضوع.</p>
   </details>
-</div>
-
-<h2 id="error">5. حين تختلف الأنواع<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+</div><h2 id="error">5. حين تختلف الأنواع<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أشهر رسالة خطأ في أول أسبوع، وكيف تُقرأ.</p>
 
 <div class="errbox">

@@ -75,7 +75,7 @@
 <p>لكن التوقيع يذكر النوع، فتحتاج نسخة لـ <code>i32</code>، ونسخة لـ <code>&amp;str</code>، ونسخة لكل نوع جديد.</p>
 <p>ثلاث نسخ من جسم واحد تعني ثلاثة أماكن تُصلح فيها كل خطأ، وثلاثة أماكن تنساها.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: لو حذفت النوع من التوقيع وكتبت <code class="wrap">fn first&lt;T&gt;(list: &amp;[T]) -&gt; Option&lt;&amp;T&gt;</code>، هل يكفي؟</p>
   <details>
     <summary>يعمل، لأن Rust تسمح بأي شيء داخل الدالة.</summary>
@@ -89,9 +89,7 @@
     <summary>لا، لأن كل دالة تحتاج نوعًا صريحًا.</summary>
     <p>لا. النوع يمكن أن يكون معاملًا، وهو موضوع هذا الفصل.</p>
   </details>
-</div>
-
-<h2 id="syntax">2. الشكل: زاوية بعد الاسم<a class="anchor" href="#syntax" aria-hidden="true">#</a></h2>
+</div><h2 id="syntax">2. الشكل: زاوية بعد الاسم<a class="anchor" href="#syntax" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تُعلن معامل نوع، وكيف تستخدمه في التوقيع والجسم.</p>
 
 <p>تُكتب الزاوية بعد اسم الدالة، وفيها اسم حرّ، وغالبًا <code>T</code>، وهو اختصار متعارف عليه لكلمة type.</p>
@@ -203,7 +201,7 @@ fn main() {
 <p>قارن هذا بـ <code>Option&lt;T&gt;</code> الذي تستخدمه منذ الفصل الثامن (<bdi>enum</bdi>، match): هو هذا بالضبط، <code>Some(T)</code>، <code>None</code>.</p>
 <p><code>Result&lt;T, E&gt;</code> فيه نوعان مفتوحان لا نوع واحد: نوع النجاح ونوع الخطأ.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: <code>enum Pair&lt;T&gt;</code> فيه <code>Same(T, T)</code>، <code>Left(T)</code>. هل يجوز أن يكون أحد الطرفين عددًا والآخر نصًّا داخل <code>Same</code>؟</p>
   <details>
     <summary>نعم، لأن <code>T</code> حرّ في كل موضع.</summary>
@@ -217,9 +215,7 @@ fn main() {
     <summary>يجوز، لكن المترجم يحوّل أحدهما تلقائيًا.</summary>
     <p>لا يوجد تحويل تلقائي بين الأنواع في Rust.</p>
   </details>
-</div>
-
-<h2 id="bound">5. الحدّ: ما لا يستطيع <code>T</code> فعله<a class="anchor" href="#bound" aria-hidden="true">#</a></h2>
+</div><h2 id="bound">5. الحدّ: ما لا يستطيع <code>T</code> فعله<a class="anchor" href="#bound" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يرفض المترجم عملية على <code>T</code>، وماذا يطلب منك.</p>
 
 <p>حاول أن تكتب دالة «الأكبر» بلا قيد، وستصطدم بأول حدّ حقيقي في الـ generics.</p>

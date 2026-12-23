@@ -136,7 +136,7 @@ value: 42</div>
 <p>هذا هو الفرق بين <code>double(21)</code> والـ <code>double(21).await</code>: الأول يبني العمل، والثاني يشغّله وينتظر نتيجته.</p>
 
 <div class="predict" data-value="42">
-  <p class="q">توقّع: ماذا تُطبع في هذا المثال، وهل يُنفَّذ <code>double</code> قبل <code>block_on</code>؟</p>
+  <p class="q">توقّع: ماذا تُطبع في هذا المثال، وهل يُنفَّذ <code>double</code> قبل <code>block_on</code>؟ (انظر الكتلة <code>code/chapters/160-async-first.rs</code>)</p>
   <details>
     <summary>يُطبع 42 قبل السطر الأول، لأن <code>async</code> يعمل فورًا.</summary>
     <p>لا. الـ <code>async</code> لا يعمل فورًا، والسطر الأول يُطبع قبل أي حساب.</p>
@@ -149,9 +149,7 @@ value: 42</div>
     <summary>لا يُطبع شيء، لأن الـ <code>Future</code> لا يعمل أبدًا.</summary>
     <p>لا. <code>block_on</code> هو الذي يشغّله، وهو مكتوب في المثال نفسه.</p>
   </details>
-</div>
-
-<h2 id="executor">3. block_on: مشغّل في ثلاثين سطرًا<a class="anchor" href="#executor" aria-hidden="true">#</a></h2>
+</div><h2 id="executor">3. block_on: مشغّل في ثلاثين سطرًا<a class="anchor" href="#executor" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف يسأل المشغّل الـ <code>Future</code> عن حالته.</p>
 
 <p>المشغّل حلقة: يسأل الـ <code>Future</code> بـ <code>poll</code>، فإن كان <code>Poll::Ready</code> أخذ القيمة وانتهى، وإن كان <code>Poll::Pending</code> انتظر وأعاد السؤال.</p>

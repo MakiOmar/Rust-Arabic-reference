@@ -74,7 +74,7 @@
 <p>في Rust نوعان: <code>panic</code> (الانهيار) حين يصل البرنامج إلى حالة لا يصحّ أن يكمل فيها، و <code>Result</code> حين يكون الفشل احتمالًا متوقعًا.</p>
 <p>الانهيار ليس عيبًا: هو اعتراف صريح بأن شيئًا لم يكن ينبغي أن يحدث.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: قراءة ملف قد لا يوجد، أي النوعين تختار؟</p>
   <details>
     <summary>انهيار، لأن الملف يجب أن يكون موجودًا.</summary>
@@ -88,9 +88,7 @@
     <summary>لا فرق بينهما.</summary>
     <p>الفرق كبير: أحدهما يوقف البرنامج، والآخر يعيد لك القرار.</p>
   </details>
-</div>
-
-<h2 id="result">2. Result: نجاح أو خطأ<a class="anchor" href="#result" aria-hidden="true">#</a></h2>
+</div><h2 id="result">2. Result: نجاح أو خطأ<a class="anchor" href="#result" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب دالة قد تفشل، وكيف يقرأ المنادي نتيجتها.</p>
 
 <p><code>Result&lt;T, E&gt;</code> نوع له صيغتان: <code>Ok(T)</code> عند النجاح، و <code>Err(E)</code> عند الفشل.</p>
@@ -138,7 +136,7 @@ final name = Omar</div>
   <div><b>match</b><span>الطريقة الطويلة، وتحتاج سطرًا لكل حالة.</span></div>
 </div>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: دالة تعيد <code>Result&lt;String, String&gt;</code> وتستخدم <code>?</code> على خطأ من نوع <code>io::Error</code>. ماذا يحدث؟</p>
   <details>
     <summary>يعمل، لأن <code>?</code> تحوّل أي خطأ إلى أي خطأ.</summary>
@@ -152,9 +150,7 @@ final name = Omar</div>
     <summary>يُطبع الخطأ ويتابع.</summary>
     <p>لا. لا شيء يُطبع تلقائيًا.</p>
   </details>
-</div>
-
-<h2 id="error">4. رسالة الخطأ: نوع الخطأ لا يُحوَّل<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+</div><h2 id="error">4. رسالة الخطأ: نوع الخطأ لا يُحوَّل<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ رسالة التحويل الفاشل عند <code>?</code>.</p>
 
 <div class="errbox">

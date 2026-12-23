@@ -179,7 +179,7 @@ true
 <p>ولو كتبت هذا بحلقة لاحتجت متغيّرًا للرقم، وشرطًا، وقائمة، وخمسة أسطر.</p>
 
 <div class="predict">
-  <p class="q">توقّع: سلسلة فيها <code>map</code> يطبع شيئًا، ولم يُطلب منها <code>collect</code>. هل يُطبع شيء؟</p>
+  <p class="q">توقّع: سلسلة فيها <code>map</code> يطبع شيئًا، ولم يُطلب منها <code>collect</code>. هل يُطبع شيء؟ (انظر الكتلة <code>code/chapters/92-iterator-chain.rs</code>)</p>
   <details>
     <summary>نعم، <code>map</code> تنفّذ فورًا.</summary>
     <p>لا. الـ iterators كسولة: لا تعمل حتى يُطلب منها العنصر.</p>
@@ -192,9 +192,7 @@ true
     <summary>يُطبع مرة واحدة عند التعريف فقط.</summary>
     <p>لا. التعريف لا ينفّذ شيئًا.</p>
   </details>
-</div>
-
-<h2 id="lazy">5. الكسل المقصود<a class="anchor" href="#lazy" aria-hidden="true">#</a></h2>
+</div><h2 id="lazy">5. الكسل المقصود<a class="anchor" href="#lazy" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يُحسب شيء قبل أن تطلبه.</p>
 
 <p>سلسلة الـ iterators لا تعمل عند كتابتها، بل عند طلب النتيجة.</p>

@@ -125,7 +125,7 @@ fn main() {
 <p>وكل تغيير يمرّ عبر <code>deposit</code>، وهذا هو معنى التغليف: الشكل الداخلي حرّ، والعقد الخارجي ثابت.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو حاولت قراءة <code>account.balance</code> في <code>main</code>؟</p>
+  <p class="q">توقّع: ماذا يحدث لو حاولت قراءة <code>account.balance</code> في <code>main</code>؟ (انظر الكتلة <code>code/chapters/151-encapsulation.rs</code>)</p>
   <details>
     <summary>يعمل، لأن الـ <code>struct</code> عام.</summary>
     <p>لا. الـ <code>pub</code> على النوع لا ينزل إلى الـ <code>fields</code>.</p>
@@ -138,9 +138,7 @@ fn main() {
     <summary>يُطبع صفر لأن القيمة لم تُغيَّر.</summary>
     <p>لا. لا قراءة أصلًا، فالخطأ في الترجمة.</p>
   </details>
-</div>
-
-<h2 id="dyn">3. <bdi>trait</bdi> object: أنواع مختلفة في قائمة واحدة<a class="anchor" href="#dyn" aria-hidden="true">#</a></h2>
+</div><h2 id="dyn">3. <bdi>trait</bdi> object: أنواع مختلفة في قائمة واحدة<a class="anchor" href="#dyn" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تجمع أنواعًا مختلفة في <code>Vec</code> واحد، وما ثمن ذلك.</p>
 
 <p><code>Vec&lt;Circle&gt;</code> يقبل دوائر فقط. والـ <code>Vec&lt;Box&lt;dyn Shape&gt;&gt;</code> يقبل كل ما ينفّذ <code>Shape</code>.</p>

@@ -75,7 +75,7 @@
 <p>والـ crate وحدة بناء واحدة: مكتبة أو برنامج. حزمتك هذه crate واحد من نوع برنامج.</p>
 <p>والـ module (الوحدة) تقسيم داخل الـ crate: مجموعة دوال وأنواع تحت اسم واحد.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: هل تستطيع أن تنادي أي دالة في أي وحدة من أي مكان؟</p>
   <details>
     <summary>نعم، كل شيء في Rust متاح للجميع.</summary>
@@ -89,9 +89,7 @@
     <summary>يعتمد على نوع الملف.</summary>
     <p>لا. القاعدة واحدة في كل ملف.</p>
   </details>
-</div>
-
-<h2 id="module">2. الوحدة الأولى<a class="anchor" href="#module" aria-hidden="true">#</a></h2>
+</div><h2 id="module">2. الوحدة الأولى<a class="anchor" href="#module" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب وحدة داخل ملف واحد، وكيف تنادي ما بداخلها.</p>
 
 <figure class="code">
@@ -153,7 +151,7 @@ staff = 3</div>
 <p><code>crate::kitchen::staff::count()</code> مسار كامل: من الأصل، إلى المطبخ، إلى الطاقم، ثم الدالة.</p>
 
 <div class="predict">
-  <p class="q">توقّع: لو نسيت <code>pub</code> على وحدة <code>staff</code> وحدها، ماذا يحدث؟</p>
+  <p class="q">توقّع: لو نسيت <code>pub</code> على وحدة <code>staff</code> وحدها، ماذا يحدث؟ (انظر الكتلة <code>code/chapters/06-paths.rs</code>)</p>
   <details>
     <summary>يعمل، لأن الدالة داخلها معلنة <code>pub</code>.</summary>
     <p>لا. الباب الأول مغلق، فلا يصل المسار إلى ما بعده.</p>
@@ -166,9 +164,7 @@ staff = 3</div>
     <summary>يعمل مع تحذير.</summary>
     <p>لا. الخصوصية ليست تحذيرًا، بل منع بناء.</p>
   </details>
-</div>
-
-<h2 id="error">4. رسالة الخطأ: وحدة خاصة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+</div><h2 id="error">4. رسالة الخطأ: وحدة خاصة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تُقرأ رسالة الخصوصية، وكيف تُصلحها.</p>
 
 <div class="errbox">

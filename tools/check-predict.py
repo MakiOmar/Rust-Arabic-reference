@@ -67,6 +67,8 @@ def main():
             # about what the sample prints
             question = re.sub(r"<(code|bdi)\b[^>]*>.*?</\1>", " ", q.group(1), flags=re.S)
             question = re.sub(r"«[^»]*»", " ", question)
+            # a pointer at a block names a sample, not a number the sample prints
+            question = re.sub(r"\(انظر \{\{BLOCK:[^}]*\}\}\)", " ", question)
             question = re.sub(r"<[^>]+>", " ", question)
             before = [c for c in codes if c[0] < block.start()]
             if not before:

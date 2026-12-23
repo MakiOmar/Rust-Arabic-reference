@@ -115,7 +115,7 @@ color 120,40,19</div>
 <p>لاحظ أن الـ variants ليست متشابهة: واحدة بلا بيانات، وواحدة بـ fields مسمّاة، وواحدة بـ <code>String</code>، وواحدة بثلاثة أرقام.</p>
 
 <div class="predict">
-  <p class="q">توقّع: كم حجم <code>Message</code> في الذاكرة؟</p>
+  <p class="q">توقّع: كم حجم <code>Message</code> في الذاكرة؟ (انظر الكتلة <code>code/chapters/30-enum-basic.rs</code>)</p>
   <details>
     <summary>حجم أكبر variant فيه.</summary>
     <p>نعم، مع مساحة صغيرة إضافية للتمييز بين الـ variants. النوع الواحد يجب أن يتسع لأي variant.</p>
@@ -128,9 +128,7 @@ color 120,40,19</div>
     <summary>لا يمكن معرفته.</summary>
     <p>يمكن، و <code>std::mem::size_of</code> يخبرك به بالضبط. جرّبه على هذا النوع.</p>
   </details>
-</div>
-
-<h2 id="match">2. match: لكل حالة جواب<a class="anchor" href="#match" aria-hidden="true">#</a></h2>
+</div><h2 id="match">2. match: لكل حالة جواب<a class="anchor" href="#match" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تُغطّي كل الاحتمالات، ولماذا يرفض المترجم الناقص.</p>
 
 <p>الـ <code>match</code> يأخذ قيمة، ويقارنها بالـ patterns واحدًا واحدًا.</p>
@@ -244,7 +242,7 @@ len = 5</div>
 <p>المثال يوضّح ثلاث طرق للتعامل معه: <code>match</code> كامل، و <code>if let</code> حين يهمّك احتمال واحد، و <code>map</code>، <code>unwrap_or</code> حين تريد قيمة بديلة.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو نسيت حالة <code>None</code> في <code>match</code>؟</p>
+  <p class="q">توقّع: ماذا يحدث لو نسيت حالة <code>None</code> في <code>match</code>؟ (انظر الكتلة <code>code/chapters/32-option.rs</code>)</p>
   <details>
     <summary>يعمل البرنامج، ويُطبع لا شيء.</summary>
     <p>لا. Rust لا تترك حالة بلا جواب.</p>
@@ -257,9 +255,7 @@ len = 5</div>
     <summary>يُستخدم <code>None</code> تلقائيًا.</summary>
     <p>لا. لا شيء تلقائي في <code>match</code> إلا ما كتبته أنت.</p>
   </details>
-</div>
-
-<h2 id="guards">4. الحرّاس والـ patterns<a class="anchor" href="#guards" aria-hidden="true">#</a></h2>
+</div><h2 id="guards">4. الحرّاس والـ patterns<a class="anchor" href="#guards" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تضيف شرطًا إلى الـ pattern، وكيف تلتقط القيمة وتختبرها في سطر واحد.</p>
 
 <p>الـ <code>pattern</code> (النمط) قد يحمل شرطًا: <code>if</code> بعده يسمى حارسًا.</p>

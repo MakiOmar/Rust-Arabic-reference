@@ -112,7 +112,7 @@ fn main() {
 <p>لاحظ <code>$( ... ),*</code>: التكرار. يقول «كرّر ما بين القوسين لكل عنصر، والفاصل بينها فاصلة».</p>
 <p>ولأن الـ <code>pattern</code> يقبل صفر عناصر، عمل النداء الفارغ وأعاد قائمة فارغة.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: ماذا يحدث لو نداء <code>square_all!(1, "two")</code>؟</p>
   <details>
     <summary>يعمل، ويطبع نصًا بدل رقم.</summary>
@@ -126,9 +126,7 @@ fn main() {
     <summary>يُطبع الخطأ عند التشغيل.</summary>
     <p>لا. الـ <code>macro</code> يوسّع قبل الترجمة، فالخطأ يظهر في الترجمة.</p>
   </details>
-</div>
-
-<h2 id="multi">3. عدة قواعد: macro يفهم أكثر من شكل<a class="anchor" href="#multi" aria-hidden="true">#</a></h2>
+</div><h2 id="multi">3. عدة قواعد: macro يفهم أكثر من شكل<a class="anchor" href="#multi" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف يجرب الـ <code>macro</code> قواعده بالترتيب.</p>
 
 <p>كل قاعدة تبدأ بصيغة مختلفة، والمترجم يجرّبها من الأعلى إلى الأسفل ويأخذ أول قاعدة تنطبق.</p>

@@ -79,7 +79,7 @@ let s2 = s1;</code></pre>
 <p>بعد هذين السطرين تظن أن عندك نصين.</p>
 <p>عندك نص واحد. صارت ملكيته إلى <code>s2</code> وحده.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع قبل أن تقرأ: ماذا يحدث لو أضفت سطرًا يطبع <code>s1</code> بعد النقل؟</p>
   <details>
     <summary>يطبع النص مرتين، لأن لكل متغيّر نسخة.</summary>
@@ -93,9 +93,7 @@ let s2 = s1;</code></pre>
     <summary>يطبع <code>s1</code> سلسلة فارغة.</summary>
     <p>لا. Rust لا تترك قيمة فارغة صامتة. ترفض البرنامج بدل أن تخفي الخطأ.</p>
   </details>
-</div>
-
-<p>قبل أن نسمّي هذا الشيء، لاحظ ما فعله المترجم: لم ينتظر حتى يعمل البرنامج ويفشل، بل أوقفه قبل التشغيل.</p>
+</div><p>قبل أن نسمّي هذا الشيء، لاحظ ما فعله المترجم: لم ينتظر حتى يعمل البرنامج ويفشل، بل أوقفه قبل التشغيل.</p>
 <p>وفي الرسالة كلمتان من فصل لاحق: <code>Copy</code>، <code>trait</code>، وكلتاهما في الفصل الثالث عشر (<bdi>trait</bdi>). لا تحتاجهما لقراءة الرسالة: يكفي أن تعرف أن <code>String</code> لا تُنسخ تلقائيًا.</p>
 
 <div class="two">
@@ -171,7 +169,7 @@ For more information about this error, try `rustc --explain E0382`.</div>
 <p>حين يموت الـ <code>owner</code>، تموت القيمة معه. تلقائيًا.</p>
 <p>لا تكتب <code>free</code> بيدك، ولا يمرّ <code>garbage collector</code> في الخفاء.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: متى «يموت» الـ <bdi>owner</bdi> في البرنامج؟</p>
   <details>
     <summary>حين تنتهي الذاكرة في الجهاز.</summary>
@@ -185,9 +183,7 @@ For more information about this error, try `rustc --explain E0382`.</div>
     <summary>حين تنتهي الدالة التي فيها.</summary>
     <p>جزئيًا: نهاية الدالة نهاية الـ <code>scope</code> لما بداخلها. لكن المتغيّر قد يموت قبلها لو خرج من بلوك أصغر.</p>
   </details>
-</div>
-
-<ol class="rules">
+</div><ol class="rules">
   <li><b>لكل قيمة <code>owner</code> واحد.</b><span>لا قيمة بلا مسؤول.</span></li>
   <li><b>لا يكون لها <code>owner</code> اثنان في الوقت نفسه.</b><span>حتى لا يحرّرها اثنان.</span></li>
   <li><b>حين ينتهي <code>scope</code> (نطاق) الـ <code>owner</code>، تُحرَّر القيمة.</b><span>عند القوس <code>}</code> الذي يغلق الكتلة.</span></li>
@@ -213,7 +209,7 @@ For more information about this error, try `rustc --explain E0382`.</div>
 <p>والـ <code>heap</code> ليس رفًّا، بل مستودع واسع لا خريطة له في ذاكرتك: تطلب منه مساحة بحجم معيّن، فيعطيك <code>address</code> (عنوانًا) يدلّ عليها.</p>
 <p>بين الطلب والاستلام يقف <code>allocator</code> (الموزّع). هو الذي يبحث عن مساحة فارغة، ولهذا يتأخّر قليلًا، وقد يرفض الطلب إن نفدت الذاكرة.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: لماذا لا توضع كل القيم في الـ <bdi>stack</bdi>؟</p>
   <details>
     <summary>لأن الـ <bdi>stack</bdi> أصغر من الـ <bdi>heap</bdi> في كل جهاز.</summary>
@@ -227,9 +223,7 @@ For more information about this error, try `rustc --explain E0382`.</div>
     <summary>لأن الـ <bdi>heap</bdi> أسرع في القراءة.</summary>
     <p>لا، بل العكس: الـ <bdi>stack</bdi> أسرع، لأن الوصول إليه بسيط ولا يمرّ على <bdi>allocator</bdi>.</p>
   </details>
-</div>
-
-<p>فلماذا لا تسكن كل القيم الـ <code>stack</code>؟ لأن الحجم فيه يجب أن يُعرف قبل التشغيل، والنص الذي ينمو لا حجم ثابت له.</p>
+</div><p>فلماذا لا تسكن كل القيم الـ <code>stack</code>؟ لأن الحجم فيه يجب أن يُعرف قبل التشغيل، والنص الذي ينمو لا حجم ثابت له.</p>
 <p>لذلك تذهب الحروف إلى الـ <code>heap</code>، ويبقى في الـ <code>stack</code> ما يصفها: <code>address</code> أول حرف، والطول، والسعة.</p>
 
 <figure class="code">
@@ -508,7 +502,7 @@ For more information about this error, try `rustc --explain E0505`.</div>
 after the block</div>
 </figure>
 
-<div class="predict" data-value="none">
+<div class="predict" data-kind="concept" data-value="none">
   <p class="q">توقّع: إذا أنشأت قيمتين في دالة واحدة، أيّهما تُحرَّر أولًا؟</p>
   <details>
     <summary>الأولى، لأنها الأقدم.</summary>
@@ -522,9 +516,7 @@ after the block</div>
     <summary>لا ترتيب بينهما، تُحرَّران معًا.</summary>
     <p>لا. الترتيب مهم: لو حُرِّرت الأقدم أولًا لبقي ما يعتمد عليها يشير إلى لا شيء.</p>
   </details>
-</div>
-
-<p>ولهذا يُحرَّر آخر ما أُنشئ أولًا: الأحدث قد يعتمد على الأقدم، ولو سبقه إلى الحرية لبقي ما يعتمد عليه يشير إلى لا شيء.</p>
+</div><p>ولهذا يُحرَّر آخر ما أُنشئ أولًا: الأحدث قد يعتمد على الأقدم، ولو سبقه إلى الحرية لبقي ما يعتمد عليه يشير إلى لا شيء.</p>
 
 <h2 id="clone-copy">9. <bdi>clone</bdi>، <bdi>Copy</bdi>: متى تُنسخ القيمة فعلًا؟<a class="anchor" href="#clone-copy" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تطلب نسخة مستقلة بيدك، وأي الأنواع تُنسخ وحدها بلا طلب.</p>
@@ -563,7 +555,7 @@ after the block</div>
 (1, 2.5, true) and (1, 2.5, true)</div>
 </figure>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: لماذا لا تكون <code>String</code> من نوع <code>Copy</code>؟</p>
   <details>
     <summary>لأن <code>String</code> كبيرة، ونسخها بطيء.</summary>
@@ -577,9 +569,7 @@ after the block</div>
     <summary>لأن <code>String</code> نوع من المكتبة القياسية، لا من اللغة.</summary>
     <p>لا علاقة. الأنواع في المكتبة القياسية تطبّق <code>Copy</code> إن صحّ لها ذلك.</p>
   </details>
-</div>
-
-<p>أي نوع يملك ذاكرة على الـ <bdi>heap</bdi>، أو يطبّق <code>Drop</code>، لا يمكن أن يكون <code>Copy</code>. القاعدة ليست تحكّمًا، بل حماية من التحرير المزدوج.</p>
+</div><p>أي نوع يملك ذاكرة على الـ <bdi>heap</bdi>، أو يطبّق <code>Drop</code>، لا يمكن أن يكون <code>Copy</code>. القاعدة ليست تحكّمًا، بل حماية من التحرير المزدوج.</p>
 
 <h2 id="functions">10. ماذا يحدث حين تمرّر القيمة إلى دالة؟<a class="anchor" href="#functions" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا تفقد القيمة بعد النداء، وكيف تُعيد قيمتين من دالة.</p>
@@ -632,7 +622,7 @@ from the function has 17 bytes</div>
 
 <p>المثال يوضّح الحالتين معًا: <code>takes_ownership</code> تأخذ <code>String</code> فتُحرَّر القيمة عند نهاية الدالة، و <code>makes_copy</code> تأخذ <code>i32</code> فيبقى الأصل صالحًا.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: دالة تحتاج أن تعيد طول نص وتحتفظ بالنص نفسه. ما الحل المتاح قبل أن نتعلّم الـ <bdi>borrow</bdi>؟</p>
   <details>
     <summary>تعيد الطول فقط، والنص يبقى في المتصل.</summary>
@@ -646,9 +636,7 @@ from the function has 17 bytes</div>
     <summary>تعيد <code>clone</code> من النص داخل الدالة.</summary>
     <p>يعمل، لكنه ينسخ البيانات كلها من أجل قراءة طولها. هذا هو الطريق المغري مرة أخرى.</p>
   </details>
-</div>
-
-<p>والعودة بـ <code>tuple</code> تُثقل القارئ، وتتضخّم مع كل دالة تحتاج أن تقرأ قيمة دون أن تستهلكها.</p>
+</div><p>والعودة بـ <code>tuple</code> تُثقل القارئ، وتتضخّم مع كل دالة تحتاج أن تقرأ قيمة دون أن تستهلكها.</p>
 
 <h2 id="borrow">11. الـ <bdi>borrow</bdi>: كيف تقرأ قيمة دون أن تملكها<a class="anchor" href="#borrow" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تُمرّر قيمة إلى دالة وتسترجعها صالحة، وما الذي تمرّره فعلًا.</p>
@@ -839,7 +827,7 @@ fn main() {
 </figure>
 
 <div class="predict">
-  <p class="q">توقّع: ما الحل الصحيح لهذه الدالة؟</p>
+  <p class="q">توقّع: ما الحل الصحيح لهذه الدالة؟ (انظر الكتلة <code>code/errors/e0106-good.rs</code>)</p>
   <details>
     <summary>أن تُعيد الـ <bdi>address</bdi> نفسه مع عمر أطول.</summary>
     <p>لا. العمر لا يُطال بالكتابة: البيانات نفسها تُحرَّر عند نهاية الدالة.</p>
@@ -852,9 +840,7 @@ fn main() {
     <summary>أن تُعلن <code>'static</code> على الناتج.</summary>
     <p>لا. <code>'static</code> تعني أن البيانات تعيش طول البرنامج، وهذا غير صحيح هنا، والمترجم يرفضه.</p>
   </details>
-</div>
-
-<p>المشكلة ليست في الصياغة بل في التصميم: أي حل يعيد <bdi>reference</bdi> إلى بيانات محلية سيكون خطأً حتى لو رضي المترجم عنه.</p>
+</div><p>المشكلة ليست في الصياغة بل في التصميم: أي حل يعيد <bdi>reference</bdi> إلى بيانات محلية سيكون خطأً حتى لو رضي المترجم عنه.</p>
 
 <h2 id="slices">14. الـ <bdi>slice</bdi>: قراءة جزء دون نسخ<a class="anchor" href="#slices" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تشير إلى جزء من نص أو مجموعة بلا نسخ، ولماذا يهمّ ذلك في التوقيع.</p>

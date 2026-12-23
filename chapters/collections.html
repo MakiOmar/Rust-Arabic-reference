@@ -110,7 +110,7 @@ no ninth item</div>
 <p>القراءة المباشرة <code>numbers[0]</code> تعمل، لكنها تتوقف بعنف إن كان الموضع غير موجود.</p>
 <p><code>get(9)</code> تعيد <code>Option</code>: إمّا القيمة، وإمّا <code>None</code>. هذا هو الفرق بين طريقين للقراءة.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: لماذا يعيد <code>get</code> قيمة من نوع <code>Option</code> بدلًا من القيمة نفسها؟</p>
   <details>
     <summary>لأن <code>Option</code> أسرع.</summary>
@@ -124,9 +124,7 @@ no ninth item</div>
     <summary>لأن القيم في <code>Vec</code> قد تكون نصوصًا.</summary>
     <p>لا علاقة لنوع العناصر بالأمر.</p>
   </details>
-</div>
-
-<h2 id="string">2. <bdi>String</bdi>: نص ينمو<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
+</div><h2 id="string">2. <bdi>String</bdi>: نص ينمو<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تنمّي نصًا، وكيف تجمع نصوصًا بلا نسخ زائد.</p>
 
 <p>رأيت <code>&amp;str</code> في الفصل الثاني (المتغيّرات والأنواع): نص ثابت. أما <code>String</code> فحجمها يتغيّر.</p>
@@ -158,7 +156,7 @@ word = world!</div>
 <p><code>push_str</code> تضيف نصًا، و <code>push</code> تضيف حرفًا واحدًا، و <code>format!</code> تجمع نصوصًا في نص جديد.</p>
 <p><code>len</code> تعيد عدد البايتات لا عدد الحروف، وهذا فرق يظهر مع العربية.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: ما قيمة <code>"عمر".len()</code>؟</p>
   <details>
     <summary>ثلاثة، عدد الحروف.</summary>
@@ -172,9 +170,7 @@ word = world!</div>
     <summary>لا يمكن معرفته.</summary>
     <p>يمكن، وهو رقم ثابت لهذا النص.</p>
   </details>
-</div>
-
-<h2 id="hashmap">3. HashMap: اسم وقيمته<a class="anchor" href="#hashmap" aria-hidden="true">#</a></h2>
+</div><h2 id="hashmap">3. HashMap: اسم وقيمته<a class="anchor" href="#hashmap" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تربط مفتاحًا بقيمة، وكيف تُدخل قيمة إن لم تكن موجودة.</p>
 
 <p>الـ <code>HashMap</code> جدول يربط مفتاحًا بقيمة. تبحث بالمفتاح فتجد القيمة.</p>
@@ -215,7 +211,7 @@ Sara: 85</div>
 <p><code>get</code> تعيد <code>Option</code>، و <code>entry(...).or_insert(...)</code> تعني: إن لم يكن المفتاح موجودًا فأدخله بهذه القيمة، وأعطني مرجعًا إلى القيمة في الحالتين.</p>
 <p>ولهذا يمكن أن نزيد عليها: <code>*count += 5</code>.</p>
 
-<div class="predict">
+<div class="predict" data-kind="concept">
   <p class="q">توقّع: ماذا يحدث لو أدخلت المفتاح نفسه مرتين بقيمتين مختلفتين؟</p>
   <details>
     <summary>يصبح عندك قيمتان للمفتاح نفسه.</summary>
@@ -229,9 +225,7 @@ Sara: 85</div>
     <summary>يرفض الـ compiler البرنامج.</summary>
     <p>لا. هذا سلوك مشروع، لا خطأ.</p>
   </details>
-</div>
-
-<h2 id="error">4. رسالة الخطأ: تعديل أثناء القراءة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+</div><h2 id="error">4. رسالة الخطأ: تعديل أثناء القراءة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تظهر قاعدة الـ <bdi>borrow</bdi> داخل المجموعات.</p>
 
 <div class="errbox">
