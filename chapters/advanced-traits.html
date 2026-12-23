@@ -56,25 +56,54 @@
 <main id="main">
 <header class="chapter-head">
   <p class="eyebrow">الفصل 22 · من الكتاب الرسمي (فصل 19 في الكتاب)</p>
-  <h1>traits متقدّمة: ما بعد الدوال المشتركة</h1>
+  <h1>ما بقي من أدوات الـ trait</h1>
   <p class="lede">
-    في الفصل الثالث عشر (<bdi>trait</bdi>) كتبت <code>trait</code> ودواله. هذا الفصل يفتح الأجزاء التي بقيت مغلقة:
-    <code>associated type</code> داخل الـ <code>trait</code>، وتحميل العمليات على الأنواع، والـ
-    <code>supertrait</code>، والحل الذي يسمح لك بتنفيذ <code>trait</code> غريب على نوع غريب.
+    كتبت <code>trait</code> ودوالها في فصل سابق. هنا أربع حاجات لا تكفيها الدوال وحدها:
+    نوع يُترك للتنفيذ، ورمز مثل <code>+</code> على نوعك، وشرط قبل التنفيذ،
+    وغلاف يسمح بتنفيذ مُنع عنك.
   </p>
   <div class="meta">
     <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch19-03-advanced-traits.html"><bdi>The Rust Programming Language — chapter 19.3</bdi></a></span>
     <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/trait.html"><bdi>Rust by Example — traits</bdi></a></span>
     <span>مستوى: متقدّم</span>
-    <span>قراءة: 30 دقيقة</span>
+    <span>قراءة: 40 دقيقة</span>
   </div>
 </header>
 
-<h2 id="assoc">1. associated type داخل الـ <bdi>trait</bdi><a class="anchor" href="#assoc" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف يعلن الـ <code>trait</code> نوعًا يترك تحديده للنوع المنفّذ.</p>
+<div class="note">
+  <span class="note__label">قبل أن تبدأ</span>
+  <p>من <a href="traits.html">فصل الـ trait</a>: الـ <code>trait</code> (السمة) قائمة أعمال، و <code>impl Trait for Type</code> يعطي الجسم.</p>
+  <p>ومن <a href="generics.html">فصل الـ generics</a> (التعميم): الحرف بين زاويتين مكان لنوع. ومن <a href="ownership.html">فصل ownership</a> (الملكية): بعض القيم تنتقل، وبعضها يُنسخ.</p>
+</div>
 
-<p>في الفصل الثالث عشر (<bdi>trait</bdi>) كان الـ <code>trait</code> يعرف الدوال. وهنا يعرف نوعًا أيضًا.</p>
-<p><code>type Item;</code> داخل الـ <code>trait</code> يسمى <code>associated type</code> (نوع مرتبط): مكان محجوز، والنوع المنفّذ يملأه.</p>
+<h2 id="assoc">1. associated type: نوع يُترك للتنفيذ<a class="anchor" href="#assoc" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعلن الـ trait نوعًا بلا قيمة، وكيف يملؤه كل تنفيذ.</p>
+
+<p>مخزن الأسماء يحفظ نصوصًا، ومخزن الدرجات يحفظ أعدادًا. كلاهما يضع عنصرًا ويعدّ العناصر.</p>
+<p>الدوال وحدها لا تقول ما نوع العنصر. تحتاج الـ trait اسمًا لهذا النوع، وتترك قيمته لكل مخزن.</p>
+<p>هذا الاسم هو <code>associated type</code> (نوع مرتبط). <b>هو نوع تعلنه الـ trait فارغًا، ويملؤه كل نوع عند التنفيذ.</b></p>
+<p>تخيّله خانة في استمارة: الاستمارة تطلب نوع العنصر، وكل مخزن يكتب نوعه. بعد الكتابة لا تتبدل الخانة.</p>
+
+<pre class="snippet"><code>trait Store {
+    type Item;
+    fn put(&amp;mut self, item: Self::Item);
+}</code></pre>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>القطعة</th><th>معناها</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>type Item;</code></td><td>خانة اسمها <code>Item</code>، بلا نوع بعد.</td></tr>
+    <tr><td><code>Self</code></td><td>النوع الذي سينفّذ هذه الـ trait.</td></tr>
+    <tr><td><code>Self::Item</code></td><td>نوع العنصر بعد أن يملأه ذلك النوع. الرمز <code>::</code> يعني الدخول إلى الداخل.</td></tr>
+    <tr><td><code>&amp;mut self</code></td><td>الدالة تغيّر المخزن، ولا تأخذ قيمته. هذا <code>reference</code> (المرجع) من نوع <code>mutable</code> (قابل للتغيير).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>هذا برنامج كامل. المخزن <code>Names</code>، وعنصره نص. اقرأه، ثم نمرّ على أجزائه.</p>
 
 <figure class="code" id="block-130-assoc-type">
   <div class="code__bar"><span class="code__name">code/chapters/130-assoc-type.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -116,28 +145,58 @@ fn main() {
 ["first", "second"]</div>
 </figure>
 
-<p>الفرق عن <code>trait Store&lt;T&gt;</code> أن هنا نوع واحد لكل نوع منفّذ، لا عدة نسخ من الـ <code>trait</code>.</p>
-<p>ولهذا تستطيع أن تكتب <code>S: Store&lt;Item = String&gt;</code> في القيد، فتحدّد النوع المرتبط نفسه.</p>
+<ol>
+  <li><code>type Item = String;</code> يملأ الخانة. من هنا عنصر <code>Names</code> هو <code>String</code>.</li>
+  <li><code>put</code> تضيف النص إلى <code>Vec</code>. القائمة من <a href="collections.html">فصل المجموعات</a>.</li>
+  <li>بعد <code>"first"</code> ثم <code>"second"</code> صار العدد 2، فطُبع <code>count: 2</code> ثم القائمة.</li>
+  <li><code>{:?}</code> يطلب شكل التشخيص، لا شكل القراءة. لذلك ظهرت الأقواس وعلامات النص.</li>
+</ol>
+
+<pre class="snippet"><code>fn fill&lt;S: Store&lt;Item = String&gt;&gt;(store: &amp;mut S)</code></pre>
+
+<p><code>S</code> أي نوع ينفّذ <code>Store</code>، بشرط أن يكون عنصره <code>String</code>. المعامل <code>&amp;mut S</code> يستعير المخزن ليغيّره.</p>
+
+<div class="ask"><strong>سؤال:</strong> لماذا لا نكتب <code>trait Store&lt;T&gt;</code>؟</div>
+<p>يجوز. مع المعامل يقبل النوع الواحد <code>Store&lt;String&gt;</code>، ثم <code>Store&lt;i32&gt;</code> أيضًا. جرّبنا ذلك، وقبله المترجم.</p>
+<p>مع <code>associated type</code> للتنفيذ الواحد جواب واحد. اختر المعامل إن احتجت أكثر من نسخة، واختر الخانة إن كان الجواب واحدًا.</p>
+
+<p>الـ <code>Iterator</code> (المكرِّر) تستعمل هذا الشكل. كل واحد يعطي عناصر من نوع واحد اسمه <code>Item</code>. رأيت <code>iter</code> في <a href="iterators.html">فصل الـ iterator</a>.</p>
+
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>النوع الواحد يملأ الـ <code>associated type</code> مرة واحدة، لأن الـ trait تُنفَّذ عليه مرة واحدة.</p>
+</div>
+
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>نسيان <code>type Item = String;</code> داخل التنفيذ. المترجم يقول إن <code>Item</code> ناقص. الخطأ <code>E0046</code>.</p>
+</div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا يحدث لو نفّذت <code>Store</code> لـ <code>Names</code> مرتين بـ <code>Item = String</code> ثم <code>Item = i32</code>؟</p>
+  <p class="q">توقّع: ماذا يحدث لو نفّذت <code>Store</code> لـ <code>Names</code> مرتين، بـ <code>Item = String</code> ثم <code>Item = i32</code>؟ <a class="ref-block" href="#block-130-assoc-type">(انظر الكتلة <code>code/chapters/130-assoc-type.rs</code>&#8288;)</a></p>
   <details>
-    <summary>يعمل، وتصير نسختان من الـ <code>trait</code>.</summary>
-    <p>لا. الـ <code>associated type</code> واحد لكل نوع، ولا يقبل أكثر من تحديد.</p>
+    <summary>يعمل، وتصير نسختان من الـ trait.</summary>
+    <p>لا. النسختان تحتاجان معامل نوع. هنا الخانة مربوطة بالتنفيذ، والتنفيذ واحد.</p>
   </details>
   <details>
     <summary>يرفض المترجم التنفيذ الثاني.</summary>
-    <p>نعم، لأنه يتعارض مع الأول في النوع المرتبط نفسه.</p>
+    <p>نعم. الرسالة تقول <code>conflicting implementations</code>، أي تنفيذان متعارضان. الخطأ <code>E0119</code>.</p>
   </details>
   <details>
-    <summary>يختار المترجم الأول ويُهمل الثاني.</summary>
-    <p>لا. لا اختيار في الخفاء: التعارض خطأ يوقف الترجمة.</p>
+    <summary>يختار المترجم الأول ويهمل الثاني.</summary>
+    <p>لا. المترجم لا يختار في الخفاء. التنفيذان معًا خطأ يوقف الترجمة.</p>
   </details>
-</div><h2 id="operator">2. تحميل العمليات<a class="anchor" href="#operator" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تجعل <code>+</code> تعمل على نوعك.</p>
+</div>
 
-<p>العمليات في Rust <code>traits</code> في المكتبة القياسية: <code>Add</code> لـ <code>+</code>، والـ <code>PartialEq</code> لـ <code>==</code>.</p>
-<p>فتحميل العملية ليس سحرًا: هو تنفيذ <code>trait</code> موجود.</p>
+<h2 id="operator">2. حين يعمل الرمز + على نوعك<a class="anchor" href="#operator" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض <code>+</code> على نوعك حتى تعلّمه معناه.</p>
+
+<p>العددان <code>1 + 2</code> يُجمعان. ثم تصنع نقطة، وتكتب <code>a + b</code>، فيرفض المترجم.</p>
+<p>الرفض ليس منعًا للجمع. نوعك لم يقل بعد ماذا يعني <code>+</code> عنده. الرمز مربوط بـ trait جاهزة، وتنفيذها يعطيه المعنى.</p>
+<p><b>تحميل العملية (operator overloading) هو إعطاء رمز جاهز معنى على نوعك، بتنفيذ الـ trait الخاصة به.</b></p>
+<p>الرمز <code>+</code> مربوط بالـ trait <code>Add</code> في <code>std::ops</code>. لذلك يبدأ البرنامج باستيرادها، كما في <a href="modules.html">فصل الوحدات</a>.</p>
+
+<pre class="snippet"><code>use std::ops::Add;</code></pre>
 
 <figure class="code" id="block-131-operator">
   <div class="code__bar"><span class="code__name">code/chapters/131-operator.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -170,26 +229,81 @@ fn main() {
 same: true</div>
 </figure>
 
-<p>لاحظ <code>type Output = Point</code>: ناتج الجمع نوع أيضًا، وقد يكون مختلفًا عن الطرفين.</p>
-<p>أما <code>PartialEq</code> فجاء من الـ <code>derive</code>، ولهذا عملت المقارنة بلا كود منك.</p>
+<p>سطر <code>derive</code> (الاشتقاق) يطلب أربع سمات جاهزة:</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>الاسم</th><th>أثره في هذا البرنامج</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>Debug</code></td><td>الطباعة بـ <code>{:?}</code>، فظهر <code>Point { x: 4, y: 6 }</code>.</td></tr>
+    <tr><td><code>Clone</code></td><td>نسخة تطلبها أنت بالاسم.</td></tr>
+    <tr><td><code>Copy</code> (النسخ التلقائي)</td><td>بقي الطرفان <code>a</code> ثم <code>b</code> صالحين بعد الجمع، لأن الجمع أخذ نسخة.</td></tr>
+    <tr><td><code>PartialEq</code></td><td>عملت <code>==</code>، فطُبع <code>same: true</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<ol>
+  <li><code>type Output = Point;</code> ناتج الجمع نقطة. هذا هو الدرس السابق داخل <code>Add</code>.</li>
+  <li><code>add(self, other: Point)</code> هي الدالة التي يستدعيها <code>+</code> من غير أن تكتب اسمها.</li>
+  <li><code>self</code> بلا <code>&amp;</code> تأخذ الطرف الأيسر. الطرف <code>other</code> هو الأيمن.</li>
+  <li>الجمع هنا <code>1 + 3</code> ثم <code>2 + 4</code>، فالناتج النقطة <code>4</code> ثم <code>6</code>.</li>
+</ol>
+
+<div class="ask"><strong>سؤال:</strong> هل يجب أن يكون الناتج من نوع الطرفين؟</div>
+<p>لا. <code>Output</code> نوع مستقل. هنا اخترنا <code>Point</code> لأن جمع نقطتين يعطي نقطة.</p>
 
 <div class="wrong">
   <span class="tag">طريق مغري</span>
-  <pre><code>impl Add for Point {
-    type Output = Point;
-    fn add(self, other: Point) -> Point { /* ... */ }
-}
-
-let sum = a + b;   // a moved into add</code></pre>
-  <p>يعمل، لكن الـ <code>a</code> والـ <code>b</code> انتقلا ولم يبقيا صالحين بعد الجمع.</p>
-  <p>الحل إن أردت الاحتفاظ بهما: نفّذ <code>Add</code> على <code>&amp;Point</code> أيضًا، أو اجعل النوع <code>Copy</code> كما هنا.</p>
+  <pre><code>let sum = a + b;
+println!("{:?}", a); // needs Copy, or a is gone</code></pre>
+  <p>الجمع ينجح. لكن <code>add</code> أخذت الطرفين. بلا <code>Copy</code> يصير <code>a</code> غير صالح، ويرفض المترجم طباعته. الخطأ <code>E0382</code>.</p>
+  <p>إن أردت الإبقاء على الطرفين، فإمّا <code>Copy</code> كما هنا، وإمّا تنفيذ <code>Add</code> على <code>&amp;Point</code> حتى يأخذ الجمع <code>reference</code> لا قيمة.</p>
 </div>
 
-<h2 id="supertrait">3. supertrait: شرط على من ينفّذ<a class="anchor" href="#supertrait" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تطلب أن يكون النوع قادرًا على شيء قبل أن ينفّذ الـ <code>trait</code> الخاص بك</p>
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>الرمز لا يعمل على نوعك حتى تنفّذ الـ trait المربوطة به. الـ trait <code>Add</code> تطلب <code>Output</code> قبل <code>add</code>.</p>
+</div>
 
-<p><code>trait Named: fmt::Display</code> تعني: من ينفّذ <code>Named</code> يجب أن ينفّذ <code>Display</code> قبله.</p>
-<p>والفائدة أن دوالك الافتراضية تستطيع استعمال ما يضمنه الـ <code>supertrait</code>.</p>
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>كتابة <code>add</code> ونسيان <code>type Output</code>. المترجم يسمّي الناقص. الخطأ <code>E0046</code>.</p>
+</div>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: لماذا بقي <code>a</code> صالحًا بعد <code>a + b</code>؟ <a class="ref-block" href="#block-131-operator">(انظر الكتلة <code>code/chapters/131-operator.rs</code>&#8288;)</a></p>
+  <details>
+    <summary>لأن الجمع لا يأخذ الطرفين أبدًا.</summary>
+    <p>لا. <code>add</code> هنا تأخذ <code>self</code> بالقيمة. في نوع بلا <code>Copy</code> ينتقل الطرف الأيسر.</p>
+  </details>
+  <details>
+    <summary>لأن <code>Point</code> ينفّذ <code>Copy</code>، فدخل الجمعَ نسخةٌ.</summary>
+    <p>نعم. الأصل بقي في مكانه، والنسخة دخلت إلى <code>add</code>.</p>
+  </details>
+  <details>
+    <summary>لأن <code>println!</code> يعيد القيمة بعد الطباعة.</summary>
+    <p>لا. الطباعة لا تعيد ما انتقل. الذي أبقى <code>a</code> هو <code>Copy</code>.</p>
+  </details>
+</div>
+
+<h2 id="supertrait">3. supertrait: شرط قبل التنفيذ<a class="anchor" href="#supertrait" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تشترط الـ trait تنفيذ trait أخرى قبلها.</p>
+
+<p>تريد دالة جاهزة تطبع اسم الشيء بـ <code>{}</code>. هذه الطباعة تطلب أن تعرف القيمة كيف تعرض نفسها للقارئ.</p>
+<p>لو كُتب الجسم بلا شرط، قد ينفّذه نوع لا يعرف العرض، فينكسر سطر كتبته أنت.</p>
+<p><b>الـ <code>supertrait</code> (سمة أعلى) شرط تكتبه الـ trait: لا ينفّذني نوع حتى ينفّذ تلك الـ trait أيضًا.</b></p>
+<p>الشرط يشبه التسجيل في دورة: لا تدخل المتقدمة قبل الأولى. يُفحص عند التنفيذ، لا في منتصف الدالة.</p>
+
+<p>العرض للقارئ اسمه <code>Display</code>. الأقواس <code>{}</code> تستعمله منذ أول برنامج، ولم نسمّه قبل الآن.</p>
+<p><b><code>Display</code> تقول كيف تظهر القيمة في جملة يقرأها إنسان.</b> العدد والنص ينفّذانها جاهزين. ونوعك يكتب التنفيذ إن أراد <code>{}</code>.</p>
+<p>أما <code>{:?}</code> فطريق آخر اسمه <code>Debug</code>، وهو للمبرمج. لذلك ظهرت النقطة بأسماء الـ <code>field</code> (الحقل).</p>
+
+<pre class="snippet"><code>trait Named: fmt::Display {</code></pre>
+
+<p>النقطتان هنا ليستا نوع متغيّر. معناهما: <code>Named</code> تطلب <code>Display</code> معها. الوحدة <code>fmt</code> هي وحدة المكتبة التي فيها <code>Display</code>.</p>
 
 <figure class="code" id="block-133-supertrait">
   <div class="code__bar"><span class="code__name">code/chapters/133-supertrait.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -222,14 +336,74 @@ fn main() {
   <div class="code__out">name: Omar</div>
 </figure>
 
-<p>في <code>label</code> استعملنا <code>{self}</code>، وهذا يعمل لأن <code>Display</code> مضمون بالـ <code>supertrait</code>.</p>
-<p>ولو حذفت <code>impl Named for User {}</code> لما عمل شيء، لأن الـ <code>trait</code> يحتاج تنفيذًا صريحًا ولو كان فارغًا.</p>
+<pre class="snippet"><code>fn label(&amp;self) -&gt; String {
+    format!("name: {self}")
+}</code></pre>
 
-<h2 id="newtype">4. newtype: تنفيذ <bdi>trait</bdi> غريب على نوع غريب<a class="anchor" href="#newtype" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تتجاوز قاعدة تمنعك، بلا كسرها.</p>
+<p><code>format!</code> تبني نصًا ولا تطبعه. الجزء <code>{self}</code> يطلب <code>Display</code>. الطلب ينجح لأن الشرط ضمن العرض.</p>
+<p>الماكرو (macro) <code>format!</code> من عائلة <code>println!</code>. شرح كتابة الماكرو في الفصل التالي.</p>
 
-<p>قاعدة الـ <code>orphan rule</code>: تنفّذ <code>trait</code> إن كان هو أو النوع من عندك.</p>
-<p>وإن كان الاثنان غريبين، فالحل <code>newtype</code> (نوع جديد): <code>struct Wrapper(Vec&lt;String&gt;)</code>.</p>
+<p>تنفيذ <code>Display</code> أول مرة هنا، فنقرؤه قطعة قطعة:</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>القطعة</th><th>معناها</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>fn fmt</code></td><td>الدالة الوحيدة التي تطلبها <code>Display</code>.</td></tr>
+    <tr><td><code>Formatter</code></td><td>مكان تجميع النص قبل خروجه. <code>&amp;mut</code> لأنه يتغيّر أثناء الكتابة.</td></tr>
+    <tr><td><code>&lt;'_&gt;</code></td><td><code>lifetime</code> (مدة الصلاحية) يملؤها المترجم. انظر <a href="lifetimes.html">فصل lifetime</a>.</td></tr>
+    <tr><td><code>fmt::Result</code></td><td>نجاح الكتابة أو فشلها. <code>Result</code> من <a href="error-handling.html">فصل الأخطاء</a>.</td></tr>
+    <tr><td><code>write!</code></td><td>يكتب في <code>f</code>، ولا يطبع على الشاشة.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><code>write!</code> كتب <code>self.name</code>، وهو <code>Omar</code>. ثم <code>impl Named for User {}</code> جسم فارغ، لأن <code>label</code> لها جسم في الـ trait.</p>
+<p>الجسم الفارغ لازم. بلا <code>impl Named</code> لا يجد <code>User</code> الدالة <code>label</code>. الخطأ <code>E0599</code>. وبعد التنفيذ طُبع <code>name: Omar</code>.</p>
+
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p><code>trait A: B</code> تعني أن النوع لا ينفّذ <code>A</code> حتى ينفّذ <code>B</code>. وجسم <code>A</code> يستعمل ما تعد به <code>B</code>.</p>
+</div>
+
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>كتابة <code>impl Named</code> بلا <code>impl Display</code>. ترتيب التنفيذين في الملف لا يهم. إن غاب <code>Display</code>، يقول المترجم إن <code>User</code> لا تنفّذه. الخطأ <code>E0277</code>.</p>
+</div>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: لماذا يعمل <code>{self}</code> داخل <code>label</code>؟ <a class="ref-block" href="#block-133-supertrait">(انظر الكتلة <code>code/chapters/133-supertrait.rs</code>&#8288;)</a></p>
+  <details>
+    <summary>لأن كل نوع يعرف الطباعة بـ <code>{}</code>.</summary>
+    <p>لا. نوعك لا يعرف <code>{}</code> حتى ينفّذ <code>Display</code>. لذلك كُتب التنفيذ لـ <code>User</code>.</p>
+  </details>
+  <details>
+    <summary>لأن <code>Named</code> تشترط <code>Display</code>.</summary>
+    <p>نعم. الجسم الافتراضي يعتمد على الشرط. بلا الشرط لا يُقبل <code>{self}</code> هنا.</p>
+  </details>
+  <details>
+    <summary>لأن <code>format!</code> تقبل أي قيمة بلا شرط.</summary>
+    <p>لا. <code>format!</code> مثل <code>println!</code>: <code>{}</code> تطلب <code>Display</code> من القيمة.</p>
+  </details>
+</div>
+
+<h2 id="newtype">4. newtype: غلاف من صنعك<a class="anchor" href="#newtype" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> متى يُمنع التنفيذ، وكيف يحل الغلاف المنع بلا كسر القاعدة.</p>
+
+<p>تريد طباعة <code>Vec&lt;String&gt;</code> بـ <code>{}</code>. تكتب التنفيذ على القائمة، فيرفض المترجم.</p>
+<p><code>Display</code> من المكتبة، و <code>Vec</code> من المكتبة. برنامجك لا يملك أي طرف. الخطأ <code>E0117</code>.</p>
+<p><b>الـ <code>orphan rule</code> (قاعدة اليتيم): تنفّذ trait على نوع فقط إن كانت الـ trait من برنامجك، أو كان النوع من برنامجك.</b></p>
+<p>البرنامج هنا هو الـ crate الذي يبنيه <code>cargo</code>. رأيت الاسم في <a href="cargo.html">فصل cargo</a>.</p>
+<p>لو سُمح بالتنفيذ حين يكون الطرفان غريبين، لتعارض تنفيذك مع تنفيذ يضيفه صاحب المكتبة لاحقًا.</p>
+
+<p><b>الـ <code>newtype</code> (نوع جديد) نوع من برنامجك، داخله نوع آخر، حتى تصير أنت صاحب الغلاف.</b></p>
+<p>يشبه ظرفًا عليه اسمك: الداخل قد يكون من جهة أخرى، والظرف ظرفك فتكتب عليه. الداخل يبقى مقروءًا من برنامجك، فالظرف لا يخفيه عنك.</p>
+
+<pre class="snippet"><code>struct Wrapper(Vec&lt;String&gt;);</code></pre>
+
+<p>هذا <code>tuple struct</code> (الهيكل الصفّي) من <a href="structs.html">فصل الـ struct</a>. تصل إلى الداخل بـ <code>self.0</code>، لأن الموضع مرقّم.</p>
 
 <figure class="code" id="block-132-newtype">
   <div class="code__bar"><span class="code__name">code/chapters/132-newtype.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -262,59 +436,101 @@ fn main() {
 [a, b]</div>
 </figure>
 
-<p>الـ <code>Wrapper</code> نوعك أنت، فتستطيع أن تنفّذ عليه <code>Display</code> ولو كان الداخل <code>Vec</code> من المكتبة.</p>
-<p>والثمن أنك تحتاج أن تمرّر الدوال يدويًا، أو تنفّذ <code>Deref</code> لتصل إليها.</p>
+<ol>
+  <li><code>Meters(f64)</code> يلفّ عددًا. العدد وحده يُطبع <code>12.5</code>. بعد الغلاف طُبع <code>12.5 m</code>.</li>
+  <li><code>self.0</code> في <code>fmt</code> هو العدد المحفوظ، ثم يُكتب بعده الحرفان <code>m</code>.</li>
+  <li><code>join</code> تلصق نصوص القائمة وبينها فاصلة، فصار الداخل <code>a, b</code>.</li>
+  <li>العرض أحاط ذلك بقوسين، فطُبع <code>[a, b]</code>.</li>
+</ol>
 
-<div class="note">
-  <span class="note__label">من درس سابق</span>
-  <p>
-    الـ <code>Deref</code> هنا هو نفسه من الفصل التاسع عشر (smart pointers): تنفيذه على <code>Wrapper</code> يجعله يتصرف
-    كالـ <code>Vec</code> في الاستدعاءات، بلا نسخ.
-  </p>
+<p><code>println!("{distance}")</code> يستعمل <code>Display</code> التي كتبناها. بلا التنفيذ يُرفض السطر، لأن <code>Meters</code> نوع جديد.</p>
+
+<div class="ask"><strong>سؤال:</strong> هل تضيع دوال <code>Vec</code> بعد اللف؟</div>
+<p>الغلاف ليس <code>Vec</code>، فلا تظهر <code>push</code> عليه وحدها. تمرّر الطلب بدالة منك، أو تنفّذ <code>Deref</code>.</p>
+<p>رأيت <code>Deref</code> مع <code>Box</code> في <a href="smart-pointers.html">فصل Box</a>. مثال هذا الدرس يحتاج العرض فقط، فلم ينفّذها.</p>
+
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>إن كانت الـ trait والنوع من خارج برنامجك، فلفّ النوع في <code>newtype</code>، ثم نفّذ على الغلاف.</p>
+</div>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: لماذا قُبل التنفيذ على <code>Wrapper</code> ورُفض على <code>Vec&lt;String&gt;</code>؟ <a class="ref-block" href="#block-132-newtype">(انظر الكتلة <code>code/chapters/132-newtype.rs</code>&#8288;)</a></p>
+  <details>
+    <summary>لأن اسم <code>Wrapper</code> أقصر.</summary>
+    <p>لا. القاعدة تنظر إلى صاحب الـ trait وصاحب النوع، لا إلى طول الاسم.</p>
+  </details>
+  <details>
+    <summary>لأن <code>Wrapper</code> نوع من هذا البرنامج.</summary>
+    <p>نعم. <code>Display</code> ما زالت من المكتبة، لكن أحد الطرفين صار محليًا.</p>
+  </details>
+  <details>
+    <summary>لأن القائمة داخل الغلاف صارت محلية.</summary>
+    <p>لا. <code>Vec</code> بقيت من المكتبة. الذي تغيّر هو الغلاف الذي نُفّذ عليه.</p>
+  </details>
 </div>
 
 <h2 id="exercises">5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة قيد إلى بناء <code>trait</code> بنوع مرتبط.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة تنفيذ إلى لفّ قائمة.</p>
+
+<p>حاول أولًا دون فتح الحلول.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>هل يُترجم هذا؟ <code>trait A { type T; } impl A for i32 { type T = u8; type T = u16; }</code></span></li>
-  <li><b>اشرح</b><span>لماذا لا تستطيع تنفيذ <code>Display</code> على <code>Vec&lt;String&gt;</code> مباشرة؟</span></li>
-  <li><b>أصلح</b><span>هذه الشيفرة تنفّذ <code>Add</code> وتنسى <code>type Output</code>. أصلحها.</span></li>
-  <li><b>عدّل</b><span>اجعل <code>Store</code> يقبل <code>i32</code> أيضًا، بتنفيذ ثانٍ على نوع ثانٍ.</span></li>
-  <li><b>ابنِ</b><span>ابنِ <code>trait Area</code> بنوع مرتبط، ونفّذه على مستطيل ومربّع، ثم اكتب دالة تجمع المساحات.</span></li>
-  <li><b>انقل</b><span>خذ قائمة نصوص من الفصل العاشر (المجموعات)، ولفّها في <code>newtype</code>، ونفّذ عليه <code>Display</code> يطبعها سطرًا سطرًا.</span></li>
+  <li><b>توقّع</b><span>هل يُترجم تنفيذ واحد يملأ <code>type T</code> مرتين، مرة بـ <code>u8</code> ومرة بـ <code>u16</code>، على <code>i32</code>؟</span></li>
+  <li><b>اشرح</b><span>لماذا لا تنفّذ <code>Display</code> على <code>Vec&lt;String&gt;</code> مباشرة؟ اذكر صاحب الـ trait وصاحب النوع.</span></li>
+  <li><b>أصلح</b><span>الشيفرة تحت السلّم تنقصها قطعة واحدة من تنفيذ <code>Add</code>. أضفها. لا طباعة مطلوبة.</span></li>
+  <li><b>عدّل</b><span>أضف إلى مثال <code>Store</code> نوعًا <code>Scores</code> عنصره <code>i32</code>. ضع عددين، واطبع <code>count</code>. يجب أن يظهر <code>2</code>.</span></li>
+  <li><b>ابنِ</b><span>اكتب <code>trait Area</code> بخانة <code>Unit</code> ودالة <code>area</code>. نفّذها على مستطيل ومربع بوحدة <code>f64</code>. اجمع مساحات كل نوع في دالة، واطبع المجموعين.</span></li>
+  <li><b>انقل</b><span>لفّ قائمة نصوص في <code>newtype</code>. اطبع كل نص في سطر يسبقه <code>-</code>. النصوص: <code>start</code> ثم <code>load</code> ثم <code>done</code>.</span></li>
 </ol>
-
-<p>التمرين الثالث، بشيفرته الخاطئة:</p>
 
 <pre class="snippet"><code>use std::ops::Add;
 
-struct Point {
-    x: i32,
-    y: i32,
-}
+struct Point { x: i32, y: i32 }
 
 impl Add for Point {
-    fn add(self, other: Point) -> Point {   // error: missing type Output
+    fn add(self, other: Point) -&gt; Point {
         Point { x: self.x + other.x, y: self.y + other.y }
     }
 }</code></pre>
 
 <details class="hint">
-  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
-  <p>الـ <code>Add</code> يعرف نوع ناتجه. اسأل: أين يُعلن ذلك في الـ <code>trait</code> نفسه؟</p>
+  <summary>تلميح أول للتمرين الثالث</summary>
+  <p>ارجع إلى الدرس الثاني. ماذا كُتب فوق <code>fn add</code> في المثال؟</p>
 </details>
 <details class="hint">
-  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
-  <p>الـ <code>trait</code> يعلن <code>type Output</code>، والتنفيذ يجب أن يملأه قبل الدالة. الرسالة تسمّي العنصر الناقص.</p>
+  <summary>تلميح ثانٍ للتمرين الثالث</summary>
+  <p>الناقص <code>type Output</code>. ضعه أول سطر في التنفيذ، واترك <code>add</code> كما هي.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الأول</summary>
+  <p>لا يُترجم. الخانة مُلئت مرتين في التنفيذ نفسه. الرسالة <code>duplicate definitions</code>. الخطأ <code>E0201</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثاني</summary>
+  <p>الـ trait <code>Display</code> من المكتبة، والقائمة <code>Vec</code> من المكتبة أيضًا. برنامجك لا يملك طرفًا، فتمنع <code>orphan rule</code> التنفيذ.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>أضف <code>type Output = Point;</code> في أول التنفيذ، ثم اترك <code>add</code> كما هي.</p>
+  <p>أضف <code>type Output = Point;</code> في أول التنفيذ. بعدها يقبل المترجم الدالة.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الرابع</summary>
+  <pre class="snippet"><code>struct Scores { items: Vec&lt;i32&gt; }
+
+impl Store for Scores {
+    type Item = i32;
+    fn put(&amp;mut self, item: Self::Item) {
+        self.items.push(item);
+    }
+    fn count(&amp;self) -&gt; usize { self.items.len() }
+}</code></pre>
+  <p>في <code>main</code> أنشئ القائمة فارغة، واستدع <code>put</code> مرتين، ثم اطبع <code>count</code>.</p>
 </details>
 
 <details>
-  <summary>حل التمرين الخامس: <code>Area</code> بنوع مرتبط</summary>
+  <summary>حل التمرين الخامس: <code>Area</code></summary>
+  <p>مساحتا المستطيلين 6 و 5، فالمجموع 11. ومساحتا المربعين 4 و 9، فالمجموع 13.</p>
   <figure class="code" id="block-ex16-assoc">
   <div class="code__bar"><span class="code__name">code/exercises/ex16-assoc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Area {
@@ -371,10 +587,11 @@ fn main() {
   <div class="code__out">rectangles: 11
 squares: 13</div>
 </figure>
+  <p><code>total</code> تطلب <code>Unit = f64</code>، فتجمع أعدادًا عشرية. التعبير <code>|s| s.area()</code> هو <code>closure</code> (الدالة المُغلَقة) من فصل الـ iterator.</p>
 </details>
 
 <details>
-  <summary>حل التمرين السادس: <code>newtype</code> يطبع قائمة</summary>
+  <summary>حل التمرين السادس: قائمة في أسطر</summary>
   <figure class="code" id="block-ex17-newtype">
   <div class="code__bar"><span class="code__name">code/exercises/ex17-newtype.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::fmt;
@@ -402,34 +619,37 @@ fn main() {
 - load
 - done</div>
 </figure>
+  <p><code>writeln!</code> تكتب سطرًا في مكان العرض. العلامة <code>?</code> تخرج بالخطأ إن فشلت الكتابة. القيمة <code>Ok(())</code> تعني النجاح.</p>
+  <p>لذلك ظهرت ثلاثة أسطر، كل سطر يبدأ بشرطة.</p>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>عرّف <code>trait Report</code> بنوع مرتبط وبـ <code>supertrait</code> يضمن <code>Display</code>، ودالة افتراضية تطبع تقريرًا. نفّذه على نوعك، ثم لفّ <code>Vec&lt;i32&gt;</code> في <code>newtype</code> ونفّذ عليه <code>Report</code> نفسه.</p>
-  <p>إن احتجت أن تفتح الدرس الرابع لتعرف كيف يمرّ <code>Display</code> عبر الـ <code>newtype</code>، فارجع إليه ثم عُد.</p>
+  <p>عرّف <code>trait Report</code> بخانة مرتبطة، وشرط يطلب <code>Display</code>، ودالة افتراضية تبني تقريرًا.</p>
+  <p>نفّذها على نوعك. ثم لفّ <code>Vec&lt;i32&gt;</code>، ونفّذ على الغلاف <code>Display</code> ثم <code>Report</code>.</p>
+  <p>إن احتجت شكل العرض، فارجع إلى الدرس الرابع ثم عُد.</p>
 </div>
 
 <h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أي أداة تختار لكل حاجة.</p>
 
-<div class="two">
-  <div><b>associated type</b><span>نوع واحد لكل نوع منفّذ، يُذكر في القيود.</span></div>
-  <div><b>operator</b><span><code>trait</code> في المكتبة، تنفّذه فيعمل الرمز على نوعك.</span></div>
-  <div><b>supertrait</b><span>شرط على المنفّذ، يضمن لدوالك الافتراضية ما تحتاجه.</span></div>
-  <div><b>newtype</b><span>نوعك يلفّ نوعًا غريبًا، فتستطيع تنفيذ ما مُنع عليك.</span></div>
-</div>
+<ol class="rules">
+  <li><b>الخانة المرتبطة يملؤها التنفيذ مرة.</b><span>نوع واحد لكل نوع ينفّذ الـ trait.</span></li>
+  <li><b>الرمز يعمل بعد تنفيذ الـ trait الخاصة به.</b><span><code>+</code> تطلب <code>Add</code>، والمساواة تطلب <code>PartialEq</code>.</span></li>
+  <li><b>الـ supertrait شرط قبل التنفيذ.</b><span>الجسم الافتراضي يستعمل ما يضمنه الشرط.</span></li>
+  <li><b>الـ newtype غلاف من برنامجك.</b><span>به تنفّذ على نوع كان طرفاه غريبين.</span></li>
+</ol>
 
-<p>والقاعدة التي تجمعها: الـ <code>trait</code> عقد، وهذه الأدوات تكتب العقود الأصعب بلا كسر قواعد الـ <code>ownership</code> ولا قاعدة الـ <code>orphan</code>.</p>
-
+<p>الفصل التالي يشرح الماكرو: شيفرة تكتب شيفرة قبل الترجمة.</p>
+<p><a href="macros.html">الفصل التالي: الماكرو</a></p>
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>
   <ol>
-    <li><a href="#assoc"><span class="rail__n">1.</span><span class="rail__t">associated type داخل الـ trait</span></a></li>
-    <li><a href="#operator"><span class="rail__n">2.</span><span class="rail__t">تحميل العمليات</span></a></li>
-    <li><a href="#supertrait"><span class="rail__n">3.</span><span class="rail__t">supertrait: شرط على من ينفّذ</span></a></li>
-    <li><a href="#newtype"><span class="rail__n">4.</span><span class="rail__t">newtype: تنفيذ trait غريب على نوع غريب</span></a></li>
+    <li><a href="#assoc"><span class="rail__n">1.</span><span class="rail__t">associated type: نوع يُترك للتنفيذ</span></a></li>
+    <li><a href="#operator"><span class="rail__n">2.</span><span class="rail__t">حين يعمل الرمز + على نوعك</span></a></li>
+    <li><a href="#supertrait"><span class="rail__n">3.</span><span class="rail__t">supertrait: شرط قبل التنفيذ</span></a></li>
+    <li><a href="#newtype"><span class="rail__n">4.</span><span class="rail__t">newtype: غلاف من صنعك</span></a></li>
     <li><a href="#exercises"><span class="rail__n">5.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
     <li><a href="#summary"><span class="rail__n">6.</span><span class="rail__t">خلاصة الفصل</span></a></li>
   </ol>

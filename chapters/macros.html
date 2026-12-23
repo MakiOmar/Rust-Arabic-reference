@@ -56,39 +56,99 @@
 <main id="main">
 <header class="chapter-head">
   <p class="eyebrow">الفصل 23 · من الكتاب الرسمي (فصل 20 في الكتاب)</p>
-  <h1>macros: كود يكتب كودًا</h1>
+  <h1>الماكرو: شيفرة تكتب شيفرة</h1>
   <p class="lede">
-    كل <code>println!</code> كتبتها حتى الآن كانت <code>macro</code> لا دالة. هذا الفصل يشرح لماذا
-    احتجناها أصلًا، وكيف تكتب واحدة بنفسك بـ <code>macro_rules!</code>: قواعد، وتكرار، وحدود واضحة.
+    كل <code>println!</code> كتبتها حتى الآن لم تكن دالة. هذا الفصل يقول لماذا احتجنا هذا الشكل،
+    وكيف تكتب واحدًا بنفسك: قاعدة تطابق ما كتبته، ثم شيفرة تحلّ محل النداء.
   </p>
   <div class="meta">
     <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch20-05-macros.html"><bdi>The Rust Programming Language — chapter 20.5</bdi></a></span>
     <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/macros.html"><bdi>Rust by Example — macros</bdi></a></span>
     <span>مستوى: متقدّم</span>
-    <span>قراءة: 28 دقيقة</span>
+    <span>قراءة: 40 دقيقة</span>
   </div>
 </header>
 
-<h2 id="why">1. لماذا macro لا دالة<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين ما تفعله الدالة وما يفعله الـ <code>macro</code>.</p>
-
-<p>الدالة تأخذ قيمًا وتعيد قيمة، والعدد معروف: <code>println!("{x}")</code> يقبل عددًا متغيّرًا من الوسائط، وهذا لا تقبله دالة عادية.</p>
-<p>الـ <code>macro</code> يعمل قبل الترجمة: يأخذ الكود كما كتبته ويكتب كودًا آخر مكانه.</p>
-<p>ولهذا يظهر <code>!</code> بعد الاسم: علامة أن ما بعدها <code>macro</code> لا دالة.</p>
-
 <div class="note">
-  <span class="note__label">من درس سابق</span>
-  <p>
-    الـ <code>vec!</code> في الفصل العاشر (المجموعات)، والـ <code>format!</code>، والـ <code>assert_eq!</code> في فصل الاختبار:
-    كلها <code>macros</code>. كنت تستعملها بلا أن تعرف أنها من هذا الفصل.
-  </p>
+  <span class="note__label">قبل أن تبدأ</span>
+  <p>من <a href="functions.html">فصل الدوال</a>: الدالة تأخذ عددًا معروفًا من الوسائط. ومن <a href="collections.html">فصل المجموعات</a>: <code>vec!</code> تبني قائمة.</p>
+  <p>ومن <a href="first-program.html">فصل أول برنامج</a>: العلامة <code>!</code> بعد الاسم تعني أن النداء ليس دالة عادية.</p>
 </div>
 
-<h2 id="rules">2. macro_rules: قواعد تُطابق كودك<a class="anchor" href="#rules" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب أول <code>macro</code>، وكيف تُطابق أجزاء الوسائط.</p>
+<h2 id="why">1. لماذا لا تكفي الدالة هنا<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين عمل الدالة وعمل الماكرو، ولماذا تظهر <code>!</code>.</p>
 
-<p><code>macro_rules!</code> يعرّف <code>macro</code> بقواعد: كل قاعدة <code>pattern</code> على اليسار، والكود الذي يُكتب مكانه على اليمين.</p>
-<p><code>$n:expr</code> يعني «أي تعبير، وسمّه <code>n</code>»، والـ <code>$name:ident</code> يعني «اسم واحد».</p>
+<p>الدالة تستقبل قيمًا بعد أن تُحسب. وعدد معاملاتها مكتوب في تعريفها: واحد، أو اثنان، أو صفر.</p>
+<p>ثم تكتب <code>println!("{}", x)</code> مرة، و <code>println!("{} {}", x, y)</code> مرة أخرى. العدد يتغيّر، والدالة العادية لا تقبل ذلك.</p>
+<p>تحتاج أداة تعمل قبل الترجمة: تقرأ ما كتبته كما هو، وتضع مكانه شيفرة أخرى. هذه الأداة هي الماكرو (macro).</p>
+<p><b>الماكرو نداء ينتهي غالبًا بـ <code>!</code>، ويستبدل المترجم نداءه بشيفرة قبل أن يفحص الأنواع.</b></p>
+<p>تخيّله ختمًا على ورقة. أنت تكتب اسم الختم، والختم يطبع فقرة كاملة مكان الاسم. الورقة التي يقرأها المترجم هي الفقرة، لا الاسم المختصر.</p>
+<p>المقارنة تقف هنا: الختم يطبع النص نفسه كل مرة. والماكرو يملأ الفقرة بما وضعته أنت بين القوسين.</p>
+
+<p>أصغر فرق تراه في الشكل:</p>
+
+<pre class="snippet"><code>add(1, 2);      // function: fixed arguments
+println!("{x}"); // macro: the ! marks it</code></pre>
+
+<p>الدالة <code>add</code> تُستدعى بقوسين فقط. والماكرو يُعرف بالعلامة <code>!</code> قبل القوسين.</p>
+
+<div class="note">
+  <span class="note__label">استعملته من قبل</span>
+  <p><code>vec!</code> في فصل المجموعات، و <code>format!</code>، و <code>assert_eq!</code> في <a href="testing.html">فصل الاختبار</a>: كلها ماكرو. كنت تناديها قبل أن تكتب واحدًا.</p>
+</div>
+
+<div class="ask"><strong>سؤال:</strong> لماذا لا نجعل كل شيء ماكرو، ما دام يقبل أي عدد؟</div>
+<p>لأن الدالة تفحص الأنواع عند تعريفها، ورسالتها أوضح. والماكرو يكتب شيفرة ثم تُفحص الشيفرة. ابدأ بالدالة. واكتب ماكرو فقط حين تعجز الدالة عن شكل النداء.</p>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: لماذا يقبل <code>println!</code> وسيطًا واحدًا وثلاثة وسائط، ولا تقبل ذلك دالة عادية؟</p>
+  <details>
+    <summary>لأن الطباعة أسرع من أي دالة.</summary>
+    <p>لا. السرعة ليست السبب. السبب أن عدد الوسائط غير ثابت، والدالة تطلب عددًا معروفًا.</p>
+  </details>
+  <details>
+    <summary>لأن الماكرو يقرأ النداء ويكتب شيفرة تناسبه قبل الترجمة.</summary>
+    <p>نعم. كل شكل نداء يصير شيفرة ثابتة العدد قبل أن تُفحص الأنواع.</p>
+  </details>
+  <details>
+    <summary>لأن العلامة <code>!</code> تلغي فحص الأنواع.</summary>
+    <p>لا. الفحص يبقى. يتأخر فقط إلى ما بعد كتابة الشيفرة الجديدة.</p>
+  </details>
+</div>
+
+<h2 id="rules">2. macro_rules: قاعدة تطابق نداءك<a class="anchor" href="#rules" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعرّف ماكرو، وكيف تقرأ الجزء الأيسر والجزء الأيمن، وترى النداء وما يحلّ محله.</p>
+
+<p>تريد قائمة فيها مربع كل عدد تعطيه: 1 يصير 1، و 2 يصير 4. وعدد الأعداد غير ثابت.</p>
+<p>الدالة لا تقبل قائمة بلا طول معروف في هذا الشكل. والماكرو يقبل.</p>
+
+<p>التعريف يبدأ بـ <code>macro_rules!</code>. الاسم بعده هو اسم الماكرو. ثم قواعد بين قوسين معقوفين.</p>
+<p><b>كل قاعدة نصفان: شكل النداء على اليسار، والشيفرة التي تُكتب مكانه على اليمين.</b> والسهم <code>=&gt;</code> يفصل النصفين. رأيته في <a href="enums.html">فصل الـ match</a> (المطابقة).</p>
+
+<pre class="snippet"><code>macro_rules! square_all {
+    ($($n:expr),*) =&gt; {
+        vec![$( $n * $n ),*]
+    };
+}</code></pre>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>القطعة</th><th>معناها</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>$n:expr</code></td><td>أي تعبير، وسمّه <code>n</code> داخل هذه القاعدة. التعبير قيمة أو حساب، من <a href="functions.html">فصل الدوال</a>.</td></tr>
+    <tr><td><code>$( ... ),*</code></td><td>كرّر ما في الداخل صفر مرة أو أكثر، والفاصل فاصلة.</td></tr>
+    <tr><td><code>=&gt;</code></td><td>إن طابق النداء اليسار، فاكتب اليمين مكانه.</td></tr>
+    <tr><td><code>$n * $n</code></td><td>في الشيفرة الجديدة، ضع التعبير نفسه مرتين وبينهما ضرب.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>علامة <code>$</code> تقول: هذا الاسم من قاعدة الماكرو، وليس متغيّرًا في برنامجك. بلا <code>$</code> يبحث المترجم عن متغيّر عادي.</p>
+<p>و <code>expr</code> نوع القطعة التي تُلتقط. ليس نوع القيمة مثل <code>i32</code>. هو شكل الشيفرة: تعبير كامل.</p>
+
+<p>هذا هو البرنامج كاملًا. بعده جدول يضع كل نداء بجانب الشيفرة التي تحلّ محله.</p>
 
 <figure class="code" id="block-140-macro-rule">
   <div class="code__bar"><span class="code__name">code/chapters/140-macro-rule.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -109,28 +169,65 @@ fn main() {
 []</div>
 </figure>
 
-<p>لاحظ <code>$( ... ),*</code>: التكرار. يقول «كرّر ما بين القوسين لكل عنصر، والفاصل بينها فاصلة».</p>
-<p>ولأن الـ <code>pattern</code> يقبل صفر عناصر، عمل النداء الفارغ وأعاد قائمة فارغة.</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>ما تكتبه</th><th>ما يصير مكان النداء</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>square_all!(1, 2, 3, 4)</code></td>
+      <td><code>vec![1 * 1, 2 * 2, 3 * 3, 4 * 4]</code></td>
+    </tr>
+    <tr>
+      <td><code>square_all!()</code></td>
+      <td><code>vec![]</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<ol>
+  <li>النداء الأول فيه أربعة تعبيرات. التكرار مشى عليها واحدًا واحدًا، فكُتب الضرب أربع مرات.</li>
+  <li>1 ضرب 1 يساوي 1، و 2 ضرب 2 يساوي 4، ثم 9 ثم 16. لذلك طُبع <code>[1, 4, 9, 16]</code>.</li>
+  <li>النداء الثاني بلا تعبيرات. النجمة <code>*</code> تقبل الصفر، فصارت القائمة فارغة، وطُبع <code>[]</code>.</li>
+  <li>كتبنا نوع القائمة الفارغة <code>Vec&lt;i32&gt;</code> لأن المترجم لا يرى عنصرًا يستنتج منه النوع.</li>
+</ol>
+
+<p>جرّب التوسيع بنفسك: انسخ العمود الأيمن إلى <code>main</code> بدل النداء. يجب أن تحصل على الطباعة نفسها. فعلنا ذلك، والنتيجة واحدة.</p>
+
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>الماكرو لا يحسب المربع بنفسه. هو يكتب شيفرة الضرب، ثم تُترجم تلك الشيفرة كأي شيفرة كتبتها يدك.</p>
+</div>
+
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>فاصلة زائدة في آخر النداء: <code>square_all!(1, 2,)</code>. هذه القاعدة تنتظر تعبيرًا بعد الفاصلة، ولا تجده. الرسالة <code>missing tokens</code>، أي قطع ناقصة. القبول للفاصلة الأخيرة يُكتب بقاعدة إضافية، وستراها في حل التمرين الخامس.</p>
+</div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا يحدث لو نداء <code>square_all!(1, "two")</code>؟</p>
+  <p class="q">توقّع: ماذا يحدث عند <code>square_all!(1, "two")</code>؟ <a class="ref-block" href="#block-140-macro-rule">(انظر الكتلة <code>code/chapters/140-macro-rule.rs</code>&#8288;)</a></p>
   <details>
-    <summary>يعمل، ويطبع نصًا بدل رقم.</summary>
-    <p>لا. <code>$n * $n</code> يحتاج نوعًا يدعم الضرب، والنص لا يدعمه مع نفسه.</p>
+    <summary>يعمل، ويطبع نصًا بدل عدد.</summary>
+    <p>لا. الشيفرة المكتوبة تضرب <code>"two"</code> في نفسه. النص لا يُضرب هكذا، فالترجمة تقف.</p>
   </details>
   <details>
     <summary>يرفض المترجم الشيفرة عند الترجمة.</summary>
-    <p>نعم، لأن الكود المتولّد لا يترجم: الضرب على <code>&amp;str</code> غير معرّف.</p>
+    <p>نعم. الخطأ <code>E0369</code>: لا ضرب بين نصين. الماكرو كتب الضرب، ثم فحص المترجم الأنواع.</p>
   </details>
   <details>
-    <summary>يُطبع الخطأ عند التشغيل.</summary>
-    <p>لا. الـ <code>macro</code> يوسّع قبل الترجمة، فالخطأ يظهر في الترجمة.</p>
+    <summary>يظهر الخطأ بعد تشغيل البرنامج.</summary>
+    <p>لا. التوسيع يحدث قبل الترجمة. البرنامج لا يبدأ أصلًا.</p>
   </details>
-</div><h2 id="multi">3. عدة قواعد: macro يفهم أكثر من شكل<a class="anchor" href="#multi" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف يجرب الـ <code>macro</code> قواعده بالترتيب.</p>
+</div>
 
-<p>كل قاعدة تبدأ بصيغة مختلفة، والمترجم يجرّبها من الأعلى إلى الأسفل ويأخذ أول قاعدة تنطبق.</p>
-<p>وهكذا يقبل <code>macro</code> واحد صيغتين مختلفتين في الكتابة.</p>
+<h2 id="multi">3. أكثر من قاعدة في ماكرو واحد<a class="anchor" href="#multi" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يجرّب الماكرو قواعده بالترتيب، ومتى تسرق قاعدةٌ النداء من أختها.</p>
+
+<p>تريد نداءً يقول <code>number 3</code> فيخرج نص، ونداءً يقول <code>text "hi"</code> فيخرج نص آخر. الشكلان مختلفان.</p>
+<p>قاعدة واحدة لا تصف الشكلين معًا بوضوح. فتكتب قاعدتين، ولكل قاعدة يسار خاص.</p>
+<p><b>الماكرو يجرّب القواعد من أعلى إلى أسفل، ويأخذ أول قاعدة يطابقها النداء.</b></p>
 
 <figure class="code" id="block-141-macro-multi">
   <div class="code__bar"><span class="code__name">code/chapters/141-macro-multi.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -151,25 +248,80 @@ fn main() {
 text hi</div>
 </figure>
 
-<p>لو عكست الترتيب أو جعلت القاعدتين متشابهتين، لصار بعض الكود لا يطابق شيئًا.</p>
-<p>والقاعدة العملية: ابدأ بالأخصّ، واترك العام آخرًا، كما في <code>match</code>.</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>ما تكتبه</th><th>ما يصير مكان النداء</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>describe!(number 3)</code></td>
+      <td><code>format!("number {}", 3)</code></td>
+    </tr>
+    <tr>
+      <td><code>describe!(text "hi")</code></td>
+      <td><code>format!("text {}", "hi")</code></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<ol>
+  <li>النداء الأول يبدأ بكلمة <code>number</code>، فيطابق القاعدة الأولى. الكلمة نفسها جزء من الشكل، وليست تعبيرًا.</li>
+  <li>العدد 3 دخل مكان <code>$n</code>، فصار النص <code>number 3</code>، وهذا ما طُبع في السطر الأول.</li>
+  <li>النداء الثاني لا يطابق الأولى، لأن أوله ليس <code>number</code>. يطابق الثانية، فيُطبع <code>text hi</code>.</li>
+</ol>
+
+<div class="ask"><strong>سؤال:</strong> هل يفسد العمل لو عكست ترتيب هاتين القاعدتين؟</div>
+<p>لا، في هذا المثال. الشكلان لا يتداخلان: نداء يبدأ بـ <code>number</code> لا يطابق قاعدة تبدأ بـ <code>text</code>. جرّبنا العكس، وبقيت الطباعة كما هي.</p>
+<p>الخطر يظهر حين تطابق القاعدة الأولى نداءً قصدته للثانية.</p>
 
 <div class="wrong">
   <span class="tag">طريق مغري</span>
   <pre><code>macro_rules! describe {
-    ($n:expr) => { format!("{n}") };
-    (number $n:expr) => { format!("number {n}") };
+    ($kind:ident $n:expr) =&gt; {
+        format!("{} {}", stringify!($kind), $n)
+    };
+    (number $n:expr) =&gt; {
+        format!("number {}", $n)
+    };
 }</code></pre>
-  <p>يبدو أنه سيميّز الحالتين. لكن القاعدة الأولى تقبل كل تعبير، فبها يطابق <code>number 3</code> أيضًا.</p>
-  <p>والمترجم ينبّهك إلى قاعدة لا تُستخدم أبدًا: <bdi>unused macro definition</bdi>.</p>
-  <p>القاعدة: الأخصّ أولًا، كما في <code>match</code> تمامًا.</p>
+  <p>القاعدة الأولى تطلب اسمًا ثم تعبيرًا. والنداء <code>describe!(number 3)</code> اسم ثم تعبير، فتأخذه الأولى.</p>
+  <p>الطباعة قد تبدو صحيحة، لكن القاعدة الثانية لا تُستعمل أبدًا. المترجم لا يحذّرك من ذلك في الإعداد العادي. التحذير اسمه <code>unused_macro_rules</code>، ويظهر إن طلبته.</p>
+  <p>ضع الشكل الأخص أعلى. واترك الشكل الأعم أسفل، حتى لا يسبق فيلتقط ما ليس له.</p>
 </div>
 
-<h2 id="scope">4. macro يكتب نوعًا كاملًا<a class="anchor" href="#scope" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف يولّد الـ <code>macro</code> تعريفًا كاملًا، لا تعبيرًا فقط.</p>
+<p>وفي المثال المغري، <code>ident</code> تعني اسمًا واحدًا مثل <code>number</code>. الماكرو الجاهز <code>stringify!</code> يحوّل القطعة إلى نص. ذُكر هنا لتقرأ المثال، ولن نبني عليه درسًا.</p>
 
-<p>الـ <code>macro</code> لا يقف عند التعبيرات: يستطيع أن يكتب <code>struct</code> والـ <code>impl</code> كاملين.</p>
-<p>أما <code>$name:ident</code> فيجعله يسمّي ما يولّده بالاسم الذي تعطيه.</p>
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>إن تداخل شكلان، فالأول في الملف يفوز. لذلك يُكتب الأخص قبل الأعم.</p>
+</div>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: في المثال ذي القاعدتين، أي قاعدة يطابقها <code>describe!(text "hi")</code>؟ <a class="ref-block" href="#block-141-macro-multi">(انظر الكتلة <code>code/chapters/141-macro-multi.rs</code>&#8288;)</a></p>
+  <details>
+    <summary>القاعدة الأولى، لأنها تُجرَّب أولًا وتنجح دائمًا.</summary>
+    <p>لا. الأولى تنتظر كلمة <code>number</code> في أول النداء. هذا النداء يبدأ بـ <code>text</code>، فلا يطابقها.</p>
+  </details>
+  <details>
+    <summary>القاعدة الثانية، بعد أن تفشل الأولى.</summary>
+    <p>نعم. الماكرو ينزل إلى التالية فقط حين لا يطابق الشكل الحالي.</p>
+  </details>
+  <details>
+    <summary>لا قاعدة، لأن النص يحتاج شكلًا ثالثًا.</summary>
+    <p>لا. <code>$t:expr</code> يقبل النص <code>"hi"</code>، لأنه تعبير. القاعدة الثانية تطابقه.</p>
+  </details>
+</div>
+
+<h2 id="scope">4. ماكرو يكتب نوعًا كاملًا<a class="anchor" href="#scope" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يولّد الماكرو تعريف <code>struct</code> وتنفيذه، لا تعبيرًا فقط.</p>
+
+<p>تحتاج عدّادًا: نوع فيه عدد، ودالة تبدأ من صفر، ودالة تزيد واحدًا. الشكل يتكرر إن أردت عدّادًا ثانيًا باسم آخر.</p>
+<p>الماكرو يستطيع كتابة التعريف كله. أنت تعطي الاسم فقط.</p>
+<p><b>حين يكون يمين القاعدة تعريفًا، يصير النداء ذلك التعريف بعد التوسيع.</b> بعدها يستعمل برنامجك الاسم كأنه مكتوب بيدك.</p>
+
+<p>القطعة الجديدة هنا <code>$name:ident</code>. معناها: اسم واحد، لا تعبير. العدد <code>3</code> تعبير وليس اسم نوع. والكلمة <code>Counter</code> اسم.</p>
 
 <figure class="code" id="block-142-macro-scope">
   <div class="code__bar"><span class="code__name">code/chapters/142-macro-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -202,49 +354,106 @@ fn main() {
   <div class="code__out">count: 2</div>
 </figure>
 
-<p>هذا الشكل هو الذي تستعمله المكتبات لتوفير تعريفات متكررة: تكتب أنت سطرًا واحدًا، وتُولَّد بقية الشيفرة.</p>
-<p>والثمن أن رسائل الخطأ تشير إلى الشيفرة المتولّدة، وقد تصعب قراءتها في الـ <code>macros</code> الكبيرة.</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>ما تكتبه</th><th>ما يصير مكان النداء</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>make_counter!(Counter);</code></td>
+      <td>تعريف <code>struct Counter</code> ثم <code>impl Counter</code> كما في الشيفرة أدناه.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<pre class="snippet"><code>struct Counter { count: u32 }
+impl Counter {
+    fn new() -&gt; Self { Self { count: 0 } }
+    fn bump(&amp;mut self) { self.count += 1; }
+}</code></pre>
+
+<ol>
+  <li>النداء خارج <code>main</code>، لأن التعريف لا يعيش داخل دالة هنا. بعد التوسيع صار <code>Counter</code> نوعًا في الملف.</li>
+  <li><code>Counter::new()</code> صنعت عدّادًا قيمته 0. هذا من الشيفرة التي كتبها الماكرو.</li>
+  <li><code>bump</code> زادت العدد مرتين: من 0 إلى 1، ثم إلى 2. لذلك طُبع <code>count: 2</code>.</li>
+  <li><code>counter.count</code> يقرأ الـ <code>field</code> (الحقل) مباشرة. المثال جعله ظاهرًا داخل الملف نفسه.</li>
+</ol>
+
+<p>المكتبات تفعل هذا حين يتكرر تعريف طويل. تكتب أنت سطر النداء، ويُكتب الباقي.</p>
+<p>والثمن أن رسالة الخطأ قد تشير إلى الشيفرة بعد التوسيع، لا إلى السطر الذي كتبته. لذلك نبقي الماكرو صغيرًا ما استطعنا.</p>
 
 <div class="note">
   <span class="note__label">حدود هذه الأداة</span>
-  <p>
-    الـ <code>macro_rules!</code> يعمل بالـ <code>match</code> النصي، لا بالأنواع. ولذلك لا يعرف نوع وسائطه، ويترك
-    الخطأ إلى الكود المتولّد. في Rust أداة أخرى تعمل بالأنواع تسمى <code>proc macro</code>، ونذكرها
-    هنا لتسمع الاسم فقط.
-  </p>
+  <p><code>macro_rules!</code> يطابق شكل الشيفرة، ولا يعرف أنواع القيم. لذلك يظهر خطأ الضرب على النص بعد التوسيع، لا داخل القاعدة.</p>
+  <p>في Rust أداة أخرى تنظر إلى الأنواع اسمها <code>proc macro</code>. يكفي هنا أن تسمع الاسم. لن نكتب واحدة في هذا الفصل.</p>
+</div>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: ماذا لو ناديت <code>make_counter!(3)</code> بدل <code>make_counter!(Counter)</code>؟ <a class="ref-block" href="#block-142-macro-scope">(انظر الكتلة <code>code/chapters/142-macro-scope.rs</code>&#8288;)</a></p>
+  <details>
+    <summary>يُنشأ نوع اسمه 3.</summary>
+    <p>لا. اسم النوع لا يكون عددًا. والقاعدة طلبت <code>ident</code>، والعدد ليس اسمًا.</p>
+  </details>
+  <details>
+    <summary>يرفض المترجم النداء، لأن 3 لا يطابق <code>ident</code>.</summary>
+    <p>نعم. شكل النداء لا يوافق القاعدة قبل أن يُكتب أي <code>struct</code>.</p>
+  </details>
+  <details>
+    <summary>يعمل، ويبدأ العدّاد من 3.</summary>
+    <p>لا. الاسم الملتقط يصير اسم النوع، ولا يدخل في قيمة <code>count</code>. البداية تبقى 0.</p>
+  </details>
 </div>
 
 <h2 id="exercises">5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة قاعدة إلى كتابة <code>macro</code> بفاصل اختياري.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة قاعدة إلى جمع بأي عدد.</p>
+
+<p>حاول أولًا دون فتح الحلول.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>هل يعمل <code>square_all!(1, 2,)</code> بهذه القاعدة أم لا؟</span></li>
-  <li><b>اشرح</b><span>لماذا يسمح <code>println!</code> بعدد وسائط متغيّر بينما لا تسمح به الدالة؟</span></li>
-  <li><b>أصلح</b><span>هذا الـ <code>macro</code> يستعمل <code>{n}</code> بدل <code>{}</code>، فيرفضه المترجم. أصلحه.</span></li>
-  <li><b>عدّل</b><span>أضف إلى <code>describe</code> قاعدة ثالثة تقبل <code>(nothing)</code>.</span></li>
-  <li><b>ابنِ</b><span>اكتب <code>macro</code> يبني <code>HashMap</code> من أزواج <code>مفتاح =&gt; قيمة</code>.</span></li>
-  <li><b>انقل</b><span>اكتب <code>macro</code> يجمع أرقامًا مهما كان عددها، ويعمل برقم واحد أيضًا.</span></li>
+  <li><b>توقّع</b><span>هل يقبل الماكرو <code>square_all!</code> النداء <code>square_all!(1, 2,)</code>؟ أجب بنعم أو لا، واذكر السبب.</span></li>
+  <li><b>اشرح</b><span>لماذا يقبل <code>println!</code> عدد وسائط يتغيّر، ولا تقبل الدالة العادية ذلك؟</span></li>
+  <li><b>أصلح</b><span>الشيفرة تحت السلّم ترفض الترجمة. أصلحها حتى تطبع <code>number 3</code>.</span></li>
+  <li><b>عدّل</b><span>أضف إلى <code>describe</code> قاعدة ثالثة تطابق النداء <code>describe!(nothing)</code>، وتعيد النص <code>nothing</code>.</span></li>
+  <li><b>ابنِ</b><span>اكتب ماكرو يبني <code>HashMap</code> من أزواج بالشكل <code>مفتاح =&gt; قيمة</code>. يجب أن يقبل فاصلة أخيرة. اطبع قيمة المفتاح <code>Omar</code> وعدد المدخلات.</span></li>
+  <li><b>انقل</b><span>اكتب ماكرو يجمع أعدادًا مهما كان عددها، بشرط وجود عدد واحد على الأقل. يجب أن يعمل مع <code>1, 2, 3</code> فيطبع <code>6</code>، ومع <code>5</code> وحدها فيطبع <code>5</code>.</span></li>
 </ol>
 
-<p>التمرين الثالث، بشيفرته الخاطئة:</p>
-
 <pre class="snippet"><code>macro_rules! describe {
-    (number $n:expr) => {
-        format!("number {n}")   // error[E0425]: cannot find value `n`
+    (number $n:expr) =&gt; {
+        format!("number {n}")
     };
 }</code></pre>
 
 <details class="hint">
-  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
-  <p>اسأل: أين يعيش <code>n</code>؟ هل هو متغيّر في الشيفرة، أم اسم في قاعدة الـ <code>macro</code>؟</p>
+  <summary>تلميح أول للتمرين الثالث</summary>
+  <p>اسأل: هل <code>n</code> متغيّر في البرنامج، أم اسم داخل قاعدة الماكرو؟</p>
 </details>
 <details class="hint">
-  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
-  <p>داخل الـ <code>macro</code>، الاسم يبدأ بعلامة دولار. وبلا تلك العلامة يبحث المترجم عن متغيّر عادي في الشيفرة المتولّدة.</p>
+  <summary>تلميح ثانٍ للتمرين الثالث</summary>
+  <p>داخل القاعدة، الاسم يُكتب <code>$n</code>. وبلا الدولار يبحث المترجم عن متغيّر اسمه <code>n</code> فلا يجده. الخطأ <code>E0425</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الأول</summary>
+  <p>لا. بعد الفاصلة الأخيرة تنتظر القاعدة تعبيرًا، والنداء انتهى. الرسالة تقول إن القطع ناقصة.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثاني</summary>
+  <p>الدالة تعلن عدد معاملاتها. والماكرو يقرأ شكل النداء ويكتب شيفرة بعدد يناسب ذلك النداء، قبل فحص الأنواع.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>اكتب <code>format!("number {}", $n)</code>، أو أضف <code>let n = $n;</code> قبل <code>format!</code>.</p>
+  <p>اكتب <code>format!("number {}", $n)</code>. أو احفظ القيمة أولًا: <code>let n = $n;</code> ثم <code>format!("number {n}")</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الرابع</summary>
+  <pre class="snippet"><code>macro_rules! describe {
+    (number $n:expr) =&gt; { format!("number {}", $n) };
+    (text $t:expr) =&gt; { format!("text {}", $t) };
+    (nothing) =&gt; { format!("nothing") };
+}</code></pre>
+  <p>النداء <code>describe!(nothing)</code> يطابق الكلمة وحدها، فيعيد النص <code>nothing</code>.</p>
 </details>
 
 <details>
@@ -269,6 +478,9 @@ fn main() {
   <div class="code__out">Omar: 40
 entries: 2</div>
 </figure>
+  <p>القطعة <code>$(,)?</code> تسمح بفاصلة أخيرة أو بلا فاصلة. لذلك قُبل النداء المنتهي بفاصلة.</p>
+  <p>القوسان المعقوفان المضاعفان يجعلان الجسم كتلة تعبير. آخر اسم فيها، <code>map</code>، هو القيمة التي يرجعها النداء.</p>
+  <p>بعد التوسيع تُنشأ خريطة فارغة، ثم <code>insert</code> مرتين: <code>Omar</code> قيمته 40، و <code>Sara</code> قيمتها 32. لذلك طُبع 40 ثم 2.</p>
 </details>
 
 <details>
@@ -288,34 +500,37 @@ fn main() {
   <div class="code__out">6
 5</div>
 </figure>
+  <p>العلامة <code>+</code> تعني مرة واحدة على الأقل، لذلك يُرفض النداء الفارغ. والفاصلة الأخيرة مسموحة بـ <code>$(,)?</code>.</p>
+  <p>التوسيع يكتب <code>0 + 1 + 2 + 3</code> فيطبع 6، ويكتب <code>0 + 5</code> فيطبع 5.</p>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب <code>macro</code> اسمه <code>table!</code> يقبل <code>tuples</code> من أرقام ويطبعها جدولًا: كل <code>tuple</code> بين قوسين، والصفوف مفصولة بفواصل. يجب أن يعمل بـ <code>tuple</code> واحد، وأن يرفض واحدًا فارغًا برسالة واضحة.</p>
-  <p>إن احتجت أن تفتح الدرس الثاني لتعرف كيف تكتب قاعدة لصفر عناصر، فارجع إليه ثم عُد.</p>
+  <p>اكتب ماكرو اسمه <code>table!</code> يقبل <code>tuple</code> (الصف) من أعداد، ويفصل بينها بفواصل. يطبع كل <code>tuple</code> بين قوسين.</p>
+  <p>يجب أن يعمل مع <code>tuple</code> واحد. ويجب أن يرفض النداء الفارغ، لأن القاعدة تطلب عنصرًا واحدًا على الأقل.</p>
+  <p>إن نسيت معنى النجمة <code>*</code>، فارجع إلى الدرس الثاني. ومعنى <code>+</code> في حل التمرين السادس.</p>
 </div>
 
 <h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> متى تكتب <code>macro</code> ومتى تكتب دالة.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> متى تكتب ماكرو، ومتى تكتب دالة.</p>
 
-<div class="two">
-  <div><b>دالة</b><span>قيم بأنواع معروفة، وتعمل وقت التشغيل. ابدأ بها دائمًا.</span></div>
-  <div><b>macro_rules</b><span>كود يكتب كودًا، ووسائط بأي عدد وأي شكل. حين لا تكفي الدالة.</span></div>
-  <div><b>التكرار</b><span><code>$( ... ),*</code> لكل عنصر، والـ <code>+</code> لعنصر واحد على الأقل.</span></div>
-  <div><b>الترتيب</b><span>الأخصّ أولًا، كما في <code>match</code>. القاعدة العامة آخرًا.</span></div>
-</div>
+<ol class="rules">
+  <li><b>الدالة تأخذ قيمًا بعدد معروف.</b><span>ابدأ بها ما دام شكل النداء ثابتًا.</span></li>
+  <li><b>الماكرو يكتب شيفرة مكان ندائه.</b><span>استعمله حين يتغيّر عدد الوسائط أو شكلها.</span></li>
+  <li><b><code>$( ... ),*</code> يكرر.</b><span>النجمة تقبل الصفر، والعلامة <code>+</code> تطلب واحدًا على الأقل.</span></li>
+  <li><b>أول قاعدة يوافقها النداء تفوز.</b><span>اكتب الشكل الأخص قبل الشكل الأعم.</span></li>
+</ol>
 
-<p>والقاعدة التي تجمعها: الـ <code>macro</code> أداة قوية، وثمنها أن الخطأ يظهر في كود لم تكتبه أنت. فلا تكتب واحدًا إلا حين تعجز الدالة.</p>
-
+<p>الفصل التالي يبدأ من معنى الكائن والتغليف والوراثة، ثم يقول ماذا تأخذ Rust من ذلك وماذا تترك.</p>
+<p><a href="oop.html">الفصل التالي: الكائنات في Rust</a></p>
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>
   <ol>
-    <li><a href="#why"><span class="rail__n">1.</span><span class="rail__t">لماذا macro لا دالة</span></a></li>
-    <li><a href="#rules"><span class="rail__n">2.</span><span class="rail__t">macro_rules: قواعد تُطابق كودك</span></a></li>
-    <li><a href="#multi"><span class="rail__n">3.</span><span class="rail__t">عدة قواعد: macro يفهم أكثر من شكل</span></a></li>
-    <li><a href="#scope"><span class="rail__n">4.</span><span class="rail__t">macro يكتب نوعًا كاملًا</span></a></li>
+    <li><a href="#why"><span class="rail__n">1.</span><span class="rail__t">لماذا لا تكفي الدالة هنا</span></a></li>
+    <li><a href="#rules"><span class="rail__n">2.</span><span class="rail__t">macro_rules: قاعدة تطابق نداءك</span></a></li>
+    <li><a href="#multi"><span class="rail__n">3.</span><span class="rail__t">أكثر من قاعدة في ماكرو واحد</span></a></li>
+    <li><a href="#scope"><span class="rail__n">4.</span><span class="rail__t">ماكرو يكتب نوعًا كاملًا</span></a></li>
     <li><a href="#exercises"><span class="rail__n">5.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
     <li><a href="#summary"><span class="rail__n">6.</span><span class="rail__t">خلاصة الفصل</span></a></li>
   </ol>

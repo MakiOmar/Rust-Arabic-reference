@@ -55,41 +55,105 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 25 · من الكتاب الرسمي (فصل 18 في الكتاب)</p>
-  <h1>async: عمل ينتظر بلا أن يوقف البرنامج</h1>
+  <p class="eyebrow">الفصل 25 · من الكتاب الرسمي (فصل 17 في الكتاب)</p>
+  <h1>async: انتظار بلا أن يقف البرنامج كله</h1>
   <p class="lede">
-    الـ <code>thread</code> في الفصل العشرين (concurrency) ينتظر على حساب نظام التشغيل. والـ <code>async</code>
-    ينتظر بلا <code>thread</code> إضافي: يترك العمل عند نقطة الانتظار ويعود إليه حين يجهز. هذا الفصل
-    يبني المشغّل الصغير بنفسك، لترى أن الـ <code>async</code> ليس سحرًا.
+    برنامجك أحيانًا ينتظر الشبكة أو القرص، ولا يحسب شيئًا في تلك اللحظة.
+    هذا الفصل يريك طريقة انتظار لا تحجز عاملًا كاملًا طوال الوقت.
+    وستكتب أنت من يسأل العمل: هل انتهيت؟
   </p>
   <div class="meta">
     <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch17-00-async-await.html"><bdi>The Rust Programming Language — chapter 17</bdi></a></span>
     <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/async.html"><bdi>Rust by Example — async</bdi></a></span>
     <span>مستوى: متقدّم</span>
-    <span>قراءة: 32 دقيقة</span>
+    <span>قراءة: 45 دقيقة</span>
   </div>
 </header>
 
-<h2 id="why">1. المشكلة التي يحلّها async<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين الانتظار بخيط والانتظار بـ <code>async</code>.</p>
-
-<p>حين تنتظر الشبكة أو القرص، البرنامج لا يعمل شيئًا، ومع ذلك يشغل <code>thread</code> كاملًا.</p>
-<p>والـ <code>async</code> (البرمجة غير المتزامنة) يعطيك انتظارًا بلا خيط: العمل يتوقف عند نقطة، ويعود إليها حين يجهز ما ينتظره.</p>
-<p>والثمن أنك تحتاج مشغّلًا (<code>executor</code>) يدير هذه العودة، أما Rust فلا تعطيك واحدًا في المكتبة القياسية.</p>
-
 <div class="note">
-  <span class="note__label">من درس سابق</span>
-  <p>
-    الـ <code>Future</code> يشبه <code>Option</code> في أنه حالة: إما جاهز وإما لا. والفرق أن
-    <code>Option</code> قيمة ساكنة، والـ <code>Future</code> يُسأل عن حالته.
-  </p>
+  <span class="note__label">قبل أن تبدأ</span>
+  <p>تحتاج ثلاثة أشياء. الأول: <code>thread</code> من <a href="concurrency.html">فصل concurrency</a>، أي عامل ينفّذ عملًا وقد ينتظر.</p>
+  <p>الثاني: <code>Result</code> وعلامة <code>?</code> من <a href="error-handling.html">فصل معالجة الأخطاء</a>.</p>
+  <p>الثالث: <code>Box</code> من <a href="smart-pointers.html">فصل المؤشّرات الذكية</a>، لأنه يضع قيمة في مكان ثابت.</p>
 </div>
 
-<h2 id="async-fn">2. async fn يعيد future لا قيمة<a class="anchor" href="#async-fn" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا ينفّذ نداء <code>async fn</code> شيئًا.</p>
+<h2 id="why">1. لماذا نحتاج انتظارًا آخر؟<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> من ينتظر، ومن يسأل، ومن يجيب، قبل أي اسم جديد.</p>
 
-<p>حين تكتب <code>async fn double(n: u32) -&gt; u32</code>، فالنداء لا يعيد <code>u32</code>، بل <code>Future</code> قيمته <code>u32</code>.</p>
-<p>والـ <code>Future</code> لا يعمل حتى يُسأل: هذه أول فكرة يجب أن تستقر.</p>
+<p>تخيّل مطبخًا فيه طبّاخ واحد. وضع القدر على النار، ثم وقف ينظر إليه حتى يغلي الماء.</p>
+<p>في تلك الدقائق لا يقطّع الخضار، ولا يغسل الصحن. الوقت يمضي، والطبّاخ واقف.</p>
+<p>هذا ما يحدث حين ينتظر برنامجك ردّ الشبكة. الحساب توقف، ومع ذلك بقي عامل مشغولًا بالانتظار.</p>
+
+<p>في <a href="concurrency.html">فصل concurrency</a> رأيت <code>thread</code> (الخيط): عامل ينفّذه نظام التشغيل.</p>
+<p>إن انتظر هذا العامل الشبكة، بقي محجوزًا حتى يصل الرد. الانتظار صحيح، لكن ثمنه عامل كامل.</p>
+
+<p>هناك طريقة أخرى. الطبّاخ يضع القدر، ثم يذهب ليقطّع الخضار.</p>
+<p>بين حين وآخر يسأل: هل غلى الماء؟ فإن لم يغلُ، عاد إلى التقطيع. وإن غلى، أكمل الطبخ.</p>
+<p>لا أحد يقف أمام القدر طوال الوقت. السؤال يتكرّر، والعمل الآخر يستمر.</p>
+
+<p>في البرنامج ثلاثة أدوار، وسنسمّيها لاحقًا بأسمائها في Rust:</p>
+<ol>
+  <li>العمل الذي ينتظر شيئًا، مثل ردّ الشبكة.</li>
+  <li>من يسأل هذا العمل: هل انتهيت، أم ما زلت تنتظر؟</li>
+  <li>من يوقظ السائل حين يصير الجواب جاهزًا، حتى لا يسأل بلا داعٍ.</li>
+</ol>
+
+<p>الكلمة <code>async</code> تصف هذا الأسلوب: عمل يبدأ، ثم قد يتوقف عند الانتظار، ثم يُسأل مرة أخرى.</p>
+<p>Rust تعطيك شكل العمل الذي يُسأل. وهي لا تعطيك، في المكتبة القياسية، من يدير السؤال والإيقاظ.</p>
+<p>لذلك سنكتب في هذا الفصل سائلًا صغيرًا بأنفسنا، حتى ترى أن الأمر ليس سحرًا.</p>
+
+<div class="ask"><strong>سؤال:</strong> هل هذا الأسلوب يجعل الحساب نفسه أسرع؟</div>
+<p>لا. ضرب عدد في اثنين يبقى كما هو. الفائدة تظهر حين يكون البرنامج ينتظر، لا حين يكون يحسب.</p>
+<p>إن كان عملك حسابًا فقط، بلا انتظار شبكة أو قرص، فلن تحتاج هذا الفصل في ذلك العمل.</p>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: طبّاخ وضع قدرًا على النار. أي جملة تناسب الانتظار الذي يريده هذا الفصل؟</p>
+  <details>
+    <summary>يقف أمام القدر حتى يغلي الماء، ولا يفعل شيئًا آخر.</summary>
+    <p>هذا انتظار صحيح، لكنه يحجز الطبّاخ كله. وهو أقرب إلى عامل ينتظر ولا يترك مكانه.</p>
+  </details>
+  <details>
+    <summary>يذهب لعمل آخر، ويسأل بين حين وآخر: هل غلى الماء؟</summary>
+    <p>نعم. السؤال يتكرّر، والعمل الآخر لا يتوقف طوال مدة الغليان.</p>
+  </details>
+  <details>
+    <summary>يطفئ النار، لأن الانتظار يعني أن الطبخ فشل.</summary>
+    <p>لا. الانتظار ليس فشلًا. الماء لم يغلُ بعد، والعمل ما زال جاريًا.</p>
+  </details>
+</div>
+
+<h2 id="async-fn">2. استدعاء async fn لا يشغّل جسمها<a class="anchor" href="#async-fn" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ماذا يعيد استدعاء دالة تبدأ بـ <code>async</code>، ولماذا لا تظهر النتيجة فورًا.</p>
+
+<p>الدالة العادية، حين تستدعيها، تنفّذ جسمها ثم تعيد قيمة. هذا ما تعوّدته منذ <a href="functions.html">فصل الدوال</a>.</p>
+<p>الدالة التي تبدأ بـ <code>async fn</code> مختلفة. استدعاؤها لا ينفّذ الجسم. هو يجهّز العمل ويضعه جانبًا.</p>
+
+<pre class="snippet"><code>async fn double(n: u32) -&gt; u32 {
+    n * 2
+}</code></pre>
+
+<p>اقرأ التوقيع قطعة قطعة:</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>القطعة</th><th>معناها</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>async</code></td><td>هذه الدالة لا تعمل عند الاستدعاء. الاستدعاء يجهّز عملًا.</td></tr>
+    <tr><td><code>fn double</code></td><td>اسم الدالة، كما في أي دالة.</td></tr>
+    <tr><td><code>n: u32</code></td><td>المعامل: عدد صحيح بلا سالب.</td></tr>
+    <tr><td><code>-&gt; u32</code></td><td>حين يكتمل العمل، تكون قيمته من نوع <code>u32</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>السهم <code>-&gt;</code> هنا يصف قيمة العمل بعد اكتماله. هو لا يعني أن الاستدعاء يعيد تلك القيمة الآن.</p>
+<p>العمل المجهّز له اسم في Rust: <code>Future</code> (عمل لم يكتمل بعد). هو ليس العدد 42. هو الوعد بأن العدد سيظهر حين يُسأل العمل ويكتمل.</p>
+<p>لذلك <code>double(21)</code> لا يعيد 42. هو يعيد <code>Future</code>، وقيمة هذا العمل حين يكتمل تكون 42.</p>
+
+<p>هذا برنامج كامل. فيه دوال كثيرة فوق <code>main</code>. لا تقرأها كلها الآن.</p>
+<p>انظر إلى <code>main</code> وإلى المخرجات. سنشرح الدوال التي تسأل العمل في الدرس الثالث.</p>
 
 <figure class="code" id="block-160-async-first">
   <div class="code__bar"><span class="code__name">code/chapters/160-async-first.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -132,28 +196,99 @@ fn main() {
 value: 42</div>
 </figure>
 
-<p>لاحظ السطر الأول من المخرجات: الـ <code>future</code> أُنشئ ولم يُنفَّذ. والقيمة ظهرت بعد <code>block_on</code> فقط.</p>
-<p>هذا هو الفرق بين <code>double(21)</code> والـ <code>double(21).await</code>: الأول يبني العمل، والثاني يشغّله وينتظر نتيجته.</p>
+<p>داخل <code>main</code> ثلاثة أسطر تهمّك الآن:</p>
+<ol>
+  <li><code>let future = double(21);</code> جهّز العمل، ولم يحسب 21 ضرب 2 بعد.</li>
+  <li><code>println!</code> طبع <code>created, nothing has run yet</code>. معنى الجملة: أُنشئ العمل، ولم يعمل شيء بعد.</li>
+  <li><code>block_on(future)</code> هو الذي سأل العمل حتى اكتمل، فظهرت القيمة 42.</li>
+</ol>
+<p>لو كان الاستدعاء ينفّذ الضرب فورًا، لظهرت 42 قبل جملة الإنشاء. والمخرجات تقول العكس.</p>
 
-<div class="predict" data-value="42">
-  <p class="q">توقّع: ماذا تُطبع في هذا المثال، وهل يُنفَّذ <code>double</code> قبل <code>block_on</code>؟ <a class="ref-block" href="#block-160-async-first">(انظر الكتلة <code>code/chapters/160-async-first.rs</code>&#8288;)</a></p>
-  <details>
-    <summary>يُطبع 42 قبل السطر الأول، لأن <code>async</code> يعمل فورًا.</summary>
-    <p>لا. الـ <code>async</code> لا يعمل فورًا، والسطر الأول يُطبع قبل أي حساب.</p>
-  </details>
-  <details>
-    <summary>يُطبع السطر الأول، ثم 42 بعد <code>block_on</code>.</summary>
-    <p>نعم. هذا ما تراه في المخرجات أعلاه بالترتيب نفسه.</p>
-  </details>
-  <details>
-    <summary>لا يُطبع شيء، لأن الـ <code>Future</code> لا يعمل أبدًا.</summary>
-    <p>لا. <code>block_on</code> هو الذي يشغّله، وهو مكتوب في المثال نفسه.</p>
-  </details>
-</div><h2 id="executor">3. block_on: مشغّل في ثلاثين سطرًا<a class="anchor" href="#executor" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف يسأل المشغّل الـ <code>Future</code> عن حالته.</p>
+<p>في أعلى الملف ترى <code>use std::future::Future;</code>.</p>
+<p>الكلمة <code>use</code> تجلب اسمًا من المكتبة حتى تستعمله بلا مسار طويل. والعلامتان <code>::</code> تفصلان أجزاء المسار.</p>
+<p><code>Future</code> هنا <code>trait</code> (السمة): قائمة بما يجب أن يقدر النوع على فعله حتى يُسأل. الشرح في <a href="traits.html">فصل traits</a>.</p>
 
-<p>المشغّل حلقة: يسأل الـ <code>Future</code> بـ <code>poll</code>، فإن كان <code>Poll::Ready</code> أخذ القيمة وانتهى، وإن كان <code>Poll::Pending</code> انتظر وأعاد السؤال.</p>
-<p>أما <code>poll</code> فيحتاج <code>Context</code>، والـ <code>Context</code> يحتاج <code>Waker</code>: من ينبّه المشغّل حين يجهز العمل.</p>
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>استدعاء <code>async fn</code> يجهّز <code>Future</code>. الجسم لا يعمل حتى يسأل أحد هذا العمل.</p>
+</div>
+
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>أن تكتب <code>let value: u32 = double(21);</code> وتظن أن العدد سيصل.</p>
+  <p>المترجم يرفض ذلك، لأن الاستدعاء أعاد <code>Future</code> لا <code>u32</code>.</p>
+</div>
+
+<p>رسالة الرفض من نوع الرسالة التي رأيتها في <a href="variables.html">فصل المتغيّرات</a>: النوعان لا يتطابقان.</p>
+<p>بعد كلمة expected تجد <code>u32</code>. وبعد كلمة found تجد future. أي أن المترجم انتظر عددًا، ووجد عملًا لم يكتمل.</p>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: ماذا يُطبع أولًا في هذا المثال، وهل يُحسب 42 قبل ذلك السطر؟ <a class="ref-block" href="#block-160-async-first">(انظر الكتلة <code>code/chapters/160-async-first.rs</code>&#8288;)</a></p>
+  <details>
+    <summary>يُطبع 42 أولًا، لأن الضرب يحدث عند الاستدعاء.</summary>
+    <p>لا. الاستدعاء جهّز العمل فقط. سطر الإنشاء يُطبع قبل أن تظهر 42.</p>
+  </details>
+  <details>
+    <summary>يُطبع سطر الإنشاء أولًا، ثم تظهر 42 بعد السؤال.</summary>
+    <p>نعم. المخرجات تبدأ بجملة الإنشاء، ثم <code>value: 42</code> بعد أن سُئل العمل.</p>
+  </details>
+  <details>
+    <summary>لا يُطبع شيء، لأن العمل المجهّز لا يكتمل أبدًا.</summary>
+    <p>لا. في المثال من يسأل العمل حتى يكتمل. لذلك ظهرت 42 في السطر الثاني.</p>
+  </details>
+</div>
+
+<h2 id="executor">3. من يسأل العمل حتى يكتمل؟<a class="anchor" href="#executor" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يسأل البرنامج العمل، وماذا تعني كلمتا جاهز وما زال ينتظر.</p>
+
+<p>العمل المجهّز لا يسأل نفسه. يحتاج من يسأله. هذا السائل اسمه <code>executor</code> (المشغّل).</p>
+<p><b>المشغّل يسأل العمل: هل اكتملت؟ فإن لم تكتمل، يسأل مرة أخرى لاحقًا.</b></p>
+<p>في مثالنا، <code>block_on</code> هو هذا المشغّل الصغير. اسمه يعني: انتظر هنا حتى تكتمل النتيجة.</p>
+
+<p>السؤال نفسه له اسم: <code>poll</code> (السؤال عن الاكتمال). والجواب أحد أمرين:</p>
+<ul>
+  <li><code>Poll::Ready</code>: اكتمل العمل، وهذه قيمته.</li>
+  <li><code>Poll::Pending</code>: لم يكتمل بعد. اسألني مرة أخرى لاحقًا.</li>
+</ul>
+<p><code>Poll</code> هنا <code>enum</code> (التعداد): قيمة واحدة من احتمالات معروفة. شرح ذلك في <a href="enums.html">فصل enums</a>.</p>
+<p>والعلامتان <code>::</code> تصلان اسم الاحتمال باسم الـ <code>enum</code>، كما في <code>Poll::Ready</code>.</p>
+
+<p>لكن السؤال وحده لا يكفي إن كان العمل ينتظر الشبكة. لو سأل المشغّل بلا توقف، لأحرق وقت المعالج.</p>
+<p>لذلك يحمل السؤال معه منبّهًا. اسم المنبّه <code>Waker</code> (المنبّه). حين يصير العمل جاهزًا للمتابعة، يوقظ المنبّه المشغّل.</p>
+<p>عندها فقط يسأل المشغّل مرة أخرى. وبين السؤالين يستطيع أن يخدم عملًا آخر.</p>
+
+<p>المنبّه لا يُمرَّر وحده. يوضع داخل صندوق صغير اسمه <code>Context</code> (سياق السؤال).</p>
+<p>حين تسأل العمل، تعطيه هذا السياق. فيعرف العمل: إن احتجت انتظارًا، فهذا من يوقظك لاحقًا.</p>
+
+<p>عُد الآن إلى <code>block_on</code> في المثال السابق. اقرأها سطرًا سطرًا، والقيمة التي تنتظرها هي 42:</p>
+<ol>
+  <li>التوقيع يأخذ أي عمل يُسأل، ويعيد قيمة اكتماله. اكتبه في ذهنك هكذا: الدالة عامة على نوع يحقّق <code>Future</code>.</li>
+  <li><code>F::Output</code>: نوع القيمة بعد الاكتمال. في <code>double</code> هذا النوع <code>u32</code>.</li>
+  <li><code>noop_waker()</code> تصنع منبّهًا لا يوقظ أحدًا. الاسم <code>noop</code> يعني: لا تفعل شيئًا.</li>
+  <li><code>Context::from_waker</code> يضع المنبّه داخل سياق السؤال. العلامة <code>&amp;</code> هنا <code>borrow</code> (الاستعارة): استعمال بلا أخذ القيمة.</li>
+  <li><code>Box::pin(future)</code> يضع العمل في مكان ثابت. سنشرح السبب بعد قليل.</li>
+  <li>الحلقة تسأل بـ <code>poll</code>. فإن جاء <code>Ready</code> أعادت القيمة. وإن جاء <code>Pending</code> انتظرت لحظة ثم سألت مرة أخرى.</li>
+</ol>
+
+<p>كلمة <code>yield_now</code> تقول لنظام التشغيل: أعطِ غيري فرصة للعمل الآن. بعدها تعود الحلقة فتسأل.</p>
+<p>في مثال <code>double</code> لا يوجد انتظار حقيقي. السؤال الأول يعيد <code>Ready</code> ومعها 42، فتنتهي الحلقة من أول مرة.</p>
+<p>فرع <code>Pending</code> موجود لأن مشغّلًا حقيقيًا سيقابله. أمثلتنا هنا تكتمل فورًا، فلا تراه يعمل.</p>
+
+<div class="ask"><strong>سؤال:</strong> لماذا المنبّه في المثال لا يوقظ أحدًا، ومع ذلك ظهرت 42؟</div>
+<p>لأن <code>double</code> لا تنتظر شبكة ولا قرصًا. السؤال الأول يجد العمل مكتملًا، فلا حاجة إلى إيقاظ.</p>
+<p>منبّه صامت يصلح لهذا المثال التعليمي. ولا يصلح لخادم ينتظر آلاف الاتصالات، لأنه لا يعرف متى يسأل من جديد بحق.</p>
+
+<p>بقيت في أعلى الملف أسطر تصنع المنبّه. فيها <code>unsafe</code>، ثم <code>RawWaker</code>، ثم جدول دوال.</p>
+<p>هذه الأسطر تقول للمكتبة: هذا المنبّه لا يفعل شيئًا عند النسخ أو الإيقاظ. معناها الكامل في <a href="unsafe.html">الفصل التالي</a>.</p>
+<p>يكفيك الآن أن تعرف دورها: صنع <code>Waker</code> يقبله السؤال، حتى لو كان صامتًا.</p>
+
+<p>ولماذا <code>Box::pin</code>؟ بعد أن يبدأ السؤال، قد يحمل العمل إشارة إلى قيمة داخله هو.</p>
+<p>لو تحرّك العمل في الذاكرة، لصارت تلك الإشارة تشير إلى مكان قديم. لذلك يُثبَّت العمل قبل أول سؤال.</p>
+<p><code>Pin</code> (تثبيت المكان) هو النوع الذي يقول: هذه القيمة لن تُنقل بعد الآن. ثم إن <code>poll</code> يطلب هذا التثبيت.</p>
+<p>الدالة العادية لا تحتاج ذلك، لأنها تعمل حتى تنتهي، ولا تتوقف في الوسط ثم تُستأنف.</p>
+
+<p>المثال التالي يستعمل المشغّل نفسه، مع دوال تنتظر بعضها. علامة <code>.await</code> ستُشرح في الدرس الرابع.</p>
+<p>هنا معناها فقط: اسأل هذا العمل حتى يكتمل، ثم خذ قيمته.</p>
 
 <figure class="code" id="block-161-async-await">
   <div class="code__bar"><span class="code__name">code/chapters/161-async-await.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -203,42 +338,108 @@ fn main() {
   <div class="code__out">item 1 / item 2 / 42</div>
 </figure>
 
-<p><code>noop_waker</code> في المثال لا ينبّه أحدًا، ولهذا تكرّرت الحلقة بـ <code>yield_now</code>. وهذا مقبول في الأمثلة التي تنتهي فورًا، ولا يصلح لعمل حقيقي ينتظر.</p>
-<p>أما <code>Box::pin</code> فيثبّت الـ <code>Future</code> في مكانه، لأن <code>poll</code> يطلب <code>Pin</code>: الـ <code>Future</code> قد يحمل <code>reference</code> إلى نفسه، فلا يجوز أن يتحرك بعد أن بدأ.</p>
+<p>تتبّع <code>report</code> بالقيم:</p>
+<ol>
+  <li><code>fetch(1)</code> تكتمل وتعيد النص <code>item 1</code>، فيحفظه <code>first</code>.</li>
+  <li><code>fetch(2)</code> تعيد <code>item 2</code>، فيحفظه <code>second</code>.</li>
+  <li><code>parse("41")</code> تحوّل النص إلى عدد، فتعيد نجاحًا فيه 41. ثم تأخذ <code>unwrap_or(0)</code> العدد 41، لأن التحويل نجح.</li>
+  <li>يُضاف 1 فيصير العدد 42. ثم يُجمع النص: <code>item 1 / item 2 / 42</code>.</li>
+</ol>
+<p>هذا ما طبعه <code>main</code> بعد <code>block_on(report())</code>.</p>
 
 <div class="wrong">
-  <span class="tag">طريق مغري</span>
-  <pre><code>async fn work() -> u32 { 7 }
+  <span class="tag">خطأ شائع</span>
+  <pre><code>async fn work() -&gt; u32 { 7 }
 
 fn main() {
-    let value: u32 = work();   // expected u32, found future
+    let value: u32 = work();
 }</code></pre>
-  <p>يبدو أن <code>async fn</code> دالة عادية. لكن نوعها مختلف، والمترجم يقول ذلك بوضوح.</p>
-  <p>والحل أن تشغّلها: <code>work().await</code> داخل دالة <code>async</code>، أو <code>block_on(work())</code> في <code>main</code>.</p>
+  <p>الاستدعاء يبدو كدالة تعيد 7. لكن نوع ما عاد ليس <code>u32</code>.</p>
+  <p>المترجم يقول: توقّعت <code>u32</code>، ووجدت future. والحل أن تسأل العمل حتى يكتمل.</p>
+  <p>داخل دالة <code>async</code> تسأل بـ <code>.await</code>. وفي <code>main</code> تسأل بالمشغّل: <code>block_on(work())</code>.</p>
 </div>
 
-<h2 id="await">4. await: نقطة الانتظار<a class="anchor" href="#await" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تنتظر داخل <code>async fn</code>، ولماذا لا تحتاج مشغّلًا يدويًا هناك.</p>
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: من يسأل العمل في مثال <code>double</code>، ومتى تظهر 42؟ <a class="ref-block" href="#block-160-async-first">(انظر الكتلة <code>code/chapters/160-async-first.rs</code>&#8288;)</a></p>
+  <details>
+    <summary>الدالة <code>double</code> تحسب 42 قبل أن يعود الاستدعاء.</summary>
+    <p>لا. الاستدعاء جهّز العمل فقط. الحساب ينتظر من يسأل.</p>
+  </details>
+  <details>
+    <summary><code>block_on</code> يسأل، وتظهر 42 حين يكون الجواب جاهزًا.</summary>
+    <p>نعم. في هذا المثال الجواب جاهز من السؤال الأول، فالقيمة 42 تعود فورًا.</p>
+  </details>
+  <details>
+    <summary>المنبّه يحسب 42 ثم يطبعها.</summary>
+    <p>لا. المنبّه هنا صامت. هو لا يحسب، ولا يطبع. السؤال هو الذي يحصل على القيمة.</p>
+  </details>
+</div>
 
-<p><code>.await</code> تعني: شغّل هذا الـ <code>Future</code> حتى يجهز، وأعطني قيمته.</p>
-<p>وإن لم يكن جاهزًا، أعاد الـ <code>Pending</code> إلى المشغّل، وعاد إليه حين يُنبَّه.</p>
+<h2 id="await">4. await: انتظر هنا حتى تكتمل القيمة<a class="anchor" href="#await" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تنتظر داخل دالة <code>async</code>، ولماذا لا تكتب المشغّل هناك بنفسك.</p>
 
-<p>في المثال السابق انتظر <code>report</code> ثلاثة أعمال واحدًا بعد الآخر: <code>fetch(1)</code> ثم <code>fetch(2)</code> ثم <code>parse</code>.</p>
-<p>لاحظ أن <code>?</code> يعمل داخل <code>async</code> كما يعمل في أي دالة تعيد <code>Result</code>، لأن <code>.await</code> لا يغيّر قاعدة الانتشار.</p>
+<p>داخل <code>report</code> لم نكتب حلقة سؤال. كتبنا <code>fetch(1).await</code>.</p>
+<p><b><code>.await</code> تعني: اسأل هذا العمل حتى يكتمل، ثم أعطني قيمته.</b></p>
+<p>النقطة قبل <code>await</code> لازمة. هي تربط الانتظار بالعمل الذي قبلها، مثل أي استدعاء تابع.</p>
+
+<p>إن كان العمل قد اكتمل، تأخذ <code>.await</code> القيمة ويتابع السطر الذي بعدها.</p>
+<p>وإن لم يكتمل، تتوقف <code>report</code> نفسها عند هذه النقطة. ثم تعيد إلى المشغّل جواب: ما زلت أنتظر.</p>
+<p>حين يوقظ المنبّه المشغّل، يسأل المشغّل <code>report</code> من جديد. فتكمل من النقطة التي توقفت عندها.</p>
+
+<div class="ask"><strong>سؤال:</strong> لماذا لا أكتب <code>.await</code> داخل <code>main</code>؟</div>
+<p>لأن <code>main</code> هنا دالة عادية. الدالة العادية لا تتوقف في الوسط ثم تُستأنف.</p>
+<p><code>.await</code> مسموحة داخل <code>async</code> فقط، لأن هذه الدالة هي التي تستطيع أن تقول للمشغّل: لم أكتمل بعد.</p>
+<p>لو كتبتها في <code>main</code>، رفض المترجم الكود. والرسالة تقول إن <code>await</code> لا تجوز إلا داخل دالة <code>async</code>.</p>
+
+<p>في المثال السابق انتظرت <code>report</code> ثلاثة أعمال، واحدًا بعد الآخر:</p>
+<ol>
+  <li>انتظرت <code>fetch(1)</code> حتى صار النص جاهزًا.</li>
+  <li>ثم انتظرت <code>fetch(2)</code>.</li>
+  <li>ثم انتظرت <code>parse("41")</code>، وأخذت العدد من النتيجة.</li>
+</ol>
+<p>كل انتظار بدأ بعد أن انتهى الذي قبله. هذا تسلسل، لا عملان في اللحظة نفسها.</p>
 
 <div class="note">
   <span class="note__label">تسلسل لا توازٍ</span>
-  <p>
-    <code>.await</code> واحدًا بعد آخر يعني تسلسلًا، لا توازيًا. وتشغيل اثنين معًا يحتاج أداة تجميع
-    مثل <code>join</code>، وهي في مكتبات مثل <code>tokio</code> لا في المكتبة القياسية.
-  </p>
+  <p>ثلاث علامات <code>.await</code> متتالية تعني ثلاثة انتظارات بالترتيب.</p>
+  <p>تشغيل عملين معًا يحتاج أداة تجمعهما، مثل <code>join</code>. هذه الأداة في مكتبات مثل <code>tokio</code>، لا في المكتبة القياسية.</p>
 </div>
 
-<h2 id="result">5. Result داخل async<a class="anchor" href="#result" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعيد <code>async fn</code> خطأً، وكيف ينتقل بـ <code>?</code>.</p>
+<p>ولاحظ <code>parse</code>: هي تعيد <code>Result</code>. بعد <code>.await</code> تصلك النتيجة نفسها، نجاحًا أو خطأ.</p>
+<p><code>unwrap_or(0)</code> تقول: إن كان نجاحًا فخذ العدد، وإن كان خطأ فخذ 0. في المثال النص <code>"41"</code>، فالعدد 41.</p>
+<p>علامة <code>?</code> تعمل داخل <code>async fn</code> كما تعمل في أي دالة تعيد <code>Result</code>. الانتظار لا يغيّر قاعدة نقل الخطأ.</p>
 
-<p>الـ <code>async fn</code> قد تعيد <code>Result&lt;T, E&gt;</code>، فتصير قيمة الـ <code>Future</code> هي <code>Result</code> نفسها.</p>
-<p>أما <code>?</code> فيعمل في الداخل كما تعوّدت: يخرج من الدالة عند الخطأ، ويعيد القيمة عند النجاح.</p>
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>أن تكتب عملين بـ <code>.await</code> وتظن أنهما انطلقا معًا.</p>
+  <p>الثاني لا يبدأ حتى يكتمل الأول. إن كان كل منهما ينتظر ثانية، صار المجموع نحو ثانيتين.</p>
+</div>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: داخل <code>report</code>، متى يبدأ <code>fetch(2)</code>؟ <a class="ref-block" href="#block-161-async-await">(انظر الكتلة <code>code/chapters/161-async-await.rs</code>&#8288;)</a></p>
+  <details>
+    <summary>يبدأ مع <code>fetch(1)</code> في اللحظة نفسها.</summary>
+    <p>لا. السطر الثاني فيه <code>.await</code> بعد أن انتهى السطر الأول. الانتظار هنا بالترتيب.</p>
+  </details>
+  <details>
+    <summary>يبدأ بعد أن تكتمل قيمة <code>fetch(1)</code>.</summary>
+    <p>نعم. <code>first</code> يأخذ <code>item 1</code>، ثم يبدأ الانتظار الثاني.</p>
+  </details>
+  <details>
+    <summary>لا يبدأ أبدًا، لأن <code>main</code> لم تكتب <code>.await</code>.</summary>
+    <p>لا. <code>main</code> سألت <code>report</code> كلها بالمشغّل. والانتظار الداخلي حدث داخل <code>report</code>.</p>
+  </details>
+</div>
+
+<h2 id="result">5. Result داخل async fn<a class="anchor" href="#result" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعيد دالة <code>async</code> خطأً، وكيف يبقى الخطأ قيمة لا انهيارًا.</p>
+
+<p>تحويل نص إلى عدد قد يفشل. النص <code>"42"</code> ينجح، والنص <code>"no"</code> يفشل.</p>
+<p>في <a href="error-handling.html">فصل معالجة الأخطاء</a> جعلت الفشل قيمة من نوع <code>Result</code>، لا توقفًا للبرنامج.</p>
+<p>الدالة <code>async fn</code> تستطيع أن تعيد <code>Result</code> أيضًا. عندها تكون قيمة العمل بعد اكتماله هي <code>Result</code> نفسها.</p>
+
+<p>المشغّل لا يفرّق بين نجاح وخطأ. هو يسأل حتى يكتمل العمل، ثم يعيد ما اكتمل.</p>
+<p>إن اكتمل العمل بخطأ، وصلك الخطأ. والبرنامج يتابع، ما لم تطلب أنت غير ذلك.</p>
 
 <figure class="code" id="block-ex23-async-result">
   <div class="code__bar"><span class="code__name">code/exercises/ex23-async-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -285,52 +486,111 @@ Err("bad: no")
 Err("empty")</div>
 </figure>
 
-<p>النداء الثاني والثالث أعادا <code>Err</code>، ولم يوقفا البرنامج: الخطأ قيمة، والمشغّل يعيدها كما يعيد النجاح.</p>
-<p>وهذا هو نفسه درس الفصل الحادي عشر (معالجة الأخطاء)، مطبَّقًا على نوع جديد من الدوال.</p>
-
-<h2 id="runtime">6. ما لا تفعله المكتبة القياسية<a class="anchor" href="#runtime" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> حدود <code>async</code> بلا مكتبة، ولماذا يذكر كل مثال <code>tokio</code>.</p>
-
-<p>المكتبة القياسية تعطيك الـ <code>Future</code> والـ <code>async</code> والـ <code>Waker</code>، ولا تعطيك مشغّلًا ولا انتظارًا للشبكة.</p>
-<p>ولهذا ترى <code>tokio</code> أو <code>async-std</code> في كل مثال حقيقي: هي التي توفّر المشغّل ومؤقّتات وقراءة الملفات.</p>
-<p>والفكرة التي تعلمتها هنا لا تتغيّر: <code>Future</code> يُسأل، والمشغّل هو من يسأل.</p>
-
-<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة نوع إلى بناء سلسلة <code>await</code>.</p>
-
-<ol class="ladder">
-  <li><b>توقّع</b><span>ما نوع <code>work()</code> إذا كانت <code>async fn work() -&gt; u32</code>؟</span></li>
-  <li><b>اشرح</b><span>لماذا يحتاج <code>poll</code> إلى <code>Pin</code>، ولا تحتاج الدالة العادية إليه؟</span></li>
-  <li><b>أصلح</b><span>هذه الشيفرة تنتظر خارج دالة <code>async</code>. أصلحها.</span></li>
-  <li><b>عدّل</b><span>اجعل <code>report</code> تطبع كل نتيجة قبل الانتقال إلى التالية.</span></li>
-  <li><b>ابنِ</b><span>اكتب <code>async fn total(numbers: &amp;[i32]) -&gt; i32</code> وشغّلها بـ <code>block_on</code>.</span></li>
-  <li><b>انقل</b><span>خذ دالة تعيد <code>Result</code> من الفصل الحادي عشر (معالجة الأخطاء)، واجعلها <code>async</code>، واستعمل <code>?</code> داخلها.</span></li>
+<p>الدالة <code>first_number</code> تأخذ أول كلمة في النص، ثم تحاول تحويلها إلى عدد:</p>
+<ol>
+  <li>النص <code>"42 rest"</code>: أول كلمة <code>42</code>، والتحويل ينجح. طُبع <code>Ok(42)</code>.</li>
+  <li>النص <code>"no numbers"</code>: أول كلمة <code>no</code>، والتحويل يفشل. طُبع <code>Err("bad: no")</code>.</li>
+  <li>النص الفارغ: لا توجد كلمة أولى. طُبع <code>Err("empty")</code>.</li>
 </ol>
 
-<p>التمرين الثالث، بشيفرته الخاطئة:</p>
+<p>علامة <code>?</code> بعد <code>ok_or_else</code> تقول: إن لم توجد كلمة، فارجع بالخطأ <code>empty</code> فورًا.</p>
+<p>و <code>map_err</code> تحوّل خطأ التحويل إلى نص يبدأ بـ <code>bad:</code> ثم الكلمة التي فشلت.</p>
+<p>النداءان الثاني والثالث أعادا خطأ، ولم يوقفا البرنامج. هذا ما تراه في المخرجات.</p>
 
-<pre class="snippet"><code>async fn work() -> u32 { 7 }
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>اكتمال العمل لا يعني نجاحه. قد يكتمل بـ <code>Ok</code>، وقد يكتمل بـ <code>Err</code>.</p>
+</div>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: ماذا يحدث للبرنامج حين تعيد <code>first_number</code> خطأً؟ <a class="ref-block" href="#block-ex23-async-result">(انظر الكتلة <code>code/exercises/ex23-async-result.rs</code>&#8288;)</a></p>
+  <details>
+    <summary>يتوقف البرنامج، لأن الخطأ داخل <code>async</code> انهيار.</summary>
+    <p>لا. الخطأ قيمة. المشغّل يعيدها، و <code>println!</code> تطبعها، ثم ينتقل النداء التالي.</p>
+  </details>
+  <details>
+    <summary>يُطبع الخطأ، ثم يتابع البرنامج النداء الذي بعده.</summary>
+    <p>نعم. لذلك ترى ثلاثة أسطر: نجاح، ثم خطأ، ثم خطأ آخر.</p>
+  </details>
+  <details>
+    <summary>يُعاد المحاولة حتى ينجح التحويل.</summary>
+    <p>لا. لا أحد يعيد المحاولة هنا. كل نداء يكتمل مرة واحدة، بنتيجته.</p>
+  </details>
+</div>
+
+<h2 id="runtime">6. ما الذي لا تعطيك إياه المكتبة القياسية؟<a class="anchor" href="#runtime" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أين تقف المكتبة القياسية، ولماذا تذكر الأمثلة الحقيقية مكتبة تشغيل.</p>
+
+<p>كتبت في هذا الفصل مشغّلًا في عشرات الأسطر. وهو يكفي لعمل يكتمل فورًا.</p>
+<p>العمل الحقيقي ينتظر شبكة، أو ملفًا، أو مؤقّتًا. ويحتاج منبّهًا يوقظ المشغّل في الوقت الصحيح.</p>
+
+<p>المكتبة القياسية تعطيك شكل العمل الذي يُسأل، وكلمة <code>async</code>، وعلامة <code>.await</code>، والمنبّه.</p>
+<p>وهي لا تعطيك مشغّلًا جاهزًا، ولا قراءة شبكة بأسلوب الانتظار هذا.</p>
+<p>لذلك ترى في الأمثلة الحقيقية مكتبة مثل <code>tokio</code> أو <code>async-std</code>.</p>
+<p>هذه المكتبة اسمها <code>runtime</code> (بيئة التشغيل): هي تشغّل المشغّل، وتوفّر المؤقّت وانتظار الشبكة.</p>
+
+<p>الفكرة التي تعلّمتها لا تتغيّر داخل تلك المكتبات. العمل يُسأل. والمشغّل هو من يسأل.</p>
+<p>المنبّه يوقظ المشغّل حين يصير الجواب جاهزًا. ثم تكون <code>.await</code> نقطة التوقف داخل عملك.</p>
+
+<div class="ask"><strong>سؤال:</strong> هل أحتاج أن أكتب <code>noop_waker</code> في كل برنامج؟</div>
+<p>لا. كتبتها هنا لترى أجزاء السؤال. في برنامج حقيقي تستعمل مشغّل المكتبة، ولا تنسخ هذا المنبّه الصامت.</p>
+
+<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة نوع إلى سلسلة انتظار.</p>
+
+<p>حاول أولًا دون أن تفتح الحلول. انسخ <code>block_on</code> من الدرس الثالث حين يطلب التمرين تشغيل عمل.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>ما نوع القيمة التي يعيدها <code>work()</code> إن كان التوقيع <code>async fn work() -&gt; u32</code>؟</span></li>
+  <li><b>اشرح</b><span>لماذا يحتاج السؤال عن الاكتمال تثبيت المكان، ولا تحتاج الدالة العادية هذا التثبيت؟</span></li>
+  <li><b>أصلح</b><span>الشيفرة تحت هذا السلّم تكتب <code>.await</code> داخل <code>main</code>. أصلحها حتى تُطبع 7.</span></li>
+  <li><b>عدّل</b><span>اجعل <code>report</code> تطبع كل نتيجة قبل أن تبدأ الانتظار التالي. اطبع <code>item 1</code> ثم <code>item 2</code> ثم <code>42</code>، ثم السطر المجموع.</span></li>
+  <li><b>ابنِ</b><span>اكتب دالة <code>async</code> اسمها <code>total</code> تجمع قائمة أعداد. شغّلها على 3 ثم 4 ثم 5، واطبع <code>total: 12</code>.</span></li>
+  <li><b>انقل</b><span>اكتب دالة تأخذ أول كلمة من نص وتحوّلها إلى عدد. أعد <code>Result</code>، واستعمل <code>?</code> داخل <code>async fn</code>. اطبع نجاحًا وخطأين كما في درس <code>Result</code>.</span></li>
+</ol>
+
+<p>التمرين الثالث، بشيفرته المرفوضة:</p>
+
+<pre class="snippet"><code>async fn work() -&gt; u32 { 7 }
 
 fn main() {
-    let value = work().await;   // error: await outside async fn
+    let value = work().await;
     println!("{value}");
 }</code></pre>
 
 <details class="hint">
-  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
-  <p>اسأل: من يشغّل الـ <code>Future</code>؟ في <code>main</code> لا أحد يفعل ذلك ما لم تكتبه.</p>
+  <summary>تلميح أول: من أين أبدأ في التمرين الثالث؟</summary>
+  <p>اسأل: من يسأل العمل حتى يكتمل؟ في <code>main</code> لا أحد يفعل ذلك ما لم تكتبه أنت.</p>
 </details>
 <details class="hint">
-  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
-  <p><code>.await</code> لا يعمل إلا داخل دالة <code>async</code>، لأنها هي التي يعود إليها الـ <code>Pending</code>.</p>
+  <summary>تلميح ثانٍ: أين الخطأ بالتحديد؟</summary>
+  <p><code>.await</code> لا تعمل إلا داخل دالة <code>async</code>. أما <code>main</code> هنا فدالة عادية. رقم الخطأ <code>E0728</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الأول</summary>
+  <p><code>work()</code> تعيد <code>Future</code>، لا <code>u32</code>. قيمة هذا العمل بعد اكتماله تكون <code>u32</code>.</p>
+  <p>لذلك يرفض المترجم أن تضع الناتج في متغيّر نوعه <code>u32</code> بلا سؤال.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثاني</summary>
+  <p>العمل قد يتوقف في الوسط، وقد يحمل إشارة إلى قيمة داخله. إن تحرّك بعد أول سؤال، فسدت تلك الإشارة.</p>
+  <p>الدالة العادية تعمل حتى تنتهي، فلا تتوقف ثم تُستأنف من المكان نفسه.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>شغّل الـ <code>Future</code> بمشغّل: <code>let value = block_on(work());</code>، مع نسخ <code>block_on</code> من الدرس الثالث إلى الملف.</p>
+  <p>شغّل العمل بالمشغّل: <code>let value = block_on(work());</code>.</p>
+  <p>انسخ <code>block_on</code> ودالة المنبّه من الدرس الثالث إلى الملف. بعدها تُطبع 7.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الرابع</summary>
+  <p>بعد كل انتظار، اطبع القيمة التي وصلت. لا تغيّر ترتيب الانتظارات.</p>
+  <p>اطبع <code>first</code> بعد الانتظار الأول، و <code>second</code> بعد الثاني، ثم العدد بعد <code>parse</code>.</p>
+  <p>في آخر الدالة أعد النص المجموع كما في المثال، فيطبعه <code>main</code> سطرًا أخيرًا.</p>
 </details>
 
 <details>
   <summary>حل التمرين الخامس: جمع قائمة</summary>
+  <p>الدالة تجمع عناصر القائمة. والمشغّل يسألها حتى تكتمل، فتُطبع 12.</p>
   <figure class="code" id="block-ex22-async">
   <div class="code__bar"><span class="code__name">code/exercises/ex22-async.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::future::Future;
@@ -371,81 +631,39 @@ fn main() {
 </details>
 
 <details>
-  <summary>حل التمرين السادس: <code>Result</code> داخل <code>async</code></summary>
-  <figure class="code" id="block-ex23-async-result">
-  <div class="code__bar"><span class="code__name">code/exercises/ex23-async-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>use std::future::Future;
-use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
-
-fn noop_waker() -&gt; Waker {
-    fn clone(_: *const ()) -&gt; RawWaker {
-        RawWaker::new(std::ptr::null(), &amp;VTABLE)
-    }
-    fn nothing(_: *const ()) {}
-    static VTABLE: RawWakerVTable =
-        RawWakerVTable::new(clone, nothing, nothing, nothing);
-    unsafe { Waker::from_raw(RawWaker::new(std::ptr::null(), &amp;VTABLE)) }
-}
-
-fn block_on&lt;F: Future&gt;(future: F) -&gt; F::Output {
-    let waker = noop_waker();
-    let mut cx = Context::from_waker(&amp;waker);
-    let mut future = Box::pin(future);
-    loop {
-        match future.as_mut().poll(&amp;mut cx) {
-            Poll::Ready(value) =&gt; return value,
-            Poll::Pending =&gt; std::thread::yield_now(),
-        }
-    }
-}
-
-async fn first_number(text: &amp;str) -&gt; Result&lt;i32, String&gt; {
-    let word = text
-        .split_whitespace()
-        .next()
-        .ok_or_else(|| String::from("empty"))?;
-    word.parse::&lt;i32&gt;().map_err(|_| format!("bad: {word}"))
-}
-
-fn main() {
-    println!("{:?}", block_on(first_number("42 rest")));
-    println!("{:?}", block_on(first_number("no numbers")));
-    println!("{:?}", block_on(first_number("")));
-}</code></pre>
-  <div class="code__out">Ok(42)
-Err("bad: no")
-Err("empty")</div>
-</figure>
+  <summary>حل التمرين السادس: Result داخل async</summary>
+  <p>الحل هو برنامج درس <code>Result</code> نفسه. أول كلمة في <code>"42 rest"</code> تصير عددًا.</p>
+  <p>النص <code>"no numbers"</code> يطبع <code>Err("bad: no")</code>. والنص الفارغ يطبع <code>Err("empty")</code>.</p>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب <code>async fn</code> تعيد <code>Result&lt;String, String&gt;</code>، وتنتظر داخلها دالتين أخريين، وتستعمل <code>?</code> في واحدة منهما. ثم شغّلها بـ <code>block_on</code> واطبع النتيجة في الحالتين: نجاح وخطأ.</p>
-  <p>إن احتجت أن تفتح الدرس الثالث لتعرف كيف يثبّت <code>Box::pin</code> الـ <code>Future</code>، فارجع إليه ثم عُد.</p>
+  <p>اكتب <code>async fn</code> تعيد <code>Result&lt;String, String&gt;</code>. انتظر داخلها دالتين أخريين، واستعمل <code>?</code> في واحدة منهما.</p>
+  <p>شغّلها بالمشغّل، واطبع النتيجة في حال النجاح وفي حال الخطأ.</p>
+  <p>إن نسيت لماذا يُثبَّت العمل قبل السؤال، فارجع إلى الدرس الثالث ثم عُد. الرجوع ليس غشًّا.</p>
 </div>
 
 <h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> أي أداة تختار للانتظار.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> أربع جمل تحمل الفصل كله.</p>
 
-<div class="two">
-  <div><b>thread</b><span>انتظار على حساب نظام التشغيل. بسيط، وثقيل.</span></div>
-  <div><b>async</b><span>انتظار بلا خيط، ويحتاج مشغّلًا يديره.</span></div>
-  <div><b>Future</b><span>عمل لم يبدأ. لا يعمل حتى يُسأل بـ <code>poll</code>.</span></div>
-  <div><b>Waker</b><span>من ينبّه المشغّل أن العمل جاهز للمتابعة.</span></div>
-</div>
+<ol class="rules">
+  <li><b>استدعاء <code>async fn</code> يجهّز عملًا.</b><span>الجسم لا يعمل حتى يُسأل هذا العمل.</span></li>
+  <li><b>المشغّل هو من يسأل.</b><span>الجواب: اكتمل ومعه قيمة، أو لم يكتمل بعد.</span></li>
+  <li><b><code>.await</code> تنتظر داخل <code>async</code>.</b><span>وهي تسلسل إن كتبتها واحدة بعد الأخرى.</span></li>
+  <li><b>المكتبة القياسية لا تعطيك مشغّلًا جاهزًا.</b><span>العمل الحقيقي يحتاج مكتبة تشغيل.</span></li>
+</ol>
 
-<p>والفكرة التي تجمعها: الـ <code>async</code> ليس سرعة، بل طريقة لانتظار أشياء كثيرة بخيط واحد. وإن كان عملك يحسب فقط ولا ينتظر، فلا تحتاج هذا الفصل.</p>
-
+<p>في الفصل القادم ترى بابًا يفتح حين يعجز المترجم عن إثبات ما تعرفه أنت. هذا الباب اسمه <code>unsafe</code>، وهو في <a href="unsafe.html">الفصل التالي</a>.</p>
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>
   <ol>
-    <li><a href="#why"><span class="rail__n">1.</span><span class="rail__t">المشكلة التي يحلّها async</span></a></li>
-    <li><a href="#async-fn"><span class="rail__n">2.</span><span class="rail__t">async fn يعيد future لا قيمة</span></a></li>
-    <li><a href="#executor"><span class="rail__n">3.</span><span class="rail__t">block_on: مشغّل في ثلاثين سطرًا</span></a></li>
-    <li><a href="#await"><span class="rail__n">4.</span><span class="rail__t">await: نقطة الانتظار</span></a></li>
-    <li><a href="#result"><span class="rail__n">5.</span><span class="rail__t">Result داخل async</span></a></li>
-    <li><a href="#runtime"><span class="rail__n">6.</span><span class="rail__t">ما لا تفعله المكتبة القياسية</span></a></li>
+    <li><a href="#why"><span class="rail__n">1.</span><span class="rail__t">لماذا نحتاج انتظارًا آخر؟</span></a></li>
+    <li><a href="#async-fn"><span class="rail__n">2.</span><span class="rail__t">استدعاء async fn لا يشغّل جسمها</span></a></li>
+    <li><a href="#executor"><span class="rail__n">3.</span><span class="rail__t">من يسأل العمل حتى يكتمل؟</span></a></li>
+    <li><a href="#await"><span class="rail__n">4.</span><span class="rail__t">await: انتظر هنا حتى تكتمل القيمة</span></a></li>
+    <li><a href="#result"><span class="rail__n">5.</span><span class="rail__t">Result داخل async fn</span></a></li>
+    <li><a href="#runtime"><span class="rail__n">6.</span><span class="rail__t">ما الذي لا تعطيك إياه المكتبة القياسية؟</span></a></li>
     <li><a href="#exercises"><span class="rail__n">7.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
     <li><a href="#summary"><span class="rail__n">8.</span><span class="rail__t">خلاصة الفصل</span></a></li>
   </ol>

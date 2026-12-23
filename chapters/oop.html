@@ -56,32 +56,75 @@
 <main id="main">
 <header class="chapter-head">
   <p class="eyebrow">الفصل 24 · من الكتاب الرسمي (فصل 17 في الكتاب)</p>
-  <h1>OOP في Rust: ما بقي منها وما سقط</h1>
+  <h1>الكائن والتغليف، وما تأخذه Rust منهما</h1>
   <p class="lede">
-    Rust ليست لغة كائنية، ومع ذلك فيها ثلاثة من أربعة: تغليف، ووراثة سلوك عبر <code>traits</code>،
-    وتعدد أشكال عبر <code>dyn</code>. وما ليس فيها هو الوراثة بالمعنى الذي تعرفه من Java أو C++،
-    وهذا الفصل يشرح لماذا، وما البديل.
+    قبل أي كلمة عن Rust، نبدأ من ثلاث كلمات تسمعها في لغات أخرى: الكائن، والتغليف، والوراثة.
+    نشرح كل كلمة من الصفر، ثم نرى ماذا تفعل Rust، وماذا تترك.
   </p>
   <div class="meta">
     <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch17-00-oop.html"><bdi>The Rust Programming Language — chapter 17</bdi></a></span>
     <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/trait/dyn.html"><bdi>Rust by Example — dyn</bdi></a></span>
     <span>مستوى: متقدّم</span>
-    <span>قراءة: 30 دقيقة</span>
+    <span>قراءة: 45 دقيقة</span>
   </div>
 </header>
 
-<h2 id="objects">1. كائن بلا class<a class="anchor" href="#objects" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ما الذي يجعل قيمة «كائنًا» في Rust.</p>
+<div class="note">
+  <span class="note__label">قبل أن تبدأ</span>
+  <p>من <a href="structs.html">فصل الـ struct</a> (الهيكل): النوع يجمع بيانات، والـ <code>method</code> (الدالة التابعة) تعيش في <code>impl</code>. ومن <a href="traits.html">فصل الـ trait</a> (السمة): قائمة أعمال ينفّذها أكثر من نوع.</p>
+  <p>ومن <a href="modules.html">فصل الوحدات</a>: <code>pub</code> يفتح الباب، وما دونه يبقى داخل وحدته. ومن <a href="smart-pointers.html">فصل Box</a>: <code>Box</code> يضع قيمة في مكان بحجم معروف.</p>
+</div>
 
-<p>الكائن في اللغات الأخرى بيانات وأساليب معًا. وفي Rust البيانات في <code>struct</code>، والأساليب في <code>impl</code>.</p>
-<p>والـ <code>trait</code> يقوم بدور الواجهة: يعرّف ما يمكن فعله، ويترك التفاصيل لكل نوع.</p>
-<p>هذا كل ما تحتاجه لتقول إن في Rust كائنات: بيانات مخفية، وسلوك معروف من الخارج.</p>
+<h2 id="objects">1. ما الكائن، قبل أي لغة<a class="anchor" href="#objects" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> معنى الكائن بكلام يومي، ثم أين يظهر هذا المعنى في Rust.</p>
 
-<h2 id="encapsulation">2. التغليف: ما لا يُرى من الخارج<a class="anchor" href="#encapsulation" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تخفي <code>fields</code> وتبقي الدوال وحدها ظاهرة.</p>
+<p>تخيّل حسابًا في مصرف. للحساب اسم صاحب، ورصيد. وتستطيع أن تودع مالًا، وأن تسأل عن الرصيد.</p>
+<p>الاسم والرصيد بيانات. والإيداع والسؤال أفعال. حين تجمع البيانات والأفعال في شيء واحد له اسم، يسمّي بعض المبرمجين هذا الشيء كائنًا (object).</p>
+<p><b>الكائن قيمة تحمل بيانات، ومعها أفعال تعمل على تلك البيانات.</b></p>
+<p>تشبيهه بدفتر صغير في جيب صاحبه: في الدفتر أرقام، وعلى الغلاف تعليمات ماذا تفعل بالأرقام. من خارج الدفتر تطلب فعلًا، ولا تحتاج أن تعرف كيف رُتّبت الصفحة.</p>
+<p>التشبيه يقف عند الباب. الدفتر ورق. والكائن في البرنامج قيمة في الذاكرة، لها نوع يعرفه المترجم.</p>
 
-<p>كل شيء خاص افتراضيًا في Rust، إلا ما علّمته بـ <code>pub</code>.</p>
-<p>والـ <code>field</code> الخاص لا يُقرأ من خارج الـ <code>module</code>، ولو كان الـ <code>struct</code> نفسه عامًّا.</p>
+<p>بعض اللغات تكتب الكائن بكلمة واحدة اسمها class. الكلمة تصف القالب، ومن القالب تُصنع قيم كثيرة. لست مطالبًا أن تعرف تلك اللغات. يكفي أن تعرف الفكرة: قالب، ثم قيم من القالب.</p>
+
+<p>في Rust لا توجد كلمة class. الفكرة نفسها تُكتب بأداتين تعرفهما:</p>
+<ul>
+  <li>الـ <code>struct</code> يحمل البيانات: الاسم والرصيد.</li>
+  <li>كتلة <code>impl</code> تحمل الأفعال: دوال تأخذ القيمة وتعمل عليها. هذه الدالة اسمها <code>method</code>.</li>
+</ul>
+
+<p>والـ <code>trait</code> تصف الأفعال بلا أن تملك البيانات. نوعان مختلفان قد ينفّذان الـ trait نفسها، فيصير لكل منهما الفعل نفسه بشكل يناسب بياناته.</p>
+<p>بهذا المعنى تستطيع أن تقول: في Rust قيم لها بيانات وأفعال. ولن نحتاج كلمة class حتى نكمل الفصل.</p>
+
+<div class="ask"><strong>سؤال:</strong> هل كل <code>struct</code> كائن؟</div>
+<p>الكلمة ليست جزءًا من لغة Rust. إن جمعت بيانات مع أفعال تعمل عليها، فأنت تفعل ما يفعله الكائن في الشرح أعلاه. وإن كان الـ struct بيانات فقط بلا أفعال، فهو سجل قيم، ولا يحتاج الاسم الجديد.</p>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: أين تضع Rust بيانات الحساب، وأين تضع فعل الإيداع؟</p>
+  <details>
+    <summary>الاثنان داخل كلمة class، لأن هذا معنى الكائن.</summary>
+    <p>لا. Rust لا تملك كلمة class. الفكرة تُقسَّم على أداتين موجودتين.</p>
+  </details>
+  <details>
+    <summary>البيانات في <code>struct</code>، والفعل في <code>impl</code>.</summary>
+    <p>نعم. هذا تقسيم Rust: القيم في النوع، والأفعال في التنفيذ المرافق له.</p>
+  </details>
+  <details>
+    <summary>البيانات والأفعال كلها داخل الـ trait.</summary>
+    <p>لا. الـ trait تصف الأفعال. والبيانات تبقى في النوع الذي ينفّذها.</p>
+  </details>
+</div>
+
+<h2 id="encapsulation">2. التغليف: ما يُطلب من الباب، لا من النافذة<a class="anchor" href="#encapsulation" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> معنى التغليف من الصفر، ثم كيف تخفي Rust جزءًا من القيمة.</p>
+
+<p>لو استطاع أي سطر في البرنامج أن يكتب الرصيد مباشرة، فقد يضع ألفًا بلا إيداع. بعد أيام لا تعرف أي سطر فعل ذلك.</p>
+<p>الأسلم أن يبقى الرصيد داخل الحساب. ومن الخارج تطلب الإيداع أو السؤال فقط. هذا هو التغليف (encapsulation).</p>
+<p><b>التغليف إخفاء التفاصيل الداخلية، وترك أفعال معروفة هي الطريق الوحيد للتعامل مع القيمة.</b></p>
+<p>يشبه صرّافًا خلف زجاج: لا تمدّ يدك إلى الدرج. تطلب، والصرّاف يعدّل الدرج وفق قاعدة. إن تغيّر ترتيب الدرج في الداخل، يبقى طلبك كما هو.</p>
+<p>التشبيه يقف عند الموظف. هنا لا يوجد شخص. القاعدة يفرضها المترجم: الاسم المخفي لا يُقرأ من الخارج.</p>
+
+<p>في Rust، داخل الوحدة، يبقى الشيء خاصًا ما لم تكتب <code>pub</code>. هذا من فصل الوحدات. والجديد هنا أن الإخفاء يصل إلى أجزاء الـ struct أيضًا.</p>
+<p>جزء الـ struct اسمه <code>field</code> (الحقل). إن كان الـ struct عامًا والـ <code>field</code> بلا <code>pub</code>، يرى الخارج النوع، ولا يرى الـ <code>field</code>.</p>
 
 <figure class="code" id="block-151-encapsulation">
   <div class="code__bar"><span class="code__name">code/chapters/151-encapsulation.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -121,28 +164,55 @@ fn main() {
   <div class="code__out">Omar has 50</div>
 </figure>
 
-<p>لاحظ أن <code>bank::Account</code> ظاهر، لكن <code>balance</code> غير ظاهر: لا تستطيع أن تكتب <code>account.balance = 1000</code>.</p>
-<p>وكل تغيير يمرّ عبر <code>deposit</code>، وهذا هو معنى التغليف: الشكل الداخلي حرّ، والعقد الخارجي ثابت.</p>
+<ol>
+  <li><code>mod bank</code> وحدة داخل الملف. ما في داخلها خاص، إلا ما عُلّم بـ <code>pub</code>.</li>
+  <li><code>pub struct Account</code> يجعل الاسم <code>Account</code> ظاهرًا لـ <code>main</code>. والـ <code>field</code> المسمّيان <code>owner</code> ثم <code>balance</code> بلا <code>pub</code>، فهما مخفيان.</li>
+  <li><code>Account::new("Omar")</code> تبني الحساب من داخل الوحدة، حيث الـ <code>field</code> مرئي. الرصيد يبدأ 0.</li>
+  <li><code>deposit(50)</code> تزيد الرصيد. كان 0 فصار 50. وهذا طريق التغيير الوحيد من الخارج.</li>
+  <li>الطباعة تطلب <code>owner()</code> ثم <code>balance()</code>، فظهر <code>Omar has 50</code>. لم نقرأ الـ <code>field</code> مباشرة.</li>
+</ol>
+
+<p>لو كتبت في <code>main</code> السطر <code>account.balance</code>، يرفض المترجم. الرسالة تقول إن الـ <code>field</code> خاص. الخطأ <code>E0616</code> عند القراءة.</p>
+<p>ولو حاولت بناء القيمة بذكر الـ <code>field</code> من الخارج، فالرفض أيضًا، والخطأ <code>E0451</code>. البناء يمرّ بـ <code>new</code> لأنها داخل الوحدة.</p>
+
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p><code>pub</code> على الـ struct لا ينزل وحده إلى الـ <code>field</code>. كل <code>field</code> تريده ظاهرًا يحتاج <code>pub</code> خاصًا به.</p>
+</div>
+
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>جعل الـ <code>field</code> <code>pub</code> حتى تختفي رسالة الخطأ. يختفي الخطأ، ويضيع التغليف. أبق الـ <code>field</code> مخفيًا، وأعط الخارج دالة تقرأ أو تغيّر وفق قاعدتك.</p>
+</div>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو حاولت قراءة <code>account.balance</code> في <code>main</code>؟ <a class="ref-block" href="#block-151-encapsulation">(انظر الكتلة <code>code/chapters/151-encapsulation.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يحدث لو قرأت <code>account.balance</code> داخل <code>main</code>؟ <a class="ref-block" href="#block-151-encapsulation">(انظر الكتلة <code>code/chapters/151-encapsulation.rs</code>&#8288;)</a></p>
   <details>
-    <summary>يعمل، لأن الـ <code>struct</code> عام.</summary>
-    <p>لا. الـ <code>pub</code> على النوع لا ينزل إلى الـ <code>fields</code>.</p>
+    <summary>يعمل، لأن الـ struct نفسه مكتوب <code>pub</code>.</summary>
+    <p>لا. ظهور النوع لا يظهر أجزاءه. كل <code>field</code> يُفتح وحده.</p>
   </details>
   <details>
-    <summary>يرفض المترجم الشيفرة.</summary>
-    <p>نعم، برسالة أن الـ <code>field</code> خاص، مع اقتراح أن تجعله <code>pub</code> إن أردت ذلك.</p>
+    <summary>يرفض المترجم القراءة، لأن الـ <code>field</code> خاص.</summary>
+    <p>نعم. <code>main</code> خارج وحدة <code>bank</code>، والـ <code>field</code> بلا <code>pub</code>. الخطأ <code>E0616</code>.</p>
   </details>
   <details>
-    <summary>يُطبع صفر لأن القيمة لم تُغيَّر.</summary>
-    <p>لا. لا قراءة أصلًا، فالخطأ في الترجمة.</p>
+    <summary>تُطبع القيمة 0، لأن أحدًا لم يغيّرها.</summary>
+    <p>لا. البرنامج لا يصل إلى الطباعة. الرفض يحدث قبل التشغيل.</p>
   </details>
-</div><h2 id="dyn">3. <bdi>trait</bdi> object: أنواع مختلفة في قائمة واحدة<a class="anchor" href="#dyn" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تجمع أنواعًا مختلفة في <code>Vec</code> واحد، وما ثمن ذلك.</p>
+</div>
 
-<p><code>Vec&lt;Circle&gt;</code> يقبل دوائر فقط. والـ <code>Vec&lt;Box&lt;dyn Shape&gt;&gt;</code> يقبل كل ما ينفّذ <code>Shape</code>.</p>
-<p><code>dyn</code> تعني أن النوع الحقيقي غير معروف وقت الترجمة، ويُعرف وقت التشغيل.</p>
+<h2 id="dyn">3. قائمة فيها أنواع مختلفة<a class="anchor" href="#dyn" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تجمع <code>Vec</code> دائرة ومربعًا مباشرة، وكيف يجمعهما شكل واحد وقت التشغيل.</p>
+
+<p>عندك دائرة ومربع. تريد قائمة واحدة تمرّ عليها، وتطبع اسم كل شكل ومساحته.</p>
+<p><code>Vec&lt;Circle&gt;</code> تقبل دوائر فقط. والمربع نوع آخر، فالقائمة ترفضه. النوع الواحد للقائمة كلها شرط تعرفه من فصل المجموعات.</p>
+<p>نحتاج عنصرًا يقول: أنا أي قيمة تنفّذ <code>Shape</code>، ولا يهم اسم نوعها الحقيقي هنا.</p>
+
+<p>هذا العنصر اسمه <code>trait object</code> (كائن السمة). <b>هو قيمة يُنظر إليها من خلال الـ trait فقط، ونوعها الحقيقي يُعرف والبرنامج يعمل.</b></p>
+<p>تكتبه <code>dyn Shape</code>. كلمة <code>dyn</code> اختصار dynamic، أي أن القرار يتأخر إلى وقت التشغيل.</p>
+
+<p>لكن <code>dyn Shape</code> وحده لا يدخل <code>Vec</code>. القائمة تحتاج أن تعرف حجم كل عنصر قبل التشغيل. والدائرة والمربع قد لا يتساويان في الحجم، والنوع الحقيقي مخفي، فالحجم مجهول.</p>
+<p>الحل <code>Box&lt;dyn Shape&gt;</code>: القيمة في مكانها، وفي القائمة <code>address</code> (العنوان) بحجم ثابت يشير إليها. <code>Box</code> من فصل سابق، وهنا يعطي الحجم المعروف الذي تطلبه القائمة.</p>
 
 <figure class="code" id="block-150-trait-object">
   <div class="code__bar"><span class="code__name">code/chapters/150-trait-object.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -193,36 +263,112 @@ fn main() {
 square: 4.00</div>
 </figure>
 
-<p>النداء <code>shape.area()</code> يعمل على أنواع مختلفة لأن الـ <code>trait object</code> يحمل معه جدول الدوال المناسبة.</p>
-<p>وهذا يسمى <code>dynamic dispatch</code> (الإرسال الديناميكي): البحث عن الدالة عند التشغيل لا عند الترجمة.</p>
+<ol>
+  <li>الـ trait <code>Shape</code> تطلب <code>area</code> ثم <code>name</code>. كل شكل يكتبهما بطريقته.</li>
+  <li>مساحة الدائرة بنصف القطر 1 تساوي باي تقريبًا، والطباعة بخانتين فظهر <code>3.14</code>.</li>
+  <li>مساحة المربع بضلع 2 تساوي 4، فظهر <code>4.00</code>.</li>
+  <li><code>Box::new</code> يضع كل شكل في صندوق. ثم تتحول القيمة إلى <code>dyn Shape</code> لأن القائمة طلبت ذلك.</li>
+  <li>في الحلقة، <code>shape.area()</code> لا تعرف مسبقًا هل المستدعى دائرة أم مربع. البرنامج يختار الدالة المناسبة وهو يعمل.</li>
+</ol>
+
+<p>اختيار الدالة وقت التشغيل اسمه <code>dynamic dispatch</code> (اختيار متأخر). <b>النداء لا يُربط بدالة نوع واحد عند الترجمة، بل يُنظر إلى النوع الحقيقي عند الوصول إليه.</b></p>
+<p>القيمة تحمل معها قائمة <code>address</code> لدوال الـ trait. عند النداء يقرأ البرنامج الـ <code>address</code> المناسب ويستدعيه. لذلك يعمل النداء نفسه على شكلين.</p>
+
+<p><code>&amp;'static str</code> نص يعيش مدة البرنامج كلها. رأيته في <a href="lifetimes.html">فصل lifetime</a>. هنا اسم الشكل مكتوب في الشيفرة، فيصلح هذا العمر.</p>
+<p>و <code>{:.2}</code> يطلب عددًا عشريًا بخانتين بعد الفاصلة. لذلك ظهرت <code>3.14</code> ثم <code>4.00</code>.</p>
 
 <div class="wrong">
   <span class="tag">طريق مغري</span>
-  <pre><code>let shapes: Vec&lt;dyn Shape&gt; = vec![Circle { r: 1.0 }];   // لا يعمل</code></pre>
-  <p>يبدو أن <code>dyn</code> يكفي. لكن حجم النوع الحقيقي غير معروف، فلا يمكن أن يوضع مباشرة في قائمة ثابتة الحجم.</p>
-  <p>الحل <code>Box&lt;dyn Shape&gt;</code> أو <code>&amp;dyn Shape</code>: <code>address</code> بحجم معروف يشير إلى القيمة.</p>
+  <pre><code>let shapes: Vec&lt;dyn Shape&gt; = vec![Circle { r: 1.0 }];</code></pre>
+  <p>يبدو أن <code>dyn</code> يكفي. لكن حجم <code>dyn Shape</code> غير معروف وقت الترجمة، و <code>Vec</code> ترفض عنصرًا بلا حجم. الخطأ <code>E0277</code>.</p>
+  <p>ثم إن <code>Circle</code> ليست <code>dyn Shape</code> بعد. الخطأ الثاني <code>E0308</code>: النوعان لا يتطابقان.</p>
+  <p>اكتب <code>Vec&lt;Box&lt;dyn Shape&gt;&gt;</code>، وضع كل قيمة في <code>Box::new</code>. أو استعمل <code>&amp;dyn Shape</code> إن كانت القيمة تعيش أطول من الـ <code>borrow</code> (الاستعارة).</p>
 </div>
 
-<h2 id="generics-vs-dyn">4. generic أو dyn: أي الطريقين<a class="anchor" href="#generics-vs-dyn" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين الإرسال الثابت والديناميكي، ومتى تختار كل واحد.</p>
-
-<p>مع <code>fn draw&lt;S: Shape&gt;(s: S)</code> يعرف المترجم النوع، فيكتب نسخة لكل نوع: <code>static dispatch</code>.</p>
-<p>ومع <code>fn draw(s: &amp;dyn Shape)</code> يبقى نوع واحد في الشيفرة، والبحث عند التشغيل.</p>
-<p>الثابت أسرع، والديناميكي يسمح بقائمة أنواع مختلفة في مكان واحد.</p>
-
-<div class="note">
-  <span class="note__label">من درس سابق</span>
-  <p>
-    هذا هو الفصل الثالث عشر (<bdi>trait</bdi>) نفسه: القيود على الـ <code>traits</code> تنتج نسخًا متعددة. والـ <code>dyn</code>
-    يوقف تلك النسخ، ويأخذ الثمن من السرعة لا من المرونة.
-  </p>
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p><code>dyn Trait</code> حجمها مجهول وقت الترجمة. ضعها خلف <code>Box</code> أو خلف <code>reference</code> (المرجع)، فالحجم يصير حجم الـ <code>address</code>.</p>
 </div>
 
-<h2 id="state">5. state pattern: حالة تتغيّر بسلوكها<a class="anchor" href="#state" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تنتقل الحالة بين أنواع، بدل <code>if</code> طويل.</p>
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>ليست كل trait تصلح لـ <code>dyn</code>. إن أعادت دالة النوع <code>Self</code> نفسه، لا يستطيع المترجم بناء قائمة الدوال. دوال هذا المثال تأخذ <code>&amp;self</code> وتعيد نوعًا معروفًا، لذلك صلحت.</p>
+</div>
 
-<p>في اللغات الكائنية يكتب هذا بـ <code>class</code> لكل حالة، وكل واحدة تعرف الحالة التالية.</p>
-<p>وفي Rust يكتب بـ <code>trait</code> لكل حالة، والـ <code>Box&lt;dyn State&gt;</code> يحمل الحالة الحالية.</p>
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: لماذا تنجح <code>shape.area()</code> مع أن عناصر القائمة ليست من نوع واحد ظاهر؟ <a class="ref-block" href="#block-150-trait-object">(انظر الكتلة <code>code/chapters/150-trait-object.rs</code>&#8288;)</a></p>
+  <details>
+    <summary>لأن المترجم يحوّل المربع إلى دائرة قبل الحلقة.</summary>
+    <p>لا. كل قيمة تبقى على نوعها. الذي توحّد هو طريقة النظر إليها: عبر <code>Shape</code>.</p>
+  </details>
+  <details>
+    <summary>لأن كل عنصر يعرف دالة <code>area</code> الخاصة بنوعه، والنداء يختارها عند التشغيل.</summary>
+    <p>نعم. هذا هو الاختيار المتأخر. الاسم واحد، والجسم يُختار حسب القيمة الحقيقية.</p>
+  </details>
+  <details>
+    <summary>لأن <code>Box</code> يحسب المساحة بنفسه.</summary>
+    <p>لا. <code>Box</code> يحمل القيمة ويعطي حجمًا ثابتًا. الحساب في تنفيذ <code>Shape</code> لكل نوع.</p>
+  </details>
+</div>
+
+<h2 id="generics-vs-dyn">4. نوع معروف عند الترجمة، أو نوع يُعرف لاحقًا<a class="anchor" href="#generics-vs-dyn" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين قيد الـ trait وبين <code>dyn</code>، ومتى يكفي كل واحد.</p>
+
+<p>الدالة نفسها قد تُكتب بطريقين. الطريق الأول يعرف النوع وهو يترجم. والطريق الثاني يؤجل المعرفة.</p>
+
+<pre class="snippet"><code>fn show_now&lt;S: Shape&gt;(shape: &amp;S) { /* ... */ }
+fn show_later(shape: &amp;dyn Shape) { /* ... */ }</code></pre>
+
+<p>السطر الأول قيد من <a href="generics.html">فصل الـ generics</a> (التعميم): <code>S</code> نوع واحد في كل استدعاء، ويجب أن ينفّذ <code>Shape</code>.</p>
+<p>المترجم يرى الاستدعاء، فيكتب نسخة من الدالة لذلك النوع. هذا اسمه <code>static dispatch</code> (اختيار مبكر). الاختيار يحدث قبل التشغيل، والنداء مباشر.</p>
+
+<p>السطر الثاني يقبل <code>reference</code> إلى أي قيمة تنفّذ <code>Shape</code>. نسخة واحدة من الدالة في البرنامج. واختيار <code>area</code> يتأخر كما في الدرس السابق.</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>الحاجة</th><th>الأنسب</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>كل استدعاء على نوع واحد معروف</td><td>القيد، أي الاختيار المبكر.</td></tr>
+    <tr><td>قائمة فيها دائرة ومربع معًا</td><td><code>dyn</code>، أي الاختيار المتأخر.</td></tr>
+    <tr><td>تريد أقل عمل إضافي عند النداء</td><td>القيد. الاختيار المتأخر يدفع ثمن البحث وقت التشغيل.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="ask"><strong>سؤال:</strong> هل الاختيار المتأخر يجعل البرنامج خطأ؟</div>
+<p>لا. النتيجة صحيحة في الطريقين إن نفّذ النوع الـ trait. الفرق في وقت اختيار الدالة، وفي إمكان خلط الأنواع في مكان واحد.</p>
+
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>استعمل القيد ما دامت القائمة أو الدالة على نوع واحد. وانتقل إلى <code>dyn</code> حين تحتاج أنواعًا مختلفة في المكان نفسه.</p>
+</div>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: عندك دائرة فقط، وتريد طباعة مساحتها في دالة. أي طريق يكفي؟</p>
+  <details>
+    <summary>لا بد من <code>dyn</code>، لأن <code>Shape</code> هي trait.</summary>
+    <p>لا. النوع واحد ومعروف. القيد يكفي، والنداء يُختار عند الترجمة.</p>
+  </details>
+  <details>
+    <summary>القيد يكفي، لأن النوع واحد.</summary>
+    <p>نعم. <code>dyn</code> تحتاجها حين يختلط أكثر من نوع في القائمة أو المعامل نفسه.</p>
+  </details>
+  <details>
+    <summary>الطريقان مرفوضان حتى تكتب class.</summary>
+    <p>لا. لا class في Rust. القيد و <code>dyn</code> هما الطريقان.</p>
+  </details>
+</div>
+
+<h2 id="state">5. حالة تتبدل، وسلوكها معها<a class="anchor" href="#state" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف ينتقل المنشور من مسودة إلى نشر، دون سلسلة شروط طويلة في مكان واحد.</p>
+
+<p>منشور يبدأ مسودة. ثم يصير مراجعة. ثم يُنشر. بعد النشر يبقى منشورًا.</p>
+<p>تستطيع أن تحفظ كلمة الحالة، وتكتب <code>if</code> عند كل انتقال. يكبر الشرط كلما زادت الحالات، ويصعب أن ترى ماذا تفعل كل حالة.</p>
+<p>طريقة أخرى: كل حالة نوع مستقل، وكل نوع يعرف الحالة التالية. هذا ترتيب شائع حين تكثر الحالات. نشرحه هنا بأدوات Rust فقط.</p>
+
+<p><b>الحالة الحالية تُحفظ كـ <code>Box&lt;dyn State&gt;</code>، لأن النوع الحقيقي يتبدل والبرنامج يعمل.</b> الدرس الثالث هو سبب استعمال <code>Box</code> مع <code>dyn</code>.</p>
 
 <figure class="code" id="block-152-state-pattern">
   <div class="code__bar"><span class="code__name">code/chapters/152-state-pattern.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -301,62 +447,141 @@ published
 published</div>
 </figure>
 
-<p>كل حالة تعرف من يليها، أما <code>Post</code> فلا يعرف إلا أن هناك حالة الآن.</p>
-<p>ولو أضفت حالة رابعة، لأضفت <code>struct</code> والـ <code>impl</code>، ولم تلمس <code>Post</code>.</p>
+<ol>
+  <li><code>Draft</code> ثم <code>Review</code> ثم <code>Published</code> أنواع بلا بيانات. وجود النوع نفسه هو الحالة. هذا <code>unit struct</code> (الهيكل الفارغ) من فصل الـ struct.</li>
+  <li><code>next</code> في المسودة تعيد مراجعة. وفي المراجعة تعيد نشرًا. وفي النشر تعيد النشر نفسه، لذلك بقي السطر الأخير <code>published</code>.</li>
+  <li><code>Post::new</code> يبدأ بـ <code>Draft</code>، فطُبع <code>draft</code> أولًا.</li>
+  <li><code>advance</code> تستبدل الحالة بنتيجة <code>next</code>. بعد أول نداء طُبع <code>review</code>، وبعد الثاني <code>published</code>.</li>
+  <li><code>Post</code> لا يفحص اسم الحالة. يطلب من الحالة الحالية أن تقول اسمها، وأن تعطي التالية.</li>
+</ol>
 
-<h2 id="inheritance">6. لماذا لا وراثة<a class="anchor" href="#inheritance" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ما تخسره الوراثة، وما الذي تعطيه Rust بدلًا منها.</p>
+<p>لو أضفت حالة رابعة، تضيف نوعًا وتنفيذًا، وتغيّر <code>next</code> عند الحالة التي تسبقها. حلقة الطباعة في <code>main</code> تبقى كما هي.</p>
 
-<p>الوراثة تربط الأب بالابن: تغيير في الأب قد يكسر الأبناء، وترتيب التهيئة يصير لغزًا.</p>
-<p>أما Rust فتعطي <code>trait</code> للسلوك المشترك، والـ <code>composition</code> (التركيب) للبيانات المشتركة: <code>struct</code> يحتوي <code>struct</code>.</p>
-<p>وهذا يجعل التغيير محليًا: تعدّل النوع الذي تستعمله، لا سلسلة كاملة فوقه.</p>
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>كتابة <code>next</code> بحيث تعيد الحالة نفسها قبل الوصول إلى النهاية. عندها لا يتقدم المنشور، وتتكرر الطباعة بلا انتقال. راجع جسم <code>next</code> في كل نوع.</p>
+</div>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: لماذا بقي السطر الرابع <code>published</code> بعد نداء <code>advance</code> ثالث؟ <a class="ref-block" href="#block-152-state-pattern">(انظر الكتلة <code>code/chapters/152-state-pattern.rs</code>&#8288;)</a></p>
+  <details>
+    <summary>لأن البرنامج توقف عن العمل بعد النشر.</summary>
+    <p>لا. النداء الثالث عمل. الحالة الجديدة هي النشر أيضًا، فطُبع الاسم نفسه.</p>
+  </details>
+  <details>
+    <summary>لأن <code>Published</code> تعيد نفسها من <code>next</code>.</summary>
+    <p>نعم. لا حالة بعد النشر في هذا المثال، فالانتقال يبقي الاسم <code>published</code>.</p>
+  </details>
+  <details>
+    <summary>لأن <code>Post</code> يمنع أي نداء بعد النشر.</summary>
+    <p>لا. <code>Post</code> لا يعرف معنى النشر. المنع لو وُجد لكان في جسم حالة النشر، والمثال لم يمنع النداء.</p>
+  </details>
+</div>
+
+<h2 id="inheritance">6. الوراثة: ماذا تعني، ولماذا لا تنسخها Rust<a class="anchor" href="#inheritance" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> معنى الوراثة من الصفر، وماذا تعطي Rust بدل وراثة البيانات.</p>
+
+<p>تخيّل نوعًا اسمه «مركبة»، فيه لون وسرعة. ثم تريد نوع «سيارة» ونوع «دراجة». كل منهما مركبة، ولكل منهما شيء زائد.</p>
+<p>في بعض اللغات تقول: السيارة ترث المركبة. أي أن السيارة تأخذ بيانات المركبة وأفعالها، ثم تضيف ما يخصها. هذا هو الوراثة (inheritance).</p>
+<p><b>الوراثة أن يأخذ نوع جديد بيانات نوع سابق وأفعاله، ثم يزيد أو يغيّر.</b></p>
+<p>تشبه دفتر عائلة: الابن يأخذ اسم العائلة، ثم يكتب مهنته. المفيد أن المشترك يُكتب مرة. والخطر أن تغيير دفتر الأب يغيّر كل الأبناء، حتى من لم تقصد تعديله.</p>
+<p>التشبيه يقف عند النسب. في البرنامج ليست قرابة. هي علاقة يكتبها المبرمج، وقد تصير سلسلة طويلة يصعب تتبعها.</p>
+
+<p>Rust لا تعطي وراثة بيانات بين نوعين. لا تقول <code>struct</code> إنها ابن <code>struct</code> آخر، ولا تنسخ الـ <code>field</code> تلقائيًا.</p>
+<p>السبب الذي يذكره هذا الفصل عملي: التغيير في الأعلى قد يكسر ما تحته، وترتيب بناء القيم يصير أصعب كلما طالت السلسلة.</p>
+
+<p>بدل ذلك طريقان تعرفهما:</p>
+<ul>
+  <li>السلوك المشترك يذهب إلى <code>trait</code>. النوع ينفّذ الأفعال التي يحتاجها، بلا أن يصير ابنًا لنوع آخر.</li>
+  <li>البيانات المشتركة تُوضع داخل النوع. <code>struct</code> يحمل <code>struct</code> آخر كـ <code>field</code>. هذا التركيب (composition): الجزء يعيش داخل الكل، والكل يطلب منه ما يحتاج.</li>
+</ul>
+
+<p>مثال التركيب بلا شيفرة جديدة: حساب قد يحمل <code>field</code> نوعه <code>Owner</code>، بدل أن يرث الحساب من نوع صاحب. التعديل يبقى في النوع الذي تملكه.</p>
 
 <div class="note">
-  <span class="note__label">الاستثناء الوحيد</span>
-  <p>
-    الوراثة الوحيدة في Rust هي <code>trait</code> يرث <code>trait</code> آخر، وهذا ما رأيته في الفصل الثاني والعشرين (traits متقدّمة) باسم <code>supertrait</code>. وهي وراثة سلوك لا بيانات.
-  </p>
+  <span class="note__label">ما يشبه الوراثة هنا</span>
+  <p>الـ trait تستطيع أن تشترط trait أخرى. رأيت ذلك باسم <code>supertrait</code> في <a href="advanced-traits.html">فصل advanced traits</a>.</p>
+  <p>هذا شرط على الأفعال، لا نقل لقيم الـ <code>field</code>. النوع لا يأخذ بيانات من الـ trait، لأن الـ trait لا تحمل بيانات.</p>
+</div>
+
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>لا تبحث في Rust عن نوع أب يرثه نوع ابن. ضع الأفعال المشتركة في trait، وضع البيانات المشتركة <code>field</code> داخل النوع.</p>
+</div>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: تريد سيارة ودراجة تشتركان في فعل «تحرّك»، ولكل منهما بيانات مختلفة. ماذا تكتب في Rust؟</p>
+  <details>
+    <summary>نوع أب اسمه مركبة، والنوعان يرثان قيمه.</summary>
+    <p>لا. وراثة قيم الـ <code>field</code> بين نوعين غير موجودة هنا. هذا الطريق من شرح الوراثة، لا من أدوات Rust.</p>
+  </details>
+  <details>
+    <summary>trait فيها فعل الحركة، وكل نوع ينفّذها ويحمل بياناته.</summary>
+    <p>نعم. الفعل المشترك في الـ trait. والبيانات تبقى في كل نوع، أو في <code>field</code> داخله إن كانت مشتركة.</p>
+  </details>
+  <details>
+    <summary>لا يمكن جمعهما، لأن النوعين مختلفان.</summary>
+    <p>لا. الاختلاف لا يمنع trait مشتركة. رأيت ذلك مع الدائرة والمربع في درس القائمة.</p>
+  </details>
 </div>
 
 <h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة نوع إلى بناء آلة حالات.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من حجم النوع إلى آلة حالات.</p>
+
+<p>حاول أولًا دون فتح الحلول.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>هل يقبل <code>Vec&lt;dyn Shape&gt;</code> عناصر مباشرة؟ ولماذا؟</span></li>
-  <li><b>اشرح</b><span>لماذا يكون <code>Box&lt;dyn Shape&gt;</code> أبطأ من <code>&amp;impl Shape</code>؟</span></li>
-  <li><b>أصلح</b><span>هذه الشيفرة تقرأ <code>field</code> خاصًا من خارج الـ <code>module</code>. أصلحها بلا جعله <code>pub</code>.</span></li>
-  <li><b>عدّل</b><span>أضف إلى <code>Post</code> حالة رابعة، واربطها بالنهاية.</span></li>
-  <li><b>ابنِ</b><span>ابنِ <code>Vec&lt;Box&lt;dyn Summary&gt;&gt;</code> من نوعين مختلفين، واطبع اسم كل واحد وعدد أسطره.</span></li>
-  <li><b>انقل</b><span>اكتب آلة حالات بثلاث حالات، وعدّ الخطوات حتى النهاية، واطبعها.</span></li>
+  <li><b>توقّع</b><span>هل تقبل <code>Vec&lt;dyn Shape&gt;</code> قيمة <code>Circle</code> مباشرة؟ أجب، واذكر سبب الحجم.</span></li>
+  <li><b>اشرح</b><span>لماذا يكون النداء عبر <code>Box&lt;dyn Shape&gt;</code> أثقل قليلًا من النداء عبر قيد يعرف النوع؟</span></li>
+  <li><b>أصلح</b><span>الشيفرة تحت السلّم تبني حسابًا بذكر <code>field</code> خاص من خارج الوحدة. أصلحها بلا جعل الـ <code>field</code> <code>pub</code>. يكفي أن تصل إلى قيمة يمكن بناؤها.</span></li>
+  <li><b>عدّل</b><span>أضف إلى مثال المنشور حالة رابعة اسمها <code>Archived</code>. بعد النشر ينتقل المنشور إليها. وبعد الأرشفة يبقى فيها. اطبع الأسماء بعد كل انتقال، حتى يظهر <code>archived</code> مرتين في الآخر.</span></li>
+  <li><b>ابنِ</b><span>اكتب trait فيها اسم وعدد أسطر. نفّذها على نوعين. ضع قيمة من كل نوع في <code>Vec&lt;Box&lt;dyn ...&gt;&gt;</code>. اطبع الاسم وعدد الأسطر لكل عنصر، ثم مجموع الأسطر.</span></li>
+  <li><b>انقل</b><span>اكتب ثلاث حالات: بداية، ووسط، ونهاية. انتقل حتى النهاية، واطبع اسم كل حالة قبل النهاية، ثم اسم النهاية وعدد الخطوات.</span></li>
 </ol>
-
-<p>التمرين الثالث، بشيفرته الخاطئة:</p>
 
 <pre class="snippet"><code>mod bank {
     pub struct Account {
-        balance: u32,   // private field
+        balance: u32,
     }
 }
 
 fn main() {
-    let account = bank::Account { balance: 10 };   // error: field is private
+    let account = bank::Account { balance: 10 };
 }</code></pre>
 
 <details class="hint">
-  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
-  <p>اسأل: من يسمح له بالوصول إلى الـ <code>field</code>؟ التعريف في <code>mod</code>، والاستعمال في <code>main</code> خارجه.</p>
+  <summary>تلميح أول للتمرين الثالث</summary>
+  <p>من يرى الـ <code>field</code> الخاص؟ التعريف داخل <code>mod bank</code>، والبناء في <code>main</code> خارجها.</p>
 </details>
 <details class="hint">
-  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
-  <p>الخصوصية على مستوى الـ <code>module</code>. فإما أن تعطي دالة عامة داخل الـ <code>module</code>، وإما أن تنقل الاستعمال إلى داخله.</p>
+  <summary>تلميح ثانٍ للتمرين الثالث</summary>
+  <p>أضف داخل الوحدة دالة <code>pub</code> تبني الحساب. واستدعها من <code>main</code> بدل ذكر الـ <code>field</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الأول</summary>
+  <p>لا. حجم <code>dyn Shape</code> مجهول وقت الترجمة، و <code>Vec</code> تطلب حجمًا معروفًا. ضع القيمة في <code>Box</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثاني</summary>
+  <p>مع القيد يعرف المترجم النوع، فيربط النداء بدالة ذلك النوع قبل التشغيل. مع <code>dyn</code> يقرأ البرنامج النوع الحقيقي عند النداء ثم يختار الدالة. هذا الاختيار المتأخر عمل إضافي صغير.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>أضف داخل <code>mod bank</code> دالة <code>pub fn new(balance: u32) -&gt; Account</code>، واستعملها في <code>main</code> بدل البناء المباشر.</p>
+  <pre class="snippet"><code>impl Account {
+    pub fn new(balance: u32) -&gt; Account {
+        Account { balance }
+    }
+}</code></pre>
+  <p>ضعها داخل <code>mod bank</code>. وفي <code>main</code> اكتب <code>bank::Account::new(10)</code>. البناء داخل الوحدة يرى الـ <code>field</code>، والخارج يرى الدالة العامة فقط.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الرابع</summary>
+  <p>أضف <code>struct Archived;</code> وتنفيذ <code>State</code> له: الاسم <code>archived</code>، و <code>next</code> تعيد الأرشفة نفسها.</p>
+  <p>ثم غيّر <code>Published::next</code> حتى تعيد <code>Archived</code>. بعد أربعة انتقالات من البداية يجب أن ترى: <code>draft</code>، <code>review</code>، <code>published</code>، <code>archived</code>، ثم <code>archived</code> مرة أخرى.</p>
 </details>
 
 <details>
-  <summary>حل التمرين الخامس: قائمة أنواع مختلفة</summary>
+  <summary>حل التمرين الخامس: قائمة من نوعين</summary>
   <figure class="code" id="block-ex20-trait-object">
   <div class="code__bar"><span class="code__name">code/exercises/ex20-trait-object.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Summary {
@@ -413,10 +638,12 @@ fn main() {
 note: 1
 total lines: 4</div>
 </figure>
+  <p>نص المقال فيه ثلاثة أسطر، فطُبع <code>article: 3</code>. والملاحظة سطر واحد، فطُبع <code>note: 1</code>. المجموع 4.</p>
+  <p><code>lines()</code> هنا دالة جاهزة على النص، تقسمه عند نهاية كل سطر. والرمز <code>\n</code> داخل النص يعني سطرًا جديدًا.</p>
 </details>
 
 <details>
-  <summary>حل التمرين السادس: آلة حالات</summary>
+  <summary>حل التمرين السادس: ثلاث حالات</summary>
   <figure class="code" id="block-ex21-state">
   <div class="code__bar"><span class="code__name">code/exercises/ex21-state.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Phase {
@@ -476,36 +703,38 @@ middle
 last: end
 steps: 2</div>
 </figure>
+  <p>الحلقة تطبع <code>start</code> ثم <code>middle</code>، وتتوقف حين يصير الاسم <code>end</code>. لذلك طُبع <code>last: end</code>، وعدد الخطوات 2.</p>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب <code>trait</code> فيه دالتان، ونفّذه على نوعين مختلفين، ثم ضع قيمًا من النوعين في <code>Vec&lt;Box&lt;dyn Trait&gt;&gt;</code> واطبع نتيجة كل عنصر. ثم أضف حالة ثالثة إلى آلة الحالات من التمرين السادس بلا تعديل دالة الحلقة.</p>
-  <p>إن احتجت أن تفتح الدرس الثالث لتعرف لماذا يحتاج الـ <code>dyn</code> إلى <code>Box</code>، فارجع إليه ثم عُد.</p>
+  <p>اكتب trait فيها دالتان. نفّذها على نوعين. ضع قيمًا من النوعين في قائمة <code>Box</code> مع <code>dyn</code>، واطبع نتيجة كل عنصر.</p>
+  <p>ثم أضف حالة إلى حل التمرين السادس، من غير أن تغيّر شرط الحلقة إن بقي اسم النهاية كما هو.</p>
+  <p>إن نسيت لماذا يحتاج <code>dyn</code> إلى <code>Box</code>، فارجع إلى الدرس الثالث ثم عُد.</p>
 </div>
 
 <h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ما الذي بقي من الـ OOP في Rust، وما الذي أخذ مكانه.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> ماذا بقي من فكرة الكائن، وماذا حلّ محل وراثة البيانات.</p>
 
-<div class="two">
-  <div><b>تغليف</b><span>موجود: <code>pub</code> على ما تريد، والباقي خاص.</span></div>
-  <div><b>تعدد أشكال</b><span>موجود: <code>trait</code> مع <code>dyn</code> أو مع القيود.</span></div>
-  <div><b>وراثة بيانات</b><span>غير موجودة: التركيب يقوم مقامها.</span></div>
-  <div><b>وراثة سلوك</b><span>موجودة عبر <code>supertrait</code> فقط.</span></div>
-</div>
+<ol class="rules">
+  <li><b>الكائن بيانات مع أفعال عليها.</b><span>في Rust البيانات في الـ struct، والأفعال في <code>impl</code>.</span></li>
+  <li><b>التغليف يخفي الداخل.</b><span><code>pub</code> يفتح ما تختاره، والـ <code>field</code> بلا <code>pub</code> يبقى خاصًا.</span></li>
+  <li><b><code>dyn</code> يجمع أنواعًا مختلفة.</b><span>والحجم المجهول يحتاج <code>Box</code> أو <code>reference</code>.</span></li>
+  <li><b>لا وراثة لقيم الـ <code>field</code> بين نوعين.</b><span>السلوك في الـ trait، والبيانات المشتركة <code>field</code> داخل النوع.</span></li>
+</ol>
 
-<p>والفكرة التي تجمعها: Rust تأخذ من الـ OOP ما يخدم التغيير الآمن، وتترك ما يربط الأنواع ببعضها إلى الأبد.</p>
-
+<p>الفصل التالي يشرح عملًا لا ينتظر نتيجته في السطر نفسه. هذا فصل العمل غير المتزامن.</p>
+<p><a href="async.html">الفصل التالي: العمل غير المتزامن</a></p>
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>
   <ol>
-    <li><a href="#objects"><span class="rail__n">1.</span><span class="rail__t">كائن بلا class</span></a></li>
-    <li><a href="#encapsulation"><span class="rail__n">2.</span><span class="rail__t">التغليف: ما لا يُرى من الخارج</span></a></li>
-    <li><a href="#dyn"><span class="rail__n">3.</span><span class="rail__t">trait object: أنواع مختلفة في قائمة واحدة</span></a></li>
-    <li><a href="#generics-vs-dyn"><span class="rail__n">4.</span><span class="rail__t">generic أو dyn: أي الطريقين</span></a></li>
-    <li><a href="#state"><span class="rail__n">5.</span><span class="rail__t">state pattern: حالة تتغيّر بسلوكها</span></a></li>
-    <li><a href="#inheritance"><span class="rail__n">6.</span><span class="rail__t">لماذا لا وراثة</span></a></li>
+    <li><a href="#objects"><span class="rail__n">1.</span><span class="rail__t">ما الكائن، قبل أي لغة</span></a></li>
+    <li><a href="#encapsulation"><span class="rail__n">2.</span><span class="rail__t">التغليف: ما يُطلب من الباب، لا من النافذة</span></a></li>
+    <li><a href="#dyn"><span class="rail__n">3.</span><span class="rail__t">قائمة فيها أنواع مختلفة</span></a></li>
+    <li><a href="#generics-vs-dyn"><span class="rail__n">4.</span><span class="rail__t">نوع معروف عند الترجمة، أو نوع يُعرف لاحقًا</span></a></li>
+    <li><a href="#state"><span class="rail__n">5.</span><span class="rail__t">حالة تتبدل، وسلوكها معها</span></a></li>
+    <li><a href="#inheritance"><span class="rail__n">6.</span><span class="rail__t">الوراثة: ماذا تعني، ولماذا لا تنسخها Rust</span></a></li>
     <li><a href="#exercises"><span class="rail__n">7.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
     <li><a href="#summary"><span class="rail__n">8.</span><span class="rail__t">خلاصة الفصل</span></a></li>
   </ol>

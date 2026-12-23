@@ -58,8 +58,8 @@
   <p class="eyebrow">الفصل 18 · من الكتاب الرسمي (فصل 14 في الكتاب)</p>
   <h1>cargo: من ملف إلى مشروع</h1>
   <p class="lede">
-    كل ما كتبناه حتى الآن ملف واحد يُترجم بأمر واحد. المشروع الحقيقي فيه ملفات كثيرة، واختبارات، ومكتبات
-    تُجلب من الخارج، وإصدار يُبنى للسرعة. cargo هو الأداة التي تدير هذا كله بأمر واحد.
+    حتى الآن كان برنامجك ملفًا تشغّله بأمر. المشروع الحقيقي فيه اسم، وإصدار، واختبارات، وقد يحتاج مكتبة كتبها غيرك.
+    <code>cargo</code> هي الأداة التي تدير هذا كله من ملف إعداد واحد.
   </p>
   <div class="meta">
     <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch14-00-more-about-cargo.html"><bdi>The Rust Programming Language — chapter 14</bdi></a></span>
@@ -68,18 +68,30 @@
   </div>
 </header>
 
-<h2 id="problem">1. المشكلة: ملف واحد لا يكفي<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ما الذي يتولّاه cargo بدل أن تفعله بيدك.</p>
+<div class="note">
+  <span class="note__label">قبل أن تبدأ</span>
+  <p>استخدمت <code>cargo new</code>، <code>cargo run</code> في <a href="first-program.html">الفصل الأول</a>. هنا نفتح ما كان مخفيًا خلف هذين الأمرين.</p>
+  <p>وتحتاج الاختبار من <a href="testing.html">فصل الاختبارات</a>، وقراءة المدخل من <a href="project.html">فصل المشروع</a>.</p>
+  <p>و <code>Result</code> من <a href="error-handling.html">فصل معالجة الأخطاء</a> ستظهر عند قراءة ملف قد لا يوجد.</p>
+</div>
 
-<p>ملف واحد يكفي للتعلم. لكن المشروع يحتاج أن يعرف: ما اسمه، وما إصداره، وما المكتبات التي يستخدمها.</p>
-<p>ويحتاج أن يبني نسخة للتجربة ونسخة للسرعة، وأن يشغّل الاختبارات كلها بأمر، وأن ينشر إصدارًا مرقّمًا.</p>
-<p>كل هذا يعرفه cargo من ملف واحد في جذر المشروع، اسمه <code>Cargo.toml</code>.</p>
+<h2 id="problem">1. المشكلة: ملف واحد لا يكفي<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما الذي تتولاه cargo بدل أن تفعله بيدك.</p>
+
+<p>للتعلّم يكفي ملف واحد وأمر ترجمة. لكن تخيّل برنامجًا صار له اسم، ونسخة، واختبارات، ومكتبة جاهزة من الإنترنت.</p>
+<p>إن فعلت كل هذا بيدك، فستنسى خطوة. وقد يبني زميلك نسخة غير نسختك.</p>
+<p><b><code>cargo</code> أداة تدير مشروع Rust: تنشئه، وتبنيه، وتشغّله، وتختبره، وتجلب ما يعتمد عليه.</b></p>
+<p>هي تقرأ ملفًا واحدًا في جذر المشروع، اسمه <code>Cargo.toml</code>. من هذا الملف تعرف الاسم والإصدار والمكتبات.</p>
+
+<div class="ask"><strong>سؤال:</strong> ألم نستخدم cargo من أول فصل؟</div>
+<p>نعم. هناك تعلّمت الأمرين اللذين تحتاجهما لتبدأ. هنا تفهم المشروع الذي تديره هذه الأداة، والأوامر التي تستعملها كل يوم.</p>
 
 <h2 id="new">2. ما ينشئه cargo new<a class="anchor" href="#new" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> شكل المشروع، ومعنى كل سطر في ملف الإعداد.</p>
 
-<p>الأمر <code>cargo new search-tool</code> ينشئ مجلدًا فيه ملف الإعداد، ومجلد <code>src</code> فيه <code>main.rs</code>.</p>
-<p><code>cargo</code> يسمّي هذا الشيء package، ويسمّي ما يُبنى منه crate، وهذا ما تعلّمته في فصل الوحدات.</p>
+<p>اكتب <code>cargo new search-tool</code>. تنشئ الأداة مجلدًا بهذا الاسم.</p>
+<p>داخله ملف <code>Cargo.toml</code>، ومجلد <code>src</code>، وفي المجلد ملف <code>src/main.rs</code>. هذا برنامجك.</p>
+<p>في <a href="modules.html">فصل الوحدات</a> عرفت اسمين: الحزمة، والـ <code>crate</code>. <code>cargo</code> تسمّي المشروع package، وتسمّي ما يُبنى منه <code>crate</code>.</p>
 
 <figure class="code" id="block-Cargo">
   <div class="code__bar"><span class="code__name">code/cargo/Cargo.toml</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -91,40 +103,72 @@ edition = "2021"
 [dependencies]</code></pre>
 </figure>
 
-<p>السطر <code>name</code> اسم الحزمة، و <code>version</code> إصدارها، و <code>edition</code> إصدار اللغة الذي تُبنى به.</p>
-<p><code>[dependencies]</code> قائمة فارغة الآن، وهي المكان الذي تُضاف فيه المكتبات.</p>
+<ol>
+  <li><code>[package]</code> اسم قسم. ما بعده بيانات المشروع نفسه.</li>
+  <li><code>name</code> اسم الحزمة: <code>search-tool</code>.</li>
+  <li><code>version</code> رقم الإصدار. <code>0.1.0</code> يعني نسخة أولى ما زالت في أول الطريق.</li>
+  <li><code>edition</code> إصدار لغة Rust الذي يُبنى به المشروع. هنا <code>2021</code>.</li>
+  <li><code>[dependencies]</code> قسم المكتبات. هو فارغ الآن، وسنملؤه في الدرس الرابع.</li>
+</ol>
+
+<p>علامة <code>[ ]</code> هنا ليست قائمة كما في الكود. في هذا الملف هي اسم قسم.</p>
 
 <h2 id="commands">3. أوامر تعمل كل يوم<a class="anchor" href="#commands" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> أربعة أوامر تكفي معظم الوقت.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> أربعة أوامر تكفي معظم الوقت، والفرق بين بناء التجربة وبناء التسليم.</p>
+
+<p>ادخل إلى مجلد المشروع، ثم استخدم هذه الأوامر:</p>
 
 <ol class="rules">
   <li><code>cargo build</code> يبني نسخة للتجربة، ويضعها في <code>target/debug</code>.</li>
-  <li><code>cargo run</code> يبني إن لزم ثم يشغّل، فتكتب أمرًا واحدًا بدل اثنين.</li>
-  <li><code>cargo test</code> يترجم في وضع الاختبار ويشغّل كل ما عليه <code>#[test]</code>.</li>
+  <li><code>cargo run</code> يبني إن لزم، ثم يشغّل. أمر واحد بدل أمرين.</li>
+  <li><code>cargo test</code> يترجم في وضع الاختبار، ويشغّل كل دالة عليها <code>#[test]</code>.</li>
   <li><code>cargo build --release</code> يبني نسخة محسّنة للسرعة، في <code>target/release</code>.</li>
 </ol>
 
-<p>والفرق بين النسختين ليس تفصيلًا: نسخة التجربة تُبنى بسرعة وتعمل ببطء، ونسخة الإصدار تُبنى ببطء وتعمل بسرعة.</p>
-<p>ولهذا لا تُبنى نسخة الإصدار إلا حين تريد أن تُسلّم البرنامج أو تقيس سرعته.</p>
+<p>نسخة التجربة تُبنى أسرع، وتعمل أبطأ. ونسخة التسليم تُبنى أبطأ، وتعمل أسرع.</p>
+<p>لذلك تبني <code>--release</code> حين تسلّم البرنامج، أو حين تقيس سرعته. وأثناء الكتابة يكفي البناء العادي.</p>
 
-<h2 id="deps">4. المكتبات<a class="anchor" href="#deps" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تضيف مكتبة جاهزة، وما الذي يضمنه cargo عنها.</p>
+<div class="ask"><strong>سؤال:</strong> بنيت مرة، ثم أعدت <code>cargo build</code> بلا أي تغيير. هل يعيد البناء من الصفر؟</div>
+<p>لا. <code>cargo</code> ترى أن شيئًا لم يتغيّر، فتنتهي بسرعة بلا إعادة ترجمة. إن غيّرت ملفًا، تبني ما يلزم.</p>
 
-<p>تحت <code>[dependencies]</code> تكتب اسم المكتبة وإصدارها، ثم يشغّل cargo البناء فيجلبها ويبنيها معك.</p>
-<p>والملف <code>Cargo.lock</code> يُثبّت الإصدارات التي استُخدمت فعلًا، فيبني زميلك النسخة نفسها لا نسخة أحدث.</p>
-
-<div class="two">
-  <div><b>Cargo.toml</b><span>ما تطلبه أنت: الاسم والإصدار والمكتبات.</span></div>
-  <div><b>Cargo.lock</b><span>ما استُخدم فعلًا: إصدارات مثبّتة للجميع.</span></div>
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>اكتب الأوامر وأنت داخل مجلد المشروع، حيث يوجد <code>Cargo.toml</code>. خارج المجلد لا تجد الأداة مشروعًا.</p>
 </div>
 
-<p>ولا تُضف مكتبة لسطر واحد تكتبه بنفسك. كل مكتبة تدخل مشروعك تصير جزءًا من مسؤوليتك في التحديث والأمان.</p>
+<h2 id="deps">4. المكتبات<a class="anchor" href="#deps" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تضيف مكتبة جاهزة، وما الفرق بين ما تطلبه وما استُخدم فعلًا.</p>
+
+<p>تحتاج أحيانًا عملًا كتبه غيرك: قراءة شكل ملف معروف، أو طلب شبكة. لا تعيد كتابته إن وُجدت مكتبة موثوقة.</p>
+<p>تحت <code>[dependencies]</code> تكتب اسم المكتبة وإصدارها. ثم تبني، فتجلبها <code>cargo</code> وتبنيها مع مشروعك.</p>
+
+<pre class="snippet"><code>[dependencies]
+rand = "0.8"</code></pre>
+
+<p>هذا مثال شكل فقط. <code>rand</code> مكتبة أعداد عشوائية. الرقم بين علامتي التنصيص هو الإصدار الذي تطلبه.</p>
+<p>بعد أول بناء ناجح يظهر ملف <code>Cargo.lock</code>. هو يسجّل الإصدارات التي استُخدمت فعلًا، لا المدى الذي طلبته فقط.</p>
+
+<div class="two">
+  <div><b><code>Cargo.toml</code></b><span>ما تطلبه أنت: الاسم، والإصدار، والمكتبات.</span></div>
+  <div><b><code>Cargo.lock</code></b><span>ما استُخدم فعلًا: إصدارات ثابتة، حتى يبني غيرك النسخة نفسها.</span></div>
+</div>
+
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>إضافة مكتبة لسطر تستطيع كتابته بنفسك. كل مكتبة تدخل مشروعك تصير جزءًا مما تحدّثه وتراجع أمانه.</p>
+</div>
 
 <h2 id="files">5. الملفات ومعاملات سطر الأوامر<a class="anchor" href="#files" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ مسارًا من الأمر، وكيف تقرأ ملفًا وتتعامل مع فشله.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ مسارًا من الأمر، وكيف تفتح ملفًا وتعالج فشله.</p>
 
-<p>هنا تكتمل أداة البحث: تقرأ المسار من سطر الأوامر، وتفتح الملف، وتطبع عدد أسطره وأولها.</p>
-<p><code>env::args()</code> تعطي الكلمات التي كُتبت مع الأمر، أولها اسم البرنامج نفسه، ولهذا نأخذ العنصر الثاني.</p>
+<p>أداة البحث في <a href="project.html">فصل المشروع</a> كانت تقرأ من لوحة المفاتيح. الآن نريد مسار ملف: نفتحه، ونطبع عدد أسطره وأول سطر.</p>
+<p>المسار قد يأتي مع أمر التشغيل. الكلمات التي تكتبها بعد اسم البرنامج اسمها معاملات سطر الأوامر.</p>
+<p><code>env::args()</code> تعطيك هذه الكلمات. أول كلمة هي اسم البرنامج نفسه، لذلك نأخذ الكلمة الثانية.</p>
+
+<pre class="snippet"><code>let path = env::args().nth(1);</code></pre>
+
+<p><code>nth(1)</code> تطلب العنصر رقم 1، والعدّ يبدأ من 0. العنصر 0 هو اسم البرنامج، والعنصر 1 هو أول ما كتبته بعده.</p>
+<p>إن لم تكتب مسارًا، يعيد <code>nth</code> غيابًا. عندها نستخدم مسارًا افتراضيًا.</p>
 
 <figure class="code" id="block-94-read-file">
   <div class="code__bar"><span class="code__name">code/chapters/94-read-file.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -153,65 +197,102 @@ fn main() {
 أول سطر: Rust لغة تعطي الأمان بلا جامع مهملات.</div>
 </figure>
 
-<p>المخرجات حقيقية: لم يُمرَّر مسار، فأخذ البرنامج المسار الافتراضي وقرأ ثلاثة أسطر.</p>
-<p>ولو مرّرت مسارًا غير موجود لطبع رسالة الخطأ التي أعطاها النظام، ولم ينهَر.</p>
+<ol>
+  <li><code>use std::env</code> يجلب أدوات البيئة، ومنها معاملات الأمر. ثم <code>use std::fs</code> يجلب قراءة الملفات.</li>
+  <li><code>unwrap_or_else</code> تقول: إن وُجد المسار فخذه. وإن غاب، فنفّذ العمل بين القوسين. الشكل <code>||</code> هو <code>closure</code> من <a href="iterators.html">الفصل السابق</a>: عمل بلا معاملات، يبني المسار الافتراضي.</li>
+  <li><code>fs::read_to_string</code> تقرأ الملف كله إلى <code>String</code>. تعيد <code>Result</code>، لأن الملف قد يغيب أو تُرفض قراءته.</li>
+  <li>إن نجحت القراءة، نحفظ النص في <code>content</code> ثم في <code>text</code>. إن فشلت، نطبع السبب ونخرج بـ <code>return</code>.</li>
+  <li><code>text.lines().count()</code> تعدّ الأسطر. في التشغيل المعروض كان العدد 3.</li>
+  <li><code>if let Some(first)</code> تأخذ أول سطر إن وُجد. الملف غير فارغ، فطُبع أول سطر كما في المخرجات.</li>
+</ol>
+
+<p>المسار الافتراضي <code>code/inputs/notes.txt</code> مسار نسبي. شغّل البرنامج من المجلد الذي يبدأ منه هذا المسار، وإلا فلن يجد الملف.</p>
+<p>إن مرّرت مسارًا غير موجود، يطبع البرنامج رسالة التعذّر، ويخرج بهدوء. لا ينهار.</p>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لو كان الملف موجودًا لكن لا صلاحية لك لقراءته، ماذا يحدث؟</p>
+  <p class="q">توقّع: الملف موجود، لكن نظام التشغيل يمنعك من قراءته. ماذا يفعل البرنامج في <a class="ref-block" href="#block-94-read-file">(انظر الكتلة <code>code/chapters/94-read-file.rs</code>&#8288;)</a>؟</p>
   <details>
-    <summary>ينهار البرنامج، لأن القراءة فشلت.</summary>
-    <p>لا. القراءة تعيد <code>Result</code>، والبرنامج يطبع الخطأ ويخرج بهدوء.</p>
+    <summary>ينهار، لأن القراءة فشلت.</summary>
+    <p>لا. الفشل يعود داخل <code>Err</code>. البرنامج يطبع الرسالة ويخرج بـ <code>return</code>، بلا <code>panic</code>.</p>
   </details>
   <details>
     <summary>يطبع رسالة تعذّر القراءة، ويخرج بلا انهيار.</summary>
-    <p>نعم. وهذا هو الفرق بين برنامج يعالج الفشل وبرنامج يعتمد على ألا يحدث.</p>
+    <p>نعم. منع القراءة خطأ صريح، والبرنامج يعالجه كما يعالج غياب الملف.</p>
   </details>
   <details>
-    <summary>يقرأ الملف فارغًا ويكمل.</summary>
-    <p>لا. الفشل في إذن القراءة خطأ صريح، لا نصّ فارغ.</p>
+    <summary>يقرأ الملف كنص فارغ ويكمل.</summary>
+    <p>لا. الرفض ليس نصًا فارغًا. النص الفارغ نجاح في القراءة، والمنع فشل يعود في <code>Err</code>.</p>
   </details>
-</div><h2 id="layout">6. متى يصير المشروع أكثر من ملف<a class="anchor" href="#layout" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> متى تفصل المنطق عن البرنامج، وأين يذهب كل ملف.</p>
-
-<p>حين يكبر المنطق، يُنقل إلى <code>src/lib.rs</code>، ويبقى في <code>src/main.rs</code> ما يقرأ المدخل ويطبع فقط.</p>
-<p>وبهذا تستطيع أن تختبر المنطق وحده، وأن تستخدمه في برنامج آخر بلا نسخ.</p>
-
-<div class="two">
-  <div><b>src/main.rs</b><span>يقرأ، ويطبع، ويتعامل مع الأخطاء.</span></div>
-  <div><b>src/lib.rs</b><span>المنطق وحده، بلا إدخال ولا طباعة، فيسهل اختباره.</span></div>
 </div>
 
+<h2 id="layout">6. متى يصير المشروع أكثر من ملف<a class="anchor" href="#layout" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> متى تفصل منطق البرنامج عن القراءة والطباعة، وأين يذهب كل ملف.</p>
+
+<p>حين يكبر العمل، يصعب اختبار دالة تطبع وتقرأ في الوقت نفسه. الأسهل أن تفصل الحساب عن التعامل مع الخارج.</p>
+<p>عندها يبقى في <code>src/main.rs</code> ما يقرأ ويطبع. وينتقل المنطق إلى <code>src/lib.rs</code>.</p>
+<p><code>lib.rs</code> جذر مكتبة. المكتبة لا تبدأ من <code>main</code>. تعطي دوال يستدعيها البرنامج، ويستدعيها الاختبار.</p>
+
+<div class="two">
+  <div><b><code>src/main.rs</code></b><span>يقرأ المدخل، ويطبع، ويعالج أخطاء الخارج.</span></div>
+  <div><b><code>src/lib.rs</code></b><span>المنطق وحده، بلا قراءة وبلا طباعة، فيسهل اختباره.</span></div>
+</div>
+
+<p>من <code>main.rs</code> تنادي دالة المكتبة باسم الحزمة. الشرطة في <code>search-tool</code> تصير شرطة سفلية: <code>search_tool</code>.</p>
+
+<pre class="snippet"><code>use search_tool::search;</code></pre>
+
+<p>بهذا تستطيع أن تستخدم المنطق في برنامج آخر بلا نسخ. وتكتب اختبار الوحدة داخل المكتبة كما تعلّمت.</p>
+
 <h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من القراءة إلى مشروع صغير كامل.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> عشرة تمارين، من أوامر البناء إلى برامج تقرأ وتكتب وتشغّل.</p>
+
+<p>أنشئ مشروعًا للتمارين التي تطلب مشروعًا. وللملفات المفردة يكفي <code>rustc</code> كما فعلت من قبل.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>ماذا يطبع <code>cargo build</code> في المرة الثانية بلا تغيير في الشيفرة؟</span></li>
-  <li><b>اشرح</b><span>لماذا يُحفظ <code>Cargo.lock</code> في مستودع برنامج تطبيقي، ولا يُحفظ عادة في مستودع مكتبة؟</span></li>
-  <li><b>أصلح</b><span>برنامج يقرأ المسار من <code>args().nth(0)</code> فيقرأ اسم البرنامج بدل الملف.</span></li>
-  <li><b>عدّل</b><span>اجعل البرنامج يطبع عدد الكلمات لا عدد الأسطر.</span></li>
-  <li><b>ابنِ</b><span>انقل دالة البحث من الفصل السادس عشر (مشروع صغير) إلى <code>src/lib.rs</code>، وأبقِ القراءة في <code>main.rs</code>، واكتب اختبارًا للمنطق.</span></li>
-  <li><b>انقل</b><span>اقرأ أرقامًا من <code>stdin</code>، وتجاهل السطر غير الرقمي برسالة، واطبع المجموع.</span></li>
-  <li><b>انقل</b><span>اكتب ملفًا في مجلد مؤقّت، واقرأه، واطبع عدد أسطره وحجمه، ثم احذفه.</span></li>
-  <li><b>انقل</b><span>شغّل عملية خارجية بـ <code>std::process::Command</code>، واطبع حالتها ومخرجاتها.</span></li>
-  <li><b>انقل</b><span>اقرأ متغيّر بيئة بـ <code>env::var</code>، واحذفه، وتحقّق من غيابه بـ <code>var_os</code>.</span></li>
-  <li><b>انقل</b><span>ابنِ مسارًا بـ <code>PathBuf</code>، واطبع اسم الملف وامتداده وأباه بـ <code>display</code>.</span></li>
+  <li><b>توقّع</b><span>بنيت المشروع بـ <code>cargo build</code>، ثم أعدت الأمر بلا تغيير في الملفات. هل يعيد ترجمة كل شيء؟ ماذا تتوقع أن ترى؟</span></li>
+  <li><b>اشرح</b><span>لماذا يُحفظ <code>Cargo.lock</code> عادة مع برنامج تسلّمه للناس، ولا يُحفظ عادة مع مكتبة يعتمد عليها غيرك؟</span></li>
+  <li><b>أصلح</b><span>برنامج يأخذ المسار من <code>args().nth(0)</code>، فيحاول فتح اسم البرنامج بدل اسم الملف. أصلح الرقم، وقل لماذا.</span></li>
+  <li><b>عدّل</b><span>في برنامج قراءة الملف، اطبع عدد الكلمات لا عدد الأسطر. اطبع سطرًا واحدًا فيه العدد.</span></li>
+  <li><b>ابنِ</b><span>انقل دالة <code>search</code> من فصل المشروع إلى <code>src/lib.rs</code>. أبقِ القراءة في <code>src/main.rs</code>. واكتب اختبارًا واحدًا يجد الكلمة، واختبارًا لا يجدها.</span></li>
+  <li><b>انقل</b><span>اقرأ أرقامًا من المدخل، سطرًا سطرًا. تجاهل السطر الفارغ. إن لم يكن السطر عددًا، اطبع أنه تُجوهل. ثم اطبع عدد الأسطر غير الفارغة والمجموع.</span></li>
+  <li><b>انقل</b><span>اكتب ملفًا في المجلد المؤقت، واقرأه، واطبع عدد أسطره وحجمه بالبايت، ثم احذفه وتأكد أنه اختفى.</span></li>
+  <li><b>انقل</b><span>شغّل أمرًا خارجيًا يطبع جملة، واطبع نجاحه ومخرجاته. ثم شغّل أمرًا يفشل، واطبع أن نجاحه <code>false</code>.</span></li>
+  <li><b>انقل</b><span>ضع قيمة في متغيّر بيئة، واطبعها. ثم احذف المتغيّر، وتحقق أنه لم يعد موجودًا.</span></li>
+  <li><b>انقل</b><span>ابنِ مسارًا من أجزاء، واطبع اسم الملف وامتداده والمجلد الأب.</span></li>
 </ol>
 
 <details class="hint">
   <summary>تلميح أول: أين يبدأ التمرين الخامس؟</summary>
-  <p>الدالة التي لا تقرأ ولا تطبع هي وحدها التي تنتقل، ومعها اختبارها.</p>
+  <p>الدالة التي لا تقرأ ولا تطبع هي التي تنتقل. وانقل معها ما تحتاجه من التوقيع، ثم اكتب الاختبار داخل المكتبة.</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: من يستدعي من؟</summary>
-  <p><code>main.rs</code> يستدعي ما في الـ lib باسم الحزمة: <code>use search_tool::search;</code>.</p>
+  <p><code>main.rs</code> يستدعي دالة المكتبة باسم الحزمة بعد تحويل الشرطة إلى شرطة سفلية.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الأول</summary>
+  <p>لا يعيد ترجمة كل شيء. <code>cargo</code> ترى أن الملفات لم تتغيّر، فتطبع سطر انتهاء البناء وتنتهي بسرعة.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثاني</summary>
+  <p>البرنامج الذي تسلّمه يحتاج البناء نفسه عند كل من يشغّله، لذلك يُحفظ ملف القفل. والمكتبة تُبنى داخل مشاريع أخرى، وهذه المشاريع هي التي تقفل إصداراتها في ملف القفل الخاص بها.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>اكتب <code>nth(1)</code>. العنصر 0 هو اسم البرنامج، والعنصر 1 هو أول معامل بعده.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p><code>text.split_whitespace().count()</code> يعطي عدد الكلمات بلا حلقات، كما في فصل الـ iterators.</p>
+  <p><code>text.split_whitespace().count()</code> تعدّ الكلمات بعد الفصل عند الفراغ. اطبع الناتج بدل عدد الأسطر.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الخامس</summary>
+  <p>في <code>lib.rs</code> ضع <code>search</code> واجعلها <code>pub</code> حتى يراها البرنامج. الاختبار داخل <code>mod tests</code> يناديها بمدخل فيه الكلمة، ومدخل بلا الكلمة، ويقارن طول النتيجة أو محتواها.</p>
 </details>
 
 <details>
-  <summary>حل التمرين الخامس: قراءة من <code>stdin</code></summary>
+  <summary>حل التمرين السادس: قراءة أرقام من المدخل</summary>
+  <p><code>trim</code> تزيل الفراغ من طرفي السطر. ثم <code>parse</code> تحاول تحويل النص إلى عدد. الفشل يطبع <code>skipped</code> مع السطر.</p>
   <figure class="code" id="block-ex31-stdin">
   <div class="code__bar"><span class="code__name">code/exercises/ex31-stdin.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::io::{self, BufRead};
@@ -244,7 +325,8 @@ total: 12</div>
 </details>
 
 <details>
-  <summary>حل التمرين السادس: ملف على القرص</summary>
+  <summary>حل التمرين السابع: ملف على القرص</summary>
+  <p><code>temp_dir</code> تعطي مجلدًا مؤقتًا. ثم <code>write</code> تكتب النص. ثم <code>metadata</code> تعطي الحجم. وبعد <code>remove_file</code> يصير الوجود <code>false</code>.</p>
   <figure class="code" id="block-ex35-fs">
   <div class="code__bar"><span class="code__name">code/exercises/ex35-fs.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::fs;
@@ -268,10 +350,12 @@ bytes: 18
 contains: true
 removed: true</div>
 </figure>
+  <p>النص المكتوب سطران، لذلك العدد 2. والحجم 18 بايت، لأن كل حرف لاتيني هنا بايت، ومع كل سطر حرف نهاية سطر.</p>
 </details>
 
 <details>
-  <summary>حل التمرين السابع: عملية خارجية</summary>
+  <summary>حل التمرين الثامن: عملية خارجية</summary>
+  <p><code>Command</code> تشغّل برنامجًا آخر. ثم <code>output</code> تنتظره وتعيد حالته ومخرجاته. والأمر <code>false</code> ينتهي بحالة غير ناجحة.</p>
   <figure class="code" id="block-ex39-process">
   <div class="code__bar"><span class="code__name">code/exercises/ex39-process.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::process::Command;
@@ -301,7 +385,9 @@ false status: false</div>
 </details>
 
 <details>
-  <summary>حل التمرين الثامن: متغيّرات البيئة</summary>
+  <summary>حل التمرين التاسع: متغيّرات البيئة</summary>
+  <p><code>set_var</code> تضع قيمة. ثم <code>var</code> تقرأها داخل <code>Result</code>. وبعد <code>remove_var</code> تصير القراءة خطأ، ثم <code>var_os</code> تعيد غيابًا.</p>
+  <p>في إصدار اللغة 2024 صار تغيير البيئة يحتاج كتلة خاصة. هذا المثال على إصدار 2021، كما في تعليقه.</p>
   <figure class="code" id="block-ex42-env">
   <div class="code__bar"><span class="code__name">code/exercises/ex42-env.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::env;
@@ -331,7 +417,8 @@ temp is absolute: true</div>
 </details>
 
 <details>
-  <summary>حل التمرين التاسع: المسارات</summary>
+  <summary>حل التمرين العاشر: المسارات</summary>
+  <p><code>PathBuf</code> مسار يمكن أن ينمو. ثم <code>push</code> تضيف جزءًا. ثم <code>file_name</code>، <code>extension</code>، <code>parent</code> تعيد أجزاء قد تغيب، لذلك تظهر داخل <code>Some</code>.</p>
   <figure class="code" id="block-ex43-paths">
   <div class="code__bar"><span class="code__name">code/exercises/ex43-paths.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::path::{Path, PathBuf};
@@ -365,21 +452,27 @@ ends with: true</div>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>أنشئ مشروعًا بـ <code>cargo new</code>، وضع المنطق في <code>src/lib.rs</code>، والقراءة في <code>src/main.rs</code>، واكتب اختبارين للمنطق. ثم ابنِ نسخة الإصدار وشغّلها على ملف من اختيارك، واكتب في تعليق الفرق الذي لاحظته في زمن البناء.</p>
-  <p>وإن احتجت أن تعيد قراءة القسم السادس لتعرف أين يذهب كل ملف، فارجع إليه ثم عُد.</p>
+  <p>أنشئ مشروعًا بـ <code>cargo new</code>. ضع منطق البحث في <code>src/lib.rs</code>، والقراءة في <code>src/main.rs</code>، واكتب اختبارين للمنطق.</p>
+  <p>ثم ابنِ نسخة التسليم وشغّلها. اكتب في تعليق ماذا لاحظت في زمن البناء بين النسختين.</p>
+  <p>إن نسيت مكان كل ملف، فارجع إلى الدرس السادس ثم أكمل.</p>
 </div>
 
 <h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> الجملة التي تحمل الفصل كله.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> جمل قصيرة تحمل الفصل كله.</p>
 
-<p>cargo يعرف اسم مشروعك وإصداره ومكتباته، ويبني ويشغّل ويختبر بأمر واحد. وكل ما بقي في الكتاب مبنيّ عليه.</p>
-<p>وبهذا تكتمل الأدوات: أنت تعرف اللغة، وتعرف كيف تُبنى، وتعرف كيف تُختبر وتُنشر.</p>
+<ol class="rules">
+  <li><b><code>cargo</code> تدير المشروع.</b><span>من <code>Cargo.toml</code> تعرف الاسم والإصدار والمكتبات.</span></li>
+  <li><b>أربعة أوامر تكفي غالبًا.</b><span>ابنِ، وشغّل، واختبر، وابنِ نسخة التسليم عند الحاجة.</span></li>
+  <li><b>القفل يحفظ الإصدارات المستخدمة.</b><span>حتى يبني غيرك النسخة نفسها.</span></li>
+  <li><b>افصل المنطق عن القراءة.</b><span><code>lib.rs</code> للحساب، و <code>main.rs</code> للخارج.</span></li>
+</ol>
+
+<p>في الفصل القادم ندرس أنواعًا تشير إلى بيانات على نحو أوسع من الإشارة العادية، ومنها ما يسمح بأكثر من جهة تملك القراءة. <a href="smart-pointers.html">smart pointers</a>.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="iterators.html"><small>السابق</small><strong>iterators، closures</strong></a>
   <a href="../index.html"><small>التالي</small><strong>الفهرس</strong></a>
 </nav>
-
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>

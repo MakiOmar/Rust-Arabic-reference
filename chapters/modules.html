@@ -56,10 +56,10 @@
 <main id="main">
 <header class="chapter-head">
   <p class="eyebrow">الفصل 09 · من الكتاب الرسمي (فصل 7 في الكتاب)</p>
-  <h1>الحزم والوحدات: كيف يُقسَّم المشروع</h1>
+  <h1>تقسيم المشروع: الحزمة والوحدات</h1>
   <p class="lede">
-    البرنامج الذي يكبر في ملف واحد يصير صعب القراءة. في هذا الفصل تقسّمه إلى وحدات لكل واحدة اسم وحدود،
-    وتتعلم من يستطيع أن يرى ماذا، وكيف تنادي ما بداخل الوحدة من خارجها.
+    ما دام البرنامج صغيرًا، يكفي ملف واحد. حين تكثر الدوال، يصير الملف صعب القراءة، ويصير سهلًا أن تنادي شيئًا من مكان لا يخصّه.
+    في هذا الفصل تقسّم الشيفرة إلى وحدات، لكل وحدة اسم. وتتعلّم من يرى ماذا، وكيف تصل إلى دالة داخل وحدة من خارجها.
   </p>
   <div class="meta">
     <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html"><bdi>The Rust Programming Language — chapter 7</bdi></a></span>
@@ -68,29 +68,51 @@
   </div>
 </header>
 
-<h2 id="why">1. لماذا تُقسَّم الشيفرة؟<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> معنى الحزمة والـ crate والوحدة، والفرق بينها.</p>
+<div class="note">
+  <span class="note__label">قبل أن تبدأ</span>
+  <p>تحتاج من <a href="first-program.html">فصل أول برنامج</a> أن المشروع مجلد فيه <code>Cargo.toml</code>، وأنك تشغّله بـ <code>cargo run</code>.</p>
+  <p>وتحتاج من <a href="functions.html">فصل الدوال</a> كيف تعرّف دالة وتناديها. ومن <a href="structs.html">فصل <code>struct</code></a> شكل النوع، لأن بعض التمارين تضع نوعًا داخل وحدة.</p>
+</div>
 
-<p>الحزمة (package) مشروع له ملف إعدادات اسمه <code>Cargo.toml</code>، وفيه ما يحتاجه البناء.</p>
-<p>والـ crate وحدة بناء واحدة: مكتبة أو برنامج. حزمتك هذه crate واحد من نوع برنامج.</p>
-<p>والـ module (الوحدة) تقسيم داخل الـ crate: مجموعة دوال وأنواع تحت اسم واحد.</p>
+<h2 id="why">1. لماذا تُقسَّم الشيفرة؟<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> معنى الحزمة ووحدة البناء والوحدة، والفرق بين الثلاثة.</p>
+
+<p>تخيّل مطعمًا. فيه جزء يقابل الزبائن، وجزء يطبخ، وجزء يحفظ الحساب. لو اختلطت الأوراق كلها في درج واحد، لصعب أن تعرف أين تبحث.</p>
+<p>البرنامج الذي يكبر يشبه هذا. تحتاج أدراجًا: كل درج فيه أشياء تخصّ عملًا واحدًا.</p>
+
+<p>قبل الأدراج، ثلاثة أسماء للمستويات:</p>
+<ol>
+  <li><b>الحزمة (package)</b> مشروع له ملف إعدادات اسمه <code>Cargo.toml</code>. هذا الملف يقول ما يحتاجه البناء.</li>
+  <li><b><code>crate</code></b> وحدة بناء واحدة: إمّا برنامج يعمل، وإمّا مكتبة تستخدمها برامج أخرى. مشروعك الحالي <code>crate</code> واحد من نوع برنامج.</li>
+  <li><b>الوحدة (module)</b> تقسيم داخل الـ <code>crate</code>: دوال وأنواع تحت اسم واحد.</li>
+</ol>
+
+<p>الحزمة قد تضم أكثر من <code>crate</code>. هذا التفصيل يأتي في فصل لاحق عن <code>cargo</code>. يكفيك الآن: أنت داخل <code>crate</code> واحد، وستقسّمه إلى وحدات.</p>
+
+<div class="ask"><strong>سؤال:</strong> هل الوحدة ملف جديد دائمًا؟</div>
+<p>لا. في هذا الفصل تكتب الوحدة داخل الملف نفسه، بين قوسين. تقسيم الملف إلى ملفات منفصلة خطوة تالية، والفكرة واحدة: اسم، وما بداخله.</p>
 
 <div class="predict" data-kind="concept">
   <p class="q">توقّع: هل تستطيع أن تنادي أي دالة في أي وحدة من أي مكان؟</p>
   <details>
-    <summary>نعم، كل شيء في Rust متاح للجميع.</summary>
-    <p>لا. الوحدات لها حدود، والحدود هي الفائدة كلها.</p>
+    <summary>نعم، كل دالة في المشروع متاحة للجميع.</summary>
+    <p>لا. لو كان الأمر كذلك، لما صار للتقسيم حدّ. أي سطر يستطيع أن يلمس أي تفصيل داخلي.</p>
   </details>
   <details>
     <summary>لا، بل ما يُعلَن <code>pub</code> فقط.</summary>
-    <p>نعم. وما لم يُعلَن <code>pub</code> يبقى داخل وحدته.</p>
+    <p>نعم. الكلمة <code>pub</code> تفتح الشيء للخارج. وما لم يُعلَن <code>pub</code> يبقى داخل وحدته، ولا يراه من هو خارجها.</p>
   </details>
   <details>
-    <summary>يعتمد على نوع الملف.</summary>
-    <p>لا. القاعدة واحدة في كل ملف.</p>
+    <summary>يعتمد على اسم الملف.</summary>
+    <p>لا. القاعدة واحدة: الاسم الخاص يبقى خاصًا، سواء كُتب في الملف نفسه أو في ملف آخر.</p>
   </details>
-</div><h2 id="module">2. الوحدة الأولى<a class="anchor" href="#module" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب وحدة داخل ملف واحد، وكيف تنادي ما بداخلها.</p>
+</div>
+
+<h2 id="module">2. الوحدة الأولى<a class="anchor" href="#module" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تنشئ وحدة داخل ملف، وكيف تنادي دالة عامة بداخلها.</p>
+
+<p>تخيّل واجهة المطعم. فيها مكتب انتظار. الزبون لا يدخل المطبخ. يطلب من المكتب أن يضيف اسمه إلى قائمة الانتظار.</p>
+<p>سنكتب هذا الحدّ في الكود: وحدة للواجهة، وداخلها وحدة للانتظار، ودالة واحدة يراها الخارج.</p>
 
 <figure class="code" id="block-06-modules">
   <div class="code__bar"><span class="code__name">code/chapters/06-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -110,20 +132,60 @@ fn main() {
   <div class="code__out">added to the waitlist</div>
 </figure>
 
-<p><code>mod front_of_house { ... }</code> ينشئ وحدة بهذا الاسم.</p>
-<p><code>pub mod hosting</code> وحدة داخلية معلنة للعموم، و <code>pub fn</code> دالة معلنة للعموم.</p>
-<p><code>use front_of_house::hosting;</code> اختصار: بدل أن تكتب المسار كاملًا كل مرة، تجلبه مرة.</p>
+<pre class="snippet"><code>mod front_of_house {
+    pub mod hosting {
+        pub fn add_to_waitlist() {
+            println!("added to the waitlist");
+        }
+    }
+}</code></pre>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>القطعة</th><th>معناها</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>mod front_of_house</code></td><td>أنشئ وحدة بهذا الاسم. ما بين القوسين يخصّها.</td></tr>
+    <tr><td><code>pub mod hosting</code></td><td>وحدة داخلية. كلمة <code>pub</code> تجعلها ظاهرة لمن هو خارج <code>front_of_house</code>.</td></tr>
+    <tr><td><code>pub fn add_to_waitlist</code></td><td>دالة ظاهرة أيضًا. بلا <code>pub</code> تبقى الدالة خاصّة بوحدتها.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>لو كتبت <code>mod hosting</code> بلا <code>pub</code>، لبقيت وحدة الانتظار سرًّا داخل الواجهة. أما <code>main</code> فهو خارج الواجهة، فلا يصل إليها.</p>
+<p>ولو فتحت الوحدة ونسيت <code>pub</code> على الدالة، لوصلت إلى الباب ووجدت الدالة مغلقة. كل درجة في الطريق تحتاج إذنها.</p>
+
+<p>في <code>main</code> سطران:</p>
+<ol>
+  <li><code>use front_of_house::hosting;</code> يجلب اسم الوحدة <code>hosting</code> إلى المكان الحالي. بعدها تكتب <code>hosting</code> وحدها، بلا المسار الطويل في كل مرة.</li>
+  <li><code>hosting::add_to_waitlist();</code> تنادي الدالة. فطُبع <code>added to the waitlist</code>.</li>
+</ol>
+
+<p>كان يمكن أن تكتب المسار كاملًا بلا <code>use</code>:</p>
+<pre class="snippet"><code>front_of_house::hosting::add_to_waitlist();</code></pre>
+<p>النتيجة واحدة. أما <code>use</code> فهو اختصار للقراءة، لا إذن جديد. الإذن ما زال <code>pub</code>.</p>
 
 <div class="two">
-  <div><b>mod</b><span>ينشئ وحدة، ويحدد ما بداخلها.</span></div>
-  <div><b>pub</b><span>يفتح الباب: بلا <code>pub</code> يبقى الشيء خاصًا.</span></div>
+  <div><b><code>mod</code></b><span>ينشئ وحدة، ويحدّد ما بداخلها.</span></div>
+  <div><b><code>pub</code></b><span>يفتح الباب. بلا <code>pub</code> يبقى الشيء داخل وحدته.</span></div>
+</div>
+
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>ما لم تكتب عليه <code>pub</code> يبقى خاصًّا. والنداء من الخارج يحتاج أن تكون كل وحدة في الطريق عامة، وأن تكون الدالة نفسها عامة.</p>
+</div>
+
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>فتح الدالة ونسيان الوحدة التي تحملها. أو فتح الوحدة ونسيان الدالة. الرسالة في الدرس الرابع تسمّي الدرجة المغلقة.</p>
 </div>
 
 <h2 id="paths">3. المسارات<a class="anchor" href="#paths" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب مسارًا كاملًا إلى دالة داخل وحدات متداخلة.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب طريقًا كاملًا إلى دالة داخل وحدات متداخلة.</p>
 
-<p>المسار يبدأ من <code>crate</code> أي من أصل هذا الـ crate، ثم ينزل درجة درجة.</p>
-<p><code>super</code> تعني الوحدة الأب، و <code>self</code> تعني الوحدة الحالية.</p>
+<p>حين تتداخل الوحدات، تحتاج طريقًا مكتوبًا. مثل طريق البيت: المدينة، ثم الحي، ثم رقم الباب. في Rust هذا الطريق اسمه المسار.</p>
+<p>المسار يبدأ من أصل الـ <code>crate</code>، ثم ينزل درجة درجة. وبين الدرجات العلامتان <code>::</code>، كما رأيتهما في <code>String::from</code>.</p>
 
 <figure class="code" id="block-06-paths">
   <div class="code__bar"><span class="code__name">code/chapters/06-paths.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -148,24 +210,74 @@ fn main() {
 staff = 3</div>
 </figure>
 
-<p><code>crate::kitchen::staff::count()</code> مسار كامل: من الأصل، إلى المطبخ، إلى الطاقم، ثم الدالة.</p>
+<ol>
+  <li>الوحدة <code>kitchen</code> فيها دالة <code>cook</code>، وداخلها وحدة <code>staff</code>.</li>
+  <li>الثلاثة معلنة <code>pub</code>: الدالة <code>cook</code>، والوحدة <code>staff</code>، والدالة <code>count</code> داخلها.</li>
+  <li><code>crate::kitchen::cook()</code> يبدأ من أصل هذا الـ <code>crate</code>، ثم المطبخ، ثم الدالة. فنُفّذت الدالة وطُبع <code>cooking</code>.</li>
+  <li><code>crate::kitchen::staff::count()</code> ينزل درجة أخرى: من المطبخ إلى الطاقم، ثم <code>count</code>. الدالة أعادت 3، فطُبع <code>staff = 3</code>.</li>
+</ol>
+
+<p>كلمة <code>crate</code> في أول المسار تعني: ابدأ من أصل هذا المشروع، لا من الوحدة التي أنا فيها الآن. لذلك يعمل المسار من داخل <code>main</code>، و <code>main</code> ليست داخل <code>kitchen</code>.</p>
+
+<p>داخل وحدة، يمكنك أن تبدأ من مكان أقرب:</p>
+<ul>
+  <li><code>self</code> تعني الوحدة الحالية.</li>
+  <li><code>super</code> تعني الوحدة الأب، أي الوحدة التي تحتوي الوحدة الحالية.</li>
+</ul>
+
+<p>مثال قصير على <code>super</code>. الدالة <code>doubled</code> داخل <code>inner</code>، وتحتاج دالة <code>helper</code> الموجودة في الأب <code>outer</code>:</p>
+
+<pre class="snippet"><code>mod outer {
+    pub mod inner {
+        pub fn doubled() -&gt; i32 {
+            super::helper() * 2
+        }
+    }
+    fn helper() -&gt; i32 { 21 }
+}</code></pre>
+
+<p><code>helper</code> بلا <code>pub</code>. هذا مقصود: الابن يرى أباه، حتى لو كان الاسم خاصًّا. لذلك <code>super::helper()</code> يعيد 21، و <code>doubled</code> تعيد 42. أمّا <code>main</code> فلا ينادي <code>helper</code> مباشرة، لأنه خارج <code>outer</code>.</p>
+
+<p>وأحيانًا تريد أن يظهر اسم من الداخل وكأنه في الخارج. هذا عمل <code>pub use</code>:</p>
+
+<pre class="snippet"><code>mod outer {
+    pub mod inner {
+        pub fn value() -&gt; i32 { 7 }
+    }
+    pub use inner::value;
+}</code></pre>
+
+<p>بعد هذا السطر، ينادي الخارج <code>outer::value()</code>، ولا يحتاج أن يذكر <code>inner</code>. الدالة ما زالت مكتوبة في الداخل. أما <code>pub use</code> فقد أعاد تصدير اسمها إلى مستوى الأب. سترى هذا في تمرين لاحق.</p>
 
 <div class="predict">
   <p class="q">توقّع: لو نسيت <code>pub</code> على وحدة <code>staff</code> وحدها، ماذا يحدث؟ <a class="ref-block" href="#block-06-paths">(انظر الكتلة <code>code/chapters/06-paths.rs</code>&#8288;)</a></p>
   <details>
-    <summary>يعمل، لأن الدالة داخلها معلنة <code>pub</code>.</summary>
-    <p>لا. الباب الأول مغلق، فلا يصل المسار إلى ما بعده.</p>
+    <summary>يعمل البرنامج، لأن الدالة داخلها معلنة <code>pub</code>.</summary>
+    <p>لا. المسار يقف عند أول باب مغلق. إن كانت <code>staff</code> خاصّة، فلن يصل <code>main</code> إلى <code>count</code>، حتى لو كانت <code>count</code> عامة.</p>
   </details>
   <details>
-    <summary>يرفض الـ compiler: الوحدة خاصة.</summary>
-    <p>نعم. وهذا الخطأ بالضبط هو الذي ستراه في الدرس التالي.</p>
+    <summary>يرفض المترجم البرنامج، لأن الوحدة خاصّة.</summary>
+    <p>نعم. الخطأ من عائلة الخصوصية، ورقمه <code>E0603</code>. الرسالة تقول إن الوحدة خاصّة. وستقرأ رسالة قريبة في الدرس التالي.</p>
   </details>
   <details>
-    <summary>يعمل مع تحذير.</summary>
-    <p>لا. الخصوصية ليست تحذيرًا، بل منع بناء.</p>
+    <summary>يعمل البرنامج مع تحذير فقط.</summary>
+    <p>لا. الخصوصية ليست تنبيهًا يمكن تجاهله. المترجم يوقف البناء حتى يُفتح الطريق.</p>
   </details>
-</div><h2 id="error">4. رسالة الخطأ: وحدة خاصة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُقرأ رسالة الخصوصية، وكيف تُصلحها.</p>
+</div>
+
+<h2 id="error">4. رسالة الخطأ: وحدة خاصّة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ رسالة الخصوصية، وأين تضع <code>pub</code> لتصلحها.</p>
+
+<p>هذا الكود يشبه درس الوحدة الأولى، لكن وحدة <code>hosting</code> كُتبت بلا <code>pub</code>. والدالة داخلها عامة. الطريق ينكسر عند الوحدة.</p>
+
+<pre class="snippet"><code>mod front_of_house {
+    mod hosting {
+        pub fn add_to_waitlist() { }
+    }
+}
+fn main() {
+    front_of_house::hosting::add_to_waitlist();
+}</code></pre>
 
 <div class="errbox">
   <div class="head">error[E0603]: module `hosting` is private</div>
@@ -189,47 +301,73 @@ error: aborting due to 1 previous error
 For more information about this error, try `rustc --explain E0603`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
-      <dt>الدرس الذي يشرحه</dt>
-      <dd>هذا الدرس: الخصوصية تُعلَن بـ <code>pub</code> على كل درجة في المسار.</dd>
-      <dt>القاعدة التي كُسرت</dt>
-      <dd>الوحدة <code>hosting</code> بلا <code>pub</code>، فالمسار لا يعبر من خلالها.</dd>
-      <dt>متى تصطدم به</dt>
-      <dd>حين تنقل دالة إلى وحدة جديدة وتنسى فتح الطريق إليها.</dd>
-      <dt>كيف تتجنّبه</dt>
-      <dd>افتح كل درجة في المسار: <code>pub mod</code> ثم <code>pub mod</code> ثم <code>pub fn</code>. والرسالة تسمّي الدرجة المغلقة.</dd>
+      <dt>معنى الرسالة</dt>
+      <dd>العبارة <code>module `hosting` is private</code> معناها: الوحدة <code>hosting</code> خاصّة. وكلمة <code>private</code> معناها خاص.</dd>
+      <dt>أين الخطأ؟</dt>
+      <dd>في السطر 10. المسار يمرّ على <code>hosting</code>، والسهم يشير إلى هذا الاسم.</dd>
+      <dt>ماذا كان المترجم ينتظر؟</dt>
+      <dd>وحدة ظاهرة للخارج، أي <code>pub mod hosting</code>. بعدها يستطيع المسار أن يصل إلى الدالة.</dd>
+      <dt>ماذا وجد؟</dt>
+      <dd>وجد <code>mod hosting</code> بلا <code>pub</code>. وفي السطر نفسه ملاحظة: الدالة <code>add_to_waitlist</code> غير مُعاد تصديرها للعامة. أي أن الطريق إليها غير مفتوح.</dd>
+      <dt>كيف تصلحه؟</dt>
+      <dd>اكتب <code>pub mod hosting</code>. الدالة عامة أصلًا، والوحدة الأب <code>front_of_house</code> في جذر الملف، فيراها <code>main</code>.</dd>
     </dl>
   </div>
 </div>
 
-<p>لاحظ الملاحظة في آخر الرسالة: <code>function add_to_waitlist is not publicly re-exported</code>. الرسالة لا تقول «خطأ في السطر»، بل تشرح الطريق المسدود.</p>
+<p>اقرأ آخر الملاحظة: <code>not publicly re-exported</code>. معناها أن الاسم لم يُفتح للعامة على هذه الدرجة. الرسالة لا تكتفي بقول «خطأ»، بل تسمّي الباب المغلق.</p>
+
+<div class="ask"><strong>سؤال:</strong> هل أضع <code>pub</code> على كل شيء وأرتاح؟</div>
+<p>لا. إن فتحت كل شيء، ضاع معنى التقسيم. افتح ما يحتاج الخارج أن يناديه. واترك التفاصيل التي تخصّ الوحدة وحدها بلا <code>pub</code>.</p>
 
 <h2 id="exercises">5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين، من القراءة إلى بناء وحدتين متداخلتين.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من التوقّع إلى وحدتين تستورد إحداهما من الأخرى.</p>
+
+<p>حاول أولًا دون أن تفتح الحلول.</p>
+
+<p>التمرين الأول:</p>
+<pre class="snippet"><code>mod a {
+    fn f() {}
+}
+fn main() {
+    a::f();
+}</code></pre>
+
+<p>التمرين الثالث يعيد كود رسالة الخطأ في الدرس الرابع: وحدة <code>hosting</code> خاصّة، والنداء من <code>main</code>.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>هل يعمل هذا؟ <code>mod a { fn f() {} } fn main() { a::f(); }</code></span></li>
-  <li><b>اشرح</b><span>لماذا توجد الخصوصية أصلًا؟ ما الذي يمنعه وجودها؟</span></li>
-  <li><b>أصلح</b><span>أصلح مثال الوحدة الخاصة بأقل تغيير ممكن.</span></li>
-  <li><b>ابنِ</b><span>ابنِ وحدة <code>store</code> فيها وحدة <code>items</code> ودالة <code>count</code> تناديها.</span></li>
-  <li><b>انقل</b><span>ابنِ وحدة داخل وحدة، واستعمل <code>super</code> للوصول إلى الأب، وأعد التصدير بـ <code>pub use</code>.</span></li>
-  <li><b>انقل</b><span>قسّم برنامجًا صغيرًا إلى وحدتين: الـ <code>storage</code> والـ <code>logic</code>، واستورد منهما بـ <code>use</code>.</span></li>
+  <li><b>توقّع</b><span>هل يعمل كود التمرين الأول؟ إن رفضه المترجم، فما الاسم المغلق؟</span></li>
+  <li><b>اشرح</b><span>لماذا توجد الخصوصية؟ ما الذي تمنعه لو صار كل اسم ظاهرًا للجميع؟ أجب بجملة من عندك.</span></li>
+  <li><b>أصلح</b><span>أصلح كود التمرين الثالث بأقل تغيير. لا تغيّر اسم الدالة، ولا مكان النداء.</span></li>
+  <li><b>ابنِ</b><span>ابنِ وحدة <code>store</code>. داخلها وحدة <code>items</code> فيها دالة <code>names</code> تعيد اسمين: <code>pen</code>، <code>book</code>. وفي <code>store</code> دالة <code>count</code> تعيد عدد تلك الأسماء. من <code>main</code> اطبع الأسماء، ثم اطبع العدد.</span></li>
+  <li><b>انقل</b><span>ابنِ وحدة <code>outer</code> داخلها <code>inner</code>. في <code>inner</code> دالة <code>value</code> تعيد 7، ودالة <code>doubled</code> تستدعي دالة خاصّة في الأب بـ <code>super</code> وتعيد ضعفها. أعد تصدير <code>value</code> بـ <code>pub use</code>. اطبع <code>value</code> من المسار القصير، واطبع <code>doubled</code>، ثم اطبع <code>value</code> مرة ثالثة بعد <code>use</code> للوحدة الداخلية.</span></li>
+  <li><b>انقل</b><span>قسّم برنامجًا صغيرًا إلى وحدتين داخل <code>app</code>: وحدة <code>storage</code> فيها نوع <code>Store</code>، ووحدة <code>logic</code> فيها <code>add</code>، <code>count</code>. استورد ما تحتاجه في <code>main</code> بـ <code>use</code>. أضف اسمين، ثم اطبع العدد والأسماء.</span></li>
 </ol>
 
 <details class="hint">
-  <summary>تلميح أول: أي فكرة يحتاجها التمرين الأول؟</summary>
-  <p>انظر إلى الدالة <code>f</code>: هل فُتح بابها للخارج؟</p>
+  <summary>تلميح أول للتمرين الأول</summary>
+  <p>انظر إلى تعريف <code>f</code>. هل كُتب عليه <code>pub</code>؟</p>
 </details>
 <details class="hint">
-  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
-  <p><code>fn f()</code> بلا <code>pub</code>، فـ <code>main</code> لا يراها. الحل في سطر التعريف لا في النداء.</p>
+  <summary>تلميح ثانٍ للتمرين الأول</summary>
+  <p>الدالة خاصّة، و <code>main</code> خارج الوحدة <code>a</code>. الإصلاح في سطر التعريف، لا في سطر النداء.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول</summary>
-  <p>لا يعمل. الحل <code>pub fn f()</code>.</p>
+  <p>لا يعمل. المترجم يقول إن الدالة <code>f</code> خاصّة، والرقم <code>E0603</code>. اكتب <code>pub fn f()</code> حتى يراها <code>main</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثاني</summary>
+  <p>الخصوصية تمنع أن يعتمد الخارج على تفصيل داخلي. عندها تستطيع أن تغيّر داخل الوحدة، ويبقى النداء من الخارج على الأسماء التي فتحتها أنت.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثالث</summary>
+  <p>اكتب <code>pub mod hosting</code>. الدالة عامة، والناقص كان إذن الوحدة. بعدها يعمل النداء ويُطبع سطر الانتظار إن أعدت جملة الطباعة.</p>
 </details>
 
 <details>
   <summary>حل التمرين الرابع: <code>store</code></summary>
+  <p>نوع القائمة هنا <code>Vec</code>. تفصيله في <a href="collections.html">الفصل التالي</a>. المطلوب الآن أن ترى <code>pub</code> والمسار.</p>
   <figure class="code" id="block-ex9-modules">
   <div class="code__bar"><span class="code__name">code/exercises/ex9-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod store {
@@ -251,10 +389,15 @@ fn main() {
   <div class="code__out">items = ["pen", "book"]
 count = 2</div>
 </figure>
+  <ol>
+    <li><code>names</code> أعادت اسمين، فطُبع <code>items = ["pen", "book"]</code>.</li>
+    <li><code>count</code> نادت <code>items::names()</code> من داخل <code>store</code>، وأعادت الطول 2. فطُبع <code>count = 2</code>.</li>
+    <li>من داخل <code>store</code> يكفي <code>items::names()</code>، لأن <code>items</code> ابن لتلك الوحدة. ومن <code>main</code> كتبت المسار من <code>store</code>.</li>
+  </ol>
 </details>
 
 <details>
-  <summary>حل التمرين السابع: <code>super</code> والـ <code>pub use</code></summary>
+  <summary>حل التمرين الخامس: <code>super</code>، <code>pub use</code></summary>
   <figure class="code" id="block-ex40-modules">
   <div class="code__bar"><span class="code__name">code/exercises/ex40-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod outer {
@@ -288,10 +431,17 @@ fn main() {
 doubled: 42
 direct: 7</div>
 </figure>
+  <ol>
+    <li><code>pub use inner::value;</code> جعل <code>outer::value()</code> يعمل، فطُبع <code>value: 7</code>.</li>
+    <li><code>doubled</code> نادت <code>super::helper()</code>. الأب أعاد 21، والضعف 42، فطُبع <code>doubled: 42</code>.</li>
+    <li><code>helper</code> بلا <code>pub</code>. الابن وصل إليها بـ <code>super</code>، و <code>main</code> لا يناديها.</li>
+    <li>بعد <code>use outer::inner;</code> صار المسار <code>inner::value()</code>، فطُبع <code>direct: 7</code>.</li>
+  </ol>
 </details>
 
 <details>
-  <summary>حل التمرين الثامن: تقسيم إلى وحدتين</summary>
+  <summary>حل التمرين السادس: <code>storage</code>، <code>logic</code></summary>
+  <p>هنا أيضًا <code>Vec</code>، و <code>borrow</code> (الاستعارة) حين تأخذ الدالة <code>&amp;Store</code> أو <code>&amp;mut Store</code>. تذكّر: <code>borrow</code> تقرأ أو تعدّل دون أن تأخذ المخزن.</p>
   <figure class="code" id="block-ex41-crate">
   <div class="code__bar"><span class="code__name">code/exercises/ex41-crate.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod app {
@@ -333,25 +483,37 @@ fn main() {
   <div class="code__out">count: 2
 items: ["first", "second"]</div>
 </figure>
+  <ol>
+    <li><code>logic</code> كتبت <code>use super::storage::Store;</code>. بدأت من الأب <code>app</code>، ثم نزلت إلى <code>storage</code>.</li>
+    <li><code>add</code> تأخذ <code>&amp;mut Store</code>، لذلك أُنشئ المخزن بـ <code>let mut store</code>. وأُضيف <code>first</code> ثم <code>second</code>.</li>
+    <li><code>count</code> تأخذ <code>&amp;Store</code> وتعيد 2، فطُبع <code>count: 2</code>.</li>
+    <li>الجزء <code>items</code> عام، لذلك طبعه <code>main</code>: <code>["first", "second"]</code>.</li>
+  </ol>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>قسّم برنامج اللعبة الذي كتبته في الفصل الخامس (لعبة التخمين) إلى وحدتين: وحدة للإدخال تقرأ السطر وتحوّله إلى عدد، ووحدة للعبة تقارن وتقرّر. واجعل <code>main</code> ينادي الاثنتين فقط.</p>
-  <p>إن احتجت أن تفتح الدرس الثالث لتعرف شكل المسار، فارجع إليه ثم عُد.</p>
+  <p>ارجع إلى لعبة التخمين في <a href="guessing-game.html">الفصل الخامس</a>. قسّمها إلى وحدتين: وحدة تقرأ سطرًا وتحوّله إلى عدد، ووحدة تقارن التخمين بالرقم السرّي. واجعل <code>main</code> ينادي الوحدتين فقط.</p>
+  <p>إن نسيت شكل المسار، فارجع إلى الدرس الثالث ثم عُد.</p>
 </div>
 
 <h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ثلاث كلمات تحمل الفصل كله.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> الجمل التي تحمل هذا الفصل، وماذا يأتي بعده.</p>
 
-<p>الحزمة مشروع، والـ crate وحدة بناء، والـ module تقسيم داخلها. <code>pub</code> هو الباب، والمسار هو الطريق إليه.</p>
-<p>وفي الفصل القادم تتعلم أنواعًا تحفظ أكثر من قيمة واحدة: المجموعات.</p>
+<ol class="rules">
+  <li><b>الحزمة مشروع، والـ <code>crate</code> وحدة بناء.</b><span>والوحدة تقسيم داخل الـ <code>crate</code>.</span></li>
+  <li><b><code>mod</code> تنشئ الوحدة.</b><span>و <code>pub</code> تفتح الاسم للخارج.</span></li>
+  <li><b>المسار ينزل درجة درجة.</b><span><code>crate</code> من الأصل، و <code>super</code> إلى الأب، و <code>self</code> للوحدة الحالية.</span></li>
+  <li><b><code>use</code> يختصر الاسم.</b><span>ولا يفتح بابًا كان مغلقًا. الفتح يبقى عمل <code>pub</code>.</span></li>
+  <li><b>الوحدة الخاصّة توقف البناء.</b><span>الخطأ <code>E0603</code> يسمّي الدرجة المغلقة.</span></li>
+</ol>
+
+<p>في الفصل القادم تحفظ أكثر من قيمة واحدة: قائمة تنمو، ونصًّا يطول، وجدولًا يربط اسمًا بقيمة. <a href="collections.html">الفصل التالي</a>.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="enums.html"><small>السابق</small><strong>enum، match</strong></a>
   <a href="collections.html"><small>التالي</small><strong>المجموعات</strong></a>
 </nav>
-
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>
@@ -359,7 +521,7 @@ items: ["first", "second"]</div>
     <li><a href="#why"><span class="rail__n">1.</span><span class="rail__t">لماذا تُقسَّم الشيفرة؟</span></a></li>
     <li><a href="#module"><span class="rail__n">2.</span><span class="rail__t">الوحدة الأولى</span></a></li>
     <li><a href="#paths"><span class="rail__n">3.</span><span class="rail__t">المسارات</span></a></li>
-    <li><a href="#error"><span class="rail__n">4.</span><span class="rail__t">رسالة الخطأ: وحدة خاصة</span></a></li>
+    <li><a href="#error"><span class="rail__n">4.</span><span class="rail__t">رسالة الخطأ: وحدة خاصّة</span></a></li>
     <li><a href="#exercises"><span class="rail__n">5.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
     <li><a href="#summary"><span class="rail__n">6.</span><span class="rail__t">خلاصة الفصل</span></a></li>
   </ol>

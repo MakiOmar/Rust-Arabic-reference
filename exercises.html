@@ -208,11 +208,12 @@ took: <bdi>ownership</bdi></div>
 <figure class="code" id="block-ex3-longest-word">
   <div class="code__bar"><span class="code__name">code/exercises/ex3-longest-word.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first_word(text: &amp;str) -&gt; &amp;str {
-    let mut end = text.len();
+    let bytes = text.as_bytes();
+    let mut end = bytes.len();
     let mut i = 0;
 
-    while i &lt; text.len() {
-        if &amp;text[i..i + 1] == " " {
+    while i &lt; bytes.len() {
+        if bytes[i] == b' ' {
             end = i;
             break;
         }
@@ -224,10 +225,13 @@ took: <bdi>ownership</bdi></div>
 
 fn main() {
     let s = String::from("ownership is the hardest part");
-
     println!("{}", first_word(&amp;s));
+
+    let arabic = String::from("سلام عليكم جميعًا");
+    println!("{}", first_word(&amp;arabic));
 }</code></pre>
-  <div class="code__out"><bdi>ownership</bdi></div>
+  <div class="code__out">ownership
+سلام</div>
 </figure>
 
 <h2 id="structs">4. <bdi>struct</bdi>: بيانات لها اسم واحد<a class="anchor" href="#structs" aria-hidden="true">#</a></h2>

@@ -56,40 +56,67 @@
 <main id="main">
 <header class="chapter-head">
   <p class="eyebrow">الفصل 21 · من الكتاب الرسمي (فصل 18 في الكتاب)</p>
-  <h1>patterns: تفكيك القيمة وقراءة شكلها</h1>
+  <h1>patterns: قراءة شكل القيمة</h1>
   <p class="lede">
-    الـ <code>pattern</code> (النمط) ليس شيئًا جديدًا عليك: كتبته في كل <code>match</code>، وفي كل
-    <code>let</code>. هذا الفصل يجمعه في فكرة واحدة، ويعطيك الأماكن التي يعمل فيها، والفرق بين
-    <code>pattern</code> يقبل كل قيمة وآخر يقبل بعضها.
+    كتبت <code>let</code> وكتبت <code>match</code> من قبل. في الحالتين كنت تسأل عن شكل القيمة، وتسمّي أجزاءها.
+    هذا الفصل يجمع تلك الكتابة في فكرة واحدة، ويبيّن أين تصلح كل أداة.
   </p>
   <div class="meta">
     <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch18-00-patterns.html"><bdi>The Rust Programming Language — chapter 18</bdi></a></span>
     <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/flow_control/match/destructuring.html"><bdi>Rust by Example — destructuring</bdi></a></span>
     <span>مستوى: متقدّم</span>
-    <span>قراءة: 30 دقيقة</span>
+    <span>قراءة: 40 دقيقة</span>
   </div>
 </header>
 
-<h2 id="idea">1. pattern في كل مكان<a class="anchor" href="#idea" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> أن الـ <code>let</code> والـ <code>match</code> يستعملان الشيء نفسه.</p>
-
-<p><code>let x = 5;</code> ليس تعريفًا فقط، بل <code>pattern</code> اسمه <code>x</code> يطابق أي قيمة.</p>
-<p>أما <code>let (a, b) = pair;</code> فيفكّك الـ <bdi>tuple</bdi>، ويُسمّي كل جزء باسم.</p>
-<p>والـ <code>match</code> يفعل الشيء نفسه، لكنه يجرب عدة <code>patterns</code> بالترتيب.</p>
-
 <div class="note">
-  <span class="note__label">من درس سابق</span>
-  <p>
-    الـ <code>match</code> ظهر في الفصل الثامن (<bdi>enum</bdi>، match)، والـ <code>if let</code> فيه أيضًا. هذا الفصل يعيد
-    ترتيب ما تعرفه حول فكرة واحدة، ويضيف الأجزاء التي لم تُذكر هناك.
-  </p>
+  <span class="note__label">قبل أن تبدأ</span>
+  <p>من <a href="enums.html">فصل enum</a>: القيمة قد تكون واحدة من عدة حالات، و <code>match</code> تعطي جوابًا لكل حالة. ثم إن <code>Option</code> إمّا <code>Some</code> وإمّا <code>None</code>.</p>
+  <p>من <a href="structs.html">فصل structs</a>: الـ <code>struct</code> يجمع قيم <code>field</code> بأسماء. ومن <a href="variables.html">فصل variables</a>: <code>let</code> تنشئ متغيّرًا.</p>
 </div>
 
-<h2 id="destructure">2. تفكيك الـ <bdi>struct</bdi> والـ <bdi>tuple</bdi><a class="anchor" href="#destructure" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تستخرج <code>fields</code> من قيمة واحدة في سطر.</p>
+<h2 id="idea">1. pattern في كل مكان<a class="anchor" href="#idea" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أن <code>let</code>، <code>match</code> يستعملان السؤال نفسه عن شكل القيمة.</p>
 
-<p>حين يكون الاسم هو نفسه، يكتب التفكيك مرة واحدة: <code>Point { x, y }</code>.</p>
-<p>أما <code>..</code> فتعني «الباقي لا يهمّني»، فتحل محل ما لا تريد تسميته.</p>
+<p>وصلتك بطاقة فيها اسم ورقم. تريد الرقم وحده. لا تحتاج أن تعيد كتابة البطاقة كلها.</p>
+<p>في البرنامج تفعل الشيء نفسه: تسأل هل للقيمة هذا الشكل، ثم تأخذ الجزء الذي يهمّك.</p>
+
+<p>هذا السؤال اسمه <code>pattern</code> (النمط). <b><code>pattern</code> يبيّن شكل القيمة، وقد يعطي أسماء لأجزائها.</b></p>
+<p>تخيّله قالبًا تضعه فوق القيمة. إن وافق الشكل، دخلت الأجزاء في الأسماء التي كتبتها. إن لم يوافق، فشل القالب.</p>
+<p>التشبيه يتوقف هنا: القالب لا ينسخ الورق. وفي البرنامج، بعض القوالب تنقل القيمة، وبعضها يقرأها فقط. هذا يتبع قواعد <a href="ownership.html">فصل ownership</a>.</p>
+
+<p>السطر <code>let x = 5;</code> فيه <code>pattern</code> اسمه <code>x</code>. هذا الاسم يوافق أي قيمة. لذلك ينجح <code>let</code> دائمًا مع اسم وحده.</p>
+<p>والسطر <code>let (a, b) = pair;</code> قالب من جزأين. يفكّ الـ <code>tuple</code> (الصف)، ويسمّي كل جزء. <code>tuple</code> تعني قيمًا مرتّبة في موضع ثابت.</p>
+<p><code>match</code> تجرّب أكثر من <code>pattern</code> بالترتيب. أول قالب يوافق الشكل يأخذ الجواب.</p>
+
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p><code>pattern</code> يسأل عن شكل القيمة. والمكان الذي تكتبه فيه يحدّد ماذا يحدث إن فشل السؤال.</p>
+</div>
+
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: ما الذي يفعله <code>let x = 5;</code> غير حفظ العدد؟</p>
+  <details>
+    <summary>لا شيء، فـ <code>let</code> إنشاء اسم فقط.</summary>
+    <p><code>let</code> تنشئ الاسم، والاسم نفسه <code>pattern</code> يوافق أي قيمة. لذلك نجح الربط.</p>
+  </details>
+  <details>
+    <summary>يطابق الاسم <code>x</code> القيمة 5، لأن هذا الاسم يقبل أي شكل.</summary>
+    <p>نعم. الاسم وحده قالب لا يفشل. سترى قوالب تفشل في الدرس الثالث.</p>
+  </details>
+  <details>
+    <summary>يقارن <code>x</code> بالعدد 5 كما في شرط.</summary>
+    <p><code>let</code> لا تسأل هل القيمة تساوي 5. هي تربط الاسم بالقيمة إن وافق الشكل.</p>
+  </details>
+</div>
+
+<h2 id="destructure">2. تفكيك struct ثم tuple<a class="anchor" href="#destructure" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تخرج أجزاء قيمة واحدة في سطر، ومتى تكتب <code>..</code>.</p>
+
+<p>عندك نقطة فيها <code>x</code>، <code>y</code>. تريد الاسمين جاهزين للطباعة، بلا <code>point.x</code> في كل مرة.</p>
+<p>التفكيك يفتح القيمة ويعطي كل جزء اسمًا. <b>تكتب شكل القيمة على يسار <code>let</code>، لا اسمًا واحدًا فقط.</b></p>
+
+<p>هذا برنامج كامل. يفكّ نقطة، ثم <code>tuple</code>، ثم يأخذ <code>x</code> وحده.</p>
 
 <figure class="code" id="block-120-destructure">
   <div class="code__bar"><span class="code__name">code/chapters/120-destructure.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -115,36 +142,60 @@ fn main() {
 first: 3</div>
 </figure>
 
-<p>الـ <code>..</code> في السطر الأخير لم تنسخ شيئًا ولم تنقل شيئًا: تجاهلت <code>y</code> فقط.</p>
-<p>وهي مفيدة حين يكون في الـ <code>struct</code> عشرة <code>fields</code> وتحتاج واحدًا.</p>
+<ol>
+  <li><code>point</code> فيها <code>x = 3</code>، <code>y = 4</code>.</li>
+  <li><code>let Point { x, y } = point;</code> يقرأ قيمتي <code>field</code> (الحقل). لأن الاسم المطلوب هو اسم الـ <code>field</code> نفسه، كُتب مرة واحدة.</li>
+  <li>لذلك طُبع <code>x=3 y=4</code>.</li>
+  <li><code>pair</code> من نوع <code>tuple</code> فيه 10 والنص <code>ten</code>.</li>
+  <li><code>let (number, word) = pair;</code> يسمّي الجزء الأول <code>number</code> والثاني <code>word</code>.</li>
+  <li>لذلك طُبع <code>10 is ten</code>.</li>
+  <li><code>let Point { x: first, .. } = point;</code> يأخذ <code>x</code> ويسمّيه <code>first</code>. النقطتان <code>..</code> تعنيان أن الباقي لا يهمّك.</li>
+  <li><code>x</code> هنا 3، لذلك طُبع <code>first: 3</code>.</li>
+</ol>
+
+<p>الكتابة <code>x: first</code> تقرأ هكذا: خذ الـ <code>field</code> المسمّى <code>x</code>، وضعه في الاسم <code>first</code>.</p>
+<p><code>..</code> لا تنسخ الباقي ولا تنقله. هي تتجاهل ما لم تسمّه فقط. وتفيد حين يكون في القيمة أجزاء كثيرة وتحتاج واحدًا.</p>
+
+<div class="ask"><strong>سؤال:</strong> هل أكتب <code>Point { x, y }</code> بلا اسم النوع؟</div>
+<p>لا. الشكل يحتاج اسم الـ <code>struct</code>، حتى يعرف المترجم أي قيم <code>field</code> يفتح. الـ <code>tuple</code> لا يحتاج اسمًا، لأن الأقواس تكفي.</p>
+
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>إن كتبت <code>let Point { x } = point;</code> بلا <code>..</code>، رفض المترجم الكود. القالب لم يذكر <code>y</code>، ولم يقل إن الباقي متروك. رقم الخطأ <code>E0027</code>.</p>
+</div>
 
 <div class="predict" data-kind="concept">
   <p class="q">توقّع: ماذا يحدث لو كتبت <code>let Point { x } = point;</code> بلا <code>..</code>؟</p>
   <details>
-    <summary>يعمل، ويُهمل <code>y</code> تلقائيًا.</summary>
-    <p>لا. الـ <code>pattern</code> يذكر ما تريد، والـ <code>..</code> هي التي تقول «والباقي».</p>
+    <summary>يعمل، ويُترك <code>y</code> وحده.</summary>
+    <p>المترجم لا يترك <code>field</code> من نفسه. الترك يُكتب بـ <code>..</code>، أو بذكر الـ <code>field</code> وتجاهله.</p>
   </details>
   <details>
-    <summary>يرفض المترجم الشيفرة.</summary>
-    <p>نعم، لأن الـ <code>pattern</code> لم يغطّ الـ <code>fields</code> كلها ولم يقل إنه يترك الباقي.</p>
+    <summary>يرفض المترجم الكود، لأن <code>y</code> غير مذكور.</summary>
+    <p>نعم. القالب يجب أن يغطّي قيم <code>field</code>، أو أن يعلن صراحة أن الباقي غير مطلوب.</p>
   </details>
   <details>
     <summary>يُطبع <code>y</code> كما هو.</summary>
-    <p>لا. لا طباعة هنا، والسؤال عن الترجمة لا عن الطباعة.</p>
+    <p>لا طباعة في هذا السؤال. الرفض يحدث قبل التشغيل، لأن الشكل ناقص.</p>
   </details>
-</div><h2 id="refutable">3. pattern يقبل الكل، وآخر يقبل البعض<a class="anchor" href="#refutable" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يصلح <code>let</code> لـ <code>pattern</code> ولا يصلح لآخر.</p>
-
-<p><code>pattern</code> غير قابل للرفض (irrefutable) يقبل كل قيمة ممكنة، مثل <code>x</code> أو <code>(a, b)</code>.</p>
-<p>أما الـ <code>pattern</code> القابل للرفض (refutable) يقبل بعض القيم ويرفض غيرها، مثل <code>Some(n)</code>.</p>
-<p>أما الـ <code>let</code> فيطلب النوع الأول: لو رفض الـ <code>pattern</code> قيمته، فماذا يفعل؟</p>
-
-<div class="wrong">
-  <span class="tag">طريق مغري</span>
-  <pre><code>let Some(n) = maybe_value;   // لا يعمل</code></pre>
-  <p>يبدو منطقيًا: خذ ما داخل <code>Some</code>. لكن <code>maybe_value</code> قد تكون <code>None</code>، وعندها لا يوجد <code>n</code>.</p>
-  <p>الحل <code>if let</code>، لأنه يقبل الفشل، أو <code>let else</code> الذي يخرج من الدالة عند الفشل.</p>
 </div>
+
+<h2 id="refutable">3. pattern يوافق الكل، وآخر يوافق البعض<a class="anchor" href="#refutable" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يقبل <code>let</code> اسمًا، ويرفض <code>Some</code>.</p>
+
+<p>عندك قيمة قد تكون عددًا وقد تكون فارغة. تريد العدد إن وُجد. <code>let</code> وحدها لا تعرف ماذا تفعل إن كانت القيمة فارغة.</p>
+
+<p><code>pattern</code> لا يُرفض أبدًا إن وافق كل قيمة ممكنة. الاسم <code>x</code> من هذا النوع، وكذلك <code>(a, b)</code> لـ <code>tuple</code> من جزأين.</p>
+<p><code>pattern</code> قد يُرفض إن وافق بعض القيم فقط. <code>Some(n)</code> من هذا النوع: يوافق <code>Some</code>، ويفشل أمام <code>None</code>.</p>
+<p><b><code>let</code> تطلب قالبًا لا يفشل.</b> إن فشل، فلا يوجد اسم صالح، ولا يوجد فرع بديل في <code>let</code> وحدها.</p>
+
+<pre class="snippet"><code>let maybe = Some(3);
+let Some(n) = maybe; // rejected</code></pre>
+
+<p>يرفض المترجم السطر الثاني. الرسالة تقول إن القالب قابل للرفض، وإن الحالة <code>None</code> غير مغطاة. رقم الخطأ <code>E0005</code>.</p>
+<p>الحل أداة تقبل الفشل: <code>if let</code>، أو <code>match</code> كاملة. <code>if let</code> رأيتها في فصل enum: تنفّذ الجسم إن وافق الشكل، وتتجاهله إن فشل.</p>
+
+<p>هذا برنامج كامل. يحسب مساحة شكل، ويطبع نصف القطر إن كان الشكل دائرة، ثم يضاعف عددًا داخل <code>Some</code>.</p>
 
 <figure class="code" id="block-121-if-let">
   <div class="code__bar"><span class="code__name">code/chapters/121-if-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -180,14 +231,31 @@ area: 4
 value: 14</div>
 </figure>
 
-<p>لاحظ أن <code>if let</code> عمل هنا كنوع من <code>match</code> بذراع واحد، وأنه يصلح كتعبير أيضًا.</p>
-<p>ولو كان الـ <code>pattern</code> غير قابل للرفض، لكان <code>if let</code> تحذيرًا: لا فائدة من شرط لا يفشل.</p>
+<ol>
+  <li><code>area</code> تطابق الشكل. للدائرة نصف القطر 1، فالمساحة باي، وطُبع <code>3.141592653589793</code>.</li>
+  <li><code>if let Shape::Circle(r) = shape</code> تنجح للدائرة فقط. لذلك طُبع <code>circle with radius 1</code>.</li>
+  <li>المربع مساحته 4، لأن 2 × 2 = 4. ولم يُطبع سطر الدائرة، لأن الشكل ليس دائرة.</li>
+  <li><code>maybe</code> فيها <code>Some(7)</code>.</li>
+  <li><code>if let Some(n) = maybe</code> تنجح، فيصير <code>n</code> هو 7، والجواب 14.</li>
+  <li>لو كانت <code>maybe</code> فارغة، لكان الجواب <code>-1</code>. هنا وُجد العدد، لذلك طُبع <code>value: 14</code>.</li>
+</ol>
 
-<h2 id="while-let">4. while let: التكرار حتى ينتهي الشكل<a class="anchor" href="#while-let" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكرّر ما دام الـ <code>pattern</code> ينجح.</p>
+<p><code>if let</code> هنا تعبير أيضًا: لها جواب في الفرعين. والفرع <code>else</code> لازم إن أردت قيمة حين يفشل القالب.</p>
 
-<p>حين يعيد الاستدعاء <code>Option</code>، فأنت تكرّر حتى يعيد <code>None</code>.</p>
-<p><code>while let</code> يكتب ذلك بلا <code>loop</code> ولا <code>match</code>.</p>
+<div class="ask"><strong>سؤال:</strong> هل أكتب <code>if let</code> مع اسم وحده؟</div>
+<p>الاسم يوافق دائمًا، فالشرط لا يفشل. المترجم يقبل ذلك مع تحذير، لأن <code>let</code> العادية أوضح في هذه الحالة.</p>
+
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>استعمل <code>let</code> مع قالب لا يفشل. واستعمل <code>if let</code> أو <code>match</code> حين يمكن أن يفشل الشكل.</p>
+</div>
+
+<h2 id="while-let">4. while let: التكرار ما دام الشكل يوافق<a class="anchor" href="#while-let" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تكرّر العمل حتى يعيد الاستدعاء قيمة فارغة.</p>
+
+<p>عندك قائمة أرقام. تسحب الأعلى، وتطبعه، وتعيد ذلك حتى تفرغ القائمة.</p>
+<p><code>pop</code> تعيد <code>Some</code> ما دام في القائمة عنصر، وتعيد <code>None</code> حين تفرغ. رأيت <code>Vec</code> في فصل collections.</p>
+<p><b><code>while let</code> تكرّر الجسم ما دام القالب يوافق، وتتوقف عند أول فشل.</b></p>
 
 <figure class="code" id="block-122-while-let">
   <div class="code__bar"><span class="code__name">code/chapters/122-while-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -206,14 +274,43 @@ popped 1
 left: 0</div>
 </figure>
 
-<p>كل دورة تسحب عنصرًا، وحين تفرغ القائمة يعيد <code>pop</code> قيمة <code>None</code> فيتوقف التكرار.</p>
-<p>وهذا الشكل شائع مع قوائم الانتظار والملفات والمقابس، حيث النهاية ليست عددًا معلومًا.</p>
+<ol>
+  <li>القائمة فيها 1 ثم 2 ثم 3. آخر ما دخل هو 3، وهو أول ما يخرج.</li>
+  <li>أول دورة: <code>pop</code> تعيد <code>Some(3)</code>، فيُطبع <code>popped 3</code>.</li>
+  <li>الثانية تطبع <code>popped 2</code>، والثالثة تطبع <code>popped 1</code>.</li>
+  <li>الدورة التالية تعيد <code>None</code>. القالب <code>Some(top)</code> يفشل، فتتوقف الحلقة.</li>
+  <li>طول القائمة صار 0، لذلك طُبع <code>left: 0</code>.</li>
+</ol>
 
-<h2 id="at">5. @ والمدى: تسمية القيمة وفحصها<a class="anchor" href="#at" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تحتفظ بالقيمة وتختبر مداها في الـ <code>pattern</code> نفسه.</p>
+<p>هذا الشكل يظهر حين لا تعرف عدد العناصر مسبقًا: تسحب حتى تنتهي القيم.</p>
 
-<p>المدى <code>1..=9</code> يقبل ما بين 1 و 9.</p>
-<p>أما <code>@</code> فيربط القيمة باسم في الوقت نفسه، فتستعملها في الجواب.</p>
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>إن نسيت <code>mut</code> على القائمة، رفض المترجم <code>pop</code>، لأن السحب يغيّر القائمة. الحلقة تحتاج قائمة قابلة للتغيير.</p>
+</div>
+
+<div class="predict">
+  <p class="q">توقّع: ماذا يُطبع أولًا في هذا البرنامج، ولماذا؟ <a class="ref-block" href="#block-122-while-let">(انظر الكتلة <code>code/chapters/122-while-let.rs</code>&#8288;)</a></p>
+  <details>
+    <summary><code>popped 1</code>، لأن 1 دخل أولًا.</summary>
+    <p><code>pop</code> تسحب آخر عنصر دخل. أول ما دخل يبقى في الأسفل حتى يخرج ما فوقه.</p>
+  </details>
+  <details>
+    <summary><code>popped 3</code>، لأن <code>pop</code> تسحب آخر عنصر أُضيف.</summary>
+    <p>نعم. القائمة كانت 1 ثم 2 ثم 3، فأول سحب يعيد 3.</p>
+  </details>
+  <details>
+    <summary><code>left: 0</code> قبل أي سحب.</summary>
+    <p>الطباعة الأخيرة تأتي بعد انتهاء الحلقة. قبلها تُطبع العناصر المسحوبة.</p>
+  </details>
+</div>
+
+<h2 id="at">5. العلامة @ مع المدى<a class="anchor" href="#at" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تفحص مدى العدد، وتحتفظ بالعدد نفسه في اسم.</p>
+
+<p>تريد جملة عن الرقم: صفر، أو رقم واحد، أو رقمان، أو عدد أكبر. وفي الجملة تريد طباعة الرقم نفسه.</p>
+<p>المدى <code>1..=9</code> يوافق كل عدد من 1 إلى 9، والطرفان داخل المدى. رأيته في فصل control flow.</p>
+<p><b>العلامة <code>@</code> تربط القيمة باسم، وفي الوقت نفسه تفحص شكلها أو مداها.</b></p>
 
 <figure class="code" id="block-123-at-binding">
   <div class="code__bar"><span class="code__name">code/chapters/123-at-binding.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -237,14 +334,27 @@ two digits: 42
 big: 1000</div>
 </figure>
 
-<p>بلا <code>@</code> كنت ستحتاج أن تعيد كتابة الرقم داخل الجواب، أو أن تنسخه إلى متغيّر أولًا.</p>
-<p>والـ <code>pattern</code> الأخير <code>other</code> غير قابل للرفض، ولهذا يقبل كل ما تبقّى بلا <code>_</code>.</p>
+<ol>
+  <li>العدد 0 يوافق الذراع الأولى، فيعود النص <code>zero</code>.</li>
+  <li>العدد 7 يقع في <code>1..=9</code>. الاسم <code>small</code> يحمل 7، فيُطبع <code>single digit: 7</code>.</li>
+  <li>العدد 42 يقع في <code>10..=99</code>. الاسم <code>large</code> يحمل 42، فيُطبع <code>two digits: 42</code>.</li>
+  <li>العدد 1000 لا يوافق المدى السابق. الاسم <code>other</code> يأخذه، فيُطبع <code>big: 1000</code>.</li>
+</ol>
 
-<h2 id="or">6. أو: pattern واحد لقيمتين<a class="anchor" href="#or" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تجمع قيمتين في ذراع واحدة.</p>
+<p>بلا <code>@</code> كنت ستكتب المدى، ثم تعيد قراءة الرقم من المعامل داخل الجواب. <code>@</code> تعطيك الاسم في القالب نفسه.</p>
+<p>الذراع الأخيرة اسم بلا شرط. هي توافق ما بقي، لذلك بقيت <code>match</code> كاملة بلا <code>_</code>.</p>
 
-<p>العلامة <code>|</code> تعني «هذه أو تلك»، وتعمل في أي <code>pattern</code>.</p>
-<p>وتختصر الأذرع التي تعطي الجواب نفسه.</p>
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>اكتب <code>name @ pattern</code> حين تحتاج أن تفحص الشكل وأن تستعمل القيمة بالاسم نفسه.</p>
+</div>
+
+<h2 id="or">6. أو: pattern واحد لأكثر من قيمة<a class="anchor" href="#or" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تجمع قيمتين في ذراع واحدة بالعلامة <code>|</code>.</p>
+
+<p>رموز حالة كثيرة تعني الجواب نفسه. 200 و 204 كلاهما نجاح. لا تريد ذراعين بالجواب نفسه.</p>
+<p><b>العلامة <code>|</code> داخل القالب تعني: هذا الشكل، أو ذاك الشكل.</b></p>
+<p>لا تخلطها بخطّي الـ <code>closure</code>. هناك <code>|</code> تفتح قائمة معاملات. هنا <code>|</code> واحدة بين قيمتين.</p>
 
 <figure class="code" id="block-124-or-pattern">
   <div class="code__bar"><span class="code__name">code/chapters/124-or-pattern.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -265,42 +375,71 @@ big: 1000</div>
 500: other</div>
 </figure>
 
-<p>لاحظ أن الـ <code>match</code> بقي كاملًا: كل قيمة لها ذراع، والأخيرة تغطي الباقي.</p>
-<p>والاختصار هنا ليس تجميلًا: لو تغيّر معنى «نجاح» لاحقًا، فموضعه واحد لا اثنان.</p>
-
-<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة pattern إلى تفكيك نوع مركّب.</p>
-
-<ol class="ladder">
-  <li><b>توقّع</b><span>هذا السطر يُترجم أم لا؟ <code>let (a, b) = (1, 2, 3);</code></span></li>
-  <li><b>اشرح</b><span>لماذا يقبل <code>let</code> الـ <code>pattern</code> <code>x</code> ولا يقبل <code>Some(x)</code>؟</span></li>
-  <li><b>أصلح</b><span>هذه الشيفرة تستعمل <code>let</code> مع pattern قابل للرفض. أصلحها بأقل تغيير.</span></li>
-  <li><b>عدّل</b><span>اجعل مثال <code>while let</code> يجمع الأرقام بدل طباعتها، ثم اطبع المجموع.</span></li>
-  <li><b>ابنِ</b><span>فكّك <code>enum</code> فيه <code>struct</code> بداخله، واكتب دالة تصف كل حالة.</span></li>
-  <li><b>انقل</b><span>اكتب دالة تأخذ <code>VecDeque</code> وتفرّغه بـ <code>while let</code> وتعيد مجموعه.</span></li>
+<ol>
+  <li>الرمز 200 يوافق <code>200 | 204</code>، فيصير الجواب <code>success</code>.</li>
+  <li>الرمز 301 يوافق <code>301 | 302</code>، فيصير الجواب <code>redirect</code>.</li>
+  <li>الرمز 404 يوافق <code>404 | 410</code>، فيصير الجواب <code>missing</code>.</li>
+  <li>الرمز 500 لا يوافق ما سبق. الذراع <code>_</code> تأخذه، فيصير الجواب <code>other</code>.</li>
 </ol>
 
-<p>التمرين الثالث، بشيفرته الخاطئة:</p>
+<p>الطباعة تعرض كل رمز مع جوابه. وذراع <code>_</code> تغطي ما بقي.</p>
+<p>إن تغيّر معنى النجاح لاحقًا، تعدّل ذراعًا واحدة.</p>
+
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>لا تكتب <code>||</code> بين القيم. تلك علامة الـ <code>closure</code>. هنا تكفي <code>|</code> واحدة بين كل قيمتين.</p>
+</div>
+
+<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من رفض قالب إلى تفريغ طابور.</p>
+
+<p>حاول أولًا دون الحلول. اكتب ما يطلبه كل تمرين بوضوح.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هل يقبل المترجم هذا السطر؟ <code>let (a, b) = (1, 2, 3);</code> إن رُفض، فكم جزءًا انتظر القالب، وكم وجد؟</span></li>
+  <li><b>اشرح</b><span>لماذا يقبل <code>let</code> الاسم <code>x</code>، ويرفض <code>Some(x)</code>؟ أجب بجملتين.</span></li>
+  <li><b>أصلح</b><span>الشيفرة بعد السلّم تستعمل <code>let</code> مع قالب قد يفشل. أصلحها حتى يُطبع 3 إن وُجد العدد.</span></li>
+  <li><b>عدّل</b><span>اجعل برنامج <code>while let</code> يجمع الأرقام بدل طباعة كل رقم. بعد الحلقة اطبع المجموع. يجب أن يُطبع 6.</span></li>
+  <li><b>ابنِ</b><span>عرّف مكانًا: بيت يحمل نقطة، أو عمل يحمل طابقًا ونقطة. جرّب بيتًا عند النقطة 0 و 0، ثم بيتًا عند 5 و 2، ثم عملًا في الطابق 3 عند 1 و 1. اطبع <code>home at origin</code> ثم <code>home at 5,2</code> ثم <code>work on floor 3 at 1,1</code>.</span></li>
+  <li><b>انقل</b><span>ضع 1 و 2 و 3 و 4 في <code>VecDeque</code>. هذا طابور يخرج من الأمام. فرّغه بـ <code>while let</code>، واجمع الأرقام. اطبع المجموع 10، ثم الطول 0.</span></li>
+</ol>
+
+<p>التمرين الثالث، بالشيفرة المرفوضة:</p>
 
 <pre class="snippet"><code>let maybe = Some(3);
-let Some(n) = maybe;   // error: refutable pattern in local binding
+let Some(n) = maybe; // rejected
 println!("{n}");</code></pre>
 
 <details class="hint">
-  <summary>تلميح أول: أي فكرة يحتاجها التمرين الثالث؟</summary>
-  <p>اسأل: هل يضمن هذا الـ <code>pattern</code> وجود قيمة دائمًا؟ الـ <code>Option</code> له حالتان، والـ <code>pattern</code> يذكر واحدة.</p>
+  <summary>تلميح أول: هل يضمن القالب وجود عدد؟</summary>
+  <p><code>Option</code> لها حالتان. القالب يذكر <code>Some</code> فقط. <code>let</code> لا تعرف ماذا تفعل أمام <code>None</code>.</p>
 </details>
 <details class="hint">
-  <summary>تلميح ثانٍ: الخطأ بالتحديد</summary>
-  <p>الـ <code>let</code> لا يعرف ماذا يفعل حين يفشل الـ <code>pattern</code>. الحل أداة تقبل الفشل وتتعامل معه.</p>
+  <summary>تلميح ثانٍ: أي أداة تقبل الفشل؟</summary>
+  <p>استعمل <code>if let</code>، واطبع داخل جسمها. أو استعمل <code>match</code> تغطّي الحالتين.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الأول</summary>
+  <p>يرفض المترجم السطر. القالب ينتظر جزأين، والقيمة <code>tuple</code> من ثلاثة أجزاء. هذا خطأ اختلاف أنواع.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الثاني</summary>
+  <p>الاسم <code>x</code> يوافق أي قيمة، فـ <code>let</code> تنجح دائمًا.</p>
+  <p><code>Some(x)</code> يفشل إن كانت القيمة <code>None</code>. أما <code>let</code> فلا تملك فرعًا لهذا الفشل.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>استبدل <code>let</code> بـ <code>if let</code>، أو استعمل <code>let Some(n) = maybe else { return; }</code> داخل دالة.</p>
+  <p>اكتب هذا السطر. يُطبع 3.</p>
+  <pre class="snippet"><code>if let Some(n) = maybe { println!("{n}"); }</code></pre>
+</details>
+<details class="hint">
+  <summary>حل التمرين الرابع</summary>
+  <p>ابدأ المجموع من 0. داخل الحلقة أضف <code>top</code> إلى المجموع. بعد الحلقة اطبع المجموع. الأعداد 3 ثم 2 ثم 1، والمجموع 6.</p>
 </details>
 
 <details>
-  <summary>حل التمرين الخامس: تفكيك نوع مركّب</summary>
+  <summary>حل التمرين الخامس: تفكيك مكان مركّب</summary>
+  <p>الذراع الأولى تفحص نقطة الأصل داخل البيت. والذراع الأخيرة تفتح الطابق والنقطة معًا.</p>
   <figure class="code" id="block-ex14-patterns">
   <div class="code__bar"><span class="code__name">code/exercises/ex14-patterns.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Point {
@@ -347,7 +486,8 @@ work on floor 3 at 1,1</div>
 </details>
 
 <details>
-  <summary>حل التمرين السادس: تفريغ <code>VecDeque</code></summary>
+  <summary>حل التمرين السادس: تفريغ طابور</summary>
+  <p><code>VecDeque</code> طابور من المكتبة، ولم يُشرح قبل هذا التمرين. <code>pop_front</code> تسحب من أوله. الحلقة تجمع 1 ثم 2 ثم 3 ثم 4، فيصير المجموع 10.</p>
   <figure class="code" id="block-ex15-while-let">
   <div class="code__bar"><span class="code__name">code/exercises/ex15-while-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::VecDeque;
@@ -370,32 +510,32 @@ left: 0</div>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>عرّف <code>enum</code> فيه ثلاثة <code>variants</code>: واحد يحمل <code>struct</code>، وواحد يحمل <code>tuple</code> من قيمتين، وواحد بلا بيانات. اكتب دالة تفكّك الثلاثة في <code>match</code> واحد، وتستعمل <code>@</code> في واحدة والـ <code>..</code> في أخرى، وتعيد <code>String</code> لكل حالة.</p>
-  <p>إن احتجت أن تفتح الدرس الثالث لتعرف الفرق بين النوعين، فارجع إليه ثم عُد.</p>
+  <p>عرّف نوعًا فيه ثلاث حالات: واحدة تحمل نقطة، وواحدة تحمل <code>tuple</code> من عددين، وواحدة بلا بيانات.</p>
+  <p>اكتب دالة تعيد نصًا لكل حالة في <code>match</code> واحدة. استعمل <code>@</code> في ذراع، و <code>..</code> في ذراع أخرى. اطبع النص لكل حالة.</p>
 </div>
 
 <h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> أي أداة تقبل أي <code>pattern</code>.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> أي أداة تقبل أي قالب.</p>
 
-<div class="two">
-  <div><b>let</b><span><code>pattern</code> غير قابل للرفض فقط. لا يفشل أبدًا.</span></div>
-  <div><b>match</b><span>كل الأنماط، بشرط تغطية كل الحالات.</span></div>
-  <div><b>if let / while let</b><span><code>pattern</code> واحد قابل للرفض، بلا تغطية كاملة.</span></div>
-  <div><b>let else</b><span><code>pattern</code> قابل للرفض، والفشل يخرج من الدالة.</span></div>
-</div>
+<ol class="rules">
+  <li><b><code>pattern</code> يصف شكل القيمة.</b><span>وقد يعطي أسماء لأجزائها.</span></li>
+  <li><b><code>let</code> تطلب قالبًا لا يفشل.</b><span>الاسم وشكل الـ <code>struct</code> الكامل من هذا النوع.</span></li>
+  <li><b><code>Some</code> قالب قد يفشل.</b><span>عالجه بـ <code>if let</code> أو <code>match</code> أو <code>while let</code>.</span></li>
+  <li><b><code>..</code> تترك ما لا تسمّيه.</b><span>وبدونها يجب ذكر قيم <code>field</code> كلها.</span></li>
+  <li><b><code>@</code> تسمّي القيمة وتفحصها معًا.</b><span>و <code>|</code> تجمع شكلين لهما الجواب نفسه.</span></li>
+</ol>
 
-<p>والفكرة التي تجمعها: الـ <code>pattern</code> سؤال عن شكل القيمة. والمكان الذي تكتبه فيه يحدّد ما يحدث حين يكون الجواب لا.</p>
-
+<p>الفصل القادم يضيف قواعد أوسع على الأنواع والسمات. هذا <a href="advanced-traits.html">فصل advanced traits</a>.</p>
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>
   <ol>
     <li><a href="#idea"><span class="rail__n">1.</span><span class="rail__t">pattern في كل مكان</span></a></li>
-    <li><a href="#destructure"><span class="rail__n">2.</span><span class="rail__t">تفكيك الـ struct والـ tuple</span></a></li>
-    <li><a href="#refutable"><span class="rail__n">3.</span><span class="rail__t">pattern يقبل الكل، وآخر يقبل البعض</span></a></li>
-    <li><a href="#while-let"><span class="rail__n">4.</span><span class="rail__t">while let: التكرار حتى ينتهي الشكل</span></a></li>
-    <li><a href="#at"><span class="rail__n">5.</span><span class="rail__t">@ والمدى: تسمية القيمة وفحصها</span></a></li>
-    <li><a href="#or"><span class="rail__n">6.</span><span class="rail__t">أو: pattern واحد لقيمتين</span></a></li>
+    <li><a href="#destructure"><span class="rail__n">2.</span><span class="rail__t">تفكيك struct ثم tuple</span></a></li>
+    <li><a href="#refutable"><span class="rail__n">3.</span><span class="rail__t">pattern يوافق الكل، وآخر يوافق البعض</span></a></li>
+    <li><a href="#while-let"><span class="rail__n">4.</span><span class="rail__t">while let: التكرار ما دام الشكل يوافق</span></a></li>
+    <li><a href="#at"><span class="rail__n">5.</span><span class="rail__t">العلامة @ مع المدى</span></a></li>
+    <li><a href="#or"><span class="rail__n">6.</span><span class="rail__t">أو: pattern واحد لأكثر من قيمة</span></a></li>
     <li><a href="#exercises"><span class="rail__n">7.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
     <li><a href="#summary"><span class="rail__n">8.</span><span class="rail__t">خلاصة الفصل</span></a></li>
   </ol>

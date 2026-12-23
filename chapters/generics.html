@@ -55,45 +55,81 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 12 · من الكتاب الرسمي (فصل 10 في الكتاب)</p>
-  <h1>generics: دالة واحدة تعمل على أنواع كثيرة</h1>
+  <p class="eyebrow">الفصل 12 · generics</p>
+  <h1>دالة واحدة تعمل على أنواع كثيرة</h1>
   <p class="lede">
-    دالة تُعيد أول عنصر في قائمة أعداد، وأخرى تُعيد أول عنصر في قائمة نصوص. الجسم واحد، والنوع مختلف.
-    الـ generics (التعميم) تكتب الجسم مرة واحدة، وتترك النوع مفتوحًا، ويثبّته المترجم في كل استدعاء.
+    تريد أول عنصر من قائمة أعداد، وأول عنصر من قائمة نصوص. العمل واحد، والنوع مختلف.
+    في هذا الفصل تكتب العمل مرة، وتترك النوع مفتوحًا حتى يأتي الاستدعاء.
   </p>
   <div class="meta">
     <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch10-01-syntax.html"><bdi>The Rust Programming Language — chapter 10.1</bdi></a></span>
     <span>مستوى: أساسي</span>
-    <span>قراءة: 30 دقيقة</span>
+    <span>قراءة: 40 دقيقة</span>
   </div>
 </header>
 
-<h2 id="problem">1. المشكلة: جسم واحد مكرّر<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُدفع ثمن التكرار حين يُكتب لكل نوع على حدة.</p>
+<div class="note">
+  <span class="note__label">قبل أن تبدأ</span>
+  <p>تحتاج الدوال والتوقيع من <a href="functions.html">فصل الدوال</a>، وتحتاج <code>Option</code> من <a href="enums.html">فصل enum</a>.</p>
+  <p>وتحتاج <code>struct</code> ثم <code>impl</code> من <a href="structs.html">فصل struct</a>. وشكل <code>&amp;[T]</code> عرفته بعد <a href="ownership.html">فصل ownership</a>.</p>
+</div>
 
-<p>دالة «أول عنصر» لا يخصّها نوع بعينه: تأخذ قائمة، وتُعيد أول ما فيها.</p>
-<p>لكن التوقيع يذكر النوع، فتحتاج نسخة لـ <code>i32</code>، ونسخة لـ <code>&amp;str</code>، ونسخة لكل نوع جديد.</p>
-<p>ثلاث نسخ من جسم واحد تعني ثلاثة أماكن تُصلح فيها كل خطأ، وثلاثة أماكن تنساها.</p>
+<h2 id="problem">1. لماذا يتكرر الجسم نفسه؟<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أين يظهر التكرار حين تكتب الدالة نفسها لكل نوع.</p>
+
+<p>تخيّل دالة اسمها «أول عنصر». تأخذ قائمة، وتعيد أول ما فيها. إن كانت القائمة فارغة، تعلن أنها لم تجد شيئًا.</p>
+<p>هذا العمل لا يخصّ الأعداد وحدها. القائمة قد تكون أعدادًا، وقد تكون نصوصًا.</p>
+
+<pre class="snippet"><code>fn first_i32(list: &amp;[i32]) -&gt; Option&lt;&amp;i32&gt; { /* same body */ }
+fn first_str(list: &amp;[&amp;str]) -&gt; Option&lt;&amp;&amp;str&gt; { /* same body */ }</code></pre>
+
+<p>التعليق <code>/* same body */</code> يعني أن الجسم واحد، ولم أكتبه هنا حتى يظهر التوقيع وحده.</p>
+<p>في الدالة الثانية عنصر القائمة نص، والإشارة إليه تضيف <code>&amp;</code> ثانية. هذا صحيح، لكنه يجعل التوقيع أصعب قراءة.</p>
+<p>الجسم واحد في الدالتين. لكن التوقيع يذكر النوع، فتضطر إلى نسخة لكل نوع جديد.</p>
+<p>ثلاث نسخ تعني ثلاثة أماكن تصلح فيها الغلطة نفسها. وإن نسيت نسخة، بقي الخطأ فيها وحدها.</p>
+<p><b><code>generics</code> (التعميم) تكتب الجسم مرة، وتترك اسم النوع مفتوحًا، ويملؤه المترجم عند كل استدعاء.</b></p>
+<p>تخيّلها وصفة تقول «ضع المكوّن الأول» ولا تسمّي المكوّن. الوصفة واحدة، والمكوّن يتغيّر عند الطبخ. والفرق أن المترجم يثبت النوع قبل التشغيل، فلا يبقى الاسم مفتوحًا والبرنامج يعمل.</p>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لو حذفت النوع من التوقيع وكتبت <code class="wrap">fn first&lt;T&gt;(list: &amp;[T]) -&gt; Option&lt;&amp;T&gt;</code>، هل يكفي؟</p>
+  <p class="q">توقّع: لماذا لا تكفي نسخة واحدة مكتوبة لنوع <code>i32</code>، ثم نحوّل النصوص إلى أعداد؟</p>
   <details>
-    <summary>يعمل، لأن Rust تسمح بأي شيء داخل الدالة.</summary>
-    <p>لا. Rust تسمح بما يعرف المترجم أنه صحيح، وهو لا يعرف عن <code>T</code> شيئًا بعد.</p>
+    <summary>تكفي، لأن كل نص يمكن أن يصير عددًا.</summary>
+    <p>لا. النص «قلم» ليس عددًا. والتحويل إن فشل يغيّر معنى القائمة.</p>
   </details>
   <details>
-    <summary>يعمل، لأن الدالة لا تحتاج أن تعرف النوع أصلًا.</summary>
-    <p>هذه هي الحالة الوحيدة التي يعمل فيها: الدالة لا تفعل بـ <code>T</code> شيئًا يحتاج نوعًا معروفًا. وهذا ما سيحدث بعد قليل.</p>
+    <summary>لا تكفي، لأن الدالة تعيد عنصرًا من القائمة كما هو.</summary>
+    <p>نعم. أول عنصر في قائمة نصوص يجب أن يبقى نصًا. لذلك نحتاج الدالة أن تقبل النوع الذي جاءت به القائمة.</p>
   </details>
   <details>
-    <summary>لا، لأن كل دالة تحتاج نوعًا صريحًا.</summary>
-    <p>لا. النوع يمكن أن يكون معاملًا، وهو موضوع هذا الفصل.</p>
+    <summary>تكفي، لأن Rust تحوّل الأنواع من نفسها عند الاستدعاء.</summary>
+    <p>لا. Rust لا تحوّل نوعًا إلى نوع آخر من تلقاء نفسها، كما عرفت في فصل الأنواع.</p>
   </details>
-</div><h2 id="syntax">2. الشكل: زاوية بعد الاسم<a class="anchor" href="#syntax" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تُعلن معامل نوع، وكيف تستخدمه في التوقيع والجسم.</p>
+</div>
 
-<p>تُكتب الزاوية بعد اسم الدالة، وفيها اسم حرّ، وغالبًا <code>T</code>، وهو اختصار متعارف عليه لكلمة type.</p>
-<p>ثم تستخدم <code>T</code> كما تستخدم أي نوع: في المعاملات، وفي القيمة المُعادة.</p>
+<h2 id="syntax">2. الزاوية بعد اسم الدالة<a class="anchor" href="#syntax" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعلن نوعًا مفتوحًا، وكيف تستخدمه في التوقيع والجسم.</p>
+
+<p>حتى الآن كان اسم النوع ثابتًا، مثل <code>i32</code>. هنا نضع اسمًا مؤقتًا، ونملؤه لاحقًا.</p>
+<p>الاسم المؤقت يُكتب بين زاويتين بعد اسم الدالة. والعرف أن يكون <code>T</code>، اختصار type أي النوع.</p>
+
+<pre class="snippet"><code>fn first&lt;T&gt;(list: &amp;[T]) -&gt; Option&lt;&amp;T&gt;</code></pre>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>القطعة</th><th>معناها</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>&lt;T&gt;</code></td><td>أعلن اسم نوع لم يُحدَّد بعد. هذا معامل نوع.</td></tr>
+    <tr><td><code>&amp;[T]</code></td><td>قائمة للقراءة، عناصرها من النوع <code>T</code>.</td></tr>
+    <tr><td><code>Option&lt;&amp;T&gt;</code></td><td>قد تعود بإشارة إلى عنصر، أو تعلن الغياب.</td></tr>
+    <tr><td><code>&amp;T</code></td><td>لا نأخذ العنصر من القائمة. نشير إليه فقط.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>بعد الإعلان تستخدم <code>T</code> كما تستخدم أي نوع: في المعامل، وفي القيمة المعادة، وداخل الجسم.</p>
+<p>هذا البرنامج يستدعي الدالة ثلاث مرات: أعداد، ثم نصوص، ثم قائمة فارغة.</p>
 
 <figure class="code" id="block-40-generic-first">
   <div class="code__bar"><span class="code__name">code/chapters/40-generic-first.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -119,14 +155,39 @@ Some("قلم")
 None</div>
 </figure>
 
-<p>ثلاث استدعاءات، وثلاثة أنواع: أعداد، ونصوص، وقائمة فارغة. والدالة واحدة.</p>
-<p>ولاحظ ما لم تفعله الدالة: لم تقارن، ولم تجمع، ولم تطبع. أخذت عنصرًا وأعادته.</p>
-<p>وهذا هو الحدّ: كل عملية تحتاج معرفة عن النوع، تحتاج أن تُذكر في الزاوية. وهو موضوع القسم الخامس.</p>
+<ol>
+  <li>الدالة تفحص الفراغ أولًا بـ <code>is_empty</code>. القائمة الفارغة لا عنصر أول فيها، فتعيد <code>None</code>.</li>
+  <li>إن لم تكن فارغة، تعيد <code>Some(&amp;list[0])</code>. الفهرس 0 هو أول عنصر.</li>
+  <li>الاستدعاء <code>first(&amp;numbers)</code> يمرّر أعدادًا. المترجم يملأ <code>T</code> بالنوع <code>i32</code>، فيُطبع <code>Some(10)</code>.</li>
+  <li>الاستدعاء <code>first(&amp;words)</code> يمرّر نصوصًا. هنا <code>T</code> هو <code>&amp;str</code>، فيُطبع <code>Some("قلم")</code>.</li>
+  <li>القائمة <code>empty</code> نوعها مكتوب <code>[i32; 0]</code> لأنها فارغة، ولا قيمة يستنتج منها المترجم النوع. طُبع <code>None</code>.</li>
+</ol>
 
-<h2 id="struct">3. generic في <bdi>struct</bdi><a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف يصير الـ field من نوع لم يُحدَّد بعد.</p>
+<p>الطباعة هنا بـ <code>{:?}</code> لأن <code>Option</code> تُعرض بهذا الشكل، كما في فصل enum. لذلك ظهرت <code>Some</code> ثم <code>None</code> على الشاشة.</p>
 
-<p>النوع المفتوح لا يخصّ الدوال. يمكن أن يكون في <code>struct</code>، فيصير الـ field من النوع <code>T</code>.</p>
+<div class="ask"><strong>سؤال:</strong> هل كتبت <code>first&lt;i32&gt;</code> عند الاستدعاء؟</div>
+<p>لا. المترجم رأى القائمة، فعرف النوع. تكتب النوع بنفسك فقط إن لم يستطع أن يستنتجه.</p>
+
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>لا تخلط نوعين في القائمة نفسها. <code>T</code> اسم واحد، فعناصر القائمة كلها من النوع الذي ملأه.</p>
+</div>
+
+<p>ولاحظ ما لم تفعله الدالة: لم تقارن عنصرين، ولم تجمعهما، ولم تطبعهما. أخذت عنصرًا وأعادت إشارة إليه.</p>
+<p>هذا مهم. ما دام العمل لا يحتاج معرفة خاصة بالنوع، فالاسم المفتوح يكفي. وإن احتجت مقارنة، فستطلب شرطًا، وهذا موضوع الدرس الخامس.</p>
+
+<h2 id="struct">3. نوع مفتوح داخل struct<a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف يصير الـ <code>field</code> (الحقل) من نوع لم يُحدَّد بعد، وكيف تضيف دالة لكل الأنواع أو لنوع واحد.</p>
+
+<p>عندك نقطة على الشاشة. أحيانًا إحداثياتها أعداد صحيحة، وأحيانًا أعداد فيها فاصلة.</p>
+<p>بدل نوعين منفصلين، تعلن <code>Point</code> ونوع إحداثياتها مفتوح.</p>
+
+<pre class="snippet"><code>struct Point&lt;T&gt; {
+    x: T,
+    y: T,
+}</code></pre>
+
+<p><code>x</code> ثم <code>y</code> من النوع نفسه <code>T</code>. إن كانت <code>x</code> عددًا صحيحًا، وجب أن تكون <code>y</code> عددًا صحيحًا أيضًا.</p>
 
 <figure class="code" id="block-41-generic-struct">
   <div class="code__bar"><span class="code__name">code/chapters/41-generic-struct.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -159,20 +220,34 @@ fn main() {
 0 0</div>
 </figure>
 
-<p>في المثال نوعان مختلفان: <code>Point&lt;i32&gt;</code>، <code>Point&lt;f64&gt;</code>، ولكل منهما قيمه.</p>
-<p>والـ <code>impl</code> الأول يعمل مع أي <code>T</code>، والثاني مكتوب لـ <code>f64</code> وحده، فلا يظهر إلا عليها.</p>
+<ol>
+  <li><code>let whole = Point { x: 5, y: 7 };</code> قيم صحيحة، فيصير النوع <code>Point</code> لإحداثيات <code>i32</code>.</li>
+  <li><code>fractional</code> فيها <code>1.5</code> ثم <code>2.5</code>، فيصير النوع <code>Point</code> لإحداثيات <code>f64</code>.</li>
+  <li><code>impl&lt;T&gt; Point&lt;T&gt;</code> يضيف دالة تعمل مهما كان <code>T</code>. الزاوية بعد <code>impl</code> تعلن الاسم، والزاوية بعد <code>Point</code> تقول إن هذا النوع هو صاحب الدالة.</li>
+  <li>الدالة <code>x</code> تعيد إشارة إلى ذلك الموضع، لذلك طُبع <code>5</code> ثم <code>1.5</code> في السطر الأول.</li>
+  <li><code>impl Point&lt;f64&gt;</code> بلا زاوية مفتوحة. دواله تظهر فقط حين يكون النوع <code>f64</code>.</li>
+  <li><code>Point::origin()</code> تبني نقطة الصفر <code>0.0</code> ثم <code>0.0</code>، وهذا ما طُبع في السطر الثاني.</li>
+</ol>
 
 <div class="two">
-  <div><b>impl&lt;T&gt; Point&lt;T&gt;</b><span>دوال تعمل مع كل نوع يُملأ في <code>T</code>.</span></div>
-  <div><b>impl Point&lt;f64&gt;</b><span>دوال خاصة بنوع واحد، ولا تظهر لغيره.</span></div>
+  <div><b>impl&lt;T&gt; Point&lt;T&gt;</b><span>دوال تعمل مع كل نوع يملأ <code>T</code>.</span></div>
+  <div><b>impl Point&lt;f64&gt;</b><span>دوال لهذا النوع وحده، ولا تظهر لغيره.</span></div>
 </div>
 
-<p>وهنا يظهر شيء لم يكن ممكنًا قبل هذا الفصل: نوعان مختلفان، ولهما الـ <code>method</code> نفسها بالاسم نفسه.</p>
+<div class="ask"><strong>سؤال:</strong> لماذا لا نضع <code>origin</code> داخل الكتلة التي تعمل لكل الأنواع؟</div>
+<p>لأن <code>0.0</code> عدد فيه فاصلة. لو مُلئ <code>T</code> بعدد صحيح، لما وافقت القيمة نوع <code>x</code>.</p>
+<p>لذلك كُتبت <code>origin</code> لنوع واحد يعرفه الكود مسبقًا.</p>
 
-<h2 id="enum">4. generic في <bdi>enum</bdi><a class="anchor" href="#enum" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> أن <code>Option</code>، <code>Result</code> لم تكونا استثناءً.</p>
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>إن ظهر <code>T</code> مرتين في التعريف نفسه، فالنوع واحد في الموضعين.</p>
+</div>
 
-<p>الـ <code>enum</code> يقبل النوع المفتوح كذلك، وتحمل الـ variant القيمة من ذلك النوع.</p>
+<h2 id="enum">4. نوع مفتوح داخل enum<a class="anchor" href="#enum" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أن <code>Option</code> ثم <code>Result</code> كانتا من هذا الباب، ولم تكونا استثناءً.</p>
+
+<p>في فصل enum رأيت <code>Option&lt;T&gt;</code> دون أن نشرح الزاوية. الآن تستطيع أن تكتب شكلها بنفسك.</p>
+<p><b>الـ <code>enum</code> يقبل اسم نوع مفتوحًا، وتحمل إحدى حالاته قيمة من ذلك النوع.</b></p>
 
 <figure class="code" id="block-42-generic-enum">
   <div class="code__bar"><span class="code__name">code/chapters/42-generic-enum.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -198,27 +273,51 @@ fn main() {
 لا شيء</div>
 </figure>
 
-<p>قارن هذا بـ <code>Option&lt;T&gt;</code> الذي تستخدمه منذ الفصل الثامن (<bdi>enum</bdi>، match): هو هذا بالضبط، <code>Some(T)</code>، <code>None</code>.</p>
-<p><code>Result&lt;T, E&gt;</code> فيه نوعان مفتوحان لا نوع واحد: نوع النجاح ونوع الخطأ.</p>
+<ol>
+  <li><code>Maybe&lt;T&gt;</code> لها حالتان: <code>Nothing</code> بلا قيمة، و <code>Just(T)</code> تحمل قيمة.</li>
+  <li><code>Maybe::Just(7)</code> وُضعت في متغيّر نوعه <code>Maybe&lt;i32&gt;</code>. العدد 7 هو القيمة.</li>
+  <li><code>if let Maybe::Just(number) = one</code> تفتح الحالة إن وُجدت القيمة. لذلك طُبع <code>القيمة 7</code>.</li>
+  <li><code>nothing</code> حالتها <code>Nothing</code>. الشرط لا يتحقق، فيعمل الفرع الآخر ويطبع <code>لا شيء</code>.</li>
+</ol>
 
-<div class="predict" data-kind="concept">
-  <p class="q">توقّع: <code>enum Pair&lt;T&gt;</code> فيه <code>Same(T, T)</code>، <code>Left(T)</code>. هل يجوز أن يكون أحد الطرفين عددًا والآخر نصًّا داخل <code>Same</code>؟</p>
+<p>قارن هذا بـ <code>Option&lt;T&gt;</code>: <code>Some(T)</code> مثل <code>Just(T)</code>، و <code>None</code> مثل <code>Nothing</code>. الاسم اختلف، والفكرة واحدة.</p>
+<p>أما <code>Result&lt;T, E&gt;</code> من <a href="error-handling.html">فصل معالجة الأخطاء</a> ففيها اسمان مفتوحان: نوع النجاح، ونوع الخطأ.</p>
+
+<div class="predict">
+  <p class="q">توقّع: هل يقبل هذا التعريف عددًا في الطرف الأول ونصًا في الطرف الثاني؟</p>
+  <pre class="snippet"><code>enum Pair&lt;T&gt; {
+    Same(T, T),
+}</code></pre>
   <details>
     <summary>نعم، لأن <code>T</code> حرّ في كل موضع.</summary>
-    <p>لا. <code>T</code> اسم واحد، فحيثما ظهر في التعريف كان النوع نفسه.</p>
+    <p>لا. <code>T</code> اسم واحد. حيثما ظهر في التعريف، كان النوع نفسه.</p>
   </details>
   <details>
-    <summary>لا، لأن <code>T</code> في <code>Same</code> نوع واحد للطرفين.</summary>
-    <p>نعم. ولو أردت نوعين مختلفين لكتبت <code>Pair&lt;T, U&gt;</code>.</p>
+    <summary>لا، لأن الطرفين من النوع <code>T</code> نفسه.</summary>
+    <p>نعم. لو أردت نوعين مختلفين لكتبت اسمين، مثل <code>Pair&lt;T, U&gt;</code>.</p>
   </details>
   <details>
-    <summary>يجوز، لكن المترجم يحوّل أحدهما تلقائيًا.</summary>
-    <p>لا يوجد تحويل تلقائي بين الأنواع في Rust.</p>
+    <summary>نعم، والمترجم يحوّل أحد الطرفين من تلقاء نفسه.</summary>
+    <p>لا. لا يوجد تحويل تلقائي بين عدد ونص في Rust.</p>
   </details>
-</div><h2 id="bound">5. الحدّ: ما لا يستطيع <code>T</code> فعله<a class="anchor" href="#bound" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يرفض المترجم عملية على <code>T</code>، وماذا يطلب منك.</p>
+</div>
 
-<p>حاول أن تكتب دالة «الأكبر» بلا قيد، وستصطدم بأول حدّ حقيقي في الـ generics.</p>
+<h2 id="bound">5. ما لا يستطيع النوع المفتوح فعله<a class="anchor" href="#bound" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يرفض المترجم مقارنة قيم من نوع لم يُعرف بعد، وماذا يطلب منك.</p>
+
+<p>تريد أكبر عنصر في قائمة. تقارن كل عنصر بما حسبته أكبر حتى الآن.</p>
+<p>المقارنة تحتاج أن يعرف النوع كيف يُرتَّب. والاسم <code>T</code> وحده لا يقول ذلك.</p>
+<p>هذا الكود يرفضه المترجم:</p>
+
+<pre class="snippet"><code>fn largest&lt;T&gt;(list: &amp;[T]) -&gt; &amp;T {
+    let mut largest = &amp;list[0];
+    for item in list {
+        if item &gt; largest {
+            largest = item;
+        }
+    }
+    largest
+}</code></pre>
 
 <div class="errbox">
   <div class="head">error[E0369]: binary operation `&gt;` cannot be applied to type `&amp;T`</div>
@@ -241,84 +340,150 @@ error: aborting due to 1 previous error
 For more information about this error, try `rustc --explain E0369`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
-      <dt>الدرس الذي يشرحه</dt>
-      <dd>هذا الدرس: <code>T</code> لا يعني «أي شيء يفعل أي شيء»، بل «أي شيء لم يُحدَّد بعد».</dd>
-      <dt>القاعدة التي كُسرت</dt>
-      <dd><code>&gt;</code> عملية تحتاج نوعًا يعرف كيف يُرتَّب، و <code>T</code> لم يُذكر عنه ذلك.</dd>
-      <dt>متى تصطدم به</dt>
-      <dd>في أول دالة عامة تُقارن أو تجمع أو تطبع قيمًا من نوع مفتوح.</dd>
-      <dt>كيف تتجنّبه</dt>
-      <dd>تكتب في الزاوية ما يلزم النوع أن يعرفه: <code>&lt;T: PartialOrd&gt;</code>. وهذا وعد اسمه <bdi>trait</bdi> bound (القيد على النوع)، وتفصيله في الفصل القادم.</dd>
+      <dt>معنى الرسالة</dt>
+      <dd>binary operation معناها «عملية بين طرفين». cannot be applied معناها «لا يمكن تطبيقها» على النوع <code>&amp;T</code>.</dd>
+      <dt>أين الخطأ؟</dt>
+      <dd>في السطر 4، عند علامة <code>&gt;</code>. الطرفان إشارتان إلى عناصر من نوع <code>T</code>.</dd>
+      <dt>ماذا كان ينتظر؟</dt>
+      <dd>كان ينتظر نوعًا يعرف المقارنة. والاسم <code>T</code> لم يُذكر عنه ذلك.</dd>
+      <dt>ماذا وجد؟</dt>
+      <dd>وجد <code>&amp;T</code> على الجانبين. سطر help يقترح أن تقيّد <code>T</code> بالقدرة على الترتيب.</dd>
+      <dt>كيف تصلحه؟</dt>
+      <dd>اكتب الشرط داخل الزاوية: <code>&lt;T: PartialOrd&gt;</code>. عندها يقبل المترجم المقارنة.</dd>
     </dl>
   </div>
 </div>
 
-<p>لاحظ أن المترجم كتب لك الإصلاح في سطر <code>help</code>: أضف <code>PartialOrd</code> إلى الزاوية.</p>
-<p><code>PartialOrd</code> ليس كلمة سحرية: هو وعد بأن النوع يقبل الترتيب. ومن أين يأتي هذا الوعد، وكيف تعطيه لنوعك، هو الفصل القادم كله.</p>
+<p><code>PartialOrd</code> اسم قدرة: النوع يقبل أن تقول هذا أكبر من ذاك. الأعداد تقبلها، والنصوص تقبلها.</p>
+<p>هذا الشرط اسمه <code>trait bound</code> (القيد على النوع). تفصيله في <a href="traits.html">الفصل القادم</a>. هنا يكفي أن الشرط يُكتب بعد اسم النوع، وبينهما نقطتان.</p>
 
-<h2 id="cost">6. الثمن: لا شيء في وقت التشغيل<a class="anchor" href="#cost" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف يعمل الكود العام بسرعة الكود المكتوب لنوع واحد.</p>
-
-<p>السؤال الأول لكل من يسمع بالـ generics: كم تكلّف في السرعة؟ الجواب: لا شيء.</p>
-<p>المترجم يقرأ الاستدعاءات، ويعرف النوع في كل موضع، ويُنتج نسخة مخصّصة من الدالة لكل نوع.</p>
-<p>هذا العمل اسمه monomorphization، أي تحويل العام إلى خاص قبل التشغيل. والثمن يُدفع مرة عند البناء، لا في كل تشغيل.</p>
-
-<div class="two">
-  <div><b>وقت البناء</b><span>ينمو: نسخة لكل نوع تستخدمه فعلًا.</span></div>
-  <div><b>وقت التشغيل</b><span>لا يتغيّر: الكود المولَّد مكتوب لنوع معروف.</span></div>
+<div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p><code>T</code> تعني «نوع لم يُحدَّد بعد». لا تعني «أي نوع يفعل أي شيء». كل عمل يحتاج معرفة بالنوع يُكتب شرطًا.</p>
 </div>
 
+<div class="predict" data-kind="concept">
+  <p class="q">توقّع: لماذا قبل المترجم دالة أول عنصر بلا شرط، ورفض دالة الأكبر؟</p>
+  <details>
+    <summary>لأن أول عنصر أسرع، والسرعة هي سبب القبول.</summary>
+    <p>لا. السبب أن أول عنصر لا يقارن ولا يجمع. يأخذ عنصرًا ويعيده.</p>
+  </details>
+  <details>
+    <summary>لأن الأكبر يحتاج مقارنة، والمقارنة ليست مضمونة لكل نوع.</summary>
+    <p>نعم. بعض الأنواع لا يُسأل عنها «أيهما أكبر». لذلك يطلب المترجم أن يُكتب الشرط.</p>
+  </details>
+  <details>
+    <summary>لأن القائمة في دالة الأكبر كانت أطول.</summary>
+    <p>لا. طول القائمة لا علاقة له بالرفض. الرفض بسبب علامة المقارنة.</p>
+  </details>
+</div>
+
+<h2 id="cost">6. ماذا يحدث قبل التشغيل؟<a class="anchor" href="#cost" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تجعل هذه الكتابة البرنامج أبطأ وهو يعمل.</p>
+
+<p>السؤال الذي يخطر بعد الدالة الواحدة: هل يدفع البرنامج ثمنًا في السرعة لأنه لم يعرف النوع وهو يُكتب؟</p>
+<p>لا يدفع ثمنًا وقت التشغيل. المترجم يقرأ الاستدعاءات، ويرى النوع في كل موضع، ويصنع نسخة مخصوصة لكل نوع استُعمل فعلًا.</p>
+<p>هذا العمل اسمه monomorphization (تخصيص النوع قبل التشغيل). الاسم طويل، والفكرة قصيرة: العام يصير خاصًّا قبل أن يبدأ البرنامج.</p>
+
+<div class="two">
+  <div><b>وقت البناء</b><span>قد تكبر الشيفرة الناتجة: نسخة لكل نوع استُعمل.</span></div>
+  <div><b>وقت التشغيل</b><span>الكود يعرف نوعه، كما لو كتبته بيدك لذلك النوع.</span></div>
+</div>
+
+<p>لذلك استدعاء <code>first</code> على الأعداد لا يسأل عن النوع وهو يعمل. النوع حُسم حين بُني البرنامج.</p>
+<p>والثمن يظهر في حجم الملف الناتج إن كثرت الأنواع، لا في انتظار إضافي عند كل استدعاء.</p>
+
 <h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من القراءة إلى كتابة نوع عام كامل.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من قراءة النوع إلى كتابة حالة تحمل قيمة أو تعلن الغياب.</p>
+
+<p>حاول أولًا دون فتح الحلول.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>ما نوع <code>T</code> في الاستدعاء <code>first(&amp;["قلم", "ورقة"])</code>؟</span></li>
-  <li><b>اشرح</b><span>لماذا لا تحتاج <code>first</code> إلى قيد، بينما تحتاج «الأكبر» إليه؟</span></li>
-  <li><b>أصلح</b><span>أضف إلى <code>first</code> دالة <code>last</code> تعيد آخر عنصر، بلا قيد.</span></li>
-  <li><b>عدّل</b><span>اجعل <code>Point</code> يحمل نوعين: <code>Point&lt;T, U&gt;</code> بحقلين مختلفين.</span></li>
-  <li><b>ابنِ</b><span>اكتب <code>enum Maybe&lt;T&gt;</code> ودالة <code>unwrap_or</code> عليه تعيد القيمة أو بديلًا تعطيه لها.</span></li>
+  <li><b>توقّع</b><span>في الاستدعاء على قائمة النصين «قلم» ثم «ورقة»، ما النوع الذي يملأ <code>T</code>؟</span></li>
+  <li><b>اشرح</b><span>لماذا لا تحتاج دالة أول عنصر إلى شرط على <code>T</code>، بينما تحتاج دالة الأكبر إلى شرط؟</span></li>
+  <li><b>أصلح</b><span>أضف دالة <code>last</code> تعيد آخر عنصر، أو تعلن الغياب إن كانت القائمة فارغة. لا تضع شرطًا على النوع. اطبع النتيجة لقائمة <code>10</code> ثم <code>20</code> ثم <code>30</code>، ولقائمة فارغة.</span></li>
+  <li><b>عدّل</b><span>اجعل <code>Point</code> تحمل نوعين مختلفين: <code>x</code> من نوع، و <code>y</code> من نوع آخر. ابنِ نقطة فيها العدد <code>5</code> والعدد <code>1.5</code>، ثم اطبع القيمتين.</span></li>
+  <li><b>ابنِ</b><span>اكتب <code>Maybe</code> كما في الدرس الرابع، وأضف دالة تعيد القيمة إن وُجدت، أو تعيد بديلًا تعطيه أنت. جرّبها على قيمة موجودة وعلى غياب، واطبع النتيجتين.</span></li>
 </ol>
 
 <details class="hint">
   <summary>تلميح أول: من أين يبدأ التمرين الخامس؟</summary>
-  <p>ابدأ من <code>match</code> على الصيغتين، فالـ <code>method</code> لا تحتاج إلا أن تقرأ الـ variant.</p>
+  <p>افتح الحالتين بـ <code>match</code>. الدالة تأخذ القيمة كلها، لأنها تعيد ما بداخلها أو البديل.</p>
 </details>
 <details class="hint">
-  <summary>تلميح ثانٍ: التوقيع قبل الجسم</summary>
-  <p><code>fn unwrap_or(self, fallback: T) -&gt; T</code>، وتأخذ <code>self</code> نفسها لأنها تستهلك القيمة.</p>
+  <summary>تلميح ثانٍ: شكل الدالة في التمرين الخامس</summary>
+  <p>المعامل الأول هو القيمة نفسها، والثاني بديل من النوع <code>T</code>، والقيمة المعادة من النوع <code>T</code>.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الأول والثاني</summary>
+  <p>الأول: النوع هو <code>&amp;str</code>، لأن عنصري القائمة نصّان مكتوبان في الكود.</p>
+  <p>الثاني: أول عنصر لا يحتاج أن يعرف عن <code>T</code> إلا أنه عنصر. والأكبر يحتاج مقارنة، والمقارنة شرط يُكتب.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p><code>list.last()</code> يعيد <code>Option&lt;&amp;T&gt;</code> جاهزة، ولا يحتاج قيدًا. وإن كتبتها بنفسك فافحص الفراغ أولًا ثم استخدم <code>list.len() - 1</code>.</p>
+  <pre class="snippet"><code>fn last&lt;T&gt;(list: &amp;[T]) -&gt; Option&lt;&amp;T&gt; {
+    if list.is_empty() {
+        None
+    } else {
+        Some(&amp;list[list.len() - 1])
+    }
+}</code></pre>
+  <p>على القائمة المذكورة يُطبع آخر عدد، وعلى الفارغة يُطبع الغياب. الفحص قبل الفهرس يمنع طلب عنصر غير موجود.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الرابع</summary>
+  <pre class="snippet"><code>struct Point&lt;T, U&gt; {
+    x: T,
+    y: U,
+}</code></pre>
+  <p>بعدها <code>Point { x: 5, y: 1.5 }</code> تطبع <code>5</code> ثم <code>1.5</code>. الاسمان مختلفان، فالنوعان غير ملزمين أن يتفقا.</p>
+</details>
+<details class="hint">
+  <summary>حل التمرين الخامس</summary>
+  <pre class="snippet"><code>impl&lt;T&gt; Maybe&lt;T&gt; {
+    fn unwrap_or(self, fallback: T) -&gt; T {
+        match self {
+            Maybe::Just(value) =&gt; value,
+            Maybe::Nothing =&gt; fallback,
+        }
+    }
+}</code></pre>
+  <p>إن كانت الحالة تحمل 7، تُعاد 7. وإن كانت الغياب، يُعاد البديل الذي أعطيته، مثل 0.</p>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب <code>struct Stack&lt;T&gt;</code> فيه <code>Vec&lt;T&gt;</code>، ودالتين: <code>push</code>، <code>pop</code> تعيد <code>Option&lt;T&gt;</code>. ثم استخدمه مرة مع <code>i32</code> ومرة مع <code>String</code>، واشرح في تعليق لماذا لم تحتج إلى أي قيد.</p>
-  <p>وإن احتجت أن تعيد قراءة القسم الثاني لتعرف أين تُكتب الزاوية، فارجع إليه ثم عُد.</p>
+  <p>اكتب نوعًا يحمل قائمة تنمو من عناصر نوع مفتوح. أضف دالة تدفع عنصرًا في آخر القائمة، ودالة تسحب آخر عنصر وتعيد <code>Option</code>.</p>
+  <p>استعمله مرة مع أعداد ومرة مع نصوص. ثم اكتب تعليقًا يقول لماذا لم تحتج شرطًا على النوع.</p>
 </div>
 
 <h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> الجملة التي تحمل الفصل كله.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> جمل قصيرة تحمل الفصل كله.</p>
 
-<p>الـ generics تكتب الجسم مرة، وتترك النوع معاملًا، ويثبّته المترجم في كل استدعاء. وما تحتاج النوع أن يعرفه يُكتب في الزاوية قيدًا.</p>
-<p>وفي الفصل القادم تتعلم ما هذا القيد بالضبط: الـ <bdi>trait</bdi>، وهو ما يجعل وعدًا كهذا ممكنًا.</p>
+<ol class="rules">
+  <li><b>الجسم يُكتب مرة.</b><span>والنوع اسم مفتوح يملؤه المترجم عند الاستدعاء.</span></li>
+  <li><b>الزاوية تعلن الاسم.</b><span>ثم يظهر الاسم في التوقيع والجسم كما يظهر أي نوع.</span></li>
+  <li><b><code>struct</code> ثم <code>enum</code> يقبلان الاسم نفسه.</b><span>و <code>Option</code> مثال كنت تستعمله قبل هذا الفصل.</span></li>
+  <li><b>الاسم الواحد يعني نوعًا واحدًا.</b><span>موضعان باسم <code>T</code> لا يحملان نوعين مختلفين.</span></li>
+  <li><b>ما يحتاجه النوع يُكتب شرطًا.</b><span>المقارنة مثلًا لا تُفترض، بل تُطلب في الزاوية.</span></li>
+</ol>
+
+<p>في الفصل القادم تعرف ما هذا الشرط بالضبط، وكيف تعطيه لنوع كتبته أنت. هذا هو موضوع <a href="traits.html">trait</a>.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="error-handling.html"><small>السابق</small><strong>معالجة الأخطاء</strong></a>
   <a href="traits.html"><small>التالي</small><strong>الـ trait</strong></a>
 </nav>
-
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>
   <ol>
-    <li><a href="#problem"><span class="rail__n">1.</span><span class="rail__t">المشكلة: جسم واحد مكرّر</span></a></li>
-    <li><a href="#syntax"><span class="rail__n">2.</span><span class="rail__t">الشكل: زاوية بعد الاسم</span></a></li>
-    <li><a href="#struct"><span class="rail__n">3.</span><span class="rail__t">generic في struct</span></a></li>
-    <li><a href="#enum"><span class="rail__n">4.</span><span class="rail__t">generic في enum</span></a></li>
-    <li><a href="#bound"><span class="rail__n">5.</span><span class="rail__t">الحدّ: ما لا يستطيع T فعله</span></a></li>
-    <li><a href="#cost"><span class="rail__n">6.</span><span class="rail__t">الثمن: لا شيء في وقت التشغيل</span></a></li>
+    <li><a href="#problem"><span class="rail__n">1.</span><span class="rail__t">لماذا يتكرر الجسم نفسه؟</span></a></li>
+    <li><a href="#syntax"><span class="rail__n">2.</span><span class="rail__t">الزاوية بعد اسم الدالة</span></a></li>
+    <li><a href="#struct"><span class="rail__n">3.</span><span class="rail__t">نوع مفتوح داخل struct</span></a></li>
+    <li><a href="#enum"><span class="rail__n">4.</span><span class="rail__t">نوع مفتوح داخل enum</span></a></li>
+    <li><a href="#bound"><span class="rail__n">5.</span><span class="rail__t">ما لا يستطيع النوع المفتوح فعله</span></a></li>
+    <li><a href="#cost"><span class="rail__n">6.</span><span class="rail__t">ماذا يحدث قبل التشغيل؟</span></a></li>
     <li><a href="#exercises"><span class="rail__n">7.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
     <li><a href="#summary"><span class="rail__n">8.</span><span class="rail__t">خلاصة الفصل</span></a></li>
   </ol>
