@@ -728,7 +728,11 @@ fn change(some_string: &amp;mut String) {
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: لماذا يرفض المترجم <code>&amp;mut</code> مع <code>&amp;</code> في الوقت نفسه؟</p>
+  <p class="q">توقّع: لماذا يرفض المترجم هذا؟</p>
+  <pre class="snippet"><code>let mut s = String::from("hi");
+let r = &amp;s;
+let m = &amp;mut s;
+println!("{r} {m}");</code></pre>
   <details>
     <summary>لأن ذلك يربك القارئ فقط، ولا يضرّ البرنامج.</summary>
     <p>لا. الضرر حقيقي لا أسلوبي: المحتوى قد يتغيّر في منتصف القراءة.</p>
