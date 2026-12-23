@@ -3,13 +3,6 @@ fn main() {
     let small: i32 = big as i32;
     println!("cast: {small}");
 
-    let text = "42";
-    let parsed: Result<i32, _> = text.parse();
-    println!("parsed: {parsed:?}");
-
-    let bad: Result<i32, _> = "4x2".parse();
-    println!("bad: {}", bad.is_err());
-
     let top = i32::MAX;
     println!("overflow safe: {:?}", top.checked_add(1));
     println!("wrapping: {}", top.wrapping_add(1));

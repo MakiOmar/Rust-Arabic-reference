@@ -365,7 +365,7 @@ For more information about this error, try `rustc --explain E0308`.</div>
 <p>احفظ هاتين الكلمتين: expected معناها «توقّعت»، و found معناها «وجدت». ستراهما في عشرات الرسائل.</p>
 
 <h2 id="exercises">6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين، تبدأ بالتوقّع وتنتهي بالكتابة.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، تبدأ بالتوقّع وتنتهي بالكتابة.</p>
 
 <p>حاول أولًا دون أن تفتح التلميحات. الخطأ هنا جزء من التعلّم، ولن يضرّ جهازك.</p>
 
@@ -374,6 +374,7 @@ For more information about this error, try `rustc --explain E0308`.</div>
   <li><b>اشرح</b><span>لماذا يطلب منك المترجم أن تكتب <code>mut</code>، ولا يسمح بالتغيير دائمًا؟ أجب بجملة من عندك.</span></li>
   <li><b>أصلح</b><span>أصلح الكود في التمرين الأول. تكفيك كلمة واحدة.</span></li>
   <li><b>عدّل</b><span>أضف إلى برنامج الأنواع متغيّرًا اسمه <code>is_student</code>، قيمته <code>true</code> أو <code>false</code>، ثم اطبعه.</span></li>
+  <li><b>انقل</b><span>تمرين أصعب: حوّل النص <code>"42"</code> إلى عدد. ثم اكتشف ماذا يحدث حين تزيد واحدًا على أكبر عدد يتسع له <code>i32</code>.</span></li>
 </ol>
 
 <details class="hint">
@@ -395,6 +396,38 @@ For more information about this error, try `rustc --explain E0308`.</div>
   <p>وسطر للطباعة: <code>println!("{is_student}");</code></p>
 </details>
 
+<details>
+  <summary>حل التمرين الخامس: التحويل والحدود</summary>
+  <p>هذا التمرين كلّه عن الأنواع العددية: التحويل بينها، وما يحدث عند حدّها الأعلى.</p>
+  <figure class="code" id="block-ex28-primitives">
+  <div class="code__bar"><span class="code__name">code/exercises/ex28-primitives.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let big: i64 = 300;
+    let small: i32 = big as i32;
+    println!("cast: {small}");
+
+    let top = i32::MAX;
+    println!("overflow safe: {:?}", top.checked_add(1));
+    println!("wrapping: {}", top.wrapping_add(1));
+
+    let float = 2.7_f64;
+    println!("trunc: {}", float as i32);
+    println!("rounded: {}", float.round());
+}</code></pre>
+  <div class="code__out">cast: 300
+overflow safe: None
+wrapping: -2147483648
+trunc: 2
+rounded: 3</div>
+</figure>
+  <p>أهم أربعة أسطر فيه:</p>
+  <ol>
+    <li><code>as</code> تحوّل بين الأنواع العددية. هنا صار <code>i64</code> من قيمته 300 عددًا من نوع <code>i32</code>، والقيمة صغيرة فلم يضع منها شيء.</li>
+    <li><code>checked_add</code> تجمع بأمان. وتعيد <code>None</code>، أي «لا نتيجة»، حين يكبر الناتج عن حدّ النوع.</li>
+    <li><code>wrapping_add</code> تجمع بلا فحص. حين يتجاوز الناتج حدّ <code>i32</code>، يعود العدد من الطرف السالب، فيُطبع <code>-2147483648</code>.</li>
+    <li><code>as</code> مع <code>f64</code> تقصّ الكسر، فتصير 2.7 اثنين. أما <code>round</code> فتقرّب إلى 3.</li>
+  </ol>
+</details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>

@@ -69,10 +69,36 @@
 
 <p>ابدأ من الفصل الذي تقرأه الآن، أو خذ تمرينًا واحدًا وجرّبه قبل أن تقرأ الحل. الترتيب هنا هو ترتيب الكتاب.</p>
 
-<h2 id="control-flow">1. التحكّم في المسار<a class="anchor" href="#control-flow" aria-hidden="true">#</a></h2>
+<h2 id="variables">1. المتغيّرات والأنواع<a class="anchor" href="#variables" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> 1 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
+<p>الفصل: <a href="chapters/variables.html">المتغيّرات والأنواع</a></p>
+<h3>حل التمرين الأول: التحويل والحدود</h3>
+<figure class="code" id="block-ex28-primitives">
+  <div class="code__bar"><span class="code__name">code/exercises/ex28-primitives.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let big: i64 = 300;
+    let small: i32 = big as i32;
+    println!("cast: {small}");
+
+    let top = i32::MAX;
+    println!("overflow safe: {:?}", top.checked_add(1));
+    println!("wrapping: {}", top.wrapping_add(1));
+
+    let float = 2.7_f64;
+    println!("trunc: {}", float as i32);
+    println!("rounded: {}", float.round());
+}</code></pre>
+  <div class="code__out">cast: 300
+overflow safe: None
+wrapping: -2147483648
+trunc: 2
+rounded: 3</div>
+</figure>
+
+<h2 id="control-flow">2. التحكّم في المسار<a class="anchor" href="#control-flow" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 1 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/control-flow.html">التحكّم في المسار</a></p>
-<h3>حل التمرين الأول: قيمة من loop، وخروج باسم</h3>
+<h3>حل التمرين الثاني: قيمة من loop، وخروج باسم</h3>
 <figure class="code" id="block-ex32-flow">
   <div class="code__bar"><span class="code__name">code/exercises/ex32-flow.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
@@ -117,10 +143,10 @@ odd: 3
 odd: 5</div>
 </figure>
 
-<h2 id="ownership">2. <bdi>ownership</bdi>: من يملك البيانات، ومتى تُحرَّر<a class="anchor" href="#ownership" aria-hidden="true">#</a></h2>
+<h2 id="ownership">3. <bdi>ownership</bdi>: من يملك البيانات، ومتى تُحرَّر<a class="anchor" href="#ownership" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/ownership.html">ownership: من يملك البيانات، ومتى تُحرَّر</a></p>
-<h3>حل التمرين الثاني: add_tag</h3>
+<h3>حل التمرين الثالث: add_tag</h3>
 <figure class="code" id="block-ex2-append">
   <div class="code__bar"><span class="code__name">code/exercises/ex2-append.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn add_tag(tags: &amp;mut String, tag: &amp;str) {
@@ -145,7 +171,7 @@ fn main() {
   <div class="code__out">already there: <bdi>ownership</bdi>
 rust, <bdi>ownership</bdi></div>
 </figure>
-<h3>حل التمرين الثالث: قراءة ثم أخذ</h3>
+<h3>حل التمرين الرابع: قراءة ثم أخذ</h3>
 <figure class="code" id="block-ex4-cart">
   <div class="code__bar"><span class="code__name">code/exercises/ex4-cart.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn read_it(text: &amp;String) {
@@ -169,7 +195,7 @@ fn main() {
 after read_it: <bdi>ownership</bdi>
 took: <bdi>ownership</bdi></div>
 </figure>
-<h3>حل التمرين الرابع: first_word</h3>
+<h3>حل التمرين الخامس: first_word</h3>
 <figure class="code" id="block-ex3-longest-word">
   <div class="code__bar"><span class="code__name">code/exercises/ex3-longest-word.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first_word(text: &amp;str) -&gt; &amp;str {
@@ -199,10 +225,10 @@ fn main() {
 سلام</div>
 </figure>
 
-<h2 id="structs">3. <bdi>struct</bdi>: بيانات لها اسم واحد<a class="anchor" href="#structs" aria-hidden="true">#</a></h2>
+<h2 id="structs">4. <bdi>struct</bdi>: بيانات لها اسم واحد<a class="anchor" href="#structs" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/structs.html">struct: بيانات لها اسم واحد</a></p>
-<h3>حل التمرين الخامس: Inventory</h3>
+<h3>حل التمرين السادس: Inventory</h3>
 <figure class="code" id="block-ex6-inventory">
   <div class="code__bar"><span class="code__name">code/exercises/ex6-inventory.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Inventory {
@@ -243,7 +269,7 @@ removed: Some("keyboard")
 missing: None
 count = 1</div>
 </figure>
-<h3>حل التمرين السادس: can_hold</h3>
+<h3>حل التمرين السابع: can_hold</h3>
 <figure class="code" id="block-ex5-rectangle">
   <div class="code__bar"><span class="code__name">code/exercises/ex5-rectangle.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
@@ -283,7 +309,7 @@ fn main() {
   <div class="code__out">1500 holds 200: true
 small holds big: false</div>
 </figure>
-<h3>حل التمرين السابع: derive والبناء المختصر</h3>
+<h3>حل التمرين الثامن: derive والبناء المختصر</h3>
 <figure class="code" id="block-ex36-derive">
   <div class="code__bar"><span class="code__name">code/exercises/ex36-derive.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, Clone, PartialEq, Default)]
@@ -324,10 +350,10 @@ verbose: false
 Marker { note: "kept" }</div>
 </figure>
 
-<h2 id="enums">4. <bdi>enum</bdi>، match: قيمة من عدة احتمالات<a class="anchor" href="#enums" aria-hidden="true">#</a></h2>
+<h2 id="enums">5. <bdi>enum</bdi>، match: قيمة من عدة احتمالات<a class="anchor" href="#enums" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/enums.html">enum، match: قيمة من عدة احتمالات</a></p>
-<h3>حل التمرين الثامن: Light</h3>
+<h3>حل التمرين التاسع: Light</h3>
 <figure class="code" id="block-ex7-traffic">
   <div class="code__bar"><span class="code__name">code/exercises/ex7-traffic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, PartialEq)]
@@ -366,7 +392,7 @@ fn main() {
 Green for 25s
 Yellow for 3s</div>
 </figure>
-<h3>حل التمرين التاسع: أول مهمّة مفتوحة</h3>
+<h3>حل التمرين العاشر: أول مهمّة مفتوحة</h3>
 <figure class="code" id="block-ex8-find">
   <div class="code__bar"><span class="code__name">code/exercises/ex8-find.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
@@ -405,10 +431,10 @@ fn main() {
 open tasks: 1</div>
 </figure>
 
-<h2 id="modules">5. الحزم والوحدات<a class="anchor" href="#modules" aria-hidden="true">#</a></h2>
+<h2 id="modules">6. الحزم والوحدات<a class="anchor" href="#modules" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/modules.html">الحزم والوحدات</a></p>
-<h3>حل التمرين العاشر: store</h3>
+<h3>حل التمرين الحادي عشر: store</h3>
 <figure class="code" id="block-ex9-modules">
   <div class="code__bar"><span class="code__name">code/exercises/ex9-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod store {
@@ -430,7 +456,7 @@ fn main() {
   <div class="code__out">items = ["pen", "book"]
 count = 2</div>
 </figure>
-<h3>حل التمرين الحادي عشر: super ، pub use</h3>
+<h3>حل التمرين الثاني عشر: super ، pub use</h3>
 <figure class="code" id="block-ex40-modules">
   <div class="code__bar"><span class="code__name">code/exercises/ex40-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod outer {
@@ -464,7 +490,7 @@ fn main() {
 doubled: 42
 direct: 7</div>
 </figure>
-<h3>حل التمرين الثاني عشر: storage ، logic</h3>
+<h3>حل التمرين الثالث عشر: storage ، logic</h3>
 <figure class="code" id="block-ex41-crate">
   <div class="code__bar"><span class="code__name">code/exercises/ex41-crate.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod app {
@@ -507,10 +533,10 @@ fn main() {
 items: ["first", "second"]</div>
 </figure>
 
-<h2 id="collections">6. المجموعات: <bdi>Vec</bdi>، <bdi>String</bdi>، HashMap<a class="anchor" href="#collections" aria-hidden="true">#</a></h2>
+<h2 id="collections">7. المجموعات: <bdi>Vec</bdi>، <bdi>String</bdi>، HashMap<a class="anchor" href="#collections" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/collections.html">المجموعات: Vec، String، HashMap</a></p>
-<h3>حل التمرين الثالث عشر: عدّ الكلمات وبعض عمليات النص</h3>
+<h3>حل التمرين الرابع عشر: عدّ الكلمات وبعض عمليات النص</h3>
 <figure class="code" id="block-ex30-map">
   <div class="code__bar"><span class="code__name">code/exercises/ex30-map.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
@@ -541,7 +567,7 @@ upper: ALPHA BETA
 contains: true
 replaced: alpha gamma</div>
 </figure>
-<h3>حل التمرين الرابع عشر: عمليات <bdi>String</bdi></h3>
+<h3>حل التمرين الخامس عشر: عمليات <bdi>String</bdi></h3>
 <figure class="code" id="block-ex33-strings">
   <div class="code__bar"><span class="code__name">code/exercises/ex33-strings.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
@@ -576,10 +602,10 @@ number: 43
 joined: alpha-beta!</div>
 </figure>
 
-<h2 id="error-handling">7. معالجة الأخطاء<a class="anchor" href="#error-handling" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
+<h2 id="error-handling">8. معالجة الأخطاء<a class="anchor" href="#error-handling" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/error-handling.html">معالجة الأخطاء</a></p>
-<h3>حل التمرين الخامس عشر: من Option إلى Result</h3>
+<h3>حل التمرين السادس عشر: من Option إلى Result</h3>
 <figure class="code" id="block-ex29-options">
   <div class="code__bar"><span class="code__name">code/exercises/ex29-options.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first_word(text: &amp;str) -&gt; Option&lt;&amp;str&gt; {
@@ -620,7 +646,7 @@ inside: Some("value")
 after: None
 result: Err("no word")</div>
 </figure>
-<h3>حل التمرين السادس عشر: نوع خطأ من عندك</h3>
+<h3>حل التمرين السابع عشر: نوع خطأ من عندك</h3>
 <figure class="code" id="block-ex38-errors">
   <div class="code__bar"><span class="code__name">code/exercises/ex38-errors.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::num::ParseIntError;
@@ -656,39 +682,8 @@ Err(Missing)
 true
 bad number: number too large to fit in target type</div>
 </figure>
-<h3>حل التمرين السابع عشر: التحويل والحدود</h3>
-<figure class="code" id="block-ex28-primitives">
-  <div class="code__bar"><span class="code__name">code/exercises/ex28-primitives.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>fn main() {
-    let big: i64 = 300;
-    let small: i32 = big as i32;
-    println!("cast: {small}");
 
-    let text = "42";
-    let parsed: Result&lt;i32, _&gt; = text.parse();
-    println!("parsed: {parsed:?}");
-
-    let bad: Result&lt;i32, _&gt; = "4x2".parse();
-    println!("bad: {}", bad.is_err());
-
-    let top = i32::MAX;
-    println!("overflow safe: {:?}", top.checked_add(1));
-    println!("wrapping: {}", top.wrapping_add(1));
-
-    let float = 2.7_f64;
-    println!("trunc: {}", float as i32);
-    println!("rounded: {}", float.round());
-}</code></pre>
-  <div class="code__out">cast: 300
-parsed: Ok(42)
-bad: true
-overflow safe: None
-wrapping: -2147483648
-trunc: 2
-rounded: 3</div>
-</figure>
-
-<h2 id="iterators">8. iterators، closures: حلقة مكتوبة في سطر<a class="anchor" href="#iterators" aria-hidden="true">#</a></h2>
+<h2 id="iterators">9. iterators، closures: حلقة مكتوبة في سطر<a class="anchor" href="#iterators" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/iterators.html">iterators، closures: حلقة مكتوبة في سطر</a></p>
 <h3>حل التمرين الثامن عشر: ترتيب القائمة ونوافذها</h3>
@@ -764,7 +759,7 @@ lengths: 3
 alpha length: 5</div>
 </figure>
 
-<h2 id="cargo">9. cargo: من ملف إلى مشروع<a class="anchor" href="#cargo" aria-hidden="true">#</a></h2>
+<h2 id="cargo">10. cargo: من ملف إلى مشروع<a class="anchor" href="#cargo" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 5 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/cargo.html">cargo: من ملف إلى مشروع</a></p>
 <h3>حل التمرين العشرون: قراءة أرقام من المدخل</h3>
@@ -906,7 +901,7 @@ absolute: true
 ends with: true</div>
 </figure>
 
-<h2 id="smart-pointers">10. smart pointers: قيمة معها سلوك<a class="anchor" href="#smart-pointers" aria-hidden="true">#</a></h2>
+<h2 id="smart-pointers">11. smart pointers: قيمة معها سلوك<a class="anchor" href="#smart-pointers" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/smart-pointers.html">smart pointers: قيمة معها سلوك</a></p>
 <h3>حل التمرين 25: شجرة الحساب</h3>
@@ -972,7 +967,7 @@ main and main
 after: 2</div>
 </figure>
 
-<h2 id="concurrency">11. concurrency: خطوتان في الوقت نفسه<a class="anchor" href="#concurrency" aria-hidden="true">#</a></h2>
+<h2 id="concurrency">12. concurrency: خطوتان في الوقت نفسه<a class="anchor" href="#concurrency" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/concurrency.html">concurrency: خطوتان في الوقت نفسه</a></p>
 <h3>حل التمرين 27: نصفان في مسارين</h3>
@@ -1056,7 +1051,7 @@ millis part: 0
 waited at least 10ms: true</div>
 </figure>
 
-<h2 id="patterns">12. patterns: تفكيك القيمة وقراءة شكلها<a class="anchor" href="#patterns" aria-hidden="true">#</a></h2>
+<h2 id="patterns">13. patterns: تفكيك القيمة وقراءة شكلها<a class="anchor" href="#patterns" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/patterns.html">patterns: تفكيك القيمة وقراءة شكلها</a></p>
 <h3>حل التمرين 30: تفكيك مكان مركّب</h3>
@@ -1123,7 +1118,7 @@ fn main() {
 left: 0</div>
 </figure>
 
-<h2 id="advanced-traits">13. traits متقدّمة: النوع المرتبط والعمليات والـ newtype<a class="anchor" href="#advanced-traits" aria-hidden="true">#</a></h2>
+<h2 id="advanced-traits">14. traits متقدّمة: النوع المرتبط والعمليات والـ newtype<a class="anchor" href="#advanced-traits" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/advanced-traits.html">traits متقدّمة: النوع المرتبط والعمليات والـ newtype</a></p>
 <h3>حل التمرين 32: Area</h3>
@@ -1212,7 +1207,7 @@ fn main() {
 - done</div>
 </figure>
 
-<h2 id="macros">14. macros: كود يكتب كودًا<a class="anchor" href="#macros" aria-hidden="true">#</a></h2>
+<h2 id="macros">15. macros: كود يكتب كودًا<a class="anchor" href="#macros" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/macros.html">macros: كود يكتب كودًا</a></p>
 <h3>حل التمرين 34: HashMap من أزواج</h3>
@@ -1253,7 +1248,7 @@ fn main() {
 5</div>
 </figure>
 
-<h2 id="oop">15. OOP في Rust: التغليف والـ dyn وما سقط من الوراثة<a class="anchor" href="#oop" aria-hidden="true">#</a></h2>
+<h2 id="oop">16. OOP في Rust: التغليف والـ dyn وما سقط من الوراثة<a class="anchor" href="#oop" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/oop.html">OOP في Rust: التغليف والـ dyn وما سقط من الوراثة</a></p>
 <h3>حل التمرين 36: قائمة من نوعين</h3>
@@ -1374,7 +1369,7 @@ last: end
 steps: 2</div>
 </figure>
 
-<h2 id="async">16. async: انتظار بلا خيط إضافي<a class="anchor" href="#async" aria-hidden="true">#</a></h2>
+<h2 id="async">17. async: انتظار بلا خيط إضافي<a class="anchor" href="#async" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/async.html">async: انتظار بلا خيط إضافي</a></p>
 <h3>تمرين</h3>
@@ -1461,7 +1456,7 @@ fn main() {
   <div class="code__out">total: 12</div>
 </figure>
 
-<h2 id="unsafe">17. unsafe، closures متقدّمة: ما بعد القواعد<a class="anchor" href="#unsafe" aria-hidden="true">#</a></h2>
+<h2 id="unsafe">18. unsafe، closures متقدّمة: ما بعد القواعد<a class="anchor" href="#unsafe" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/unsafe.html">unsafe، closures متقدّمة: ما بعد القواعد</a></p>
 <h3>حل التمرين 39: قسمة آمنة في ظاهرها</h3>
@@ -1515,7 +1510,7 @@ fn main() {
 13</div>
 </figure>
 
-<h2 id="final-project">18. المشروع الأخير: خادم ويب متعدد الـ threads<a class="anchor" href="#final-project" aria-hidden="true">#</a></h2>
+<h2 id="final-project">19. المشروع الأخير: خادم ويب متعدد الـ threads<a class="anchor" href="#final-project" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/final-project.html">المشروع الأخير: خادم ويب متعدد الـ threads</a></p>
 <h3>حل التمرين 41: عاملان يجمعان أربعة أعداد</h3>
@@ -1605,24 +1600,25 @@ rejected: bad version: SMTP/1.1</div>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="الفصول">
   <p class="rail__title">الفصول</p>
   <ol>
-    <li><a href="#control-flow"><span class="rail__n">1.</span><span class="rail__t">التحكّم في المسار</span></a></li>
-    <li><a href="#ownership"><span class="rail__n">2.</span><span class="rail__t">ownership: من يملك البيانات، ومتى تُحرَّر</span></a></li>
-    <li><a href="#structs"><span class="rail__n">3.</span><span class="rail__t">struct: بيانات لها اسم واحد</span></a></li>
-    <li><a href="#enums"><span class="rail__n">4.</span><span class="rail__t">enum، match: قيمة من عدة احتمالات</span></a></li>
-    <li><a href="#modules"><span class="rail__n">5.</span><span class="rail__t">الحزم والوحدات</span></a></li>
-    <li><a href="#collections"><span class="rail__n">6.</span><span class="rail__t">المجموعات: Vec، String، HashMap</span></a></li>
-    <li><a href="#error-handling"><span class="rail__n">7.</span><span class="rail__t">معالجة الأخطاء</span></a></li>
-    <li><a href="#iterators"><span class="rail__n">8.</span><span class="rail__t">iterators، closures: حلقة مكتوبة في سطر</span></a></li>
-    <li><a href="#cargo"><span class="rail__n">9.</span><span class="rail__t">cargo: من ملف إلى مشروع</span></a></li>
-    <li><a href="#smart-pointers"><span class="rail__n">10.</span><span class="rail__t">smart pointers: قيمة معها سلوك</span></a></li>
-    <li><a href="#concurrency"><span class="rail__n">11.</span><span class="rail__t">concurrency: خطوتان في الوقت نفسه</span></a></li>
-    <li><a href="#patterns"><span class="rail__n">12.</span><span class="rail__t">patterns: تفكيك القيمة وقراءة شكلها</span></a></li>
-    <li><a href="#advanced-traits"><span class="rail__n">13.</span><span class="rail__t">traits متقدّمة: النوع المرتبط والعمليات والـ newtype</span></a></li>
-    <li><a href="#macros"><span class="rail__n">14.</span><span class="rail__t">macros: كود يكتب كودًا</span></a></li>
-    <li><a href="#oop"><span class="rail__n">15.</span><span class="rail__t">OOP في Rust: التغليف والـ dyn وما سقط من الوراثة</span></a></li>
-    <li><a href="#async"><span class="rail__n">16.</span><span class="rail__t">async: انتظار بلا خيط إضافي</span></a></li>
-    <li><a href="#unsafe"><span class="rail__n">17.</span><span class="rail__t">unsafe، closures متقدّمة: ما بعد القواعد</span></a></li>
-    <li><a href="#final-project"><span class="rail__n">18.</span><span class="rail__t">المشروع الأخير: خادم ويب متعدد الـ threads</span></a></li>
+    <li><a href="#variables"><span class="rail__n">1.</span><span class="rail__t">المتغيّرات والأنواع</span></a></li>
+    <li><a href="#control-flow"><span class="rail__n">2.</span><span class="rail__t">التحكّم في المسار</span></a></li>
+    <li><a href="#ownership"><span class="rail__n">3.</span><span class="rail__t">ownership: من يملك البيانات، ومتى تُحرَّر</span></a></li>
+    <li><a href="#structs"><span class="rail__n">4.</span><span class="rail__t">struct: بيانات لها اسم واحد</span></a></li>
+    <li><a href="#enums"><span class="rail__n">5.</span><span class="rail__t">enum، match: قيمة من عدة احتمالات</span></a></li>
+    <li><a href="#modules"><span class="rail__n">6.</span><span class="rail__t">الحزم والوحدات</span></a></li>
+    <li><a href="#collections"><span class="rail__n">7.</span><span class="rail__t">المجموعات: Vec، String، HashMap</span></a></li>
+    <li><a href="#error-handling"><span class="rail__n">8.</span><span class="rail__t">معالجة الأخطاء</span></a></li>
+    <li><a href="#iterators"><span class="rail__n">9.</span><span class="rail__t">iterators، closures: حلقة مكتوبة في سطر</span></a></li>
+    <li><a href="#cargo"><span class="rail__n">10.</span><span class="rail__t">cargo: من ملف إلى مشروع</span></a></li>
+    <li><a href="#smart-pointers"><span class="rail__n">11.</span><span class="rail__t">smart pointers: قيمة معها سلوك</span></a></li>
+    <li><a href="#concurrency"><span class="rail__n">12.</span><span class="rail__t">concurrency: خطوتان في الوقت نفسه</span></a></li>
+    <li><a href="#patterns"><span class="rail__n">13.</span><span class="rail__t">patterns: تفكيك القيمة وقراءة شكلها</span></a></li>
+    <li><a href="#advanced-traits"><span class="rail__n">14.</span><span class="rail__t">traits متقدّمة: النوع المرتبط والعمليات والـ newtype</span></a></li>
+    <li><a href="#macros"><span class="rail__n">15.</span><span class="rail__t">macros: كود يكتب كودًا</span></a></li>
+    <li><a href="#oop"><span class="rail__n">16.</span><span class="rail__t">OOP في Rust: التغليف والـ dyn وما سقط من الوراثة</span></a></li>
+    <li><a href="#async"><span class="rail__n">17.</span><span class="rail__t">async: انتظار بلا خيط إضافي</span></a></li>
+    <li><a href="#unsafe"><span class="rail__n">18.</span><span class="rail__t">unsafe، closures متقدّمة: ما بعد القواعد</span></a></li>
+    <li><a href="#final-project"><span class="rail__n">19.</span><span class="rail__t">المشروع الأخير: خادم ويب متعدد الـ threads</span></a></li>
   </ol>
 </nav>
 </div>

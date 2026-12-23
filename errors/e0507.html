@@ -114,7 +114,8 @@ fn main() {
 }</code></pre>
   <div class="code__out">a</div>
 </figure>
-    <p>
+    <p>الـ <code>Vec</code> يبقى كما هو: الخطأ في سحب العنصر من الفهرس، لا في نوع المجموعة، و <code>&amp;words[0]</code> يعمل على <code>Vec</code> كما يعمل على <code>array</code>.</p>
+<p>
   الإصلاح أعلاه يأخذ <code>reference</code>، وهذا هو الخيار الأول دائمًا: <code>&amp;words[0]</code>
   يعطيك <code>reference</code> بلا نسخ. وإن كنت تحتاج أن تعيش القيمة بعد موت <code>words</code>،
   فاعمل <code>clone</code>.
