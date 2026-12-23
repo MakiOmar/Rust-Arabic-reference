@@ -200,16 +200,17 @@ For more information about this error, try `rustc --explain E0382`.</div>
 <h2 id="stack">5. أين تعيش القيمة؟<a class="anchor" href="#stack" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <bdi>stack</bdi>، <bdi>heap</bdi>، ولماذا يهمّك هذا الفرق أصلًا.</p>
 
-<p>لكل قيمة مكان في الذاكرة. المكانان اثنان: <code>stack</code> (المكدس)، <code>heap</code> (الكومة).</p>
+<p>حين تصل إلى هنا، تصير الذاكرة جزءًا من البرنامج لا خلفية له. وقبل أن تعرف من يملك القيمة، عليك أن تعرف أين تسكن.</p>
+<p>المكانان اثنان لا ثالث لهما: <code>stack</code> (المكدس)، <code>heap</code> (الكومة).</p>
 
 <div class="two">
   <div><b><bdi>stack</bdi></b><span>مرتّب وسريع، وحجم كل قيمة فيه معروف وقت الترجمة.</span></div>
   <div><b><bdi>heap</bdi></b><span>مرن، ويُطلب منه مساحة وقت التشغيل، وقد يفشل الطلب.</span></div>
 </div>
 
-<p>الـ <code>stack</code> مرتّب كالأطباق: آخر ما يُوضع أول ما يُرفع.</p>
-<p>الـ <code>heap</code> منطقة أخرى: تطلب منها مساحة، فتعطيك <code>address</code> (عنوانًا).</p>
-<p>الطلب يمرّ على <code>allocator</code> (الموزّع)، وهو أبطأ وقد يفشل.</p>
+<p>تخيّل الـ <code>stack</code> رفًّا من الأطباق: آخر طبق تضعه هو أول ما ترفعه. لذلك يصلح لما يعرف المترجم حجمه قبل التشغيل.</p>
+<p>والـ <code>heap</code> ليس رفًّا، بل مستودع واسع لا خريطة له في ذاكرتك: تطلب منه مساحة بحجم معيّن، فيعطيك <code>address</code> (عنوانًا) يدلّ عليها.</p>
+<p>بين الطلب والاستلام يقف <code>allocator</code> (الموزّع). هو الذي يبحث عن مساحة فارغة، ولهذا يتأخّر قليلًا، وقد يرفض الطلب إن نفدت الذاكرة.</p>
 
 <div class="predict">
   <p class="q">توقّع: لماذا لا توضع كل القيم في الـ <bdi>stack</bdi>؟</p>
@@ -227,8 +228,8 @@ For more information about this error, try `rustc --explain E0382`.</div>
   </details>
 </div>
 
-<p>البيانات التي يتغيّر حجمها أثناء العمل لا تسكن الـ <bdi>stack</bdi>، فتسكن الـ <bdi>heap</bdi> ويبقى في الـ <bdi>stack</bdi> الـ <bdi>address</bdi> فقط.</p>
-<p>والـ <bdi>address</bdi> ثابت الحجم، فالـ <bdi>stack</bdi> يناسبه. وهنا يبدأ كل شيء.</p>
+<p>فلماذا لا تسكن كل القيم الـ <code>stack</code>؟ لأن الحجم فيه يجب أن يُعرف قبل التشغيل، والنص الذي ينمو لا حجم ثابت له.</p>
+<p>لذلك تذهب الحروف إلى الـ <code>heap</code>، ويبقى في الـ <code>stack</code> ما يصفها: <code>address</code> أول حرف، والطول، والسعة.</p>
 
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/chapters/03-memory-layout.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -246,11 +247,89 @@ fn main() {
 i32      = 4 bytes</div>
 </figure>
 
-<p>الأحجام هنا على معمارية <code>64-bit</code>، وفيها كل كلمة ثمانية بايتات. والـ <code>String</code> ثلاث كلمات، كل واحدة تجيب سؤالًا مختلفًا عن النص.</p>
+<p>لنقرأ الأرقام التي طبعها البرنامج. هي على معمارية <code>64-bit</code>، وفيها كل كلمة ثمانية بايتات.</p>
 
-<p>الكلمة الأولى <code>pointer</code> (مؤشر): <code>address</code> أول حرف على الـ <bdi>heap</bdi>. والثانية الطول: كم بايتًا تستخدم فعلًا. والثالثة السعة: كم بايتًا حُجز لها مكان.</p>
+<p>الـ <code>String</code> ثلاث كلمات: <code>address</code> الحروف على الـ <bdi>heap</bdi>، وطول ما تستخدمه منها، وسعة ما حُجز لها.</p>
 
-<p>ولماذا توجد السعة أصلًا والطول موجود؟ الطول هو ما تقرأه، والسعة هي ما دُفع ثمنه مقدمًا. حين تضيف حرفًا والطول أقل من السعة، يزيد الطول واحدًا ولا يسأل البرنامج الـ <bdi>allocator</bdi> شيئًا. والطلب لا يحدث إلا حين يبلغ الطول السعة.</p>
+<figure class="diagram">
+  <div class="fig fig--narrow">
+    <svg viewBox="0 0 340 160" role="img" aria-label="String: three cells on the stack, one arrow to the characters on the heap">
+      <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent)"/></marker></defs>
+      <text x="78" y="32" text-anchor="middle" class="lbl">heap</text>
+      <rect x="8" y="44" width="140" height="60" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="78" y="80" text-anchor="middle" class="lbl">h e l l o</text>
+      <text x="256" y="24" text-anchor="middle" class="lbl">stack</text>
+      <rect x="180" y="34" width="152" height="80" rx="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <line x1="230" y1="34" x2="230" y2="114" stroke="var(--line)"/>
+      <line x1="281" y1="34" x2="281" y2="114" stroke="var(--line)"/>
+      <text x="205" y="62" text-anchor="middle" class="lbl">ptr</text>
+      <text x="205" y="86" text-anchor="middle" class="sm">address</text>
+      <text x="255" y="62" text-anchor="middle" class="lbl">len</text>
+      <text x="255" y="86" text-anchor="middle" class="sm">5</text>
+      <text x="306" y="62" text-anchor="middle" class="lbl">cap</text>
+      <text x="306" y="86" text-anchor="middle" class="sm">5</text>
+      <path d="M180 74 H154" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+    </svg>
+  </div>
+  <figcaption>ثلاث كلمات على الـ <code>stack</code>، وسهم واحد منها إلى الحروف على الـ <code>heap</code>.</figcaption>
+</figure>
+
+<p>ولماذا سعة وطول معًا؟ الطول هو ما تقرأه الآن، والسعة هي ما دُفع ثمنه مسبقًا. حين تضيف حرفًا والطول أقل من السعة، يزيد الطول وحده، ولا يذهب البرنامج إلى الـ <code>allocator</code>. الطلب لا يحدث إلا حين يبلغ الطول السعة.</p>
+
+<p>والـ <code>&amp;str</code> كلمتان: <code>address</code> أول حرف، وطول ما تقرأه منه. ولا سعة له لأنه لا ينمو. هو نافذة على نص قائم، وقد يغطّي جزءًا منه لا كله.</p>
+
+<figure class="diagram">
+  <div class="fig fig--narrow">
+    <svg viewBox="0 0 340 170" role="img" aria-label="&amp;str: two cells pointing into part of the same characters">
+      <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent)"/></marker></defs>
+      <text x="98" y="28" text-anchor="middle" class="lbl">heap</text>
+      <rect x="8" y="40" width="180" height="64" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="98" y="74" text-anchor="middle" class="lbl">h e l l o</text>
+      <line x1="100" y1="90" x2="133" y2="90" stroke="var(--accent)" stroke-width="2"/>
+      <text x="116" y="118" text-anchor="middle" class="sm">what it covers</text>
+      <text x="264" y="28" text-anchor="middle" class="lbl">stack</text>
+      <rect x="196" y="40" width="136" height="64" rx="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <line x1="264" y1="40" x2="264" y2="104" stroke="var(--line)"/>
+      <text x="230" y="66" text-anchor="middle" class="lbl">ptr</text>
+      <text x="230" y="88" text-anchor="middle" class="sm">address</text>
+      <text x="298" y="66" text-anchor="middle" class="lbl">len</text>
+      <text x="298" y="88" text-anchor="middle" class="sm">3</text>
+      <path d="M196 72 H172" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#ar3)"/>
+    </svg>
+  </div>
+  <figcaption>نافذة على ثلاثة أحرف من خمسة. الـ <code>&amp;str</code> لا يملك الحروف، ولا يستطيع أن يزيد فيها.</figcaption>
+</figure>
+
+<p>أما الـ <code>&amp;String</code> فكلمة واحدة: <code>address</code> واحد. وهو لا يشير إلى الحروف، بل إلى الكلمات الثلاث التي تصفها.</p>
+
+<figure class="diagram">
+  <div class="fig fig--narrow">
+    <svg viewBox="0 0 340 180" role="img" aria-label="&amp;String: one address to the String, and the String points to the heap">
+      <defs><marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent)"/></marker></defs>
+      <text x="63" y="36" text-anchor="middle" class="lbl">heap</text>
+      <rect x="8" y="48" width="110" height="58" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="63" y="82" text-anchor="middle" class="lbl">h e l l o</text>
+      <text x="187" y="24" text-anchor="middle" class="lbl">String</text>
+      <rect x="132" y="32" width="110" height="76" rx="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <line x1="169" y1="32" x2="169" y2="108" stroke="var(--line)"/>
+      <line x1="205" y1="32" x2="205" y2="108" stroke="var(--line)"/>
+      <text x="150" y="58" text-anchor="middle" class="lbl">ptr</text>
+      <text x="150" y="80" text-anchor="middle" class="sm">addr</text>
+      <text x="187" y="58" text-anchor="middle" class="lbl">len</text>
+      <text x="187" y="80" text-anchor="middle" class="sm">5</text>
+      <text x="224" y="58" text-anchor="middle" class="lbl">cap</text>
+      <text x="224" y="80" text-anchor="middle" class="sm">5</text>
+      <text x="298" y="52" text-anchor="middle" class="lbl">&amp;String</text>
+      <rect x="262" y="60" width="72" height="40" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="298" y="86" text-anchor="middle" class="sm">address</text>
+      <path d="M132 72 H122" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#ar4)"/>
+      <path d="M262 80 H248" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#ar4)"/>
+    </svg>
+  </div>
+  <figcaption>سهمان لا سهم واحد: سهم الـ <code>String</code> ينتهي عند الحروف، وسهم الـ <code>&amp;String</code> ينتهي عند الـ <code>String</code> نفسه.</figcaption>
+</figure>
+
+<p>قف عند السهمين لحظة: الأول ينتهي في الحروف، والثاني في الـ <code>String</code> نفسه. ليسا شيئًا واحدًا، ولا يشيران إلى شيء واحد.</p>
 
 <div class="table-wrap">
 <table>
@@ -265,13 +344,7 @@ i32      = 4 bytes</div>
 </table>
 </div>
 
-<p>الـ <code>&amp;str</code> كلمتان لا ثلاث: أين يبدأ النص، وكم بايتًا منه تقرأ. ولا سعة له لأنه لا ينمو: هو نافذة على نص موجود، لا نص يملك حروفه.</p>
-
-<p>والـ <code>&amp;String</code> كلمة واحدة، لأن الـ <code>reference</code> ليس إلا <code>address</code> واحدًا. وهذا الـ <code>address</code> يشير إلى الكلمات الثلاث كلها، لا إلى الحروف.</p>
-
-<p>انتبه إلى الفرق: الـ <code>pointer</code> داخل الـ <code>String</code> يشير إلى الحروف على الـ <bdi>heap</bdi>، والـ <bdi>reference</bdi> الذي هو <code>&amp;String</code> يشير إلى الـ <code>String</code> نفسه على الـ <bdi>stack</bdi>. الاثنان ليسا شيئًا واحدًا، ولا يشيران إلى شيء واحد.</p>
-
-<p>وفي العمل لا يكلّفك شيء: تمرير <code>&amp;String</code> أو <code>&amp;str</code> إلى دالة ينقل عنوانًا أو عنوانين، ولا ينسخ حرفًا واحدًا من النص.</p>
+<p>وفي العمل لا يكلّفك شيء: تمرير <code>&amp;String</code> أو <code>&amp;str</code> إلى دالة ينقل <code>address</code> واحدًا أو اثنين، ولا ينسخ حرفًا واحدًا من النص.</p>
 
 <h2 id="string">6. أين تسكن حروف <bdi>String</bdi>؟<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يحتاج <code>String</code> المكانين معًا، وأين توجد أجزاؤه الثلاثة.</p>
@@ -589,7 +662,7 @@ from the function has 17 bytes</div>
   </details>
 </div>
 
-<p>حل الـ <bdi>tuple</bdi> متعب، ويكبر مع كل دالة تحتاج أن تقرأ قيمة دون أن تستهلكها.</p>
+<p>والعودة بـ <code>tuple</code> تُثقل القارئ، وتتضخّم مع كل دالة تحتاج أن تقرأ قيمة دون أن تستهلكها.</p>
 
 <h2 id="borrow">11. الـ <bdi>borrow</bdi>: كيف تقرأ قيمة دون أن تملكها<a class="anchor" href="#borrow" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تُمرّر قيمة إلى دالة وتسترجعها صالحة، وما الذي تمرّره فعلًا.</p>
@@ -637,7 +710,7 @@ fn calculate_length(s: &amp;String) -&gt; usize {
 </figure>
 
 <p><code>calculate_length</code> هنا تأخذ <code>&amp;String</code>، فيبقى <code>s1</code> صالحًا بعد النداء.</p>
-<p>هذه هي <code>borrow</code> (الاستعارة) بالمعنى الحرفي: تُردّ، لا تُقطع.</p>
+<p>هذه هي <code>borrow</code> (الاستعارة) بالمعنى الحرفي: تُعاد إلى صاحبها، ولا تُستهلك.</p>
 <p>والتوقيع الأفضل هو <code>&amp;str</code> لا <code>&amp;String</code>، لأن <code>&amp;str</code> تقبل <code>String</code> والنص الحرفي معًا.</p>
 
 <h2 id="mut-borrow">12. لماذا <bdi>reference</bdi> واحد فقط في كل لحظة؟<a class="anchor" href="#mut-borrow" aria-hidden="true">#</a></h2>
@@ -820,7 +893,7 @@ fn main() {
 </figure>
 
 <p>حين تكتب <code>&amp;s[..5]</code> فأنت لا تنسخ شيئًا؛ تُنشئ زوجًا من <bdi>address</bdi> وطول يشير إلى جزء من بيانات <code>s</code> نفسها.</p>
-<p>قيمته الحقيقية تظهر في الدوال.</p>
+<p>وحين تعيد دالة جزءًا من نص، يصير هذا الزوج هو الفرق بين نتيجة تبقى صالحة ونتيجة تنفصل عن نصها.</p>
 
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/chapters/12-first-word.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -894,7 +967,7 @@ whole  = 150</div>
 <h2 id="struct">15. <bdi>struct</bdi>: من يملك الحقول؟<a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تسري القواعد على الحقول، وكيف يختار كل <bdi>method</bdi> ما تأخذه من الكائن.</p>
 
-<p>القواعد نفسها تسري على الحقول.</p>
+<p>وتسري القواعد نفسها على الـ <code>field</code>: من يملكه يملك ما فيه.</p>
 <p>الـ <code>struct</code> (الهيكل) الذي يحمل <code>String</code> يملك تلك النصوص، فإذا خرج من نطاقه حُرِّرت معه.</p>
 
 <figure class="code">

@@ -633,6 +633,11 @@ figure.diagram .fig { overflow-x: auto; direction: ltr; }
 figure.diagram svg { display: block; width: 100%; max-width: 100%; height: auto; }
 figure.diagram .lbl { font-family: var(--font-code); font-size: 13px; fill: var(--ink); }
 figure.diagram .sm { font-size: 11px; fill: var(--muted); }
+
+/* Diagrams drawn at phone width, so their labels stay legible at 390 and do not
+   balloon on a wide screen. */
+figure.diagram .fig--narrow { display: flex; justify-content: center; }
+figure.diagram .fig--narrow svg { max-width: 30rem; }
 figure.diagram figcaption { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
 
 pre.snippet {
