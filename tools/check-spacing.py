@@ -16,6 +16,17 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from site_pages import pages as site_pages  # noqa: E402
+
+
+# A check that finds nothing to check has not passed. This runs on an unzipped
+# copy, a half-copied tree or a renamed folder, and an empty glob looks exactly
+# like a clean result, so say so and fail instead of printing "clean".
+def _require_input(items, label):
+    items = list(items)
+    if not items:
+        print("%s: found no input to check; refusing to report clean" % label)
+        raise SystemExit(2)
+    return items
 AR = "\u0621-\u064A"
 INLINE = "code|b|strong|em|bdi|i"
 
@@ -59,6 +70,7 @@ def pages():
 
 def main():
     problems = []
+    _require_input(pages(), 'check-spacing')
     for page in pages():
         raw = page.read_text(encoding="utf-8")
         # the whole document: header, footer and prose alike, because the footer

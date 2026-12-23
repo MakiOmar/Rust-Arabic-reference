@@ -62,7 +62,7 @@
     البرنامج يقرأ نصًا، ويبحث فيه عن كلمة، ويطبع الأسطر التي وجدها.
   </p>
   <div class="meta">
-    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch12-00-an-io-project.html"><bdi>The Rust Programming Language — chapter 12</bdi></a></span>
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch12-00-an-io-project.html">The Rust Programming Language — chapter 12</a></span>
     <span>مستوى: متوسط</span>
     <span>قراءة: 35 دقيقة</span>
   </div>
@@ -182,7 +182,7 @@ fn main() {
 <p>عندك قائمة أسطر، وعندك كلمة. تريد قائمة جديدة فيها الأسطر التي تحتوي الكلمة فقط.</p>
 <p>يمكن أن تنسخ كل سطر مطابق إلى <code>String</code> جديدة. هذا يعمل، لكنه ينسخ نصًا موجودًا أصلًا بلا حاجة.</p>
 <p>الأوفر أن تعيد <code>reference</code> (المرجع) إلى السطر الأصلي. هذا الـ <code>reference</code> يشير إلى النص، ولا يملك نسخة ثانية. هذا ما درسته في <a href="ownership.html">فصل <code>ownership</code> (الملكية)</a>.</p>
-<p>ولأن النتيجة تشير إلى النص، يجب أن تبقى صالحة ما دام النص صالحًا. هذا هو <code>lifetime</code> (مدة الصلاحية) من فصل lifetime.</p>
+<p>ولأن النتيجة تشير إلى النص، يجب أن تبقى صالحة ما دام النص صالحًا. هذا هو <code>lifetime</code> (مدة الصلاحية) من فصل <bdi>lifetime</bdi>.</p>
 
 <p>انظر إلى التوقيع قبل الجسم. التوقيع هو سطر الدالة: الاسم، والمعاملات، ونوع ما تعيده.</p>
 
@@ -433,6 +433,7 @@ if hay.contains(&amp;needle) {
   <a href="testing.html"><small>السابق</small><strong>الاختبارات</strong></a>
   <a href="iterators.html"><small>التالي</small><strong>iterators، closures</strong></a>
 </nav>
+
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>

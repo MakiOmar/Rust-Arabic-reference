@@ -56,15 +56,15 @@
 <main id="main">
 <header class="chapter-head">
   <p class="eyebrow">الفصل 06 · من الكتاب الرسمي (فصل 4 في الكتاب)</p>
-  <h1>ownership: من يملك البيانات، ومتى تُحرَّر</h1>
+  <h1><bdi>ownership</bdi>: من يملك البيانات، ومتى تُحرَّر</h1>
   <p class="lede">
     كل قيمة في برنامجك تحتاج ذاكرة. وهذه الذاكرة يجب أن تُعاد إلى الجهاز حين تنتهي حاجتك إليها،
     وإلا امتلأت ذاكرة البرنامج بأشياء لم تعد مستخدمة. في هذا الفصل تتعلّم كيف تقرّر Rust من هو
     المسؤول عن كل قيمة، ومتى تُحرَّر ذاكرتها، دون أن تكتب أنت أمر التحرير.
   </p>
   <div class="meta">
-    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch04-00-understanding-ownership.html"><bdi>The Rust Programming Language — chapter 4</bdi></a></span>
-    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/scope.html"><bdi>Rust by Example — Scoping rules</bdi></a></span>
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch04-00-understanding-ownership.html">The Rust Programming Language — chapter 4</a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/scope.html">Rust by Example — Scoping rules</a></span>
     <span>مستوى: أساسي</span>
     <span>قراءة: 55 دقيقة</span>
   </div>
@@ -172,7 +172,7 @@ For more information about this error, try `rustc --explain E0382`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى أول سطر</dt>
-      <dd>borrow of moved value معناها: استُخدمت قيمة بعد أن نُقلت. وكلمة borrow سنشرحها في الدرس الحادي عشر. هنا يكفي أن تعرف أن <code>s1</code> قُرئ بعد أن لم يعد يملك النص.</dd>
+      <dd><bdi>borrow</bdi> of moved value معناها: استُخدمت قيمة بعد أن نُقلت. وكلمة <bdi>borrow</bdi> سنشرحها في الدرس الحادي عشر. هنا يكفي أن تعرف أن <code>s1</code> قُرئ بعد أن لم يعد يملك النص.</dd>
       <dt>أين الخطأ</dt>
       <dd>السطر 5، عند <code>s1</code> داخل <code>println!</code>.</dd>
       <dt>ماذا حدث قبل ذلك</dt>
@@ -187,7 +187,7 @@ For more information about this error, try `rustc --explain E0382`.</div>
 <p>الصفحة الكاملة لهذا الخطأ، مع الكود الخاطئ والإصلاح، هي <a href="../errors/e0382.html">E0382</a>.</p>
 
 <h2 id="idea">4. القاعدة في ثلاث جمل<a class="anchor" href="#idea" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> معنى ownership، ومن هو المسؤول عن القيمة، ومتى تنتهي مسؤوليته.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> معنى <bdi>ownership</bdi>، ومن هو المسؤول عن القيمة، ومتى تنتهي مسؤوليته.</p>
 
 <p>اسم القاعدة <code>ownership</code> (الملكية). هي مجموعة قواعد يعرف بها المترجم، لكل قيمة، أي متغيّر مسؤول عنها.</p>
 <p>المتغيّر المسؤول اسمه <code>owner</code> (المالك). مسؤوليته أن تُحرَّر ذاكرة القيمة حين ينتهي دوره.</p>
@@ -371,8 +371,8 @@ i32      = 4 bytes</div>
 <p>الرمز <code>&amp;</code> قبل اسم النوع يعني: هذا ليس القيمة نفسها، بل طريقة للوصول إليها. سنشرح هذا الرمز في الدرس الحادي عشر. الآن اقرأه على أنه «يشير إلى».</p>
 <p>حين تمرّر <code>&amp;str</code> أو <code>&amp;String</code> إلى دالة، ينتقل رقم أو رقمان. الحروف لا تُنسخ.</p>
 
-<h2 id="string">6. لماذا حروف String في مكانين؟<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا توضع حروف <code>String</code> كلها على الـ stack، وماذا يحدث حين يطول النص.</p>
+<h2 id="string">6. لماذا حروف <bdi>String</bdi> في مكانين؟<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا توضع حروف <code>String</code> كلها على الـ <bdi>stack</bdi>، وماذا يحدث حين يطول النص.</p>
 
 <p>الدرس السابق قال إن <code>String</code> يستخدم المكانين معًا. هذا الرسم يجمع الفكرة:</p>
 
@@ -507,7 +507,7 @@ For more information about this error, try `rustc --explain E0505`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى أول سطر</dt>
-      <dd>cannot move out of s1 because it is borrowed: لا يمكن نقل <code>s1</code> لأن قيمته قيد القراءة الآن.</dd>
+      <dd>cannot <bdi>move</bdi> out of s1 because it is borrowed: لا يمكن نقل <code>s1</code> لأن قيمته قيد القراءة الآن.</dd>
       <dt>أين الخطأ</dt>
       <dd>السطر 4، عند <code>s1</code> في <code>let s2 = s1;</code>.</dd>
       <dt>ماذا حدث قبل ذلك</dt>
@@ -702,7 +702,7 @@ from the function has 17 bytes</div>
 <p>إعادة النص في كل مرة تعمل، لكنها تجعل كل نداء أثقل مما يجب. الدرس التالي يعطي طريقة تقرأ القيمة دون أن تأخذها.</p>
 
 <h2 id="borrow">11. كيف تقرأ قيمة دون أن تأخذها<a class="anchor" href="#borrow" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> معنى reference، وكيف تمرّر قيمة إلى دالة ثم تستخدمها بعدها.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> معنى <bdi>reference</bdi>، وكيف تمرّر قيمة إلى دالة ثم تستخدمها بعدها.</p>
 
 <p>الدالة التي تريد قراءة نص لا تحتاج أن تملكه. يكفيها أن تعرف أين هو.</p>
 <p>لهذا يوجد <code>reference</code> (المرجع): قيمة تدلّ على قيمة أخرى، دون أن تصير هي الـ <code>owner</code>. تكتبه بوضع <code>&amp;</code> قبل الاسم.</p>
@@ -747,11 +747,11 @@ fn calculate_length(s: &amp;String) -&gt; usize {
 </figure>
 
 <p>في <code>main</code>، النداء هو <code>calculate_length(&amp;s1)</code>. العلامة <code>&amp;</code> هنا تعني: مرّر طريقة الوصول إلى <code>s1</code>، ولا تنقل <code>s1</code>.</p>
-<p>نوع المعامل <code>&amp;String</code>، أي reference إلى <code>String</code>. بعد النداء طُبع <code>s1</code> نفسه، لأن <code>s1</code> ما زال الـ <code>owner</code>.</p>
+<p>نوع المعامل <code>&amp;String</code>، أي <bdi>reference</bdi> إلى <code>String</code>. بعد النداء طُبع <code>s1</code> نفسه، لأن <code>s1</code> ما زال الـ <code>owner</code>.</p>
 <p>السطر <code>#[allow(clippy::ptr_arg)]</code> يطلب من أداة الفحص أن تسكت عن ملاحظة. لست مطالبًا بكتابته. هو موجود لأن نوع المعامل هنا مقصود للشرح.</p>
 <p>في برنامجك، اكتب نوع المعامل <code>&amp;str</code> بدل <code>&amp;String</code> حين تكون الدالة تقرأ النص فقط. <code>&amp;str</code> يقبل <code>String</code> ويقبل النص المكتوب بين علامتي تنصيص.</p>
 
-<h2 id="mut-borrow">12. لماذا reference واحد للتعديل في كل لحظة؟<a class="anchor" href="#mut-borrow" aria-hidden="true">#</a></h2>
+<h2 id="mut-borrow">12. لماذا <bdi>reference</bdi> واحد للتعديل في كل لحظة؟<a class="anchor" href="#mut-borrow" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تسمح لدالة أن تعدّل قيمة لا تملكها، وما القاعدة التي تمنع قراءتين متعارضتين.</p>
 
 <p>القراءة ليست كل ما تحتاجه. أحيانًا تريد أن تعدّل النص دون أن تنقله. عندها تمرّر <code>&amp;mut</code>.</p>
@@ -800,7 +800,7 @@ println!("{r} {m}");</code></pre>
     <p>نعم. القراءة ما زالت مستخدمة في سطر الطباعة، والتعديل بدأ قبل أن تنتهي. هذا هو التعارض الذي تمنعه القاعدة.</p>
   </details>
   <details>
-    <summary>لأن المترجم لا يستطيع متابعة أكثر من reference واحد.</summary>
+    <summary>لأن المترجم لا يستطيع متابعة أكثر من <bdi>reference</bdi> واحد.</summary>
     <p>لا. أي عدد من مراجع القراءة مسموح، كما سترى في المثال التالي. المنع على اجتماع القراءة مع التعديل، لا على العدد.</p>
   </details>
 </div>
@@ -827,11 +827,11 @@ For more information about this error, try `rustc --explain E0499`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى أول سطر</dt>
-      <dd>cannot borrow s1 as mutable more than once at a time: لا يمكن أخذ <code>s1</code> للتعديل مرتين في الوقت نفسه.</dd>
+      <dd>cannot <bdi>borrow</bdi> s1 as <bdi>mutable</bdi> more than once at a time: لا يمكن أخذ <code>s1</code> للتعديل مرتين في الوقت نفسه.</dd>
       <dt>أين الخطأ</dt>
       <dd>السطر 4، عند <code>&amp;mut s1</code> الثاني.</dd>
       <dt>أين الأول</dt>
-      <dd>السطر 3. والرسالة تقول first mutable borrow، أي أول <code>borrow</code> للتعديل.</dd>
+      <dd>السطر 3. والرسالة تقول first <bdi>mutable</bdi> <bdi>borrow</bdi>، أي أول <code>borrow</code> للتعديل.</dd>
       <dt>لماذا لم ينتهِ الأول</dt>
       <dd>السطر 6 يطبع <code>r1</code>. فما دام هذا السطر موجودًا، فالـ <code>borrow</code> الأولى ما زالت مستخدمة.</dd>
       <dt>كيف تُصلحه</dt>
@@ -868,10 +868,10 @@ hello!</div>
 </ol>
 <p>لو نقلت سطر <code>println!("{r1} and {r2}");</code> إلى ما بعد التعديل، لرُفض البرنامج، لأن القراءة تكون ما زالت مستخدمة.</p>
 
-<h2 id="dangling">13. لماذا لا تعيد reference إلى متغيّر داخل الدالة؟<a class="anchor" href="#dangling" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ماذا يحدث لو أعادت دالة reference إلى قيمة تنتهي مع نهاية الدالة، وكيف تصلح ذلك.</p>
+<h2 id="dangling">13. لماذا لا تعيد <bdi>reference</bdi> إلى متغيّر داخل الدالة؟<a class="anchor" href="#dangling" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ماذا يحدث لو أعادت دالة <bdi>reference</bdi> إلى قيمة تنتهي مع نهاية الدالة، وكيف تصلح ذلك.</p>
 
-<p>المتغيّر الذي تنشئه داخل دالة ينتهي الـ <code>scope</code> عند نهاية الدالة، وتُحرَّر قيمته. لذلك لا يصح أن تعيد reference إليه: من ينادي الدالة سيحصل على <code>address</code> لذاكرة لم تعد مملوكة.</p>
+<p>المتغيّر الذي تنشئه داخل دالة ينتهي الـ <code>scope</code> عند نهاية الدالة، وتُحرَّر قيمته. لذلك لا يصح أن تعيد <bdi>reference</bdi> إليه: من ينادي الدالة سيحصل على <code>address</code> لذاكرة لم تعد مملوكة.</p>
 <p>هذا الخطأ اسمه الشائع الذاكرة المعلّقة. في بعض اللغات يقع أثناء التشغيل. في Rust يرفضه المترجم قبل التشغيل.</p>
 
 <figure class="code" id="block-e0106-bad">
@@ -887,9 +887,9 @@ fn main() {
 }</code></pre>
 </figure>
 
-<p><code>dangle</code> تنشئ <code>s</code>، ثم تحاول إعادة <code>&amp;s</code>. عند نهاية الدالة يُحرَّر <code>s</code>. فلا يبقى نص يشير إليه الـ reference.</p>
+<p><code>dangle</code> تنشئ <code>s</code>، ثم تحاول إعادة <code>&amp;s</code>. عند نهاية الدالة يُحرَّر <code>s</code>. فلا يبقى نص يشير إليه الـ <bdi>reference</bdi>.</p>
 <p>المترجم يرفض الملف بالخطأ <a href="../errors/e0106.html">E0106</a>. الرسالة تطلب منك أن تكتب إلى متى يبقى الـ <code>reference</code> صالحًا. اسم هذه المدة <code>lifetime</code> (مدة الصلاحية). شرحها الكامل في <a href="lifetimes.html">فصل lifetime</a>.</p>
-<p>هنا يكفي الجواب العملي: لا يوجد مصدر يبقى بعد الدالة، لذلك لا يوجد reference صالح يمكن إعادته.</p>
+<p>هنا يكفي الجواب العملي: لا يوجد مصدر يبقى بعد الدالة، لذلك لا يوجد <bdi>reference</bdi> صالح يمكن إعادته.</p>
 
 <figure class="code" id="block-e0106-good">
   <div class="code__bar"><span class="code__name">code/errors/e0106-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -904,7 +904,7 @@ fn main() {
   <div class="code__out">hello</div>
 </figure>
 
-<p><code>no_dangle</code> تعيد <code>String</code> نفسها، لا reference إليها. النص ينتقل إلى من نادى الدالة، فيطبع <code>main</code> كلمة <code>hello</code>.</p>
+<p><code>no_dangle</code> تعيد <code>String</code> نفسها، لا <bdi>reference</bdi> إليها. النص ينتقل إلى من نادى الدالة، فيطبع <code>main</code> كلمة <code>hello</code>.</p>
 
 <div class="predict">
   <p class="q">توقّع: ما الإصلاح الصحيح للدالة <code>dangle</code>؟ <a class="ref-block" href="#block-e0106-good">(انظر الكتلة <code>code/errors/e0106-good.rs</code>&#8288;)</a></p>
@@ -913,7 +913,7 @@ fn main() {
     <p>كتابة مدة أطول لا تُبقي النص. النص يُحرَّر عند نهاية الدالة، مهما كتبت في التوقيع.</p>
   </details>
   <details>
-    <summary>إعادة <code>String</code> نفسها، لا reference إليها.</summary>
+    <summary>إعادة <code>String</code> نفسها، لا <bdi>reference</bdi> إليها.</summary>
     <p>نعم. هذا ما تفعله الدالة في الكتلة المشار إليها. الـ <code>ownership</code> تنتقل إلى من نادى الدالة، فيبقى النص صالحًا.</p>
   </details>
   <details>
@@ -923,10 +923,10 @@ fn main() {
 </div>
 
 <h2 id="slices">14. كيف تقرأ جزءًا من نص دون نسخه<a class="anchor" href="#slices" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ما الـ slice، وكيف تأخذ جزءًا من نص أو من <code>array</code> دون نسخ العناصر.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما الـ <bdi>slice</bdi>، وكيف تأخذ جزءًا من نص أو من <code>array</code> دون نسخ العناصر.</p>
 
 <p>أحيانًا لا تحتاج النص كله، بل كلمة منه. نسخ الكلمة ينشئ نصًا جديدًا. والأرخص أن تنظر إلى جزء من النص الموجود.</p>
-<p>هذا النظر اسمه <code>slice</code> (المقطع): reference إلى عناصر متتالية، ومعه عددها. نوع الـ <code>slice</code> للنص هو <code>&amp;str</code> الذي رأيته في الدرس الخامس.</p>
+<p>هذا النظر اسمه <code>slice</code> (المقطع): <bdi>reference</bdi> إلى عناصر متتالية، ومعه عددها. نوع الـ <code>slice</code> للنص هو <code>&amp;str</code> الذي رأيته في الدرس الخامس.</p>
 
 <figure class="diagram">
   <div class="fig">
@@ -1088,8 +1088,8 @@ whole  = 150</div>
     <tr><td><a href="../errors/e0507.html">E0507</a></td><td>أخذ عنصر من مجموعة كأن الإسناد ينسخه</td><td><a href="collections.html">المجموعات</a></td></tr>
     <tr><td><a href="../errors/e0499.html">E0499</a></td><td><code>&amp;mut</code> مرتان في الوقت نفسه</td><td><a href="#mut-borrow">12</a></td></tr>
     <tr><td><a href="../errors/e0502.html">E0502</a></td><td><code>&amp;mut</code> مع <code>&amp;</code> في الوقت نفسه</td><td><a href="#mut-borrow">12</a></td></tr>
-    <tr><td><a href="../errors/e0716.html">E0716</a></td><td>reference إلى قيمة انتهت قبل انتهاء القراءة</td><td><a href="#dangling">13</a></td></tr>
-    <tr><td><a href="../errors/e0106.html">E0106</a></td><td>دالة تعيد reference بلا مصدر يبقى بعدها</td><td><a href="#dangling">13</a></td></tr>
+    <tr><td><a href="../errors/e0716.html">E0716</a></td><td><bdi>reference</bdi> إلى قيمة انتهت قبل انتهاء القراءة</td><td><a href="#dangling">13</a></td></tr>
+    <tr><td><a href="../errors/e0106.html">E0106</a></td><td>دالة تعيد <bdi>reference</bdi> بلا مصدر يبقى بعدها</td><td><a href="#dangling">13</a></td></tr>
   </tbody>
 </table>
 </div>
@@ -1247,7 +1247,7 @@ fn main() {
     let arabic = String::from("سلام عليكم جميعًا");
     println!("{}", first_word(&amp;arabic));
 }</code></pre>
-  <div class="code__out">ownership
+  <div class="code__out"><bdi>ownership</bdi>
 سلام</div>
 </figure>
 </details>
@@ -1282,13 +1282,13 @@ fn main() {
   <li><b>لكل قيمة <code>owner</code> واحد.</b><span>هو المسؤول عن تحرير ذاكرتها.</span></li>
   <li><b>إسناد <code>String</code> ينقل الـ <code>ownership</code>.</b><span>وإسناد العدد ينسخه، لأن العدد من أنواع <code>Copy</code>.</span></li>
   <li><b>القراءة تكون بـ <code>&amp;</code>، والتعديل بـ <code>&amp;mut</code>.</b><span>ولا يجتمع التعديل مع قراءة أخرى في اللحظة نفسها.</span></li>
-  <li><b>لا تعد reference إلى قيمة تنتهي مع نهاية الدالة.</b><span>أعد القيمة نفسها إن كانت قد أُنشئت داخل الدالة.</span></li>
+  <li><b>لا تعد <bdi>reference</bdi> إلى قيمة تنتهي مع نهاية الدالة.</b><span>أعد القيمة نفسها إن كانت قد أُنشئت داخل الدالة.</span></li>
 </ol>
 
 <p>ابدأ دائمًا بالقراءة بـ <code>&amp;</code>. إن رفض المترجم لأن الدالة تحتاج أن تحتفظ بالقيمة، فانقل الـ <code>ownership</code>. ولا تستخدم <code>clone</code> إلا حين تحتاج نسختين فعلًا.</p>
 
 <div class="ask"><strong>سؤال:</strong> وإن لم تعرف أي سطر من الجدول تختار؟</div>
-<p>اسأل: من يجب أن يبقى مسؤولًا عن هذه القيمة بعد نهاية الدالة؟ إن كان من نادى الدالة، فمرّر reference. وإن كانت الدالة، فانقل القيمة.</p>
+<p>اسأل: من يجب أن يبقى مسؤولًا عن هذه القيمة بعد نهاية الدالة؟ إن كان من نادى الدالة، فمرّر <bdi>reference</bdi>. وإن كانت الدالة، فانقل القيمة.</p>
 
 <p>الفصل التالي هو <a href="structs.html">struct</a>: تجمع فيه عدة قيم في نوع واحد. القواعد التي قرأتها هنا تبقى كما هي.</p>
 
@@ -1296,6 +1296,7 @@ fn main() {
   <a href="guessing-game.html"><small>السابق</small><strong>لعبة التخمين</strong></a>
   <a href="structs.html"><small>التالي</small><strong>struct: تنظيم البيانات</strong></a>
 </nav>
+
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>

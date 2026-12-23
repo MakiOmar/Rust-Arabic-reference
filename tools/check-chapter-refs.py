@@ -65,6 +65,9 @@ def _old_hits(text):
 
 
 def main():
+    if not SRC.is_dir():
+        print("check-chapter-refs: no source tree beside this copy (%s); cannot check" % SRC)
+        return 2
     problems = []
     sources = sorted(SRC.glob("*.body.html"))
     for path in sources:

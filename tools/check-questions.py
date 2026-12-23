@@ -19,6 +19,17 @@ import pathlib
 import re
 import sys
 
+
+# A check that finds nothing to check has not passed. This runs on an unzipped
+# copy, a half-copied tree or a renamed folder, and an empty glob looks exactly
+# like a clean result, so say so and fail instead of printing "clean".
+def _require_input(items, label):
+    items = list(items)
+    if not items:
+        print("%s: found no input to check; refusing to report clean" % label)
+        raise SystemExit(2)
+    return items
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT.parent / "_src"
 
@@ -58,6 +69,7 @@ def pages():
 
 
 def main():
+    _require_input(pages(), 'check-questions')
     problems = []
     total = 0
     kinds = {}

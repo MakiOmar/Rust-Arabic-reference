@@ -22,6 +22,17 @@ BUILD = ROOT.parent / "_build"
 sys.path.insert(0, str(ROOT / "tools"))
 from site_pages import pages as site_pages  # noqa: E402
 
+
+# A check that finds nothing to check has not passed. This runs on an unzipped
+# copy, a half-copied tree or a renamed folder, and an empty glob looks exactly
+# like a clean result, so say so and fail instead of printing "clean".
+def _require_input(items, label):
+    items = list(items)
+    if not items:
+        print("%s: found no input to check; refusing to report clean" % label)
+        raise SystemExit(2)
+    return items
+
 MONTHS = [
     "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
     "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر",
@@ -40,10 +51,15 @@ def expected():
 
 
 def main():
+    if not (BUILD / "stamp.txt").exists():
+        print("check-dates: no _build/stamp.txt beside this copy (%s); cannot check" % BUILD)
+        return 2
+
     want = expected()
     problems = []
     seen = 0
     pages = [ROOT / rel for rel in site_pages(ROOT)]
+    _require_input(pages, 'check-dates')
     for page in pages:
         text = page.read_text(encoding="utf-8")
         found = DATE.findall(text)

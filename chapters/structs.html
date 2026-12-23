@@ -63,8 +63,8 @@
     وقواعد الفصل السابق لا تتغيّر: النوع يملك أجزاءه، كما يملك المتغيّر قيمته.
   </p>
   <div class="meta">
-    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch05-00-structs.html"><bdi>The Rust Programming Language — chapter 5</bdi></a></span>
-    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/custom_types/structs.html"><bdi>Rust by Example — structs</bdi></a></span>
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch05-00-structs.html">The Rust Programming Language — chapter 5</a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/custom_types/structs.html">Rust by Example — structs</a></span>
     <span>مستوى: أساسي</span>
     <span>قراءة: 40 دقيقة</span>
   </div>
@@ -185,7 +185,7 @@ Sara is 33</div>
   <p>وكتابة اسم غير موجود خطأ آخر. لو كتبت <code>years</code> بدل <code>age</code>، فالرقم <code>E0560</code>. سنقرأ رسالته في الدرس السادس.</p>
 </div>
 
-<div class="predict">
+<div class="predict" data-value="none">
   <p class="q">توقّع: ماذا يحدث لو نسيت <code>field</code> واحدًا عند إنشاء قيمة <code>User</code>؟ <a class="ref-block" href="#block-20-struct-basic">(انظر الكتلة <code>code/chapters/20-struct-basic.rs</code>&#8288;)</a></p>
   <details>
     <summary>يُعطى الـ <code>field</code> قيمة افتراضية تلقائيًا.</summary>
@@ -348,7 +348,7 @@ point = (3, 4)</div>
   </details>
 </div>
 
-<h2 id="methods">4. method: ماذا تأخذ من القيمة، وكيف<a class="anchor" href="#methods" aria-hidden="true">#</a></h2>
+<h2 id="methods">4. <bdi>method</bdi>: ماذا تأخذ من القيمة، وكيف<a class="anchor" href="#methods" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تضيف سلوكًا إلى النوع، والفرق بين القراءة والتعديل والاستهلاك.</p>
 
 <p>صار عندك مستطيل: عرض وارتفاع. تريد مساحته، وتريد أن تكبره، وتريد أن تحوّله إلى مربع.</p>
@@ -559,7 +559,7 @@ fn main() {
 <p>الرسالة الأولى تظهر حين تكتب اسم <code>field</code> لا يوجد في النوع. في هذا المثال كُتب <code>years</code>، والنوع يعرف <code>age</code>.</p>
 
 <div class="errbox">
-  <div class="head">error[E0560]: struct `User` has no field named `years`</div>
+  <div class="head">error[E0560]: <bdi>struct</bdi> `User` has no field named `years`</div>
   <div class="body">
     <div class="out rust"><span class="e-code">error[E0560]</span>: <bdi>struct</bdi> `User` has no field named `years`
  --&gt; src/main.rs:9:9
@@ -596,7 +596,7 @@ For more information about this error, try `rustc --explain E0560`.</div>
 <p>الرسالة الثانية تظهر حين تستدعي <code>method</code> باسم غير موجود على النوع.</p>
 
 <div class="errbox">
-  <div class="head">error[E0599]: no method named `increment` found for struct `Counter`</div>
+  <div class="head">error[E0599]: no <bdi>method</bdi> named `increment` found for <bdi>struct</bdi> `Counter`</div>
   <div class="body">
     <div class="out rust"><span class="e-code">error[E0599]</span>: no <bdi>method</bdi> named `increment` found for <bdi>struct</bdi> `Counter` in the current <bdi>scope</bdi>
   --&gt; src/main.rs:17:13
@@ -874,6 +874,7 @@ Marker { note: "kept" }</div>
   <a href="ownership.html"><small>السابق</small><strong>ownership: من يملك البيانات</strong></a>
   <a href="enums.html"><small>التالي</small><strong>enum، match: قيمة من عدة احتمالات</strong></a>
 </nav>
+
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>

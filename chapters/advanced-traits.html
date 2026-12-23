@@ -56,15 +56,15 @@
 <main id="main">
 <header class="chapter-head">
   <p class="eyebrow">الفصل 22 · من الكتاب الرسمي (فصل 19 في الكتاب)</p>
-  <h1>ما بقي من أدوات الـ trait</h1>
+  <h1>ما بقي من أدوات الـ <bdi>trait</bdi></h1>
   <p class="lede">
     كتبت <code>trait</code> ودوالها في فصل سابق. هنا أربع حاجات لا تكفيها الدوال وحدها:
     نوع يُترك للتنفيذ، ورمز مثل <code>+</code> على نوعك، وشرط قبل التنفيذ،
     وغلاف يسمح بتنفيذ مُنع عنك.
   </p>
   <div class="meta">
-    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch19-03-advanced-traits.html"><bdi>The Rust Programming Language — chapter 19.3</bdi></a></span>
-    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/trait.html"><bdi>Rust by Example — traits</bdi></a></span>
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch19-03-advanced-traits.html">The Rust Programming Language — chapter 19.3</a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/trait.html">Rust by Example — traits</a></span>
     <span>مستوى: متقدّم</span>
     <span>قراءة: 40 دقيقة</span>
   </div>
@@ -77,11 +77,11 @@
 </div>
 
 <h2 id="assoc">1. associated type: نوع يُترك للتنفيذ<a class="anchor" href="#assoc" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعلن الـ trait نوعًا بلا قيمة، وكيف يملؤه كل تنفيذ.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعلن الـ <bdi>trait</bdi> نوعًا بلا قيمة، وكيف يملؤه كل تنفيذ.</p>
 
 <p>مخزن الأسماء يحفظ نصوصًا، ومخزن الدرجات يحفظ أعدادًا. كلاهما يضع عنصرًا ويعدّ العناصر.</p>
-<p>الدوال وحدها لا تقول ما نوع العنصر. تحتاج الـ trait اسمًا لهذا النوع، وتترك قيمته لكل مخزن.</p>
-<p>هذا الاسم هو <code>associated type</code> (نوع مرتبط). <b>هو نوع تعلنه الـ trait فارغًا، ويملؤه كل نوع عند التنفيذ.</b></p>
+<p>الدوال وحدها لا تقول ما نوع العنصر. تحتاج الـ <bdi>trait</bdi> اسمًا لهذا النوع، وتترك قيمته لكل مخزن.</p>
+<p>هذا الاسم هو <code>associated type</code> (نوع مرتبط). <b>هو نوع تعلنه الـ <bdi>trait</bdi> فارغًا، ويملؤه كل نوع عند التنفيذ.</b></p>
 <p>تخيّله خانة في استمارة: الاستمارة تطلب نوع العنصر، وكل مخزن يكتب نوعه. بعد الكتابة لا تتبدل الخانة.</p>
 
 <pre class="snippet"><code>trait Store {
@@ -96,7 +96,7 @@
   </thead>
   <tbody>
     <tr><td><code>type Item;</code></td><td>خانة اسمها <code>Item</code>، بلا نوع بعد.</td></tr>
-    <tr><td><code>Self</code></td><td>النوع الذي سينفّذ هذه الـ trait.</td></tr>
+    <tr><td><code>Self</code></td><td>النوع الذي سينفّذ هذه الـ <bdi>trait</bdi>.</td></tr>
     <tr><td><code>Self::Item</code></td><td>نوع العنصر بعد أن يملأه ذلك النوع. الرمز <code>::</code> يعني الدخول إلى الداخل.</td></tr>
     <tr><td><code>&amp;mut self</code></td><td>الدالة تغيّر المخزن، ولا تأخذ قيمته. هذا <code>reference</code> (المرجع) من نوع <code>mutable</code> (قابل للتغيير).</td></tr>
   </tbody>
@@ -164,7 +164,7 @@ fn main() {
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>النوع الواحد يملأ الـ <code>associated type</code> مرة واحدة، لأن الـ trait تُنفَّذ عليه مرة واحدة.</p>
+  <p>النوع الواحد يملأ الـ <code>associated type</code> مرة واحدة، لأن الـ <bdi>trait</bdi> تُنفَّذ عليه مرة واحدة.</p>
 </div>
 
 <div class="note note--warn">
@@ -175,7 +175,7 @@ fn main() {
 <div class="predict" data-kind="concept">
   <p class="q">توقّع: ماذا يحدث لو نفّذت <code>Store</code> لـ <code>Names</code> مرتين، بـ <code>Item = String</code> ثم <code>Item = i32</code>؟ <a class="ref-block" href="#block-130-assoc-type">(انظر الكتلة <code>code/chapters/130-assoc-type.rs</code>&#8288;)</a></p>
   <details>
-    <summary>يعمل، وتصير نسختان من الـ trait.</summary>
+    <summary>يعمل، وتصير نسختان من الـ <bdi>trait</bdi>.</summary>
     <p>لا. النسختان تحتاجان معامل نوع. هنا الخانة مربوطة بالتنفيذ، والتنفيذ واحد.</p>
   </details>
   <details>
@@ -192,9 +192,9 @@ fn main() {
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض <code>+</code> على نوعك حتى تعلّمه معناه.</p>
 
 <p>العددان <code>1 + 2</code> يُجمعان. ثم تصنع نقطة، وتكتب <code>a + b</code>، فيرفض المترجم.</p>
-<p>الرفض ليس منعًا للجمع. نوعك لم يقل بعد ماذا يعني <code>+</code> عنده. الرمز مربوط بـ trait جاهزة، وتنفيذها يعطيه المعنى.</p>
-<p><b>تحميل العملية (operator overloading) هو إعطاء رمز جاهز معنى على نوعك، بتنفيذ الـ trait الخاصة به.</b></p>
-<p>الرمز <code>+</code> مربوط بالـ trait <code>Add</code> في <code>std::ops</code>. لذلك يبدأ البرنامج باستيرادها، كما في <a href="modules.html">فصل الوحدات</a>.</p>
+<p>الرفض ليس منعًا للجمع. نوعك لم يقل بعد ماذا يعني <code>+</code> عنده. الرمز مربوط بـ <bdi>trait</bdi> جاهزة، وتنفيذها يعطيه المعنى.</p>
+<p><b>تحميل العملية (operator overloading) هو إعطاء رمز جاهز معنى على نوعك، بتنفيذ الـ <bdi>trait</bdi> الخاصة به.</b></p>
+<p>الرمز <code>+</code> مربوط بالـ <bdi>trait</bdi> <code>Add</code> في <code>std::ops</code>. لذلك يبدأ البرنامج باستيرادها، كما في <a href="modules.html">فصل الوحدات</a>.</p>
 
 <pre class="snippet"><code>use std::ops::Add;</code></pre>
 
@@ -265,7 +265,7 @@ println!("{:?}", a); // needs Copy, or a is gone</code></pre>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>الرمز لا يعمل على نوعك حتى تنفّذ الـ trait المربوطة به. الـ trait <code>Add</code> تطلب <code>Output</code> قبل <code>add</code>.</p>
+  <p>الرمز لا يعمل على نوعك حتى تنفّذ الـ <bdi>trait</bdi> المربوطة به. الـ <bdi>trait</bdi> <code>Add</code> تطلب <code>Output</code> قبل <code>add</code>.</p>
 </div>
 
 <div class="note note--warn">
@@ -290,11 +290,11 @@ println!("{:?}", a); // needs Copy, or a is gone</code></pre>
 </div>
 
 <h2 id="supertrait">3. supertrait: شرط قبل التنفيذ<a class="anchor" href="#supertrait" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تشترط الـ trait تنفيذ trait أخرى قبلها.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تشترط الـ <bdi>trait</bdi> تنفيذ <bdi>trait</bdi> أخرى قبلها.</p>
 
 <p>تريد دالة جاهزة تطبع اسم الشيء بـ <code>{}</code>. هذه الطباعة تطلب أن تعرف القيمة كيف تعرض نفسها للقارئ.</p>
 <p>لو كُتب الجسم بلا شرط، قد ينفّذه نوع لا يعرف العرض، فينكسر سطر كتبته أنت.</p>
-<p><b>الـ <code>supertrait</code> (سمة أعلى) شرط تكتبه الـ trait: لا ينفّذني نوع حتى ينفّذ تلك الـ trait أيضًا.</b></p>
+<p><b>الـ <code>supertrait</code> (سمة أعلى) شرط تكتبه الـ <bdi>trait</bdi>: لا ينفّذني نوع حتى ينفّذ تلك الـ <bdi>trait</bdi> أيضًا.</b></p>
 <p>الشرط يشبه التسجيل في دورة: لا تدخل المتقدمة قبل الأولى. يُفحص عند التنفيذ، لا في منتصف الدالة.</p>
 
 <p>العرض للقارئ اسمه <code>Display</code>. الأقواس <code>{}</code> تستعمله منذ أول برنامج، ولم نسمّه قبل الآن.</p>
@@ -360,7 +360,7 @@ fn main() {
 </table>
 </div>
 
-<p><code>write!</code> كتب <code>self.name</code>، وهو <code>Omar</code>. ثم <code>impl Named for User {}</code> جسم فارغ، لأن <code>label</code> لها جسم في الـ trait.</p>
+<p><code>write!</code> كتب <code>self.name</code>، وهو <code>Omar</code>. ثم <code>impl Named for User {}</code> جسم فارغ، لأن <code>label</code> لها جسم في الـ <bdi>trait</bdi>.</p>
 <p>الجسم الفارغ لازم. بلا <code>impl Named</code> لا يجد <code>User</code> الدالة <code>label</code>. الخطأ <code>E0599</code>. وبعد التنفيذ طُبع <code>name: Omar</code>.</p>
 
 <div class="note note--rule">
@@ -394,7 +394,7 @@ fn main() {
 
 <p>تريد طباعة <code>Vec&lt;String&gt;</code> بـ <code>{}</code>. تكتب التنفيذ على القائمة، فيرفض المترجم.</p>
 <p><code>Display</code> من المكتبة، و <code>Vec</code> من المكتبة. برنامجك لا يملك أي طرف. الخطأ <code>E0117</code>.</p>
-<p><b>الـ <code>orphan rule</code> (قاعدة اليتيم): تنفّذ trait على نوع فقط إن كانت الـ trait من برنامجك، أو كان النوع من برنامجك.</b></p>
+<p><b>الـ <code>orphan rule</code> (قاعدة اليتيم): تنفّذ <bdi>trait</bdi> على نوع فقط إن كانت الـ <bdi>trait</bdi> من برنامجك، أو كان النوع من برنامجك.</b></p>
 <p>البرنامج هنا هو الـ crate الذي يبنيه <code>cargo</code>. رأيت الاسم في <a href="cargo.html">فصل cargo</a>.</p>
 <p>لو سُمح بالتنفيذ حين يكون الطرفان غريبين، لتعارض تنفيذك مع تنفيذ يضيفه صاحب المكتبة لاحقًا.</p>
 
@@ -451,14 +451,14 @@ fn main() {
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>إن كانت الـ trait والنوع من خارج برنامجك، فلفّ النوع في <code>newtype</code>، ثم نفّذ على الغلاف.</p>
+  <p>إن كانت الـ <bdi>trait</bdi> والنوع من خارج برنامجك، فلفّ النوع في <code>newtype</code>، ثم نفّذ على الغلاف.</p>
 </div>
 
 <div class="predict" data-kind="concept">
   <p class="q">توقّع: لماذا قُبل التنفيذ على <code>Wrapper</code> ورُفض على <code>Vec&lt;String&gt;</code>؟ <a class="ref-block" href="#block-132-newtype">(انظر الكتلة <code>code/chapters/132-newtype.rs</code>&#8288;)</a></p>
   <details>
     <summary>لأن اسم <code>Wrapper</code> أقصر.</summary>
-    <p>لا. القاعدة تنظر إلى صاحب الـ trait وصاحب النوع، لا إلى طول الاسم.</p>
+    <p>لا. القاعدة تنظر إلى صاحب الـ <bdi>trait</bdi> وصاحب النوع، لا إلى طول الاسم.</p>
   </details>
   <details>
     <summary>لأن <code>Wrapper</code> نوع من هذا البرنامج.</summary>
@@ -477,7 +477,7 @@ fn main() {
 
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يُترجم تنفيذ واحد يملأ <code>type T</code> مرتين، مرة بـ <code>u8</code> ومرة بـ <code>u16</code>، على <code>i32</code>؟</span></li>
-  <li><b>اشرح</b><span>لماذا لا تنفّذ <code>Display</code> على <code>Vec&lt;String&gt;</code> مباشرة؟ اذكر صاحب الـ trait وصاحب النوع.</span></li>
+  <li><b>اشرح</b><span>لماذا لا تنفّذ <code>Display</code> على <code>Vec&lt;String&gt;</code> مباشرة؟ اذكر صاحب الـ <bdi>trait</bdi> وصاحب النوع.</span></li>
   <li><b>أصلح</b><span>الشيفرة تحت السلّم تنقصها قطعة واحدة من تنفيذ <code>Add</code>. أضفها. لا طباعة مطلوبة.</span></li>
   <li><b>عدّل</b><span>أضف إلى مثال <code>Store</code> نوعًا <code>Scores</code> عنصره <code>i32</code>. ضع عددين، واطبع <code>count</code>. يجب أن يظهر <code>2</code>.</span></li>
   <li><b>ابنِ</b><span>اكتب <code>trait Area</code> بخانة <code>Unit</code> ودالة <code>area</code>. نفّذها على مستطيل ومربع بوحدة <code>f64</code>. اجمع مساحات كل نوع في دالة، واطبع المجموعين.</span></li>
@@ -508,7 +508,7 @@ impl Add for Point {
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
-  <p>الـ trait <code>Display</code> من المكتبة، والقائمة <code>Vec</code> من المكتبة أيضًا. برنامجك لا يملك طرفًا، فتمنع <code>orphan rule</code> التنفيذ.</p>
+  <p>الـ <bdi>trait</bdi> <code>Display</code> من المكتبة، والقائمة <code>Vec</code> من المكتبة أيضًا. برنامجك لا يملك طرفًا، فتمنع <code>orphan rule</code> التنفيذ.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
@@ -634,14 +634,15 @@ fn main() {
 <p class="learn"><b>ماذا ستتعلّم:</b> أي أداة تختار لكل حاجة.</p>
 
 <ol class="rules">
-  <li><b>الخانة المرتبطة يملؤها التنفيذ مرة.</b><span>نوع واحد لكل نوع ينفّذ الـ trait.</span></li>
-  <li><b>الرمز يعمل بعد تنفيذ الـ trait الخاصة به.</b><span><code>+</code> تطلب <code>Add</code>، والمساواة تطلب <code>PartialEq</code>.</span></li>
+  <li><b>الخانة المرتبطة يملؤها التنفيذ مرة.</b><span>نوع واحد لكل نوع ينفّذ الـ <bdi>trait</bdi>.</span></li>
+  <li><b>الرمز يعمل بعد تنفيذ الـ <bdi>trait</bdi> الخاصة به.</b><span><code>+</code> تطلب <code>Add</code>، والمساواة تطلب <code>PartialEq</code>.</span></li>
   <li><b>الـ supertrait شرط قبل التنفيذ.</b><span>الجسم الافتراضي يستعمل ما يضمنه الشرط.</span></li>
   <li><b>الـ newtype غلاف من برنامجك.</b><span>به تنفّذ على نوع كان طرفاه غريبين.</span></li>
 </ol>
 
 <p>الفصل التالي يشرح الماكرو: شيفرة تكتب شيفرة قبل الترجمة.</p>
 <p><a href="macros.html">الفصل التالي: الماكرو</a></p>
+
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>

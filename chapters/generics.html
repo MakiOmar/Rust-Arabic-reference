@@ -62,7 +62,7 @@
     في هذا الفصل تكتب العمل مرة، وتترك النوع مفتوحًا حتى يأتي الاستدعاء.
   </p>
   <div class="meta">
-    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch10-01-syntax.html"><bdi>The Rust Programming Language — chapter 10.1</bdi></a></span>
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch10-01-syntax.html">The Rust Programming Language — chapter 10.1</a></span>
     <span>مستوى: أساسي</span>
     <span>قراءة: 40 دقيقة</span>
   </div>
@@ -163,7 +163,7 @@ None</div>
   <li>القائمة <code>empty</code> نوعها مكتوب <code>[i32; 0]</code> لأنها فارغة، ولا قيمة يستنتج منها المترجم النوع. طُبع <code>None</code>.</li>
 </ol>
 
-<p>الطباعة هنا بـ <code>{:?}</code> لأن <code>Option</code> تُعرض بهذا الشكل، كما في فصل enum. لذلك ظهرت <code>Some</code> ثم <code>None</code> على الشاشة.</p>
+<p>الطباعة هنا بـ <code>{:?}</code> لأن <code>Option</code> تُعرض بهذا الشكل، كما في فصل <bdi>enum</bdi>. لذلك ظهرت <code>Some</code> ثم <code>None</code> على الشاشة.</p>
 
 <div class="ask"><strong>سؤال:</strong> هل كتبت <code>first&lt;i32&gt;</code> عند الاستدعاء؟</div>
 <p>لا. المترجم رأى القائمة، فعرف النوع. تكتب النوع بنفسك فقط إن لم يستطع أن يستنتجه.</p>
@@ -176,7 +176,7 @@ None</div>
 <p>ولاحظ ما لم تفعله الدالة: لم تقارن عنصرين، ولم تجمعهما، ولم تطبعهما. أخذت عنصرًا وأعادت إشارة إليه.</p>
 <p>هذا مهم. ما دام العمل لا يحتاج معرفة خاصة بالنوع، فالاسم المفتوح يكفي. وإن احتجت مقارنة، فستطلب شرطًا، وهذا موضوع الدرس الخامس.</p>
 
-<h2 id="struct">3. نوع مفتوح داخل struct<a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
+<h2 id="struct">3. نوع مفتوح داخل <bdi>struct</bdi><a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف يصير الـ <code>field</code> (الحقل) من نوع لم يُحدَّد بعد، وكيف تضيف دالة لكل الأنواع أو لنوع واحد.</p>
 
 <p>عندك نقطة على الشاشة. أحيانًا إحداثياتها أعداد صحيحة، وأحيانًا أعداد فيها فاصلة.</p>
@@ -243,10 +243,10 @@ fn main() {
   <p>إن ظهر <code>T</code> مرتين في التعريف نفسه، فالنوع واحد في الموضعين.</p>
 </div>
 
-<h2 id="enum">4. نوع مفتوح داخل enum<a class="anchor" href="#enum" aria-hidden="true">#</a></h2>
+<h2 id="enum">4. نوع مفتوح داخل <bdi>enum</bdi><a class="anchor" href="#enum" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أن <code>Option</code> ثم <code>Result</code> كانتا من هذا الباب، ولم تكونا استثناءً.</p>
 
-<p>في فصل enum رأيت <code>Option&lt;T&gt;</code> دون أن نشرح الزاوية. الآن تستطيع أن تكتب شكلها بنفسك.</p>
+<p>في فصل <bdi>enum</bdi> رأيت <code>Option&lt;T&gt;</code> دون أن نشرح الزاوية. الآن تستطيع أن تكتب شكلها بنفسك.</p>
 <p><b>الـ <code>enum</code> يقبل اسم نوع مفتوحًا، وتحمل إحدى حالاته قيمة من ذلك النوع.</b></p>
 
 <figure class="code" id="block-42-generic-enum">
@@ -474,6 +474,7 @@ For more information about this error, try `rustc --explain E0369`.</div>
   <a href="error-handling.html"><small>السابق</small><strong>معالجة الأخطاء</strong></a>
   <a href="traits.html"><small>التالي</small><strong>الـ trait</strong></a>
 </nav>
+
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>

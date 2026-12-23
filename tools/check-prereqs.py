@@ -22,6 +22,17 @@ import pathlib
 import re
 import sys
 
+
+# A check that finds nothing to check has not passed. This runs on an unzipped
+# copy, a half-copied tree or a renamed folder, and an empty glob looks exactly
+# like a clean result, so say so and fail instead of printing "clean".
+def _require_input(items, label):
+    items = list(items)
+    if not items:
+        print("%s: found no input to check; refusing to report clean" % label)
+        raise SystemExit(2)
+    return items
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT.parent / "_src"
 sys.path.insert(0, str(ROOT / "tools"))
@@ -38,6 +49,7 @@ def chapter_order():
     without needing the source tree.
     """
     order = []
+    _require_input((ROOT / "chapters").glob("*.html"), 'check-prereqs')
     for page in sorted((ROOT / "chapters").glob("*.html")):
         m = EYEBROW.search(page.read_text(encoding="utf-8"))
         if m:

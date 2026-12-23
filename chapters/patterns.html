@@ -62,8 +62,8 @@
     هذا الفصل يجمع تلك الكتابة في فكرة واحدة، ويبيّن أين تصلح كل أداة.
   </p>
   <div class="meta">
-    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch18-00-patterns.html"><bdi>The Rust Programming Language — chapter 18</bdi></a></span>
-    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/flow_control/match/destructuring.html"><bdi>Rust by Example — destructuring</bdi></a></span>
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch18-00-patterns.html">The Rust Programming Language — chapter 18</a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/flow_control/match/destructuring.html">Rust by Example — destructuring</a></span>
     <span>مستوى: متقدّم</span>
     <span>قراءة: 40 دقيقة</span>
   </div>
@@ -110,7 +110,7 @@
   </details>
 </div>
 
-<h2 id="destructure">2. تفكيك struct ثم tuple<a class="anchor" href="#destructure" aria-hidden="true">#</a></h2>
+<h2 id="destructure">2. تفكيك <bdi>struct</bdi> ثم <bdi>tuple</bdi><a class="anchor" href="#destructure" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تخرج أجزاء قيمة واحدة في سطر، ومتى تكتب <code>..</code>.</p>
 
 <p>عندك نقطة فيها <code>x</code>، <code>y</code>. تريد الاسمين جاهزين للطباعة، بلا <code>point.x</code> في كل مرة.</p>
@@ -193,7 +193,7 @@ first: 3</div>
 let Some(n) = maybe; // rejected</code></pre>
 
 <p>يرفض المترجم السطر الثاني. الرسالة تقول إن القالب قابل للرفض، وإن الحالة <code>None</code> غير مغطاة. رقم الخطأ <code>E0005</code>.</p>
-<p>الحل أداة تقبل الفشل: <code>if let</code>، أو <code>match</code> كاملة. <code>if let</code> رأيتها في فصل enum: تنفّذ الجسم إن وافق الشكل، وتتجاهله إن فشل.</p>
+<p>الحل أداة تقبل الفشل: <code>if let</code>، أو <code>match</code> كاملة. <code>if let</code> رأيتها في فصل <bdi>enum</bdi>: تنفّذ الجسم إن وافق الشكل، وتتجاهله إن فشل.</p>
 
 <p>هذا برنامج كامل. يحسب مساحة شكل، ويطبع نصف القطر إن كان الشكل دائرة، ثم يضاعف عددًا داخل <code>Some</code>.</p>
 
@@ -526,6 +526,7 @@ left: 0</div>
 </ol>
 
 <p>الفصل القادم يضيف قواعد أوسع على الأنواع والسمات. هذا <a href="advanced-traits.html">فصل advanced traits</a>.</p>
+
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>

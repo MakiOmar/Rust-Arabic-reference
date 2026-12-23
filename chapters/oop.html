@@ -62,8 +62,8 @@
     نشرح كل كلمة من الصفر، ثم نرى ماذا تفعل Rust، وماذا تترك.
   </p>
   <div class="meta">
-    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch17-00-oop.html"><bdi>The Rust Programming Language — chapter 17</bdi></a></span>
-    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/trait/dyn.html"><bdi>Rust by Example — dyn</bdi></a></span>
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch17-00-oop.html">The Rust Programming Language — chapter 17</a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/trait/dyn.html">Rust by Example — dyn</a></span>
     <span>مستوى: متقدّم</span>
     <span>قراءة: 45 دقيقة</span>
   </div>
@@ -92,11 +92,11 @@
   <li>كتلة <code>impl</code> تحمل الأفعال: دوال تأخذ القيمة وتعمل عليها. هذه الدالة اسمها <code>method</code>.</li>
 </ul>
 
-<p>والـ <code>trait</code> تصف الأفعال بلا أن تملك البيانات. نوعان مختلفان قد ينفّذان الـ trait نفسها، فيصير لكل منهما الفعل نفسه بشكل يناسب بياناته.</p>
+<p>والـ <code>trait</code> تصف الأفعال بلا أن تملك البيانات. نوعان مختلفان قد ينفّذان الـ <bdi>trait</bdi> نفسها، فيصير لكل منهما الفعل نفسه بشكل يناسب بياناته.</p>
 <p>بهذا المعنى تستطيع أن تقول: في Rust قيم لها بيانات وأفعال. ولن نحتاج كلمة class حتى نكمل الفصل.</p>
 
 <div class="ask"><strong>سؤال:</strong> هل كل <code>struct</code> كائن؟</div>
-<p>الكلمة ليست جزءًا من لغة Rust. إن جمعت بيانات مع أفعال تعمل عليها، فأنت تفعل ما يفعله الكائن في الشرح أعلاه. وإن كان الـ struct بيانات فقط بلا أفعال، فهو سجل قيم، ولا يحتاج الاسم الجديد.</p>
+<p>الكلمة ليست جزءًا من لغة Rust. إن جمعت بيانات مع أفعال تعمل عليها، فأنت تفعل ما يفعله الكائن في الشرح أعلاه. وإن كان الـ <bdi>struct</bdi> بيانات فقط بلا أفعال، فهو سجل قيم، ولا يحتاج الاسم الجديد.</p>
 
 <div class="predict" data-kind="concept">
   <p class="q">توقّع: أين تضع Rust بيانات الحساب، وأين تضع فعل الإيداع؟</p>
@@ -109,8 +109,8 @@
     <p>نعم. هذا تقسيم Rust: القيم في النوع، والأفعال في التنفيذ المرافق له.</p>
   </details>
   <details>
-    <summary>البيانات والأفعال كلها داخل الـ trait.</summary>
-    <p>لا. الـ trait تصف الأفعال. والبيانات تبقى في النوع الذي ينفّذها.</p>
+    <summary>البيانات والأفعال كلها داخل الـ <bdi>trait</bdi>.</summary>
+    <p>لا. الـ <bdi>trait</bdi> تصف الأفعال. والبيانات تبقى في النوع الذي ينفّذها.</p>
   </details>
 </div>
 
@@ -123,8 +123,8 @@
 <p>يشبه صرّافًا خلف زجاج: لا تمدّ يدك إلى الدرج. تطلب، والصرّاف يعدّل الدرج وفق قاعدة. إن تغيّر ترتيب الدرج في الداخل، يبقى طلبك كما هو.</p>
 <p>التشبيه يقف عند الموظف. هنا لا يوجد شخص. القاعدة يفرضها المترجم: الاسم المخفي لا يُقرأ من الخارج.</p>
 
-<p>في Rust، داخل الوحدة، يبقى الشيء خاصًا ما لم تكتب <code>pub</code>. هذا من فصل الوحدات. والجديد هنا أن الإخفاء يصل إلى أجزاء الـ struct أيضًا.</p>
-<p>جزء الـ struct اسمه <code>field</code> (الحقل). إن كان الـ struct عامًا والـ <code>field</code> بلا <code>pub</code>، يرى الخارج النوع، ولا يرى الـ <code>field</code>.</p>
+<p>في Rust، داخل الوحدة، يبقى الشيء خاصًا ما لم تكتب <code>pub</code>. هذا من فصل الوحدات. والجديد هنا أن الإخفاء يصل إلى أجزاء الـ <bdi>struct</bdi> أيضًا.</p>
+<p>جزء الـ <bdi>struct</bdi> اسمه <code>field</code> (الحقل). إن كان الـ <bdi>struct</bdi> عامًا والـ <code>field</code> بلا <code>pub</code>، يرى الخارج النوع، ولا يرى الـ <code>field</code>.</p>
 
 <figure class="code" id="block-151-encapsulation">
   <div class="code__bar"><span class="code__name">code/chapters/151-encapsulation.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -177,7 +177,7 @@ fn main() {
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p><code>pub</code> على الـ struct لا ينزل وحده إلى الـ <code>field</code>. كل <code>field</code> تريده ظاهرًا يحتاج <code>pub</code> خاصًا به.</p>
+  <p><code>pub</code> على الـ <bdi>struct</bdi> لا ينزل وحده إلى الـ <code>field</code>. كل <code>field</code> تريده ظاهرًا يحتاج <code>pub</code> خاصًا به.</p>
 </div>
 
 <div class="note note--warn">
@@ -188,7 +188,7 @@ fn main() {
 <div class="predict">
   <p class="q">توقّع: ماذا يحدث لو قرأت <code>account.balance</code> داخل <code>main</code>؟ <a class="ref-block" href="#block-151-encapsulation">(انظر الكتلة <code>code/chapters/151-encapsulation.rs</code>&#8288;)</a></p>
   <details>
-    <summary>يعمل، لأن الـ struct نفسه مكتوب <code>pub</code>.</summary>
+    <summary>يعمل، لأن الـ <bdi>struct</bdi> نفسه مكتوب <code>pub</code>.</summary>
     <p>لا. ظهور النوع لا يظهر أجزاءه. كل <code>field</code> يُفتح وحده.</p>
   </details>
   <details>
@@ -208,7 +208,7 @@ fn main() {
 <p><code>Vec&lt;Circle&gt;</code> تقبل دوائر فقط. والمربع نوع آخر، فالقائمة ترفضه. النوع الواحد للقائمة كلها شرط تعرفه من فصل المجموعات.</p>
 <p>نحتاج عنصرًا يقول: أنا أي قيمة تنفّذ <code>Shape</code>، ولا يهم اسم نوعها الحقيقي هنا.</p>
 
-<p>هذا العنصر اسمه <code>trait object</code> (كائن السمة). <b>هو قيمة يُنظر إليها من خلال الـ trait فقط، ونوعها الحقيقي يُعرف والبرنامج يعمل.</b></p>
+<p>هذا العنصر اسمه <code>trait object</code> (كائن السمة). <b>هو قيمة يُنظر إليها من خلال الـ <bdi>trait</bdi> فقط، ونوعها الحقيقي يُعرف والبرنامج يعمل.</b></p>
 <p>تكتبه <code>dyn Shape</code>. كلمة <code>dyn</code> اختصار dynamic، أي أن القرار يتأخر إلى وقت التشغيل.</p>
 
 <p>لكن <code>dyn Shape</code> وحده لا يدخل <code>Vec</code>. القائمة تحتاج أن تعرف حجم كل عنصر قبل التشغيل. والدائرة والمربع قد لا يتساويان في الحجم، والنوع الحقيقي مخفي، فالحجم مجهول.</p>
@@ -264,7 +264,7 @@ square: 4.00</div>
 </figure>
 
 <ol>
-  <li>الـ trait <code>Shape</code> تطلب <code>area</code> ثم <code>name</code>. كل شكل يكتبهما بطريقته.</li>
+  <li>الـ <bdi>trait</bdi> <code>Shape</code> تطلب <code>area</code> ثم <code>name</code>. كل شكل يكتبهما بطريقته.</li>
   <li>مساحة الدائرة بنصف القطر 1 تساوي باي تقريبًا، والطباعة بخانتين فظهر <code>3.14</code>.</li>
   <li>مساحة المربع بضلع 2 تساوي 4، فظهر <code>4.00</code>.</li>
   <li><code>Box::new</code> يضع كل شكل في صندوق. ثم تتحول القيمة إلى <code>dyn Shape</code> لأن القائمة طلبت ذلك.</li>
@@ -272,7 +272,7 @@ square: 4.00</div>
 </ol>
 
 <p>اختيار الدالة وقت التشغيل اسمه <code>dynamic dispatch</code> (اختيار متأخر). <b>النداء لا يُربط بدالة نوع واحد عند الترجمة، بل يُنظر إلى النوع الحقيقي عند الوصول إليه.</b></p>
-<p>القيمة تحمل معها قائمة <code>address</code> لدوال الـ trait. عند النداء يقرأ البرنامج الـ <code>address</code> المناسب ويستدعيه. لذلك يعمل النداء نفسه على شكلين.</p>
+<p>القيمة تحمل معها قائمة <code>address</code> لدوال الـ <bdi>trait</bdi>. عند النداء يقرأ البرنامج الـ <code>address</code> المناسب ويستدعيه. لذلك يعمل النداء نفسه على شكلين.</p>
 
 <p><code>&amp;'static str</code> نص يعيش مدة البرنامج كلها. رأيته في <a href="lifetimes.html">فصل lifetime</a>. هنا اسم الشكل مكتوب في الشيفرة، فيصلح هذا العمر.</p>
 <p>و <code>{:.2}</code> يطلب عددًا عشريًا بخانتين بعد الفاصلة. لذلك ظهرت <code>3.14</code> ثم <code>4.00</code>.</p>
@@ -292,10 +292,10 @@ square: 4.00</div>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>ليست كل trait تصلح لـ <code>dyn</code>. إن أعادت دالة النوع <code>Self</code> نفسه، لا يستطيع المترجم بناء قائمة الدوال. دوال هذا المثال تأخذ <code>&amp;self</code> وتعيد نوعًا معروفًا، لذلك صلحت.</p>
+  <p>ليست كل <bdi>trait</bdi> تصلح لـ <code>dyn</code>. إن أعادت دالة النوع <code>Self</code> نفسه، لا يستطيع المترجم بناء قائمة الدوال. دوال هذا المثال تأخذ <code>&amp;self</code> وتعيد نوعًا معروفًا، لذلك صلحت.</p>
 </div>
 
-<div class="predict" data-kind="concept">
+<div class="predict" data-kind="concept" data-value="none">
   <p class="q">توقّع: لماذا تنجح <code>shape.area()</code> مع أن عناصر القائمة ليست من نوع واحد ظاهر؟ <a class="ref-block" href="#block-150-trait-object">(انظر الكتلة <code>code/chapters/150-trait-object.rs</code>&#8288;)</a></p>
   <details>
     <summary>لأن المترجم يحوّل المربع إلى دائرة قبل الحلقة.</summary>
@@ -312,7 +312,7 @@ square: 4.00</div>
 </div>
 
 <h2 id="generics-vs-dyn">4. نوع معروف عند الترجمة، أو نوع يُعرف لاحقًا<a class="anchor" href="#generics-vs-dyn" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين قيد الـ trait وبين <code>dyn</code>، ومتى يكفي كل واحد.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين قيد الـ <bdi>trait</bdi> وبين <code>dyn</code>، ومتى يكفي كل واحد.</p>
 
 <p>الدالة نفسها قد تُكتب بطريقين. الطريق الأول يعرف النوع وهو يترجم. والطريق الثاني يؤجل المعرفة.</p>
 
@@ -338,7 +338,7 @@ fn show_later(shape: &amp;dyn Shape) { /* ... */ }</code></pre>
 </div>
 
 <div class="ask"><strong>سؤال:</strong> هل الاختيار المتأخر يجعل البرنامج خطأ؟</div>
-<p>لا. النتيجة صحيحة في الطريقين إن نفّذ النوع الـ trait. الفرق في وقت اختيار الدالة، وفي إمكان خلط الأنواع في مكان واحد.</p>
+<p>لا. النتيجة صحيحة في الطريقين إن نفّذ النوع الـ <bdi>trait</bdi>. الفرق في وقت اختيار الدالة، وفي إمكان خلط الأنواع في مكان واحد.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
@@ -348,7 +348,7 @@ fn show_later(shape: &amp;dyn Shape) { /* ... */ }</code></pre>
 <div class="predict" data-kind="concept">
   <p class="q">توقّع: عندك دائرة فقط، وتريد طباعة مساحتها في دالة. أي طريق يكفي؟</p>
   <details>
-    <summary>لا بد من <code>dyn</code>، لأن <code>Shape</code> هي trait.</summary>
+    <summary>لا بد من <code>dyn</code>، لأن <code>Shape</code> هي <bdi>trait</bdi>.</summary>
     <p>لا. النوع واحد ومعروف. القيد يكفي، والنداء يُختار عند الترجمة.</p>
   </details>
   <details>
@@ -448,7 +448,7 @@ published</div>
 </figure>
 
 <ol>
-  <li><code>Draft</code> ثم <code>Review</code> ثم <code>Published</code> أنواع بلا بيانات. وجود النوع نفسه هو الحالة. هذا <code>unit struct</code> (الهيكل الفارغ) من فصل الـ struct.</li>
+  <li><code>Draft</code> ثم <code>Review</code> ثم <code>Published</code> أنواع بلا بيانات. وجود النوع نفسه هو الحالة. هذا <code>unit struct</code> (الهيكل الفارغ) من فصل الـ <bdi>struct</bdi>.</li>
   <li><code>next</code> في المسودة تعيد مراجعة. وفي المراجعة تعيد نشرًا. وفي النشر تعيد النشر نفسه، لذلك بقي السطر الأخير <code>published</code>.</li>
   <li><code>Post::new</code> يبدأ بـ <code>Draft</code>، فطُبع <code>draft</code> أولًا.</li>
   <li><code>advance</code> تستبدل الحالة بنتيجة <code>next</code>. بعد أول نداء طُبع <code>review</code>، وبعد الثاني <code>published</code>.</li>
@@ -500,13 +500,13 @@ published</div>
 
 <div class="note">
   <span class="note__label">ما يشبه الوراثة هنا</span>
-  <p>الـ trait تستطيع أن تشترط trait أخرى. رأيت ذلك باسم <code>supertrait</code> في <a href="advanced-traits.html">فصل advanced traits</a>.</p>
-  <p>هذا شرط على الأفعال، لا نقل لقيم الـ <code>field</code>. النوع لا يأخذ بيانات من الـ trait، لأن الـ trait لا تحمل بيانات.</p>
+  <p>الـ <bdi>trait</bdi> تستطيع أن تشترط <bdi>trait</bdi> أخرى. رأيت ذلك باسم <code>supertrait</code> في <a href="advanced-traits.html">فصل advanced traits</a>.</p>
+  <p>هذا شرط على الأفعال، لا نقل لقيم الـ <code>field</code>. النوع لا يأخذ بيانات من الـ <bdi>trait</bdi>، لأن الـ <bdi>trait</bdi> لا تحمل بيانات.</p>
 </div>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>لا تبحث في Rust عن نوع أب يرثه نوع ابن. ضع الأفعال المشتركة في trait، وضع البيانات المشتركة <code>field</code> داخل النوع.</p>
+  <p>لا تبحث في Rust عن نوع أب يرثه نوع ابن. ضع الأفعال المشتركة في <bdi>trait</bdi>، وضع البيانات المشتركة <code>field</code> داخل النوع.</p>
 </div>
 
 <div class="predict" data-kind="concept">
@@ -516,12 +516,12 @@ published</div>
     <p>لا. وراثة قيم الـ <code>field</code> بين نوعين غير موجودة هنا. هذا الطريق من شرح الوراثة، لا من أدوات Rust.</p>
   </details>
   <details>
-    <summary>trait فيها فعل الحركة، وكل نوع ينفّذها ويحمل بياناته.</summary>
-    <p>نعم. الفعل المشترك في الـ trait. والبيانات تبقى في كل نوع، أو في <code>field</code> داخله إن كانت مشتركة.</p>
+    <summary><bdi>trait</bdi> فيها فعل الحركة، وكل نوع ينفّذها ويحمل بياناته.</summary>
+    <p>نعم. الفعل المشترك في الـ <bdi>trait</bdi>. والبيانات تبقى في كل نوع، أو في <code>field</code> داخله إن كانت مشتركة.</p>
   </details>
   <details>
     <summary>لا يمكن جمعهما، لأن النوعين مختلفان.</summary>
-    <p>لا. الاختلاف لا يمنع trait مشتركة. رأيت ذلك مع الدائرة والمربع في درس القائمة.</p>
+    <p>لا. الاختلاف لا يمنع <bdi>trait</bdi> مشتركة. رأيت ذلك مع الدائرة والمربع في درس القائمة.</p>
   </details>
 </div>
 
@@ -535,7 +535,7 @@ published</div>
   <li><b>اشرح</b><span>لماذا يكون النداء عبر <code>Box&lt;dyn Shape&gt;</code> أثقل قليلًا من النداء عبر قيد يعرف النوع؟</span></li>
   <li><b>أصلح</b><span>الشيفرة تحت السلّم تبني حسابًا بذكر <code>field</code> خاص من خارج الوحدة. أصلحها بلا جعل الـ <code>field</code> <code>pub</code>. يكفي أن تصل إلى قيمة يمكن بناؤها.</span></li>
   <li><b>عدّل</b><span>أضف إلى مثال المنشور حالة رابعة اسمها <code>Archived</code>. بعد النشر ينتقل المنشور إليها. وبعد الأرشفة يبقى فيها. اطبع الأسماء بعد كل انتقال، حتى يظهر <code>archived</code> مرتين في الآخر.</span></li>
-  <li><b>ابنِ</b><span>اكتب trait فيها اسم وعدد أسطر. نفّذها على نوعين. ضع قيمة من كل نوع في <code>Vec&lt;Box&lt;dyn ...&gt;&gt;</code>. اطبع الاسم وعدد الأسطر لكل عنصر، ثم مجموع الأسطر.</span></li>
+  <li><b>ابنِ</b><span>اكتب <bdi>trait</bdi> فيها اسم وعدد أسطر. نفّذها على نوعين. ضع قيمة من كل نوع في <code>Vec&lt;Box&lt;dyn ...&gt;&gt;</code>. اطبع الاسم وعدد الأسطر لكل عنصر، ثم مجموع الأسطر.</span></li>
   <li><b>انقل</b><span>اكتب ثلاث حالات: بداية، ووسط، ونهاية. انتقل حتى النهاية، واطبع اسم كل حالة قبل النهاية، ثم اسم النهاية وعدد الخطوات.</span></li>
 </ol>
 
@@ -708,7 +708,7 @@ steps: 2</div>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب trait فيها دالتان. نفّذها على نوعين. ضع قيمًا من النوعين في قائمة <code>Box</code> مع <code>dyn</code>، واطبع نتيجة كل عنصر.</p>
+  <p>اكتب <bdi>trait</bdi> فيها دالتان. نفّذها على نوعين. ضع قيمًا من النوعين في قائمة <code>Box</code> مع <code>dyn</code>، واطبع نتيجة كل عنصر.</p>
   <p>ثم أضف حالة إلى حل التمرين السادس، من غير أن تغيّر شرط الحلقة إن بقي اسم النهاية كما هو.</p>
   <p>إن نسيت لماذا يحتاج <code>dyn</code> إلى <code>Box</code>، فارجع إلى الدرس الثالث ثم عُد.</p>
 </div>
@@ -717,14 +717,15 @@ steps: 2</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> ماذا بقي من فكرة الكائن، وماذا حلّ محل وراثة البيانات.</p>
 
 <ol class="rules">
-  <li><b>الكائن بيانات مع أفعال عليها.</b><span>في Rust البيانات في الـ struct، والأفعال في <code>impl</code>.</span></li>
+  <li><b>الكائن بيانات مع أفعال عليها.</b><span>في Rust البيانات في الـ <bdi>struct</bdi>، والأفعال في <code>impl</code>.</span></li>
   <li><b>التغليف يخفي الداخل.</b><span><code>pub</code> يفتح ما تختاره، والـ <code>field</code> بلا <code>pub</code> يبقى خاصًا.</span></li>
   <li><b><code>dyn</code> يجمع أنواعًا مختلفة.</b><span>والحجم المجهول يحتاج <code>Box</code> أو <code>reference</code>.</span></li>
-  <li><b>لا وراثة لقيم الـ <code>field</code> بين نوعين.</b><span>السلوك في الـ trait، والبيانات المشتركة <code>field</code> داخل النوع.</span></li>
+  <li><b>لا وراثة لقيم الـ <code>field</code> بين نوعين.</b><span>السلوك في الـ <bdi>trait</bdi>، والبيانات المشتركة <code>field</code> داخل النوع.</span></li>
 </ol>
 
 <p>الفصل التالي يشرح عملًا لا ينتظر نتيجته في السطر نفسه. هذا فصل العمل غير المتزامن.</p>
 <p><a href="async.html">الفصل التالي: العمل غير المتزامن</a></p>
+
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>

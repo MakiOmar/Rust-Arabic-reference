@@ -8,6 +8,9 @@ set -u
 export PATH="$HOME/.cargo/bin:$PATH"
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
+# samples that read a relative path must see the same tree however the script
+# is called, so run everything from the repo root
+cd "$root" || exit 1
 build="$root/../_build"
 out="${TMPDIR:-/tmp}/rust-ar-verify"
 mkdir -p "$out" "$build/run" "$build/errors"
@@ -66,7 +69,7 @@ for f in "$root"/code/tests/*.rs; do
     if ! rustc $flags --test "$f" -o "$out/bin" >"$out/rustc.txt" 2>&1; then
         echo "BUILD  $rel"; cat "$out/rustc.txt"; rows+=("| \`$rel\` | rustc --test | **fail** |"); fail=1; continue
     fi
-    if ! "$out/bin" >"$build/run/$stem.txt" 2>&1; then
+    if ! "$out/bin" --test-threads=1 >"$build/run/$stem.txt" 2>&1; then
         echo "RUN    $rel"; cat "$build/run/$stem.txt"; rows+=("| \`$rel\` | tests pass | **fail** |"); fail=1; continue
     fi
     rows+=("| \`$rel\` | rustfmt + clippy + rustc --test + run | pass |")

@@ -24,6 +24,15 @@ WIDTH = sys.argv[1] if len(sys.argv) > 1 else "390"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from site_pages import pages as site_pages  # noqa: E402
+
+
+# A check that finds nothing to check has not passed.
+def _require_input(items, label):
+    items = list(items)
+    if not items:
+        print("%s: found no input to check; refusing to report clean" % label)
+        raise SystemExit(2)
+    return items
 PAGES = site_pages(ROOT)
 
 WRAPPER = """<!doctype html><html><head><meta charset="utf-8">
@@ -49,6 +58,7 @@ f.addEventListener('load', function () {{
 
 bad = []
 total = 0
+_require_input(PAGES, 'check-chips')
 for page in PAGES:
     path = ROOT / page
     if not path.exists():

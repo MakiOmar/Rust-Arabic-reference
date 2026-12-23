@@ -62,7 +62,7 @@
     وتعيد السؤال حتى يصيب. وفي الطريق سترى أدوات لم تُشرح كلها بعد، وسنقول ماذا تفعل كل أداة هنا، وأين تُشرح لاحقًا.
   </p>
   <div class="meta">
-    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch02-00-guessing-game-tutorial.html"><bdi>The Rust Programming Language — chapter 2</bdi></a></span>
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch02-00-guessing-game-tutorial.html">The Rust Programming Language — chapter 2</a></span>
     <span>مستوى: من الصفر</span>
     <span>قراءة: 45 دقيقة</span>
   </div>
@@ -135,7 +135,7 @@ you got it in 3 attempts</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف يقرأ البرنامج ما تكتبه، ولماذا يحتاج متغيّرًا قابلًا للتغيير، وما معنى الرموز الجديدة في هذا الجزء.</p>
 
 <p>حتى يقارن البرنامج تخمينك، يجب أن يستلم ما كتبته. والطباعة ترسل نصًا إلى الشاشة. والقراءة عكسها: تأخذ سطرًا من الطرفية.</p>
-<p>القراءة هنا اسمها الإدخال (input). <b>والإدخال هو ما يصل إلى البرنامج من الخارج، مثل سطر تكتبه ثم تضغط <bdi>Enter</bdi>.</b></p>
+<p>القراءة هنا اسمها الإدخال (input). <b>والإدخال هو ما يصل إلى البرنامج من الخارج، مثل سطر تكتبه ثم تضغط Enter.</b></p>
 
 <p>أول سطر في الملف لم نره من قبل:</p>
 
@@ -162,7 +162,7 @@ you got it in 3 attempts</div>
 <p>اقرأها من أعلى:</p>
 <ol>
   <li><code>io::stdin()</code> تفتح طريق القراءة من لوحة المفاتيح. وكلمة stdin معناها «الإدخال القياسي»، وهو هنا ما تكتبه في الطرفية.</li>
-  <li>النقطة <code>.</code> ثم <code>read_line</code> تعني: نفّذ هذه العملية على ما قبل النقطة. وهذه العملية تقرأ سطرًا واحدًا، حتى تضغط <bdi>Enter</bdi>.</li>
+  <li>النقطة <code>.</code> ثم <code>read_line</code> تعني: نفّذ هذه العملية على ما قبل النقطة. وهذه العملية تقرأ سطرًا واحدًا، حتى تضغط Enter.</li>
   <li><code>&amp;mut input</code> تعطي عملية القراءة إذنًا أن تكتب داخل <code>input</code>. علامة <code>&amp;</code> مع <code>mut</code> ستُشرح بالتفصيل في <a href="ownership.html">فصل <code>ownership</code> (الملكية)</a>. هنا يكفي: من دونها لا تستطيع القراءة أن تملأ النص.</li>
   <li><code>expect</code> تقول: إن نجحت القراءة فأكمل. وإن فشلت، فأوقف البرنامج واطبع النص الذي كتبته بين القوسين.</li>
 </ol>
@@ -171,22 +171,22 @@ you got it in 3 attempts</div>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>بعد أن تكتب التخمين، يجب أن تضغط <bdi>Enter</bdi>. القراءة تنتظر هذا المفتاح. وما دمت لم تضغطه، فالبرنامج واقف ينتظر، وليس معطّلًا.</p>
+  <p>بعد أن تكتب التخمين، يجب أن تضغط Enter. القراءة تنتظر هذا المفتاح. وما دمت لم تضغطه، فالبرنامج واقف ينتظر، وليس معطّلًا.</p>
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يصير داخل <code>input</code> بعد أن تكتب <code>7</code> وتضغط <bdi>Enter</bdi>؟ <a class="ref-block" href="#block-05-guess">(انظر الكتلة <code>code/chapters/05-guess.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يصير داخل <code>input</code> بعد أن تكتب <code>7</code> وتضغط Enter؟ <a class="ref-block" href="#block-05-guess">(انظر الكتلة <code>code/chapters/05-guess.rs</code>&#8288;)</a></p>
   <details>
     <summary>العدد 7، لأن ما كتبته رقم.</summary>
     <p>لا. القراءة تحفظ ما كتبته نصًا. والتحويل إلى عدد خطوة تالية، وليست جزءًا من <code>read_line</code>.</p>
   </details>
   <details>
     <summary>النص <code>7</code>، ومعه علامة السطر الجديد في آخره.</summary>
-    <p>نعم. ضغط <bdi>Enter</bdi> جزء من السطر الذي وصل. ولهذا تأتي خطوة تنظيف قبل التحويل إلى عدد.</p>
+    <p>نعم. ضغط Enter جزء من السطر الذي وصل. ولهذا تأتي خطوة تنظيف قبل التحويل إلى عدد.</p>
   </details>
   <details>
     <summary>لا شيء، لأن البرنامج لم يبدأ القراءة بعد.</summary>
-    <p>لا. في اللعبة، القراءة تحدث داخل الحلقة، بعد طلب التخمين. وبعد <bdi>Enter</bdi> يكون السطر قد وصل.</p>
+    <p>لا. في اللعبة، القراءة تحدث داخل الحلقة، بعد طلب التخمين. وبعد Enter يكون السطر قد وصل.</p>
   </details>
 </div>
 
@@ -327,7 +327,7 @@ For more information about this error, try `rustc --explain E0308`.</div>
 <p>حاول أولًا دون أن تفتح الحلول. وشغّل كل تعديل بـ <code>cargo run</code>.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>ماذا يحدث لو حذفت <code>trim()</code> من سطر التحويل، ثم كتبت <code>7</code> وضغطت <bdi>Enter</bdi>؟</span></li>
+  <li><b>توقّع</b><span>ماذا يحدث لو حذفت <code>trim()</code> من سطر التحويل، ثم كتبت <code>7</code> وضغطت Enter؟</span></li>
   <li><b>اشرح</b><span>لماذا كُتب <code>input</code> مع <code>mut</code>، بينما <code>secret</code> بلا <code>mut</code>؟ أجب بجملة من عندك.</span></li>
   <li><b>عدّل</b><span>اجعل اللعبة تطبع، قبل كل تخمين، كم محاولة بقيت. والحد الأقصى خمس محاولات. إن نفدت المحاولات قبل الإصابة، فاطبع أن المحاولات انتهت، ثم أوقف اللعبة.</span></li>
   <li><b>ابنِ</b><span>اجعل العدد السري يتغيّر من تشغيل إلى تشغيل، بلا مكتبة خارجية. ويبقى العدد بين 1 و 10.</span></li>
@@ -335,7 +335,7 @@ For more information about this error, try `rustc --explain E0308`.</div>
 
 <details class="hint">
   <summary>تلميح أول: ماذا يبقى في النص بلا <code>trim</code>؟</summary>
-  <p>تذكّر ما يصل بعد <bdi>Enter</bdi>. هل <code>parse</code> تقبل علامة السطر الجديد في آخر النص؟</p>
+  <p>تذكّر ما يصل بعد Enter. هل <code>parse</code> تقبل علامة السطر الجديد في آخر النص؟</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: أين يظهر الفشل؟</summary>
@@ -393,6 +393,7 @@ let secret = (secs % 10) + 1;</code></pre>
   <a href="control-flow.html"><small>السابق</small><strong>التحكّم في المسار</strong></a>
   <a href="ownership.html"><small>التالي</small><strong>ownership: من يملك البيانات</strong></a>
 </nav>
+
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>

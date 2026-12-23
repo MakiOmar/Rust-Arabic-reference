@@ -53,6 +53,9 @@ def outputs_for(fragment):
 
 
 def main():
+    if not SRC.is_dir():
+        print("check-predict: no source tree beside this copy (%s); cannot check" % SRC)
+        return 2
     problems = []
     checked = skipped = 0
     for page in sorted(SRC.glob("*.body.html")):

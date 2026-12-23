@@ -55,14 +55,14 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 13 · trait</p>
+  <p class="eyebrow">الفصل 13 · <bdi>trait</bdi></p>
   <h1>ما يعد النوع بأنه يعرفه</h1>
   <p class="lede">
     في الفصل السابق بقي سؤال: من أين يأتي الشرط بأن النوع يقبل المقارنة؟
     الجواب قائمة أعمال يكتبها النوع، ثم تطلبها الدالة حين تحتاج تلك الأعمال.
   </p>
   <div class="meta">
-    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch10-02-traits.html"><bdi>The Rust Programming Language — chapter 10.2</bdi></a></span>
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch10-02-traits.html">The Rust Programming Language — chapter 10.2</a></span>
     <span>مستوى: أساسي</span>
     <span>قراءة: 45 دقيقة</span>
   </div>
@@ -186,7 +186,7 @@ omar: أول <bdi>trait</bdi></div>
 <p><code>format!</code> تجمع نصًا كما في <a href="collections.html">فصل المجموعات</a>. هنا تبني جملة الملخّص.</p>
 
 <div class="two">
-  <div><b>trait</b><span>أسماء الأعمال وتوقيعاتها. بلا بيانات محفوظة.</span></div>
+  <div><b><bdi>trait</bdi></b><span>أسماء الأعمال وتوقيعاتها. بلا بيانات محفوظة.</span></div>
   <div><b>impl ... for ...</b><span>الجسم الذي يكتبه نوع معيّن لتلك الأعمال.</span></div>
 </div>
 
@@ -419,7 +419,7 @@ fn main() {
 <p>الدالة تطلب <code>Summary</code>. مرّرت إليها قيمة من نوع <code>Note</code>، وهذا النوع لم يكتب <code>impl Summary for Note</code>.</p>
 
 <div class="errbox">
-  <div class="head">error[E0277]: the trait bound `Note: Summary` is not satisfied</div>
+  <div class="head">error[E0277]: the <bdi>trait</bdi> bound `Note: Summary` is not satisfied</div>
   <div class="body">
     <div class="out rust"><span class="e-code">error[E0277]</span>: the <bdi>trait</bdi> bound `Note: Summary` is not satisfied
   --&gt; src/main.rs:17:12
@@ -451,7 +451,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى الرسالة</dt>
-      <dd>trait bound هنا هو الشرط. not satisfied معناها «لم يتحقق». النوع <code>Note</code> لم يدخل قائمة <code>Summary</code>.</dd>
+      <dd><bdi>trait</bdi> bound هنا هو الشرط. not satisfied معناها «لم يتحقق». النوع <code>Note</code> لم يدخل قائمة <code>Summary</code>.</dd>
       <dt>أين الخطأ؟</dt>
       <dd>في السطر 17، عند <code>&amp;note</code>. الاستدعاء نفسه في <code>notify(&amp;note)</code>.</dd>
       <dt>ماذا كان ينتظر؟</dt>
@@ -579,6 +579,7 @@ impl Shape for Circle {
   <a href="generics.html"><small>السابق</small><strong>الـ generics</strong></a>
   <a href="lifetimes.html"><small>التالي</small><strong>الـ lifetime</strong></a>
 </nav>
+
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>

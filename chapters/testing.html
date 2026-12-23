@@ -62,7 +62,7 @@
     الاختبار (test) هو التجربة نفسها مكتوبة في الكود، فيعيدها الحاسوب كلما طلبت.
   </p>
   <div class="meta">
-    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch11-00-testing.html"><bdi>The Rust Programming Language — chapter 11</bdi></a></span>
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch11-00-testing.html">The Rust Programming Language — chapter 11</a></span>
     <span>مستوى: أساسي</span>
     <span>قراءة: 30 دقيقة</span>
   </div>
@@ -139,8 +139,8 @@ mod tests {
 }</code></pre>
   <div class="code__out">
 running 2 tests
-test tests::adds_two_numbers ... ok
 test tests::adds_negatives ... ok
+test tests::adds_two_numbers ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</div>
 </figure>
@@ -215,7 +215,7 @@ assert_eq!(add(2, 3), 5);</code></pre>
 
 <p>في الملف الأول استُخدم <code>assert_eq!</code> في الاختبارين، فيظهر الرقمان إن فشل أحدهما.</p>
 
-<div class="predict" data-kind="concept">
+<div class="predict" data-kind="concept" data-value="none">
   <p class="q">الملف المعروض يتوقع أن <code>add(2, 3)</code> تساوي 5، فينجح. توقّع: ماذا يحدث لو صار المتوقع 6؟ <a class="ref-block" href="#block-70-test-basic">(انظر الكتلة <code>code/tests/70-test-basic.rs</code>&#8288;)</a></p>
   <details>
     <summary>يفشل، ويعرض القيمة التي جاءت والقيمة المتوقّعة.</summary>
@@ -430,6 +430,7 @@ assert_eq!(first_word(""), None);</code></pre>
   <a href="lifetimes.html"><small>السابق</small><strong>الـ lifetime</strong></a>
   <a href="project.html"><small>التالي</small><strong>مشروع صغير</strong></a>
 </nav>
+
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>

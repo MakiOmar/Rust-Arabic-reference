@@ -163,9 +163,9 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/tests/71-test-should-panic.rs` | rustfmt + clippy + rustc --test + run | pass |
 | `code/panics/slice-boundary.rs` | panics at run time, message recorded | pass |
 | `code/errors/01-missing-semi-bad.rs` | must fail to compile | pass |
-| `code/errors/02-type-mismatch-bad.rs` | must fail to compile | pass |
-| `code/errors/03-tail-semi-bad.rs` | must fail to compile | pass |
 | `code/errors/04-branch-types-bad.rs` | must fail to compile | pass |
+| `code/errors/05-add-tail-bad.rs` | must fail to compile | pass |
+| `code/errors/05-age-types-bad.rs` | must fail to compile | pass |
 | `code/errors/05-compare-types-bad.rs` | must fail to compile | pass |
 | `code/errors/06-private-module-bad.rs` | must fail to compile | pass |
 | `code/errors/07-borrow-while-iterate-bad.rs` | must fail to compile | pass |

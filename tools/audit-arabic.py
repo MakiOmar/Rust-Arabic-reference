@@ -16,6 +16,15 @@ import pathlib
 import re
 import sys
 
+
+# A check that finds nothing to check has not passed.
+def _require_input(items, label):
+    items = list(items)
+    if not items:
+        print("%s: found no input to check; refusing to report clean" % label)
+        raise SystemExit(2)
+    return items
+
 # The running form is English. These Arabic words may appear only once per page,
 # inside the gloss parentheses that explain the term.
 FORBIDDEN = {
@@ -75,7 +84,7 @@ GLOSSARY = {
 }
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TARGETS = sorted((ROOT / "chapters").glob("*.html")) + sorted((ROOT / "errors").glob("*.html"))
+TARGETS = _require_input(sorted((ROOT / "chapters").glob("*.html")) + sorted((ROOT / "errors").glob("*.html")), "audit-arabic")
 
 AR = r"\u0621-\u064A\u064B-\u0652"
 STRIP = [

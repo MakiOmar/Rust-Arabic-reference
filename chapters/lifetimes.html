@@ -55,14 +55,14 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 14 · lifetime</p>
+  <p class="eyebrow">الفصل 14 · <bdi>lifetime</bdi></p>
   <h1>إلى متى تبقى الإشارة صالحة؟</h1>
   <p class="lede">
     الإشارة تدلّ على قيمة يملكها اسم آخر. فإن انتهت القيمة وبقيت الإشارة، صار النظر إليها خطرًا.
     في هذا الفصل تكتب العلاقة بين الإشارة والقيمة حين لا يحسمها المترجم وحده.
   </p>
   <div class="meta">
-    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch10-03-lifetime-syntax.html"><bdi>The Rust Programming Language — chapter 10.3</bdi></a></span>
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch10-03-lifetime-syntax.html">The Rust Programming Language — chapter 10.3</a></span>
     <span>مستوى: متوسط</span>
     <span>قراءة: 50 دقيقة</span>
   </div>
@@ -226,7 +226,7 @@ fn main() {
   </details>
 </div>
 
-<h2 id="struct">4. إشارة محفوظة داخل struct<a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
+<h2 id="struct">4. إشارة محفوظة داخل <bdi>struct</bdi><a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف يحمل النوع إشارة، وما الشرط الذي يقبله المترجم.</p>
 
 <p>تريد أن تحفظ جزءًا من نص، بلا نسخ الحروف. الجزء إشارة إلى النص الأصلي.</p>
@@ -271,7 +271,7 @@ fn main() {
 </div>
 
 <p>لو انتهى <code>novel</code> قبل طباعة <code>excerpt</code>، لرفض المترجم الطباعة. الإشارة داخل <code>excerpt</code> لا تعيش بعد النص.</p>
-<p><code>field</code> (الحقل) هنا هو الموضع داخل النوع، كما في فصل struct. كتبنا <code>part</code> إشارة، لا نصًا مستقلًا.</p>
+<p><code>field</code> (الحقل) هنا هو الموضع داخل النوع، كما في فصل <bdi>struct</bdi>. كتبنا <code>part</code> إشارة، لا نصًا مستقلًا.</p>
 
 <h2 id="missing">5. رسالة الخطأ: إشارة بلا مصدر في التوقيع<a class="anchor" href="#missing" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ماذا يطلب المترجم حين تعيد الدالة إشارة ولا يظهر في التوقيع من أين جاءت.</p>
@@ -280,7 +280,7 @@ fn main() {
 <p>المترجم يرفض التوقيع أولًا، لأنه يرى إشارة عائدة بلا اسم رباط وبلا معامل يمكن ربطها به.</p>
 
 <div class="errbox">
-  <div class="head">error[E0106]: missing lifetime specifier</div>
+  <div class="head">error[E0106]: missing <bdi>lifetime</bdi> specifier</div>
   <div class="body">
     <div class="out rust"><span class="e-code">error[E0106]</span>: missing <bdi>lifetime</bdi> specifier
  --&gt; src/main.rs:1:16
@@ -305,11 +305,11 @@ For more information about this error, try `rustc --explain E0106`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى الرسالة</dt>
-      <dd>missing lifetime specifier معناها «اسم الرباط ناقص». النوع العائد إشارة، والتوقيع لم يقل إلى متى تبقى.</dd>
+      <dd>missing <bdi>lifetime</bdi> specifier معناها «اسم الرباط ناقص». النوع العائد إشارة، والتوقيع لم يقل إلى متى تبقى.</dd>
       <dt>أين الخطأ؟</dt>
       <dd>في السطر 1، عند <code>&amp;String</code>. الدالة <code>dangle</code> لا تأخذ أي معامل.</dd>
       <dt>ماذا كان ينتظر؟</dt>
-      <dd>كلمة expected named lifetime معناها أنه توقّع اسم رباط مكتوبًا، أو معاملًا يدخل وتخرج منه الإشارة.</dd>
+      <dd>كلمة expected named <bdi>lifetime</bdi> معناها أنه توقّع اسم رباط مكتوبًا، أو معاملًا يدخل وتخرج منه الإشارة.</dd>
       <dt>ماذا وجد؟</dt>
       <dd>وجد إشارة بلا اسم. وسطر help يقول إن القيمة العائدة مستعارة، ولا توجد قيمة في التوقيع تُستعار منها.</dd>
       <dt>كيف تصلحه؟</dt>
@@ -458,7 +458,7 @@ longest: longer</div>
   <li><code>longest</code> تأخذ إشارتين. هنا كُتب <code>'a</code> لأن القواعد لا تختار بين المعاملين. طُبع <code>longest: longer</code>.</li>
 </ol>
 
-<p><code>text[..index]</code> تأخذ قطعة من النص حتى موضع الفراغ. هذه القطعة إشارة إلى النص الأصلي، من فصل ownership.</p>
+<p><code>text[..index]</code> تأخذ قطعة من النص حتى موضع الفراغ. هذه القطعة إشارة إلى النص الأصلي، من فصل <bdi>ownership</bdi>.</p>
 
 <div class="ask"><strong>سؤال:</strong> هل غياب <code>'a</code> من <code>first_word</code> يعني أن النتيجة بلا رباط؟</div>
 <p>لا. الرباط موجود، والمترجم كتبه في الفحص. أنت فقط لم تحتج إلى كتابته، لأن المصدر واحد.</p>
@@ -607,6 +607,7 @@ impl&lt;'a&gt; Sentence&lt;'a&gt; {
   <a href="traits.html"><small>السابق</small><strong>الـ trait</strong></a>
   <a href="testing.html"><small>التالي</small><strong>الاختبارات</strong></a>
 </nav>
+
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>

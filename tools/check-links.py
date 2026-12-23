@@ -16,6 +16,17 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from site_pages import pages as site_pages  # noqa: E402
 
+
+# A check that finds nothing to check has not passed. This runs on an unzipped
+# copy, a half-copied tree or a renamed folder, and an empty glob looks exactly
+# like a clean result, so say so and fail instead of printing "clean".
+def _require_input(items, label):
+    items = list(items)
+    if not items:
+        print("%s: found no input to check; refusing to report clean" % label)
+        raise SystemExit(2)
+    return items
+
 HREF = re.compile(r'(?:href|src)="([^"]+)"')
 ID = re.compile(r'\bid="([^"]+)"')
 
@@ -45,7 +56,7 @@ def main():
                 problems.append((rel, href, "no such anchor in " + target))
 
     # the numbers the site prints must match the disk
-    chapters = len(list((ROOT / "chapters").glob("*.html")))
+    chapters = len(_require_input((ROOT / "chapters").glob("*.html"), 'check-links'))
     errors = len([p for p in (ROOT / "errors").glob("*.html") if p.name != "index.html"])
     index = (ROOT / "index.html").read_text(encoding="utf-8")
     m = re.search(r"([0-9]+) فصلًا", index)

@@ -62,8 +62,8 @@
     في هذا الفصل ترى البرنامج الذي يُرفض، ثم الأداة التي تحلّ ذلك الرفض وحده.
   </p>
   <div class="meta">
-    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch15-00-smart-pointers.html"><bdi>The Rust Programming Language — chapter 15</bdi></a></span>
-    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/std/box.html"><bdi>Rust by Example — std::boxed</bdi></a></span>
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch15-00-smart-pointers.html">The Rust Programming Language — chapter 15</a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/std/box.html">Rust by Example — std::boxed</a></span>
     <span>مستوى: متقدّم</span>
     <span>قراءة: 50 دقيقة</span>
   </div>
@@ -76,7 +76,7 @@
   <p>جرّب كل مثال بنفسك: انسخه إلى <code>src/main.rs</code>، ثم شغّله بالأمر <code>cargo run</code>.</p>
 </div>
 
-<h2 id="idea">1. ما الذي يجعل الـ pointer ذكيًا<a class="anchor" href="#idea" aria-hidden="true">#</a></h2>
+<h2 id="idea">1. ما الذي يجعل الـ <bdi>pointer</bdi> ذكيًا<a class="anchor" href="#idea" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <code>address</code> يشير إلى قيمة، ونوع يملك القيمة التي يشير إليها.</p>
 
 <p>تخيّل ورقة فيها رقم بيت. الورقة تدلّك على البيت، لكنها لا تملك البيت.</p>
@@ -85,24 +85,24 @@
 <p>في <a href="ownership.html">فصل ownership</a> رأيت مكانين للقيم. الـ <code>stack</code> (المكدس) يحفظ ما حجمه معلوم وثابت. والـ <code>heap</code> (الكومة) تحفظ ما قد يطول، مثل حروف <code>String</code>.</p>
 
 <p>الـ <code>pointer</code> (المؤشر) اسم عام لأي قيمة تحمل <code>address</code>. والـ <code>reference</code> نوع من الـ <code>pointer</code>، لكنه لا يملك ما يشير إليه.</p>
-<p>الـ smart pointer نوع يستعمل كالـ <code>reference</code> في القراءة. ويزيد عليه أمرًا واحدًا: <b>يملك القيمة، ويعرف متى يحرّرها.</b></p>
+<p>الـ smart <bdi>pointer</bdi> نوع يستعمل كالـ <code>reference</code> في القراءة. ويزيد عليه أمرًا واحدًا: <b>يملك القيمة، ويعرف متى يحرّرها.</b></p>
 <p><code>Deref</code> قاعدة تقول للمترجم كيف يقرأ القيمة التي يشير إليها النوع. ثم <code>Drop</code> عمل يحرّر القيمة حين ينتهي الـ <code>scope</code> (النطاق). شرح كل اسم يأتي في درسه.</p>
 
 <p>استعملت نوعين من هذا القبيل من قبل، دون هذا الاسم. <code>String</code>، <code>Vec</code> يملكان بيانات على الـ <code>heap</code>. وحين ينتهي الـ <code>scope</code>، يُحرَّر ذلك المكان.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>الـ <code>reference</code> يشير ولا يملك. والـ smart pointer يشير، ويملك، ويحرّر عند نهاية الـ <code>scope</code>.</p>
+  <p>الـ <code>reference</code> يشير ولا يملك. والـ smart <bdi>pointer</bdi> يشير، ويملك، ويحرّر عند نهاية الـ <code>scope</code>.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ما الفرق الذي يهمّك بين <code>reference</code> وبين smart pointer؟</p>
+  <p class="q">توقّع: ما الفرق الذي يهمّك بين <code>reference</code> وبين smart <bdi>pointer</bdi>؟</p>
   <details>
     <summary>لا فرق، فكلاهما <code>address</code> في الذاكرة.</summary>
-    <p>الـ <code>address</code> جزء من الصورة. الفرق أن الـ smart pointer يملك القيمة، ويعرف متى يحرّرها. والـ <code>reference</code> لا يفعل ذلك.</p>
+    <p>الـ <code>address</code> جزء من الصورة. الفرق أن الـ smart <bdi>pointer</bdi> يملك القيمة، ويعرف متى يحرّرها. والـ <code>reference</code> لا يفعل ذلك.</p>
   </details>
   <details>
-    <summary>الـ smart pointer يملك القيمة التي يشير إليها.</summary>
+    <summary>الـ smart <bdi>pointer</bdi> يملك القيمة التي يشير إليها.</summary>
     <p>نعم. لذلك يستطيع أن يحرّرها وحده حين ينتهي الـ <code>scope</code>، بلا أن تكتب أنت أمر التحرير.</p>
   </details>
   <details>
@@ -310,7 +310,7 @@ let owned: String = borrowed; // rejected</code></pre>
   </details>
 </div>
 
-<h2 id="drop">4. Drop: ماذا يحدث حين ينتهي الـ scope<a class="anchor" href="#drop" aria-hidden="true">#</a></h2>
+<h2 id="drop">4. Drop: ماذا يحدث حين ينتهي الـ <bdi>scope</bdi><a class="anchor" href="#drop" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> متى تُحرَّر القيمة، وكيف تضيف عملًا إلى لحظة التحرير.</p>
 
 <p>فتحت ملفًا وتريد إغلاقه حين ينتهي العمل. حين ينتهي <code>scope</code> القيمة، تُحرَّر. هذا اسمه <code>drop</code> (التحرير التلقائي).</p>
@@ -384,7 +384,7 @@ dropping first</div>
 <p>السحب ينقل <code>ownership</code> الخاصة بالـ <code>field</code>، فيبقى النوع ناقصًا. لكن <code>Drop</code> يحتاج القيمة كاملة حين يعمل. لذلك يرفض المترجم هذا السحب.</p>
 
 <div class="errbox">
-  <div class="head">error[E0509]: cannot move out of type `Holder`, which implements the `Drop` trait</div>
+  <div class="head">error[E0509]: cannot <bdi>move</bdi> out of type `Holder`, which implements the `Drop` <bdi>trait</bdi></div>
   <div class="body">
     <div class="out rust"><span class="e-code">error[E0509]</span>: cannot <bdi>move</bdi> out of type `Holder`, which implements the `Drop` <bdi>trait</bdi>
   --&gt; src/main.rs:15:17
@@ -410,13 +410,13 @@ For more information about this error, try `rustc --explain E0509`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى الرسالة</dt>
-      <dd>cannot move out معناها «لا يمكن النقل إلى خارج». وعبارة implements the Drop trait معناها «ينفّذ Drop».</dd>
+      <dd>cannot <bdi>move</bdi> out معناها «لا يمكن النقل إلى خارج». وعبارة implements the Drop <bdi>trait</bdi> معناها «ينفّذ Drop».</dd>
       <dt>أين الخطأ</dt>
       <dd>في أخذ <code>holder.value</code>. هذا الـ <code>field</code> نص، والنص لا يُنسخ تلقائيًا.</dd>
       <dt>ماذا كان المترجم ينتظر</dt>
       <dd>أن تبقى القيمة كاملة حتى يعمل <code>Drop</code>. لذلك اقترح <code>reference</code> أو <code>clone</code>.</dd>
       <dt>ماذا وجد</dt>
-      <dd>نقلًا للـ <code>field</code>. كلمة move تعني <code>move</code> (نقل الملكية)، أي أن القيمة صارت لمتغيّر آخر.</dd>
+      <dd>نقلًا للـ <code>field</code>. كلمة <bdi>move</bdi> تعني <code>move</code> (نقل الملكية)، أي أن القيمة صارت لمتغيّر آخر.</dd>
       <dt>كيف تصلحه</dt>
       <dd>خذ <code>reference</code> للقراءة، أو انقل القيمة واترك بديلًا في مكانها.</dd>
     </dl>
@@ -443,7 +443,7 @@ let b = shared; // rejected</code></pre>
 <p><code>clone</code> (الاستنساخ) ينسخ الحروف كلها. أنت أردت قيمة واحدة يراها الاسمان.</p>
 
 <p><code>Rc&lt;T&gt;</code> يحلّ هذا الرفض. <b><code>Rc</code> يسمح لأكثر من متغيّر أن يملك القيمة نفسها، ويحفظ عدد من يملكها.</b></p>
-<p>الحرفان من reference counting، أي عدّ الإحالات إلى القيمة. كل <code>owner</code> حيّ يزيد العدد واحدًا.</p>
+<p>الحرفان من <bdi>reference</bdi> counting، أي عدّ الإحالات إلى القيمة. كل <code>owner</code> حيّ يزيد العدد واحدًا.</p>
 <p>تخيّله كتابًا على بطاقته عدد المستعيرين. <code>Rc</code> يعطي قراءة مشتركة، ولا يعطي تعديلًا للجميع.</p>
 
 <p>هذا برنامج الدرس. يطبع العدد في موضعين فقط. لذلك سنتتبّع العدد بعد كل سطر، ثم نطابق ما طُبع.</p>
@@ -476,7 +476,6 @@ shared text / shared text / shared text</div>
   <li>الطباعة الثانية ترى العدد 3، لذلك ظهر <code>count after: 3</code>.</li>
   <li>السطر الأخير يطبع النص ثلاث مرات: من <code>shared</code>، ومن <code>a</code>، ومن <code>b</code>. النص واحد، لذلك تكرّر <code>shared text</code>.</li>
 </ol>
-
 
 <p>هذا البرنامج القصير يطبع العدد بعد كل خطوة، حتى ترى النقص بعينك:</p>
 
@@ -749,7 +748,6 @@ child sees parent</div>
 <h2 id="exercises">9. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> سبعة تمارين، تبدأ بالتوقّع وتنتهي بإشارة راجعة لا تحبس القيمة.</p>
 
-
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يقبل المترجم هذا السطر؟ <code>let n: i32 = Box::new(5);</code> إن رُفض، فما النوع الذي وُجد؟</span></li>
   <li><b>اشرح</b><span>لماذا يقبل المترجم <code>Box&lt;List&gt;</code> داخل <code>List</code>، ويرفض <code>List</code> وحدها داخل <code>List</code>؟ أجب بجملتين.</span></li>
@@ -903,6 +901,7 @@ after: 2</div>
 
 <p>إن كان <code>reference</code> يكفي، فلا حاجة إلى أدوات هذا الفصل.</p>
 <p>الفصل القادم <a href="concurrency.html">concurrency</a> يشغّل أكثر من عمل معًا، ولا يكفي فيه <code>Rc</code>.</p>
+
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>

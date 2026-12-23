@@ -63,7 +63,7 @@
     وقواعد الفصل السادس تبقى كما هي: المجموعة تملك ما بداخلها، كما يملك المتغيّر قيمته.
   </p>
   <div class="meta">
-    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch08-00-common-collections.html"><bdi>The Rust Programming Language — chapter 8</bdi></a></span>
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch08-00-common-collections.html">The Rust Programming Language — chapter 8</a></span>
     <span>مستوى: أساسي</span>
     <span>قراءة: 40 دقيقة</span>
   </div>
@@ -75,7 +75,7 @@
   <p>وتحتاج <code>Option</code> من <a href="enums.html">فصل <code>enum</code></a>: <code>Some</code> تحمل قيمة، و <code>None</code> تعني لا قيمة. وتحتاج الحلقة <code>for</code> من <a href="control-flow.html">فصل التحكّم</a>.</p>
 </div>
 
-<h2 id="vec">1. Vec: قائمة تنمو<a class="anchor" href="#vec" aria-hidden="true">#</a></h2>
+<h2 id="vec">1. <bdi>Vec</bdi>: قائمة تنمو<a class="anchor" href="#vec" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تحفظ عدة قيم من نوع واحد، وكيف تقرأ موضعًا بأمان.</p>
 
 <p>تخيّل قائمة مشترين. العدد غير معروف سلفًا: قد يأتي مشترٍ جديد، وقد يغادر واحد. الـ <code>array</code> (المصفوفة) ثابتة الحجم، فلا تكفي، لأنك لا تعرف الطول قبل التشغيل.</p>
@@ -159,7 +159,7 @@ no ninth item</div>
   </details>
 </div>
 
-<h2 id="string">2. String: نص ينمو<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
+<h2 id="string">2. <bdi>String</bdi>: نص ينمو<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تطيل نصًّا، وكيف تفرّق بين عدد البايتات وعدد الحروف.</p>
 
 <p>في فصل المتغيّرات رأيت نوعين للنص. <code>&amp;str</code> نص تقرؤه، وغالبًا لا تغيّر طوله. أما <code>String</code> فنص تملكه، ويستطيع أن يطول.</p>
@@ -327,7 +327,7 @@ println!("{first}");</code></pre>
 </ol>
 
 <div class="errbox">
-  <div class="head">error[E0502]: cannot borrow `numbers` as mutable because it is also borrowed as immutable</div>
+  <div class="head">error[E0502]: cannot <bdi>borrow</bdi> `numbers` as <bdi>mutable</bdi> because it is also borrowed as <bdi>immutable</bdi></div>
   <div class="body">
     <div class="out rust"><span class="e-code">error[E0502]</span>: cannot <bdi>borrow</bdi> `numbers` as <bdi>mutable</bdi> because it is also borrowed as <bdi>immutable</bdi>
  --&gt; src/main.rs:4:5
@@ -518,6 +518,7 @@ joined: alpha-beta!</div>
   <a href="modules.html"><small>السابق</small><strong>الحزم والوحدات</strong></a>
   <a href="error-handling.html"><small>التالي</small><strong>معالجة الأخطاء</strong></a>
 </nav>
+
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
   <p class="rail__title">محتويات الفصل</p>
