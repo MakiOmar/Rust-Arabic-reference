@@ -70,15 +70,15 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج من <a href="variables.html">فصل المتغيّرات</a> أن <code dir="ltr">let mut</code> تسمح بتغيير القيمة، وأن <code dir="ltr">String</code> نص، وأن لكل قيمة نوعًا.</p>
-  <p>وتحتاج من <a href="control-flow.html">الفصل السابق</a> الشرط <code dir="ltr">if</code> مع <code dir="ltr">else if</code>، والحلقة <code dir="ltr">loop</code> مع <code dir="ltr">break</code>.</p>
+  <p>تحتاج من <a href="variables.html">فصل المتغيّرات</a> أن <code>let mut</code> تسمح بتغيير القيمة، وأن <code>String</code> نص، وأن لكل قيمة نوعًا.</p>
+  <p>وتحتاج من <a href="control-flow.html">الفصل السابق</a> الشرط <code>if</code> مع <code>else if</code>، والحلقة <code>loop</code> مع <code>break</code>.</p>
 </div>
 
 <h2 id="whole">القسم 1. البرنامج كله<a class="anchor" href="#whole" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ماذا تفعل اللعبة من أولها إلى آخرها، قبل أن نقرأ كل قطعة وحدها.</p>
 
 <p>اللعبة تحفظ العدد 7. وتطلب منك تخمينًا بين 1 و 10. ثم تقول: أصبت، أو تخمينك أصغر، أو تخمينك أكبر. وتعيد السؤال حتى تصيب.</p>
-<p>اقرأ البرنامج مرة، ولا تتوقف عند كل رمز. الدروس التالية تشرح القطع الجديدة. أما <code dir="ltr">let</code>، ثم <code dir="ltr">loop</code>، ثم <code dir="ltr">if</code>، فقد رأيتها في الفصول السابقة.</p>
+<p>اقرأ البرنامج مرة، ولا تتوقف عند كل رمز. الدروس التالية تشرح القطع الجديدة. أما <code>let</code>، ثم <code>loop</code>، ثم <code>if</code>، فقد رأيتها في الفصول السابقة.</p>
 
 <figure class="code" id="block-05-guess">
   <div class="code__bar"><span class="code__name">code/chapters/05-guess.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -120,16 +120,16 @@ you got it in 3 attempts</div>
 
 <p>شغّلنا البرنامج بثلاثة تخمينات، بالترتيب: 3، ثم 9، ثم 7. والمخرجات أعلاه هي ما ظهر فعلًا.</p>
 <ol>
-  <li>طُلب التخمين، وكُتب 3. العدد 3 أصغر من 7، فطُبع <code dir="ltr">too low</code>، أي «أصغر مما ينبغي».</li>
-  <li>أُعيد السؤال، وكُتب 9. العدد 9 أكبر من 7، فطُبع <code dir="ltr">too high</code>، أي «أكبر مما ينبغي».</li>
-  <li>أُعيد السؤال، وكُتب 7. التخمين يساوي العدد السري، فطُبع <code dir="ltr">you got it in 3 attempts</code>، أي «أصبت في 3 محاولات».</li>
+  <li>طُلب التخمين، وكُتب 3. العدد 3 أصغر من 7، فطُبع <code>too low</code>، أي «أصغر مما ينبغي».</li>
+  <li>أُعيد السؤال، وكُتب 9. العدد 9 أكبر من 7، فطُبع <code>too high</code>، أي «أكبر مما ينبغي».</li>
+  <li>أُعيد السؤال، وكُتب 7. التخمين يساوي العدد السري، فطُبع <code>you got it in 3 attempts</code>، أي «أصبت في 3 محاولات».</li>
 </ol>
 
 <p>العدد السري هنا ثابت، وهو 7. لذلك إن أعدت اللعب بالتخمينات نفسها، رأيت النتيجة نفسها. وتغيير هذا العدد تمرين في آخر الفصل.</p>
 
 <div class="ask"><strong>سؤال:</strong> هل يجب أن أفهم كل سطر قبل أن أشغّل اللعبة؟</div>
 <p>لا. شغّلها أولًا، والعب جولة. ثم ارجع إلى الدروس التالية، واقرأ كل قطعة وأنت تعرف أين تظهر في اللعبة.</p>
-<p>انسخ البرنامج إلى <code dir="ltr">src/main.rs</code> في مشروع جديد، مثل <code dir="ltr">cargo new guess</code>، ثم اكتب <code dir="ltr">cargo run</code> من داخل مجلد المشروع.</p>
+<p>انسخ البرنامج إلى <code>src/main.rs</code> في مشروع جديد، مثل <code>cargo new guess</code>، ثم اكتب <code>cargo run</code> من داخل مجلد المشروع.</p>
 
 <h2 id="input">القسم 2. قراءة سطر من الطرفية<a class="anchor" href="#input" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف يقرأ البرنامج ما تكتبه، ولماذا يحتاج متغيّرًا قابلًا للتغيير، وما معنى الرموز الجديدة في هذا الجزء.</p>
@@ -139,19 +139,19 @@ you got it in 3 attempts</div>
 
 <p>أول سطر في الملف لم نره من قبل:</p>
 
-<pre class="snippet"><code dir="ltr">use std::io;</code></pre>
+<pre class="snippet"><code>use std::io;</code></pre>
 
-<p>كلمة <code dir="ltr">use</code> معناها «استخدم». وهي تجلب أداة جاهزة حتى تذكرها باسم قصير.</p>
-<p>الاسم <code dir="ltr">std</code> هو المكتبة القياسية، أي الأدوات التي تأتي مع Rust. والاسم <code dir="ltr">io</code> اختصار كلمتين: input، ثم output. ومعناهما الإدخال والإخراج.</p>
-<p>العلامتان <code dir="ltr">::</code> تفصلان بين اسم وأداة داخله. رأيت الشكل نفسه في فصل المتغيّرات، في <code dir="ltr">String::from</code>. هنا <code dir="ltr">std::io</code> تعني: أداة الإدخال التي داخل المكتبة القياسية.</p>
-<p>بعد هذا السطر تستطيع أن تكتب <code dir="ltr">io::stdin</code> بدل الاسم الطويل. وتنظيم الأسماء في ملفات أكثر يأتي في فصل الوحدات، واسمها هناك <code dir="ltr">module</code>.</p>
+<p>كلمة <code>use</code> معناها «استخدم». وهي تجلب أداة جاهزة حتى تذكرها باسم قصير.</p>
+<p>الاسم <code>std</code> هو المكتبة القياسية، أي الأدوات التي تأتي مع Rust. والاسم <code>io</code> اختصار كلمتين: input، ثم output. ومعناهما الإدخال والإخراج.</p>
+<p>العلامتان <code>::</code> تفصلان بين اسم وأداة داخله. رأيت الشكل نفسه في فصل المتغيّرات، في <code>String::from</code>. هنا <code>std::io</code> تعني: أداة الإدخال التي داخل المكتبة القياسية.</p>
+<p>بعد هذا السطر تستطيع أن تكتب <code>io::stdin</code> بدل الاسم الطويل. وتنظيم الأسماء في ملفات أكثر يأتي في فصل الوحدات، واسمها هناك <code>module</code>.</p>
 
 <p>قبل القراءة، ينشئ البرنامج مكانًا فارغًا يحفظ فيه السطر:</p>
 
-<pre class="snippet"><code dir="ltr">let mut input = String::new();</code></pre>
+<pre class="snippet"><code>let mut input = String::new();</code></pre>
 
-<p><code dir="ltr">String::new()</code> تنشئ نصًا فارغًا. والقوسان الفارغان يعنيان: لا قيمة ابتدائية غير الفراغ. والاسم <code dir="ltr">input</code> سيحمل ما تكتبه.</p>
-<p>كتبت <code dir="ltr">mut</code> لأن النص سيتغيّر بعد إنشائه. القراءة تضع الحروف داخله. ولو حذفت <code dir="ltr">mut</code>، لرفض المترجم، كما عرفت في فصل المتغيّرات: القيمة ثابتة ما لم تطلب التغيير.</p>
+<p><code>String::new()</code> تنشئ نصًا فارغًا. والقوسان الفارغان يعنيان: لا قيمة ابتدائية غير الفراغ. والاسم <code>input</code> سيحمل ما تكتبه.</p>
+<p>كتبت <code>mut</code> لأن النص سيتغيّر بعد إنشائه. القراءة تضع الحروف داخله. ولو حذفت <code>mut</code>، لرفض المترجم، كما عرفت في فصل المتغيّرات: القيمة ثابتة ما لم تطلب التغيير.</p>
 
 <p>ثم تأتي القراءة، مكتوبة على ثلاثة أسطر حتى تسهل قراءتها:</p>
 
@@ -161,13 +161,13 @@ you got it in 3 attempts</div>
 
 <p>اقرأها من أعلى:</p>
 <ol>
-  <li><code dir="ltr">io::stdin()</code> تفتح طريق القراءة من لوحة المفاتيح. وكلمة stdin معناها «الإدخال القياسي»، وهو هنا ما تكتبه في الطرفية.</li>
-  <li>النقطة <code dir="ltr">.</code> ثم <code dir="ltr">read_line</code> تعني: نفّذ هذه العملية على ما قبل النقطة. وهذه العملية تقرأ سطرًا واحدًا، حتى تضغط Enter.</li>
-  <li><code dir="ltr">&amp;mut input</code> تعطي عملية القراءة إذنًا أن تكتب داخل <code dir="ltr">input</code>. علامة <code dir="ltr">&amp;</code> مع <code dir="ltr">mut</code> ستُشرح بالتفصيل في <a href="ownership.html">فصل <code dir="ltr">ownership</code> (الملكية)</a>. هنا يكفي: من دونها لا تستطيع القراءة أن تملأ النص.</li>
-  <li><code dir="ltr">expect</code> تقول: إن نجحت القراءة فأكمل. وإن فشلت، فأوقف البرنامج واطبع النص الذي كتبته بين القوسين.</li>
+  <li><code>io::stdin()</code> تفتح طريق القراءة من لوحة المفاتيح. وكلمة stdin معناها «الإدخال القياسي»، وهو هنا ما تكتبه في الطرفية.</li>
+  <li>النقطة <code>.</code> ثم <code>read_line</code> تعني: نفّذ هذه العملية على ما قبل النقطة. وهذه العملية تقرأ سطرًا واحدًا، حتى تضغط Enter.</li>
+  <li><code>&amp;mut input</code> تعطي عملية القراءة إذنًا أن تكتب داخل <code>input</code>. علامة <code>&amp;</code> مع <code>mut</code> ستُشرح بالتفصيل في <a href="ownership.html">فصل <code>ownership</code> (الملكية)</a>. هنا يكفي: من دونها لا تستطيع القراءة أن تملأ النص.</li>
+  <li><code>expect</code> تقول: إن نجحت القراءة فأكمل. وإن فشلت، فأوقف البرنامج واطبع النص الذي كتبته بين القوسين.</li>
 </ol>
 
-<p>فشل القراءة نادر في لعبة على جهازك. لكن Rust تطلب منك أن تذكر هذا الاحتمال، ولا تتجاهله. لذلك ظهرت <code dir="ltr">expect</code>.</p>
+<p>فشل القراءة نادر في لعبة على جهازك. لكن Rust تطلب منك أن تذكر هذا الاحتمال، ولا تتجاهله. لذلك ظهرت <code>expect</code>.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
@@ -175,13 +175,13 @@ you got it in 3 attempts</div>
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يصير داخل <code dir="ltr">input</code> بعد أن تكتب <code dir="ltr">7</code> وتضغط Enter؟ <a class="ref-block" href="#block-05-guess">(انظر الكتلة <code dir="ltr">code/chapters/05-guess.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يصير داخل <code>input</code> بعد أن تكتب <code>7</code> وتضغط Enter؟ <a class="ref-block" href="#block-05-guess">(انظر الكتلة <code>code/chapters/05-guess.rs</code>&#8288;)</a></p>
   <details>
     <summary>العدد 7، لأن ما كتبته رقم.</summary>
-    <p>لا. القراءة تحفظ ما كتبته نصًا. والتحويل إلى عدد خطوة تالية، وليست جزءًا من <code dir="ltr">read_line</code>.</p>
+    <p>لا. القراءة تحفظ ما كتبته نصًا. والتحويل إلى عدد خطوة تالية، وليست جزءًا من <code>read_line</code>.</p>
   </details>
   <details>
-    <summary>النص <code dir="ltr">7</code>، ومعه علامة السطر الجديد في آخره.</summary>
+    <summary>النص <code>7</code>، ومعه علامة السطر الجديد في آخره.</summary>
     <p>نعم. ضغط Enter جزء من السطر الذي وصل. ولهذا تأتي خطوة تنظيف قبل التحويل إلى عدد.</p>
   </details>
   <details>
@@ -198,15 +198,15 @@ you got it in 3 attempts</div>
 <pre class="snippet"><code>let guess: u32 =
     input.trim().parse().expect("that is not a number");</code></pre>
 
-<p>النوع <code dir="ltr">u32</code> عدد صحيح بلا سالب. والتخمين في هذه اللعبة لا يحتاج سالبًا، فاخترنا هذا النوع. ورأيت فكرة النوع في فصل المتغيّرات.</p>
+<p>النوع <code>u32</code> عدد صحيح بلا سالب. والتخمين في هذه اللعبة لا يحتاج سالبًا، فاخترنا هذا النوع. ورأيت فكرة النوع في فصل المتغيّرات.</p>
 <ol>
-  <li><code dir="ltr">input.trim()</code> تعطي نسخة من النص بعد حذف المسافات وعلامة السطر الجديد من الطرفين. فإن كان الداخل <code dir="ltr">7</code> مع سطر جديد، صار النص <code dir="ltr">7</code> وحده.</li>
-  <li><code dir="ltr">parse()</code> تحاول أن تقرأ هذا النص على أنه عدد. والنوع <code dir="ltr">u32</code> مكتوب عند <code dir="ltr">guess</code>، فتعرف <code dir="ltr">parse</code> أي نوع من الأعداد نريد.</li>
-  <li>إن نجح التحويل، حُفظ العدد في <code dir="ltr">guess</code>. وبعد التخمين 3، تصير قيمة <code dir="ltr">guess</code> هي 3.</li>
-  <li><code dir="ltr">expect</code> هنا توقف البرنامج إن فشل التحويل، وتطبع <code dir="ltr">that is not a number</code>، أي «هذا ليس عددًا».</li>
+  <li><code>input.trim()</code> تعطي نسخة من النص بعد حذف المسافات وعلامة السطر الجديد من الطرفين. فإن كان الداخل <code>7</code> مع سطر جديد، صار النص <code>7</code> وحده.</li>
+  <li><code>parse()</code> تحاول أن تقرأ هذا النص على أنه عدد. والنوع <code>u32</code> مكتوب عند <code>guess</code>، فتعرف <code>parse</code> أي نوع من الأعداد نريد.</li>
+  <li>إن نجح التحويل، حُفظ العدد في <code>guess</code>. وبعد التخمين 3، تصير قيمة <code>guess</code> هي 3.</li>
+  <li><code>expect</code> هنا توقف البرنامج إن فشل التحويل، وتطبع <code>that is not a number</code>، أي «هذا ليس عددًا».</li>
 </ol>
 
-<p>التحويل يفشل مثلًا إن كتب اللاعب كلمة <code dir="ltr">seven</code>. ويفشل أيضًا إن بقي السطر الجديد في آخر النص، لأن <code dir="ltr">7</code> ثم سطر جديد ليس عددًا خالصًا.</p>
+<p>التحويل يفشل مثلًا إن كتب اللاعب كلمة <code>seven</code>. ويفشل أيضًا إن بقي السطر الجديد في آخر النص، لأن <code>7</code> ثم سطر جديد ليس عددًا خالصًا.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
@@ -215,24 +215,24 @@ you got it in 3 attempts</div>
 
 <div class="wrong">
   <span class="tag">حدود هذا الاختيار</span>
-  <pre><code dir="ltr">let guess: u32 = input.trim().parse().expect("not a number");</code></pre>
+  <pre><code>let guess: u32 = input.trim().parse().expect("not a number");</code></pre>
   <p>هذا الشكل يعمل حين يكون المكتوب عددًا. لكنه لا يعالج الخطأ داخل اللعبة. إن كُتب حرف، توقف البرنامج برسالة.</p>
-  <p>إعادة السؤال بعد حرف تحتاج طريقة لم نصل إليها. وستراها في <a href="error-handling.html">فصل معالجة الأخطاء</a>. وهنا <code dir="ltr">expect</code> توقف معلن، وليست معالجة كاملة.</p>
+  <p>إعادة السؤال بعد حرف تحتاج طريقة لم نصل إليها. وستراها في <a href="error-handling.html">فصل معالجة الأخطاء</a>. وهنا <code>expect</code> توقف معلن، وليست معالجة كاملة.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: كتب اللاعب <code dir="ltr">seven</code> بدل رقم، والبرنامج يستخدم <code dir="ltr">expect</code> كما في اللعبة. ماذا يحدث؟</p>
+  <p class="q">توقّع: كتب اللاعب <code>seven</code> بدل رقم، والبرنامج يستخدم <code>expect</code> كما في اللعبة. ماذا يحدث؟</p>
   <details>
     <summary>يُعتبر التخمين صفرًا، ثم يُقارن بالعدد السري.</summary>
     <p>لا. Rust لا تخترع عددًا حين يفشل التحويل. والفشل لا يصير صفرًا من نفسه.</p>
   </details>
   <details>
-    <summary>يتوقف البرنامج، وتظهر رسالة <code dir="ltr">that is not a number</code>.</summary>
-    <p>نعم. هذه الرسالة هي النص الذي كتبناه داخل <code dir="ltr">expect</code>. واللعبة لا تعود إلى السؤال بعد هذا التوقف.</p>
+    <summary>يتوقف البرنامج، وتظهر رسالة <code>that is not a number</code>.</summary>
+    <p>نعم. هذه الرسالة هي النص الذي كتبناه داخل <code>expect</code>. واللعبة لا تعود إلى السؤال بعد هذا التوقف.</p>
   </details>
   <details>
     <summary>يعيد البرنامج السؤال من نفسه، بلا كود إضافي.</summary>
-    <p>لا. الحلقة تعيد السؤال بعد تخمين ناجح التحويل فقط. أما فشل <code dir="ltr">expect</code> فينهي البرنامج.</p>
+    <p>لا. الحلقة تعيد السؤال بعد تخمين ناجح التحويل فقط. أما فشل <code>expect</code> فينهي البرنامج.</p>
   </details>
 </div>
 
@@ -241,26 +241,26 @@ you got it in 3 attempts</div>
 
 <p>بعد أن صار التخمين عددًا، تزيد اللعبة عدّاد المحاولات، ثم تقارن.</p>
 
-<pre class="snippet"><code dir="ltr">attempts += 1;</code></pre>
+<pre class="snippet"><code>attempts += 1;</code></pre>
 
-<p>بدأت <code dir="ltr">attempts</code> من 0، وهي <code dir="ltr">mut</code>. وبعد أول تخمين ناجح التحويل صارت 1. وبعد الثاني صارت 2. وبعد الثالث صارت 3. ولهذا قالت رسالة الفوز: 3 محاولات.</p>
+<p>بدأت <code>attempts</code> من 0، وهي <code>mut</code>. وبعد أول تخمين ناجح التحويل صارت 1. وبعد الثاني صارت 2. وبعد الثالث صارت 3. ولهذا قالت رسالة الفوز: 3 محاولات.</p>
 
-<p>المقارنة ثلاثة فروع، كما في شكل <code dir="ltr">else if</code> من الفصل السابق:</p>
+<p>المقارنة ثلاثة فروع، كما في شكل <code>else if</code> من الفصل السابق:</p>
 <ol>
-  <li><code dir="ltr">if guess == secret</code>: إن تساوى التخمين والعدد السري، اطبع رسالة الفوز، ثم <code dir="ltr">break</code> حتى تخرج من <code dir="ltr">loop</code>.</li>
-  <li><code dir="ltr">else if guess &lt; secret</code>: إن كان التخمين أصغر، اطبع <code dir="ltr">too low</code>. وهذا ما حدث مع 3.</li>
-  <li><code dir="ltr">else</code>: إن لم يصدق الشرطان، فالتخمين أكبر، فاطبع <code dir="ltr">too high</code>. وهذا ما حدث مع 9.</li>
+  <li><code>if guess == secret</code>: إن تساوى التخمين والعدد السري، اطبع رسالة الفوز، ثم <code>break</code> حتى تخرج من <code>loop</code>.</li>
+  <li><code>else if guess &lt; secret</code>: إن كان التخمين أصغر، اطبع <code>too low</code>. وهذا ما حدث مع 3.</li>
+  <li><code>else</code>: إن لم يصدق الشرطان، فالتخمين أكبر، فاطبع <code>too high</code>. وهذا ما حدث مع 9.</li>
 </ol>
 
-<p>الحلقة <code dir="ltr">loop</code> تعيد كل ما في جسمها: طلب التخمين، والقراءة، والتحويل، والعدّ، والمقارنة. ولا تتوقف إلا عند <code dir="ltr">break</code>، أي عند الإصابة.</p>
-<p>لذلك بعد <code dir="ltr">too low</code> عاد البرنامج فطبع طلب التخمين مرة ثانية. ولم يخرج من اللعبة.</p>
+<p>الحلقة <code>loop</code> تعيد كل ما في جسمها: طلب التخمين، والقراءة، والتحويل، والعدّ، والمقارنة. ولا تتوقف إلا عند <code>break</code>، أي عند الإصابة.</p>
+<p>لذلك بعد <code>too low</code> عاد البرنامج فطبع طلب التخمين مرة ثانية. ولم يخرج من اللعبة.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
   <p>قارن عددًا بعدد من النوع نفسه. وإن اختلف النوعان، رفض المترجم المقارنة.</p>
 </div>
 
-<p>الرسالة التالية من ملف قريب من اللعبة. فيه <code dir="ltr">let secret: i32 = 7;</code>، أي أن العدد السري كُتب نوعه صراحة <code dir="ltr">i32</code>. والتخمين <code dir="ltr">guess</code> نوعه <code dir="ltr">u32</code>. ثم تأتي المقارنة <code dir="ltr">guess == secret</code>.</p>
+<p>الرسالة التالية من ملف قريب من اللعبة. فيه <code>let secret: i32 = 7;</code>، أي أن العدد السري كُتب نوعه صراحة <code>i32</code>. والتخمين <code>guess</code> نوعه <code>u32</code>. ثم تأتي المقارنة <code>guess == secret</code>.</p>
 
 <div class="errbox">
   <div class="head">error[E0308]: mismatched types</div>
@@ -286,19 +286,19 @@ For more information about this error, try `rustc --explain E0308`.</div>
       <dt>معنى الرسالة</dt>
       <dd>mismatched types معناها «النوعان لا يتطابقان». والمقارنة هنا بين عددين من نوعين مختلفين.</dd>
       <dt>أين الخطأ</dt>
-      <dd>السطر 10 في ذلك الملف، عند المقارنة. والشرطة تحت <code dir="ltr">secret</code> تقول إن هذا الطرف هو الذي اختلف.</dd>
+      <dd>السطر 10 في ذلك الملف، عند المقارنة. والشرطة تحت <code>secret</code> تقول إن هذا الطرف هو الذي اختلف.</dd>
       <dt>ماذا كان ينتظر، وماذا وجد</dt>
-      <dd>توقّع <code dir="ltr">u32</code>، لأن <code dir="ltr">guess</code> من هذا النوع. ووجد <code dir="ltr">i32</code>، لأن <code dir="ltr">secret</code> كُتب بهذا النوع. والجملة expected because this is <code dir="ltr">u32</code> معناها: متوقع هذا النوع لأن الطرف الأول <code dir="ltr">u32</code>.</dd>
+      <dd>توقّع <code>u32</code>، لأن <code>guess</code> من هذا النوع. ووجد <code>i32</code>، لأن <code>secret</code> كُتب بهذا النوع. والجملة expected because this is <code>u32</code> معناها: متوقع هذا النوع لأن الطرف الأول <code>u32</code>.</dd>
       <dt>ماذا تقترح المساعدة</dt>
-      <dd>تقترح تحويل <code dir="ltr">i32</code> إلى <code dir="ltr">u32</code> بـ <code dir="ltr">try_into</code> ثم <code dir="ltr">unwrap</code>. والتحويل يتوقف إن لم يتسع الناتج. وهذا الاقتراح يعمل، لكنه أطول مما تحتاج هنا.</dd>
+      <dd>تقترح تحويل <code>i32</code> إلى <code>u32</code> بـ <code>try_into</code> ثم <code>unwrap</code>. والتحويل يتوقف إن لم يتسع الناتج. وهذا الاقتراح يعمل، لكنه أطول مما تحتاج هنا.</dd>
       <dt>إصلاح أوضح من اقتراح الرسالة</dt>
-      <dd>اكتب النوع نفسه للطرفين. مثلًا اجعل <code dir="ltr">secret</code> من نوع <code dir="ltr">u32</code>، أو احذف نوع <code dir="ltr">secret</code> واترك المترجم يستنتجه من المقارنة.</dd>
+      <dd>اكتب النوع نفسه للطرفين. مثلًا اجعل <code>secret</code> من نوع <code>u32</code>، أو احذف نوع <code>secret</code> واترك المترجم يستنتجه من المقارنة.</dd>
     </dl>
   </div>
 </div>
 
-<p>في برنامج اللعبة لم نكتب نوع <code dir="ltr">secret</code>. فرأى المترجم المقارنة مع <code dir="ltr">guess</code>، واستنتج أن <code dir="ltr">secret</code> أيضًا <code dir="ltr">u32</code>. لذلك عملت المقارنة.</p>
-<p>أما إن كتبت <code dir="ltr">i32</code> لأحد الطرفين، وكتبت <code dir="ltr">u32</code> للآخر، فلن يستنتج المترجم نوعًا يصلح الاثنين. والخطأ يظهر عند <code dir="ltr">==</code>.</p>
+<p>في برنامج اللعبة لم نكتب نوع <code>secret</code>. فرأى المترجم المقارنة مع <code>guess</code>، واستنتج أن <code>secret</code> أيضًا <code>u32</code>. لذلك عملت المقارنة.</p>
+<p>أما إن كتبت <code>i32</code> لأحد الطرفين، وكتبت <code>u32</code> للآخر، فلن يستنتج المترجم نوعًا يصلح الاثنين. والخطأ يظهر عند <code>==</code>.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
@@ -311,11 +311,11 @@ For more information about this error, try `rustc --explain E0308`.</div>
 <p>اللعبة تعمل، وهذا يكفي لهذا الفصل. لكن ثلاثة أشياء فيها مكتوبة بأبسط شكل، لا بأفضل شكل.</p>
 <ol>
   <li>العدد السري ثابت، هو 7. من يلعب مرة ثانية يعرف الجواب. والاختيار المتغيّر يحتاج أدوات لم نشرحها بعد.</li>
-  <li>إن كُتب حرف، توقف البرنامج بـ <code dir="ltr">expect</code>. والأفضل أن تعتذر اللعبة وتعيد السؤال. وهذا يأتي مع معالجة الأخطاء.</li>
-  <li>المقارنة مكتوبة بسلسلة من <code dir="ltr">if</code> ثم <code dir="ltr">else if</code>. وحين تصل إلى <code dir="ltr">match</code> (المطابقة) ستكتب الفروع بشكل آخر. وتُشرح <code dir="ltr">match</code> في فصل <code dir="ltr">enum</code> (التعداد).</li>
+  <li>إن كُتب حرف، توقف البرنامج بـ <code>expect</code>. والأفضل أن تعتذر اللعبة وتعيد السؤال. وهذا يأتي مع معالجة الأخطاء.</li>
+  <li>المقارنة مكتوبة بسلسلة من <code>if</code> ثم <code>else if</code>. وحين تصل إلى <code>match</code> (المطابقة) ستكتب الفروع بشكل آخر. وتُشرح <code>match</code> في فصل <code>enum</code> (التعداد).</li>
 </ol>
 
-<p><code dir="ltr">match</code> تقارن قيمة بعدة احتمالات، وتختار فرعًا واحدًا. لا تحتاجها حتى تعمل هذه اللعبة. وذكرناها حتى تعرف اسم ما سيأتي، لا حتى تستخدمها الآن.</p>
+<p><code>match</code> تقارن قيمة بعدة احتمالات، وتختار فرعًا واحدًا. لا تحتاجها حتى تعمل هذه اللعبة. وذكرناها حتى تعرف اسم ما سيأتي، لا حتى تستخدمها الآن.</p>
 
 <div class="ask"><strong>سؤال:</strong> هل اللعبة ناقصة إن بقي العدد السري 7؟</div>
 <p>هي لعبة صحيحة القواعد، لكنها سهلة بعد أول جولة. للتمرين الحالي هذا مقصود: تستطيع أن تتوقع النتيجة، فتعرف هل برنامجك يعمل.</p>
@@ -324,34 +324,34 @@ For more information about this error, try `rustc --explain E0308`.</div>
 <h2 id="exercises">القسم 6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين، ثم تعدّلها.</p>
 
-<p>حاول أولًا دون أن تفتح الحلول. وشغّل كل تعديل بـ <code dir="ltr">cargo run</code>.</p>
+<p>حاول أولًا دون أن تفتح الحلول. وشغّل كل تعديل بـ <code>cargo run</code>.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>ماذا يحدث لو حذفت <code dir="ltr">trim()</code> من سطر التحويل، ثم كتبت <code dir="ltr">7</code> وضغطت Enter؟</span></li>
-  <li><b>اشرح</b><span>لماذا كُتب <code dir="ltr">input</code> مع <code dir="ltr">mut</code>، بينما <code dir="ltr">secret</code> بلا <code dir="ltr">mut</code>؟ أجب بجملة من عندك.</span></li>
+  <li><b>توقّع</b><span>ماذا يحدث لو حذفت <code>trim()</code> من سطر التحويل، ثم كتبت <code>7</code> وضغطت Enter؟</span></li>
+  <li><b>اشرح</b><span>لماذا كُتب <code>input</code> مع <code>mut</code>، بينما <code>secret</code> بلا <code>mut</code>؟ أجب بجملة من عندك.</span></li>
   <li><b>عدّل</b><span>اجعل اللعبة تطبع، قبل كل تخمين، كم محاولة بقيت. والحد الأقصى خمس محاولات. إن نفدت المحاولات قبل الإصابة، فاطبع أن المحاولات انتهت، ثم أوقف اللعبة.</span></li>
   <li><b>ابنِ</b><span>اجعل العدد السري يتغيّر من تشغيل إلى تشغيل، بلا مكتبة خارجية. ويبقى العدد بين 1 و 10.</span></li>
 </ol>
 
 <details class="hint">
-  <summary>تلميح أول: ماذا يبقى في النص بلا <code dir="ltr">trim</code>؟</summary>
-  <p>تذكّر ما يصل بعد Enter. هل <code dir="ltr">parse</code> تقبل علامة السطر الجديد في آخر النص؟</p>
+  <summary>تلميح أول: ماذا يبقى في النص بلا <code>trim</code>؟</summary>
+  <p>تذكّر ما يصل بعد Enter. هل <code>parse</code> تقبل علامة السطر الجديد في آخر النص؟</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: أين يظهر الفشل؟</summary>
-  <p>الفشل عند التحويل، لا عند المقارنة. والرسالة تأتي من <code dir="ltr">expect</code> التي بعد <code dir="ltr">parse</code>.</p>
+  <p>الفشل عند التحويل، لا عند المقارنة. والرسالة تأتي من <code>expect</code> التي بعد <code>parse</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول</summary>
-  <p>يفشل التحويل، ويتوقف البرنامج برسالة <code dir="ltr">that is not a number</code>، مع أنك كتبت رقمًا. السبب أن السطر الجديد بقي في آخر النص.</p>
+  <p>يفشل التحويل، ويتوقف البرنامج برسالة <code>that is not a number</code>، مع أنك كتبت رقمًا. السبب أن السطر الجديد بقي في آخر النص.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
-  <p><code dir="ltr">input</code> يتغيّر، لأن القراءة تكتب فيه السطر. أما <code dir="ltr">secret</code> فلا يتغيّر بعد إنشائه، لذلك لا يحتاج <code dir="ltr">mut</code>.</p>
+  <p><code>input</code> يتغيّر، لأن القراءة تكتب فيه السطر. أما <code>secret</code> فلا يتغيّر بعد إنشائه، لذلك لا يحتاج <code>mut</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>احفظ عددًا للمحاولات الباقية، يبدأ من 5. في أول الحلقة، إن صار الباقي 0، فاطبع أن المحاولات انتهت، ثم <code dir="ltr">break</code>.</p>
+  <p>احفظ عددًا للمحاولات الباقية، يبدأ من 5. في أول الحلقة، إن صار الباقي 0، فاطبع أن المحاولات انتهت، ثم <code>break</code>.</p>
   <p>وإلا فاطبع الباقي، ثم اقرأ التخمين كالسابق. بعد نجاح التحويل، انقص الباقي واحدًا، ثم قارن. إن أصاب اللاعب، فاطبع رسالة الفوز واخرج.</p>
   <p>بهذا الشكل، خمسة تخمينات خاطئة تنهي اللعبة، والإصابة قبل ذلك تطبع رسالة الفوز.</p>
 </details>
@@ -365,7 +365,7 @@ let secs = SystemTime::now()
     .expect("time went backwards")
     .as_secs();
 let secret = (secs % 10) + 1;</code></pre>
-  <p>ضع هذه الأسطر مكان <code dir="ltr">let secret = 7;</code>. وأبق <code dir="ltr">use std::io;</code> كما هو. ثم شغّل اللعبة في وقتين مختلفين، وقارن.</p>
+  <p>ضع هذه الأسطر مكان <code>let secret = 7;</code>. وأبق <code>use std::io;</code> كما هو. ثم شغّل اللعبة في وقتين مختلفين، وقارن.</p>
   <p>العدد قد يتكرر أحيانًا، لأن الباقي محصور بين 0 و 9. والمقصود أن يتغيّر مع الوقت، لا أن يكون سرًا قويًا.</p>
 </details>
 
@@ -373,7 +373,7 @@ let secret = (secs % 10) + 1;</code></pre>
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>أضف إلى اللعبة ثلاثة أشياء. حدًا أقصى للمحاولات. ورسالة مختلفة إن أصاب اللاعب من أول محاولة. ورسالة خسارة تذكر العدد السري إن نفدت المحاولات.</p>
   <p>شغّلها ثلاث مرات: مرة تصيب من أول محاولة، ومرة تصيب بعد محاولات، ومرة تترك المحاولات تنفد. واكتب ماذا طُبع في كل مرة.</p>
-  <p>إن نسيت كيف تخرج من <code dir="ltr">loop</code>، فارجع إلى فصل التحكّم في المسار.</p>
+  <p>إن نسيت كيف تخرج من <code>loop</code>، فارجع إلى فصل التحكّم في المسار.</p>
 </div>
 
 <h2 id="summary">القسم 7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -381,13 +381,13 @@ let secret = (secs % 10) + 1;</code></pre>
 
 <ol class="rules">
   <li><b>اللعبة تحفظ عددًا، وتقرأ تخمينًا.</b><span>والقراءة تحتاج نصًا قابلًا للتغيير.</span></li>
-  <li><b>ما يُكتب في الطرفية نص.</b><span>تنظّفه <code dir="ltr">trim</code>، ثم تحوّله <code dir="ltr">parse</code> إلى عدد.</span></li>
-  <li><b><code dir="ltr">expect</code> توقف البرنامج إن فشلت خطوة.</b><span>وليست إعادة للسؤال.</span></li>
+  <li><b>ما يُكتب في الطرفية نص.</b><span>تنظّفه <code>trim</code>، ثم تحوّله <code>parse</code> إلى عدد.</span></li>
+  <li><b><code>expect</code> توقف البرنامج إن فشلت خطوة.</b><span>وليست إعادة للسؤال.</span></li>
   <li><b>المقارنة تختار: إصابة، أو أصغر، أو أكبر.</b><span>والنوعان يجب أن يتفقا.</span></li>
-  <li><b><code dir="ltr">loop</code> تعيد السؤال.</b><span>و <code dir="ltr">break</code> تخرج عند الإصابة.</span></li>
+  <li><b><code>loop</code> تعيد السؤال.</b><span>و <code>break</code> تخرج عند الإصابة.</span></li>
 </ol>
 
-<p>في الفصل القادم تعرف من يملك القيمة في البرنامج، ولماذا تنتقل بعض القيم حين تعطيها لاسم آخر. وهذا موضوع <code dir="ltr">ownership</code>، وقد رأيت اسمه في درس القراءة.</p>
+<p>في الفصل القادم تعرف من يملك القيمة في البرنامج، ولماذا تنتقل بعض القيم حين تعطيها لاسم آخر. وهذا موضوع <code>ownership</code>، وقد رأيت اسمه في درس القراءة.</p>
 <p>بعد هذا الفصل تستطيع أن تكتب برنامجًا كاملًا يقرأ منك، ويقارن، ويكرّر، ويستعمل مكتبة جاهزة.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">

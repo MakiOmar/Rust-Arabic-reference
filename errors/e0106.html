@@ -58,21 +58,21 @@
   <p class="eyebrow">خطأ مترجم · E0106</p>
   <div class="err-head">
     <span class="err-code">E0106</span>
-    <h1>لماذا لا تُعيد دالة <code dir="ltr">reference</code> إلى متغيّر محلي؟</h1>
+    <h1>لماذا لا تُعيد دالة <code>reference</code> إلى متغيّر محلي؟</h1>
   </div>
-  <p class="lede">لأن الـ <code dir="ltr">reference</code> الوحيد المتاح يشير إلى بيانات تموت عند نهاية الدالة.</p>
+  <p class="lede">لأن الـ <code>reference</code> الوحيد المتاح يشير إلى بيانات تموت عند نهاية الدالة.</p>
   <div class="meta">
-    <span>الرسالة: <code dir="ltr">missing lifetime specifier</code></span>
+    <span>الرسالة: <code>missing lifetime specifier</code></span>
     <span>القسم: <a href="../chapters/lifetimes.html#missing">lifetime · عمر ناقص في التوقيع</a></span>
   </div>
-  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code dir="ltr">lifetime</code> (مدة الصلاحية)، الـ <code dir="ltr">reference</code> (المرجع)، <code dir="ltr">ownership</code> (الملكية)</p>
-  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يحتاج الـ <bdi>reference</bdi> إلى <code dir="ltr">lifetime</code> حين يخرج من دالة.</p>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>lifetime</code> (مدة الصلاحية)، الـ <code>reference</code> (المرجع)، <code>ownership</code> (الملكية)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يحتاج الـ <bdi>reference</bdi> إلى <code>lifetime</code> حين يخرج من دالة.</p>
 </header>
 
 <ol class="steps">
   <li>
     <h3>المشكلة</h3>
-    هذا الخطأ هو النسخة التي يمنعها المترجم من أشهر أخطاء C: إرجاع <code dir="ltr">address</code> إلى متغيّر محلي. الرسالة تتحدث عن <code dir="ltr">lifetime</code>، وهي تسمية دقيقة: المترجم يريد أن يعرف إلى متى يظل الـ <code dir="ltr">reference</code> الذي تعيده صالحًا.
+    هذا الخطأ هو النسخة التي يمنعها المترجم من أشهر أخطاء C: إرجاع <code>address</code> إلى متغيّر محلي. الرسالة تتحدث عن <code>lifetime</code>، وهي تسمية دقيقة: المترجم يريد أن يعرف إلى متى يظل الـ <code>reference</code> الذي تعيده صالحًا.
   </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
@@ -92,13 +92,13 @@ fn main() {
   <li>
     <h3>لماذا رُفض</h3>
     <p>
-  التوقيع <code dir="ltr">fn dangle() -&gt; &amp;String</code> يقول: سأعيد <code dir="ltr">reference</code>. لكنه إلى ماذا؟
-  لا يوجد في التوقيع معامل من نوع <code dir="ltr">reference</code> يمكن ربط النتيجة به، والـ <code dir="ltr">reference</code>
-  الوحيد في الجسم يشير إلى <code dir="ltr">s</code>، وهو متغيّر محلي يُحرَّر عند نهاية الدالة.
+  التوقيع <code>fn dangle() -&gt; &amp;String</code> يقول: سأعيد <code>reference</code>. لكنه إلى ماذا؟
+  لا يوجد في التوقيع معامل من نوع <code>reference</code> يمكن ربط النتيجة به، والـ <code>reference</code>
+  الوحيد في الجسم يشير إلى <code>s</code>، وهو متغيّر محلي يُحرَّر عند نهاية الدالة.
 </p>
 <p>
-  المترجم لا يستطيع أن يخترع <code dir="ltr">lifetime</code>، فيطلب منك أن تحددها. وفي هذه الحالة لا توجد
-  <code dir="ltr">lifetime</code> صحيحة، لأن المشكلة في التصميم لا في التوقيع.
+  المترجم لا يستطيع أن يخترع <code>lifetime</code>، فيطلب منك أن تحددها. وفي هذه الحالة لا توجد
+  <code>lifetime</code> صحيحة، لأن المشكلة في التصميم لا في التوقيع.
 </p>
   </li>
   <li>
@@ -116,28 +116,28 @@ fn main() {
   <div class="code__out">hello</div>
 </figure>
     <p>
-  الإصلاح أعلاه يعيد <code dir="ltr">String</code> نفسها، فتنتقل الـ <bdi>ownership</bdi> إلى المتصل ويصبح هو المسؤول عن
+  الإصلاح أعلاه يعيد <code>String</code> نفسها، فتنتقل الـ <bdi>ownership</bdi> إلى المتصل ويصبح هو المسؤول عن
   تحريرها. وهذا هو الحل الصحيح دائمًا حين تُنشئ الدالة القيمة بنفسها.
 </p>
 <p>
-  والحل الثاني أن تأخذ الدالة <code dir="ltr">reference</code> من الخارج وتعيده:
-  <code dir="ltr">fn first_word(s: &amp;str) -&gt; &amp;str</code>. هنا يربط المترجم <code dir="ltr">lifetime</code> النتيجة
-  بمعاملها تلقائيًا، وهذا ما رأيته في قسم الـ <code dir="ltr">slice</code>.
+  والحل الثاني أن تأخذ الدالة <code>reference</code> من الخارج وتعيده:
+  <code>fn first_word(s: &amp;str) -&gt; &amp;str</code>. هنا يربط المترجم <code>lifetime</code> النتيجة
+  بمعاملها تلقائيًا، وهذا ما رأيته في قسم الـ <code>slice</code>.
 </p>
 <p>
-  أما <code dir="ltr">lifetime</code> المكتوبة صراحة مثل <code dir="ltr">&lt;'a&gt;</code>، فمكانها فصلها الخاص. 
+  أما <code>lifetime</code> المكتوبة صراحة مثل <code>&lt;'a&gt;</code>، فمكانها فصلها الخاص. 
 </p>
   </li>
   <li>
     <h3>القاعدة</h3>
     <div class="note note--rule">
-  <p><code dir="ltr">reference</code> يعود من دالة يجب أن يكون مصدره معاملًا داخلًا، لا قيمة محلية.</p>
+  <p><code>reference</code> يعود من دالة يجب أن يكون مصدره معاملًا داخلًا، لا قيمة محلية.</p>
 </div>
   </li>
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code dir="ltr">rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0106]</span>: missing lifetime specifier
@@ -167,8 +167,8 @@ For more information about this error, try `rustc --explain E0106`.</pre>
 
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
-  <a href="e0004.html"><small>الخطأ السابق</small><strong>E0004 · لماذا يجب أن يغطّي <code dir="ltr">match</code> كل الـ <code dir="ltr">variants</code>؟</strong></a>
-  <a href="e0277.html"><small>الخطأ التالي</small><strong>E0277 · لماذا رُفض نوع لم ينفّذ الـ <code dir="ltr">trait</code>؟</strong></a>
+  <a href="e0004.html"><small>الخطأ السابق</small><strong>E0004 · لماذا يجب أن يغطّي <code>match</code> كل الـ <code>variants</code>؟</strong></a>
+  <a href="e0277.html"><small>الخطأ التالي</small><strong>E0277 · لماذا رُفض نوع لم ينفّذ الـ <code>trait</code>؟</strong></a>
 </nav>
 
 </main>

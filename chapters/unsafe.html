@@ -71,62 +71,62 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج ثلاثة أشياء. الأول: <code dir="ltr">reference</code> (المرجع) من <a href="ownership.html">فصل ownership</a>. هو استعمال قيمة بلا أخذها.</p>
-  <p>الثاني: <code dir="ltr">closure</code> (الدالة المُغلَقة) من <a href="iterators.html">فصل iterators</a>. هي دالة بلا اسم، وقد تحمل قيمًا معها.</p>
-  <p>الثالث: <code dir="ltr">trait</code> (السمة) من <a href="oop.html">فصل OOP</a>، ثم <code dir="ltr">Box</code> من <a href="smart-pointers.html">فصل المؤشّرات الذكية</a>.</p>
+  <p>تحتاج ثلاثة أشياء. الأول: <code>reference</code> (المرجع) من <a href="ownership.html">فصل ownership</a>. هو استعمال قيمة بلا أخذها.</p>
+  <p>الثاني: <code>closure</code> (الدالة المُغلَقة) من <a href="iterators.html">فصل iterators</a>. هي دالة بلا اسم، وقد تحمل قيمًا معها.</p>
+  <p>الثالث: <code>trait</code> (السمة) من <a href="oop.html">فصل OOP</a>، ثم <code>Box</code> من <a href="smart-pointers.html">فصل المؤشّرات الذكية</a>.</p>
 </div>
 
 <h2 id="unsafe">القسم 1. ماذا تعني unsafe، وماذا لا تغيّر؟<a class="anchor" href="#unsafe" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> أي باب تفتحه الكلمة <code dir="ltr">unsafe</code>، وأي فحص يبقى كما هو.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> أي باب تفتحه الكلمة <code>unsafe</code>، وأي فحص يبقى كما هو.</p>
 
 <p>تخيّل حارسًا على باب مكتبة. لا يعطيك كتابًا إلا إذا رأى بطاقتك، ورأى أن الكتاب موجود على الرف.</p>
 <p>أحيانًا تكون البطاقة في جيبك، والكتاب أمامك، لكن الحارس لا يرى أحدهما من مكانه. فيمنعك، مع أنك محق.</p>
 <p>في Rust، المترجم هو هذا الحارس. هو لا يسمح بعملية إلا إذا أثبت قواعدها من الكود الذي يراه.</p>
 
-<p>الكلمة <code dir="ltr">unsafe</code> (غير مفحوص هنا) لا تطرد الحارس. هي تقول له: هذه العملية الخمس لا أستطيع إثباتها لك، وأنا أشهد أنها صحيحة هنا.</p>
-<p><b><code dir="ltr">unsafe</code> تفتح خمس عمليات فقط. وكل ما عداها يبقى مفحوصًا كما تعوّدت.</b></p>
+<p>الكلمة <code>unsafe</code> (غير مفحوص هنا) لا تطرد الحارس. هي تقول له: هذه العملية الخمس لا أستطيع إثباتها لك، وأنا أشهد أنها صحيحة هنا.</p>
+<p><b><code>unsafe</code> تفتح خمس عمليات فقط. وكل ما عداها يبقى مفحوصًا كما تعوّدت.</b></p>
 
 <p>العمليات الخمس هي:</p>
 <ol>
-  <li>قراءة قيمة من <code dir="ltr">raw pointer</code>، أو الكتابة فيها. سنشرح هذا في الدرس <a href="#raw">الثاني</a>.</li>
-  <li>استدعاء دالة مكتوب أمامها <code dir="ltr">unsafe</code>، لأن المكتبة لا تضمنها وحدها.</li>
-  <li>قراءة متغيّر عام يمكن تعديله، اسمه <code dir="ltr">static mut</code>، أو تعديله.</li>
-  <li>تنفيذ <code dir="ltr">trait</code> مكتوب أمامه <code dir="ltr">unsafe</code>.</li>
-  <li>قراءة <code dir="ltr">field</code> (الحقل) داخل <code dir="ltr">union</code>. والـ <code dir="ltr">union</code> نوع يخزّن قيمة واحدة في المكان نفسه بأكثر من شكل.</li>
+  <li>قراءة قيمة من <code>raw pointer</code>، أو الكتابة فيها. سنشرح هذا في القسم <a href="#raw">الثاني</a>.</li>
+  <li>استدعاء دالة مكتوب أمامها <code>unsafe</code>، لأن المكتبة لا تضمنها وحدها.</li>
+  <li>قراءة متغيّر عام يمكن تعديله، اسمه <code>static mut</code>، أو تعديله.</li>
+  <li>تنفيذ <code>trait</code> مكتوب أمامه <code>unsafe</code>.</li>
+  <li>قراءة <code>field</code> (الحقل) داخل <code>union</code>. والـ <code>union</code> نوع يخزّن قيمة واحدة في المكان نفسه بأكثر من شكل.</li>
 </ol>
 
-<p>ما يبقى مفحوصًا بعد فتح الباب: الأنواع، وعدد الوسائط، ثم <code dir="ltr">ownership</code> (الملكية)، ثم <code dir="ltr">borrow</code> (الاستعارة)، ثم مدة بقاء القيمة.</p>
-<p>إن وضعت نصًا مكان عدد، رفض المترجم الكود، حتى داخل كتلة <code dir="ltr">unsafe</code>.</p>
+<p>ما يبقى مفحوصًا بعد فتح الباب: الأنواع، وعدد الوسائط، ثم <code>ownership</code> (الملكية)، ثم <code>borrow</code> (الاستعارة)، ثم مدة بقاء القيمة.</p>
+<p>إن وضعت نصًا مكان عدد، رفض المترجم الكود، حتى داخل كتلة <code>unsafe</code>.</p>
 
-<div class="ask"><strong>سؤال:</strong> هل <code dir="ltr">unsafe</code> تعني أن هذا الكود خطر؟</div>
+<div class="ask"><strong>سؤال:</strong> هل <code>unsafe</code> تعني أن هذا الكود خطر؟</div>
 <p>لا. الكلمة تعني أن المترجم لم يستطع التحقق من هذه العملية. قد تكون العملية صحيحة تمامًا.</p>
-<p>أنت تشهد بصحتها. لذلك يبدأ الاستعمال الجيد بتعليق <code dir="ltr">SAFETY</code> يقول لماذا الشهادة صحيحة في هذه اللحظة.</p>
-<p>كلمة <code dir="ltr">SAFETY</code> معناها هنا: سبب الأمان. اكتب السبب بالإنجليزية كما في الأمثلة، أو بأي لغة يفهمها من يراجع الكود.</p>
+<p>أنت تشهد بصحتها. لذلك يبدأ الاستعمال الجيد بتعليق <code>SAFETY</code> يقول لماذا الشهادة صحيحة في هذه اللحظة.</p>
+<p>كلمة <code>SAFETY</code> معناها هنا: سبب الأمان. اكتب السبب بالإنجليزية كما في الأمثلة، أو بأي لغة يفهمها من يراجع الكود.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>افتح <code dir="ltr">unsafe</code> لأصغر كتلة تحتاجها. ثم غلّفها بدالة آمنة يستعملها باقي البرنامج.</p>
+  <p>افتح <code>unsafe</code> لأصغر كتلة تحتاجها. ثم غلّفها بدالة آمنة يستعملها باقي البرنامج.</p>
 </div>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>أن تظن أن <code dir="ltr">unsafe</code> تجعل الكود الخاطئ يعمل بشكل صحيح. هي تسمح بالعملية فقط.</p>
+  <p>أن تظن أن <code>unsafe</code> تجعل الكود الخاطئ يعمل بشكل صحيح. هي تسمح بالعملية فقط.</p>
   <p>إن قرأت مكانًا لم يعد فيه قيمة حيّة، فالمترجم لن يمنعك، والنتيجة غير مضمونة.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: كتبت كتلة <code dir="ltr">unsafe</code>، ثم وضعت نصًا في متغيّر نوعه عدد. ماذا يفعل المترجم؟</p>
+  <p class="q">توقّع: كتبت كتلة <code>unsafe</code>، ثم وضعت نصًا في متغيّر نوعه عدد. ماذا يفعل المترجم؟</p>
   <details>
-    <summary>يقبل الكود، لأن <code dir="ltr">unsafe</code> توقف الفحص كله.</summary>
+    <summary>يقبل الكود، لأن <code>unsafe</code> توقف الفحص كله.</summary>
     <p>لا. الباب يفتح خمس عمليات فقط. اختلاف الأنواع يبقى مرفوضًا داخل الكتلة وخارجها.</p>
   </details>
   <details>
     <summary>يرفض الكود، لأن فحص الأنواع لم يتوقف.</summary>
-    <p>نعم. <code dir="ltr">unsafe</code> لا تغيّر قاعدة الأنواع. الرسالة ستكون عن نوع غير مطابق، كما في الفصول الأولى.</p>
+    <p>نعم. <code>unsafe</code> لا تغيّر قاعدة الأنواع. الرسالة ستكون عن نوع غير مطابق، كما في الفصول الأولى.</p>
   </details>
   <details>
     <summary>يقبل الكود، ثم يحوّل النص إلى عدد من نفسه.</summary>
-    <p>لا. Rust لا تحوّل بين نوعين من نفسها. وهذا الفحص لا علاقة له بـ <code dir="ltr">unsafe</code>.</p>
+    <p>لا. Rust لا تحوّل بين نوعين من نفسها. وهذا الفحص لا علاقة له بـ <code>unsafe</code>.</p>
   </details>
 </div>
 
@@ -134,34 +134,34 @@
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تأخذ مكان قيمة، وكيف تقرأ ذلك المكان، وما الذي لم يعد المترجم يضمنه.</p>
 
 <p>كل قيمة تعيش في مكان داخل ذاكرة الجهاز. هذا المكان له رقم، مثل رقم بيت في شارع.</p>
-<p>الـ <code dir="ltr">reference</code> الذي تعرفه من قبل يصل إلى القيمة، والمترجم يضمن أن القيمة ما زالت حيّة.</p>
-<p>أحيانًا تحتاج أن تحمل رقم المكان وحده، بلا هذا الضمان. هذا الرقم اسمه <code dir="ltr">raw pointer</code> (المؤشر).</p>
-<p><b>الـ <code dir="ltr">raw pointer</code> يحمل <code dir="ltr">address</code> (العنوان) في الذاكرة، ولا يعدك أن ما في ذلك المكان ما زال صالحًا.</b></p>
+<p>الـ <code>reference</code> الذي تعرفه من قبل يصل إلى القيمة، والمترجم يضمن أن القيمة ما زالت حيّة.</p>
+<p>أحيانًا تحتاج أن تحمل رقم المكان وحده، بلا هذا الضمان. هذا الرقم اسمه <code>raw pointer</code> (المؤشر).</p>
+<p><b>الـ <code>raw pointer</code> يحمل <code>address</code> (العنوان) في الذاكرة، ولا يعدك أن ما في ذلك المكان ما زال صالحًا.</b></p>
 
 <p>تخيّله ورقة كُتب عليها رقم بيت. الورقة لا تقول إن البيت مسكون الآن، ولا إن الساكن يسمح لك بالدخول.</p>
 <p>المقارنة تقف هنا: الورقة قد تحمل رقمًا لا بيت خلفه أصلًا. والقراءة من مكان فارغ ليست خطأ يظهر دائمًا برسالة.</p>
 
 <p>النوعان اللذان ستراهما:</p>
 <ul>
-  <li><code dir="ltr">*const T</code>: رقم مكان، والقراءة منه لا تعدّل القيمة. النجمة هنا جزء من اسم النوع، لا عملية ضرب.</li>
-  <li><code dir="ltr">*mut T</code>: رقم مكان، ويُسمح بالكتابة فيه إن أردنا تعديل القيمة.</li>
+  <li><code>*const T</code>: رقم مكان، والقراءة منه لا تعدّل القيمة. النجمة هنا جزء من اسم النوع، لا عملية ضرب.</li>
+  <li><code>*mut T</code>: رقم مكان، ويُسمح بالكتابة فيه إن أردنا تعديل القيمة.</li>
 </ul>
-<p>الحرف <code dir="ltr">T</code> يعني نوع القيمة التي في ذلك المكان، مثل <code dir="ltr">i32</code>.</p>
+<p>الحرف <code>T</code> يعني نوع القيمة التي في ذلك المكان، مثل <code>i32</code>.</p>
 
-<p>أخذ الرقم نفسه عملية آمنة. المترجم يسمح بها بلا <code dir="ltr">unsafe</code>:</p>
+<p>أخذ الرقم نفسه عملية آمنة. المترجم يسمح بها بلا <code>unsafe</code>:</p>
 
 <pre class="snippet"><code>let value = 41;
 let pointer: *const i32 = &amp;value;</code></pre>
 
-<p>السطر الثاني يقول: خذ مكان <code dir="ltr">value</code>، واحفظ رقمه في <code dir="ltr">pointer</code>. العلامة <code dir="ltr">&amp;</code> هنا تبدأ من <code dir="ltr">reference</code>، ثم يتحوّل النوع إلى رقم مكان.</p>
-<p>بعد هذا السطر، <code dir="ltr">pointer</code> لا يحمل 41. هو يحمل مكان العدد 41.</p>
+<p>السطر الثاني يقول: خذ مكان <code>value</code>، واحفظ رقمه في <code>pointer</code>. العلامة <code>&amp;</code> هنا تبدأ من <code>reference</code>، ثم يتحوّل النوع إلى رقم مكان.</p>
+<p>بعد هذا السطر، <code>pointer</code> لا يحمل 41. هو يحمل مكان العدد 41.</p>
 
-<p>القراءة من ذلك المكان عملية أخرى. تكتب نجمة قبل الاسم: <code dir="ltr">*pointer</code>.</p>
-<p>هذه النجمة تقول: اذهب إلى المكان، وأحضر القيمة التي فيه. وهي إحدى العمليات الخمس، فلا تجوز إلا داخل <code dir="ltr">unsafe</code>.</p>
+<p>القراءة من ذلك المكان عملية أخرى. تكتب نجمة قبل الاسم: <code>*pointer</code>.</p>
+<p>هذه النجمة تقول: اذهب إلى المكان، وأحضر القيمة التي فيه. وهي إحدى العمليات الخمس، فلا تجوز إلا داخل <code>unsafe</code>.</p>
 
-<pre class="snippet"><code dir="ltr">let read = unsafe { *pointer };</code></pre>
+<pre class="snippet"><code>let read = unsafe { *pointer };</code></pre>
 
-<p>إن كانت <code dir="ltr">value</code> ما زالت حيّة، والقيمة 41، صار <code dir="ltr">read</code> يساوي 41.</p>
+<p>إن كانت <code>value</code> ما زالت حيّة، والقيمة 41، صار <code>read</code> يساوي 41.</p>
 
 <p>هذا برنامج كامل. فيه قراءة، ثم كتابة في مكان عدد آخر.</p>
 
@@ -190,37 +190,37 @@ number: 2</div>
 
 <p>تتبّع القيم بالترتيب:</p>
 <ol>
-  <li><code dir="ltr">value</code> تحمل 41. أما <code dir="ltr">pointer</code> فيحمل مكانها، لا العدد نفسه.</li>
-  <li>التعليق <code dir="ltr">SAFETY</code> يقول: الرقم أُخذ من قيمة محلّية حيّة، والقراءة تحدث قبل أن ينتهي عمرها.</li>
-  <li><code dir="ltr">*pointer</code> داخل <code dir="ltr">unsafe</code> أحضر 41. لذلك طُبع <code dir="ltr">read: 41</code>.</li>
-  <li><code dir="ltr">number</code> تبدأ بـ 1. أما <code dir="ltr">change</code> فيحمل مكانها، ونوعه <code dir="ltr">*mut i32</code> لأننا سنكتب.</li>
+  <li><code>value</code> تحمل 41. أما <code>pointer</code> فيحمل مكانها، لا العدد نفسه.</li>
+  <li>التعليق <code>SAFETY</code> يقول: الرقم أُخذ من قيمة محلّية حيّة، والقراءة تحدث قبل أن ينتهي عمرها.</li>
+  <li><code>*pointer</code> داخل <code>unsafe</code> أحضر 41. لذلك طُبع <code>read: 41</code>.</li>
+  <li><code>number</code> تبدأ بـ 1. أما <code>change</code> فيحمل مكانها، ونوعه <code>*mut i32</code> لأننا سنكتب.</li>
   <li>التعليق الثاني يقول: في هذا الموضع لا نلمس القيمة إلا عبر هذا الرقم.</li>
-  <li><code dir="ltr">*change += 1</code> زادت العدد من 1 إلى 2. لذلك طُبع <code dir="ltr">number: 2</code>.</li>
+  <li><code>*change += 1</code> زادت العدد من 1 إلى 2. لذلك طُبع <code>number: 2</code>.</li>
 </ol>
 
-<div class="ask"><strong>سؤال:</strong> لماذا لم نطبع <code dir="ltr">pointer</code> نفسه إن أردنا القيمة؟</div>
+<div class="ask"><strong>سؤال:</strong> لماذا لم نطبع <code>pointer</code> نفسه إن أردنا القيمة؟</div>
 <p>لأن طباعة الرقم تطبع مكان الذاكرة. أنت طلبت القيمة التي في ذلك المكان، فكتبت النجمة.</p>
 <p>طباعة المكان نفسه ممكنة، لكنها درس آخر، وليست ما يفعله هذا المثال.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>أن تقرأ <code dir="ltr">*pointer</code> بلا <code dir="ltr">unsafe</code>. المترجم يرفض ذلك، ورقم الخطأ <code dir="ltr">E0133</code>.</p>
-  <p>وغلطة ثانية أخطر: أن تضيف <code dir="ltr">unsafe</code> ثم تقرأ مكانًا انتهت قيمته. الرفض يختفي، والصحة لا تعود من نفسها.</p>
+  <p>أن تقرأ <code>*pointer</code> بلا <code>unsafe</code>. المترجم يرفض ذلك، ورقم الخطأ <code>E0133</code>.</p>
+  <p>وغلطة ثانية أخطر: أن تضيف <code>unsafe</code> ثم تقرأ مكانًا انتهت قيمته. الرفض يختفي، والصحة لا تعود من نفسها.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا تحضر النجمة في <code dir="ltr">*pointer</code> داخل هذا المثال؟ <a class="ref-block" href="#block-170-unsafe-raw">(انظر الكتلة <code dir="ltr">code/chapters/170-unsafe-raw.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا تحضر النجمة في <code>*pointer</code> داخل هذا المثال؟ <a class="ref-block" href="#block-170-unsafe-raw">(انظر الكتلة <code>code/chapters/170-unsafe-raw.rs</code>&#8288;)</a></p>
   <details>
     <summary>رقم المكان في الذاكرة.</summary>
-    <p>لا. الرقم محفوظ في <code dir="ltr">pointer</code> نفسه. النجمة تذهب إلى ذلك المكان وتحضر القيمة.</p>
+    <p>لا. الرقم محفوظ في <code>pointer</code> نفسه. النجمة تذهب إلى ذلك المكان وتحضر القيمة.</p>
   </details>
   <details>
     <summary>القيمة 41.</summary>
-    <p>نعم. المكان أُخذ من <code dir="ltr">value</code>، والقيمة كانت ما زالت حيّة عند القراءة. لذلك طُبع 41.</p>
+    <p>نعم. المكان أُخذ من <code>value</code>، والقيمة كانت ما زالت حيّة عند القراءة. لذلك طُبع 41.</p>
   </details>
   <details>
-    <summary>لا شيء، لأن <code dir="ltr">unsafe</code> تمنع القراءة.</summary>
-    <p>لا. <code dir="ltr">unsafe</code> تسمح بالقراءة. هي لا تمنعها. المنع كان سيحدث لو كتبت النجمة خارج الكتلة.</p>
+    <summary>لا شيء، لأن <code>unsafe</code> تمنع القراءة.</summary>
+    <p>لا. <code>unsafe</code> تسمح بالقراءة. هي لا تمنعها. المنع كان سيحدث لو كتبت النجمة خارج الكتلة.</p>
   </details>
 </div>
 
@@ -230,14 +230,14 @@ number: 2</div>
 <p>عندك عمليتان: مضاعفة عدد، وتربيعه. وتريد دالة واحدة تستقبل أيًّا منهما، ثم تطبّقها على 5.</p>
 <p>لو كتبت اسم العملية داخل الدالة، لاحتجت دالتين. الأسهل أن تمرّر العملية نفسها كوسيط.</p>
 
-<p>الدالة في Rust لها نوع. النوع <code dir="ltr">fn(i32) -&gt; i32</code> يعني: دالة تأخذ عددًا، وتعيد عددًا.</p>
-<p>حين تكتب اسم الدالة بلا قوسين، فأنت لا تستدعيها. أنت تعطي الدالة نفسها كقيمة. اسم هذه القيمة <code dir="ltr">fn pointer</code>، أي اسم دالة محفوظ لتستعمله لاحقًا.</p>
+<p>الدالة في Rust لها نوع. النوع <code>fn(i32) -&gt; i32</code> يعني: دالة تأخذ عددًا، وتعيد عددًا.</p>
+<p>حين تكتب اسم الدالة بلا قوسين، فأنت لا تستدعيها. أنت تعطي الدالة نفسها كقيمة. اسم هذه القيمة <code>fn pointer</code>، أي اسم دالة محفوظ لتستعمله لاحقًا.</p>
 
 <pre class="snippet"><code>fn apply(f: fn(i32) -&gt; i32, n: i32) -&gt; i32 {
     f(n)
 }</code></pre>
 
-<p>المعامل <code dir="ltr">f</code> نوعه دالة. والسطر <code dir="ltr">f(n)</code> يستدعي الدالة التي وصلت، على العدد <code dir="ltr">n</code>.</p>
+<p>المعامل <code>f</code> نوعه دالة. والسطر <code>f(n)</code> يستدعي الدالة التي وصلت، على العدد <code>n</code>.</p>
 <p>إن مرّرت دالة تضاعف، ومرّرت 5، صار الناتج 10.</p>
 
 <figure class="code" id="block-171-fn-pointer">
@@ -269,18 +269,18 @@ op 0: 6
 op 1: 9</div>
 </figure>
 
-<p>في <code dir="ltr">main</code>:</p>
+<p>في <code>main</code>:</p>
 <ol>
-  <li><code dir="ltr">apply(double, 5)</code> مرّرت دالة المضاعفة بلا قوسين، ثم العدد 5. طُبع <code dir="ltr">double: 10</code>.</li>
-  <li><code dir="ltr">apply(square, 5)</code> مرّرت دالة التربيع. 5 ضرب 5 يساوي 25. طُبع <code dir="ltr">square: 25</code>.</li>
-  <li>الـ <code dir="ltr">array</code> (المصفوفة) واسمها <code dir="ltr">operations</code> تحمل دالتين من النوع نفسه. وُضعت فيها <code dir="ltr">double</code> ثم <code dir="ltr">square</code>.</li>
-  <li>الحلقة تمر على الدالتين. <code dir="ltr">enumerate</code> تعطي رقمًا يبدأ من 0 مع كل دالة. شرح العدّ في <a href="iterators.html">فصل iterators</a>.</li>
-  <li><code dir="ltr">operation(3)</code> تستدعي الدالة الحالية على 3. الأولى تطبع 6، والثانية تطبع 9.</li>
+  <li><code>apply(double, 5)</code> مرّرت دالة المضاعفة بلا قوسين، ثم العدد 5. طُبع <code>double: 10</code>.</li>
+  <li><code>apply(square, 5)</code> مرّرت دالة التربيع. 5 ضرب 5 يساوي 25. طُبع <code>square: 25</code>.</li>
+  <li>الـ <code>array</code> (المصفوفة) واسمها <code>operations</code> تحمل دالتين من النوع نفسه. وُضعت فيها <code>double</code> ثم <code>square</code>.</li>
+  <li>الحلقة تمر على الدالتين. <code>enumerate</code> تعطي رقمًا يبدأ من 0 مع كل دالة. شرح العدّ في <a href="iterators.html">فصل iterators</a>.</li>
+  <li><code>operation(3)</code> تستدعي الدالة الحالية على 3. الأولى تطبع 6، والثانية تطبع 9.</li>
 </ol>
 
-<p>الفرق عن الـ <code dir="ltr">closure</code>: قيمة الدالة هنا لا تحمل بيانات معها. هي تعرف جسمها فقط.</p>
-<p>الـ <code dir="ltr">closure</code> قد تحمل قيمة من خارجها، مثل عدد تضيفه. لذلك لا تضع كل <code dir="ltr">closure</code> في مكان نوعه <code dir="ltr">fn</code>.</p>
-<p>إن كانت الدالة المجهولة لا تأخذ شيئًا من خارجها، فقد يقبلها المترجم مكان <code dir="ltr">fn</code>. وإن أخذت، اطلب <code dir="ltr">Fn</code> كما في الدرس التالي.</p>
+<p>الفرق عن الـ <code>closure</code>: قيمة الدالة هنا لا تحمل بيانات معها. هي تعرف جسمها فقط.</p>
+<p>الـ <code>closure</code> قد تحمل قيمة من خارجها، مثل عدد تضيفه. لذلك لا تضع كل <code>closure</code> في مكان نوعه <code>fn</code>.</p>
+<p>إن كانت الدالة المجهولة لا تأخذ شيئًا من خارجها، فقد يقبلها المترجم مكان <code>fn</code>. وإن أخذت، اطلب <code>Fn</code> كما في الدرس التالي.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
@@ -288,42 +288,42 @@ op 1: 9</div>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا يحدث لو كتبت <code dir="ltr">apply(double(5), 5)</code> بدل <code dir="ltr">apply(double, 5)</code>؟ <a class="ref-block" href="#block-171-fn-pointer">(انظر الكتلة <code dir="ltr">code/chapters/171-fn-pointer.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يحدث لو كتبت <code>apply(double(5), 5)</code> بدل <code>apply(double, 5)</code>؟ <a class="ref-block" href="#block-171-fn-pointer">(انظر الكتلة <code>code/chapters/171-fn-pointer.rs</code>&#8288;)</a></p>
   <details>
     <summary>تعمل كما في المثال، وتُطبع 10.</summary>
-    <p>لا. <code dir="ltr">double(5)</code> استدعاء. هو يعيد العدد 10، لا الدالة. أما <code dir="ltr">apply</code> فتنتظر دالة في مكانها الأول.</p>
+    <p>لا. <code>double(5)</code> استدعاء. هو يعيد العدد 10، لا الدالة. أما <code>apply</code> فتنتظر دالة في مكانها الأول.</p>
   </details>
   <details>
     <summary>يرفض المترجم الكود، لأن الوسيط الأول صار عددًا.</summary>
     <p>نعم. النوع المطلوب دالة تأخذ عددًا وتعيد عددًا. والعدد 10 ليس من هذا النوع.</p>
   </details>
   <details>
-    <summary>تُستدعى <code dir="ltr">double</code> مرتين، فتُطبع 20.</summary>
-    <p>لا. <code dir="ltr">apply</code> تستدعي ما وصلها مرة واحدة. وهنا لم تصلها دالة أصلًا، فالكود لا يعمل.</p>
+    <summary>تُستدعى <code>double</code> مرتين، فتُطبع 20.</summary>
+    <p>لا. <code>apply</code> تستدعي ما وصلها مرة واحدة. وهنا لم تصلها دالة أصلًا، فالكود لا يعمل.</p>
   </details>
 </div>
 
 <h2 id="closures">القسم 4. ثلاث درجات للـ closure، وإرجاع واحدة من دالة<a class="anchor" href="#closures" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> متى تطلب قراءة فقط، ومتى تطلب تعديلًا، وكيف تعيد <code dir="ltr">closure</code> تعيش بعد دالتها.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> متى تطلب قراءة فقط، ومتى تطلب تعديلًا، وكيف تعيد <code>closure</code> تعيش بعد دالتها.</p>
 
 <p>في الدرس السابق مرّرت دالة لا تحمل شيئًا معها. الآن تريد دالة صغيرة تضيف 1، ودالة أخرى تضيف 10.</p>
-<p>الجسم متشابه: خذ عددًا وأضف إليه خطوة. والخطوة تأتي من الخارج. هذا عمل الـ <code dir="ltr">closure</code>.</p>
+<p>الجسم متشابه: خذ عددًا وأضف إليه خطوة. والخطوة تأتي من الخارج. هذا عمل الـ <code>closure</code>.</p>
 
-<p>ثلاث <code dir="ltr">trait</code> تصف كيف تستعمل الـ <code dir="ltr">closure</code> ما حملته:</p>
+<p>ثلاث <code>trait</code> تصف كيف تستعمل الـ <code>closure</code> ما حملته:</p>
 <ul>
-  <li><code dir="ltr">Fn</code>: تستدعيها، وهي تقرأ ما حملته ولا تغيّره.</li>
-  <li><code dir="ltr">FnMut</code>: تستدعيها، وهي قد تغيّر ما حملته. لذلك تحتاج المتغيّر الذي يحفظها أن يكون <code dir="ltr">mut</code>.</li>
-  <li><code dir="ltr">FnOnce</code>: تستدعيها مرة واحدة، لأنها قد تستهلك ما حملته. أي قد تنقل قيمته ولا تتركه صالحًا بعدها.</li>
+  <li><code>Fn</code>: تستدعيها، وهي تقرأ ما حملته ولا تغيّره.</li>
+  <li><code>FnMut</code>: تستدعيها، وهي قد تغيّر ما حملته. لذلك تحتاج المتغيّر الذي يحفظها أن يكون <code>mut</code>.</li>
+  <li><code>FnOnce</code>: تستدعيها مرة واحدة، لأنها قد تستهلك ما حملته. أي قد تنقل قيمته ولا تتركه صالحًا بعدها.</li>
 </ul>
-<p>كل <code dir="ltr">Fn</code> تصلح أيضًا حيث يُطلب <code dir="ltr">FnMut</code> أو <code dir="ltr">FnOnce</code>. والعكس ليس صحيحًا دائمًا.</p>
+<p>كل <code>Fn</code> تصلح أيضًا حيث يُطلب <code>FnMut</code> أو <code>FnOnce</code>. والعكس ليس صحيحًا دائمًا.</p>
 
-<p>الدالة <code dir="ltr">apply_twice</code> تطلب <code dir="ltr">F: Fn(i32) -&gt; i32</code>. أي: نوع يستدعى بعدد، ويعيد عددًا، ويكتفي بالقراءة.</p>
-<p>جسمها <code dir="ltr">f(f(n))</code>: طبّق الدالة على <code dir="ltr">n</code>، ثم طبّقها مرة ثانية على الناتج.</p>
+<p>الدالة <code>apply_twice</code> تطلب <code>F: Fn(i32) -&gt; i32</code>. أي: نوع يستدعى بعدد، ويعيد عددًا، ويكتفي بالقراءة.</p>
+<p>جسمها <code>f(f(n))</code>: طبّق الدالة على <code>n</code>، ثم طبّقها مرة ثانية على الناتج.</p>
 
-<p>إعادة <code dir="ltr">closure</code> من دالة أصعب من استدعائها. كل <code dir="ltr">closure</code> لها نوع خاص، حتى لو تشابه الجسم.</p>
-<p>لذلك لا يكفي أن تقول: سأعيد دالة. تحتاج أن تخفي النوع الخاص. أحد الطريقين <code dir="ltr">Box&lt;dyn Fn(...)&gt;</code>، وقد رأيته في <a href="oop.html">فصل OOP</a>.</p>
-<p>الطريق الآخر <code dir="ltr">impl Fn(...)</code>: أعد نوعًا يحقّق هذا الشرط، بلا أن تكتب اسمه الخاص.</p>
-<p><code dir="ltr">Box</code> هنا يضع القيمة في مكان ثابت الحجم، لأن حجم الـ <code dir="ltr">closure</code> الخاصة غير معروف للدالة التي تستقبلها.</p>
+<p>إعادة <code>closure</code> من دالة أصعب من استدعائها. كل <code>closure</code> لها نوع خاص، حتى لو تشابه الجسم.</p>
+<p>لذلك لا يكفي أن تقول: سأعيد دالة. تحتاج أن تخفي النوع الخاص. أحد الطريقين <code>Box&lt;dyn Fn(...)&gt;</code>، وقد رأيته في <a href="oop.html">فصل OOP</a>.</p>
+<p>الطريق الآخر <code>impl Fn(...)</code>: أعد نوعًا يحقّق هذا الشرط، بلا أن تكتب اسمه الخاص.</p>
+<p><code>Box</code> هنا يضع القيمة في مكان ثابت الحجم، لأن حجم الـ <code>closure</code> الخاصة غير معروف للدالة التي تستقبلها.</p>
 
 <figure class="code" id="block-172-closure-trait">
   <div class="code__bar"><span class="code__name">code/chapters/172-closure-trait.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -359,62 +359,62 @@ first: 1
 second: 2</div>
 </figure>
 
-<p>تتبّع <code dir="ltr">main</code>:</p>
+<p>تتبّع <code>main</code>:</p>
 <ol>
-  <li><code dir="ltr">make_adder(1)</code> صنعت دالة تضيف 1. ثم <code dir="ltr">apply_twice</code> طبّقتها على 5 فصارت 6، ثم على 6 فصارت 7. طُبع <code dir="ltr">twice: 7</code>.</li>
-  <li><code dir="ltr">make_adder(10)</code> صنعت دالة تضيف 10. استدعاؤها على 5 يعيد 15. طُبع <code dir="ltr">ten: 15</code>.</li>
-  <li><code dir="ltr">calls</code> تبدأ من 0. والـ <code dir="ltr">closure</code> المسماة <code dir="ltr">count</code> تزيدها ثم تعيد العدد مع الزيادة.</li>
-  <li>الاستدعاء الأول يجعل <code dir="ltr">calls</code> تساوي 1، ويعيد 0 زائد 1. طُبع <code dir="ltr">first: 1</code>.</li>
-  <li>الاستدعاء الثاني يجعل <code dir="ltr">calls</code> تساوي 2، ويعيد 2. طُبع <code dir="ltr">second: 2</code>.</li>
+  <li><code>make_adder(1)</code> صنعت دالة تضيف 1. ثم <code>apply_twice</code> طبّقتها على 5 فصارت 6، ثم على 6 فصارت 7. طُبع <code>twice: 7</code>.</li>
+  <li><code>make_adder(10)</code> صنعت دالة تضيف 10. استدعاؤها على 5 يعيد 15. طُبع <code>ten: 15</code>.</li>
+  <li><code>calls</code> تبدأ من 0. والـ <code>closure</code> المسماة <code>count</code> تزيدها ثم تعيد العدد مع الزيادة.</li>
+  <li>الاستدعاء الأول يجعل <code>calls</code> تساوي 1، ويعيد 0 زائد 1. طُبع <code>first: 1</code>.</li>
+  <li>الاستدعاء الثاني يجعل <code>calls</code> تساوي 2، ويعيد 2. طُبع <code>second: 2</code>.</li>
 </ol>
-<p><code dir="ltr">count</code> تغيّر <code dir="ltr">calls</code>، لذلك كُتب <code dir="ltr">let mut count</code>. هذا استعمال <code dir="ltr">FnMut</code>، لا <code dir="ltr">Fn</code>.</p>
+<p><code>count</code> تغيّر <code>calls</code>، لذلك كُتب <code>let mut count</code>. هذا استعمال <code>FnMut</code>، لا <code>Fn</code>.</p>
 
-<p>داخل <code dir="ltr">make_adder</code> ترى <code dir="ltr">move |n| n + step</code>.</p>
-<p>الكلمة <code dir="ltr">move</code> هنا تنقل <code dir="ltr">step</code> إلى داخل الـ <code dir="ltr">closure</code>. بعدها تملك الدالة الصغيرة نسختها من الخطوة.</p>
-<p>نحتاج النقل لأن <code dir="ltr">make_adder</code> تنتهي، وكانت <code dir="ltr">step</code> تعيش داخلها. إن بقيت الدالة الصغيرة تشير إلى <code dir="ltr">step</code> بعد النهاية، صارت تشير إلى قيمة لم تعد موجودة.</p>
+<p>داخل <code>make_adder</code> ترى <code>move |n| n + step</code>.</p>
+<p>الكلمة <code>move</code> هنا تنقل <code>step</code> إلى داخل الـ <code>closure</code>. بعدها تملك الدالة الصغيرة نسختها من الخطوة.</p>
+<p>نحتاج النقل لأن <code>make_adder</code> تنتهي، وكانت <code>step</code> تعيش داخلها. إن بقيت الدالة الصغيرة تشير إلى <code>step</code> بعد النهاية، صارت تشير إلى قيمة لم تعد موجودة.</p>
 
 <div class="wrong">
   <span class="tag">خطأ شائع</span>
   <pre><code>fn make_adder(step: i32) -&gt; impl Fn(i32) -&gt; i32 {
     |n| n + step
 }</code></pre>
-  <p>الجسم يبدو صحيحًا: أضف <code dir="ltr">step</code> إلى <code dir="ltr">n</code>. لكن بلا <code dir="ltr">move</code> تقرأ الـ <code dir="ltr">closure</code> مكان <code dir="ltr">step</code>، ولا تأخذ القيمة.</p>
-  <p>المترجم يقول إن الـ <code dir="ltr">closure</code> قد تعيش بعد الدالة، وهي تقرأ <code dir="ltr">step</code> التي تملكها الدالة. رقم الخطأ <code dir="ltr">E0373</code>.</p>
-  <p>الإصلاح كلمة واحدة: <code dir="ltr">move |n| n + step</code>. عندها تنتقل الخطوة مع الدالة الصغيرة، وتعيش معها.</p>
+  <p>الجسم يبدو صحيحًا: أضف <code>step</code> إلى <code>n</code>. لكن بلا <code>move</code> تقرأ الـ <code>closure</code> مكان <code>step</code>، ولا تأخذ القيمة.</p>
+  <p>المترجم يقول إن الـ <code>closure</code> قد تعيش بعد الدالة، وهي تقرأ <code>step</code> التي تملكها الدالة. رقم الخطأ <code>E0373</code>.</p>
+  <p>الإصلاح كلمة واحدة: <code>move |n| n + step</code>. عندها تنتقل الخطوة مع الدالة الصغيرة، وتعيش معها.</p>
 </div>
 
-<div class="ask"><strong>سؤال:</strong> لماذا لم نحتج <code dir="ltr">move</code> في <code dir="ltr">count</code>؟</div>
-<p>لأن <code dir="ltr">count</code> تُستدعى داخل <code dir="ltr">main</code>، وما زالت <code dir="ltr">calls</code> حيّة هناك. لا أحد يعيد <code dir="ltr">count</code> إلى خارج هذا المكان.</p>
-<p><code dir="ltr">move</code> تلزم حين تخرج الدالة الصغيرة من المكان الذي وُلدت فيه قيمها.</p>
+<div class="ask"><strong>سؤال:</strong> لماذا لم نحتج <code>move</code> في <code>count</code>؟</div>
+<p>لأن <code>count</code> تُستدعى داخل <code>main</code>، وما زالت <code>calls</code> حيّة هناك. لا أحد يعيد <code>count</code> إلى خارج هذا المكان.</p>
+<p><code>move</code> تلزم حين تخرج الدالة الصغيرة من المكان الذي وُلدت فيه قيمها.</p>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لماذا تحتاج <code dir="ltr">count</code> كلمة <code dir="ltr">mut</code> عند إنشائها؟ <a class="ref-block" href="#block-172-closure-trait">(انظر الكتلة <code dir="ltr">code/chapters/172-closure-trait.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: لماذا تحتاج <code>count</code> كلمة <code>mut</code> عند إنشائها؟ <a class="ref-block" href="#block-172-closure-trait">(انظر الكتلة <code>code/chapters/172-closure-trait.rs</code>&#8288;)</a></p>
   <details>
-    <summary>لأن كل <code dir="ltr">closure</code> تحتاج <code dir="ltr">mut</code>، حتى لو كانت تقرأ فقط.</summary>
-    <p>لا. <code dir="ltr">add_ten</code> تقرأ خطوتها فقط، واستُدعيت بلا <code dir="ltr">mut</code> على اسمها.</p>
+    <summary>لأن كل <code>closure</code> تحتاج <code>mut</code>، حتى لو كانت تقرأ فقط.</summary>
+    <p>لا. <code>add_ten</code> تقرأ خطوتها فقط، واستُدعيت بلا <code>mut</code> على اسمها.</p>
   </details>
   <details>
-    <summary>لأنها تغيّر <code dir="ltr">calls</code> في كل استدعاء.</summary>
-    <p>نعم. التغيير يحتاج <code dir="ltr">mut</code> على الاسم الذي يحفظ الـ <code dir="ltr">closure</code>. لذلك زادت <code dir="ltr">calls</code> من 0 إلى 1 ثم إلى 2.</p>
+    <summary>لأنها تغيّر <code>calls</code> في كل استدعاء.</summary>
+    <p>نعم. التغيير يحتاج <code>mut</code> على الاسم الذي يحفظ الـ <code>closure</code>. لذلك زادت <code>calls</code> من 0 إلى 1 ثم إلى 2.</p>
   </details>
   <details>
-    <summary>لأنها تعيد عددًا، والعدد يحتاج <code dir="ltr">mut</code>.</summary>
-    <p>لا. إعادة قيمة لا تطلب <code dir="ltr">mut</code>. الطلب جاء من تعديل <code dir="ltr">calls</code> داخل الجسم.</p>
+    <summary>لأنها تعيد عددًا، والعدد يحتاج <code>mut</code>.</summary>
+    <p>لا. إعادة قيمة لا تطلب <code>mut</code>. الطلب جاء من تعديل <code>calls</code> داخل الجسم.</p>
   </details>
 </div>
 
 <h2 id="exercises">القسم 5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة <code dir="ltr">unsafe</code> إلى دالة آمنة في ظاهرها.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة <code>unsafe</code> إلى دالة آمنة في ظاهرها.</p>
 
 <p>حاول أولًا دون أن تفتح الحلول. الخطأ هنا جزء من التعلّم.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>هل يقبل المترجم هذا السطرين؟ <code dir="ltr">let p = &amp;5 as *const i32;</code> ثم <code dir="ltr">let v = *p;</code></span></li>
-  <li><b>اشرح</b><span>لماذا لا يكفي أن تكتب <code dir="ltr">unsafe</code> حتى يصير الكود الخاطئ صحيحًا؟ أجب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>الدالة تحت السلّم تعيد <code dir="ltr">closure</code> تقرأ <code dir="ltr">step</code>. أصلحها بأقل تغيير، حتى تطبع 6.</span></li>
-  <li><b>عدّل</b><span>في مثال الدرس <a href="#fn-pointer">الثالث</a>، اجعل <code dir="ltr">array</code> الدوال تحمل ثلاث عمليات. أضف دالة تزيد العدد واحدًا. على العدد 3 اطبع 6 ثم 9 ثم 4.</span></li>
-  <li><b>ابنِ</b><span>اكتب دالة آمنة تقسم قائمة أعداد نصفين، وتعيد نصفين قابلين للتعديل. ضع <code dir="ltr">unsafe</code> في الداخل فقط. على <code dir="ltr">1 2 3 4 5</code> غيّر أول اليسار إلى 10 وأول اليمين إلى 40، ثم اطبع القائمة.</span></li>
-  <li><b>انقل</b><span>اكتب دالة تعيد <code dir="ltr">closure</code> تعدّ من رقم تعطيه. ابدأ من 10، واستدع العدّاد ثلاث مرات، واطبع 11 ثم 12 ثم 13.</span></li>
+  <li><b>توقّع</b><span>هل يقبل المترجم هذا السطرين؟ <code>let p = &amp;5 as *const i32;</code> ثم <code>let v = *p;</code></span></li>
+  <li><b>اشرح</b><span>لماذا لا يكفي أن تكتب <code>unsafe</code> حتى يصير الكود الخاطئ صحيحًا؟ أجب بجملة من عندك.</span></li>
+  <li><b>أصلح</b><span>الدالة تحت السلّم تعيد <code>closure</code> تقرأ <code>step</code>. أصلحها بأقل تغيير، حتى تطبع 6.</span></li>
+  <li><b>عدّل</b><span>في مثال القسم <a href="#fn-pointer">الثالث</a>، اجعل <code>array</code> الدوال تحمل ثلاث عمليات. أضف دالة تزيد العدد واحدًا. على العدد 3 اطبع 6 ثم 9 ثم 4.</span></li>
+  <li><b>ابنِ</b><span>اكتب دالة آمنة تقسم قائمة أعداد نصفين، وتعيد نصفين قابلين للتعديل. ضع <code>unsafe</code> في الداخل فقط. على <code>1 2 3 4 5</code> غيّر أول اليسار إلى 10 وأول اليمين إلى 40، ثم اطبع القائمة.</span></li>
+  <li><b>انقل</b><span>اكتب دالة تعيد <code>closure</code> تعدّ من رقم تعطيه. ابدأ من 10، واستدع العدّاد ثلاث مرات، واطبع 11 ثم 12 ثم 13.</span></li>
 </ol>
 
 <p>التمرين الثالث، بشيفرته المرفوضة:</p>
@@ -430,37 +430,37 @@ fn main() {
 
 <details class="hint">
   <summary>تلميح أول: من أين أبدأ في التمرين الثالث؟</summary>
-  <p>اسأل: أين تعيش <code dir="ltr">step</code> بعد أن تنتهي <code dir="ltr">make_adder</code>؟ الدالة المعادة تحتاج الخطوة بعد تلك النهاية.</p>
+  <p>اسأل: أين تعيش <code>step</code> بعد أن تنتهي <code>make_adder</code>؟ الدالة المعادة تحتاج الخطوة بعد تلك النهاية.</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: أين الخطأ بالتحديد؟</summary>
-  <p>بلا <code dir="ltr">move</code> تقرأ الـ <code dir="ltr">closure</code> مكان <code dir="ltr">step</code>. والمكان ينتهي مع الدالة. الرسالة تذكر <code dir="ltr">step</code>، ورقمها <code dir="ltr">E0373</code>.</p>
+  <p>بلا <code>move</code> تقرأ الـ <code>closure</code> مكان <code>step</code>. والمكان ينتهي مع الدالة. الرسالة تذكر <code>step</code>، ورقمها <code>E0373</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول</summary>
-  <p>لا يقبله المترجم. أخذ رقم المكان مسموح، لكن <code dir="ltr">*p</code> قراءة من <code dir="ltr">raw pointer</code>، وهي تحتاج <code dir="ltr">unsafe</code>. رقم الخطأ <code dir="ltr">E0133</code>.</p>
-  <p>وحتى مع <code dir="ltr">unsafe</code>، العدد 5 قيمة مؤقتة. هي تنتهي مع السطر الأول، فيصير <code dir="ltr">p</code> يشير إلى مكان لم يعد مضمونًا. لا تجعل هذا سطرًا تعتمد عليه.</p>
+  <p>لا يقبله المترجم. أخذ رقم المكان مسموح، لكن <code>*p</code> قراءة من <code>raw pointer</code>، وهي تحتاج <code>unsafe</code>. رقم الخطأ <code>E0133</code>.</p>
+  <p>وحتى مع <code>unsafe</code>، العدد 5 قيمة مؤقتة. هي تنتهي مع السطر الأول، فيصير <code>p</code> يشير إلى مكان لم يعد مضمونًا. لا تجعل هذا سطرًا تعتمد عليه.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
-  <p><code dir="ltr">unsafe</code> تسمح بعملية لم يثبتها المترجم. هي لا تفحص صحة شهادتك.</p>
+  <p><code>unsafe</code> تسمح بعملية لم يثبتها المترجم. هي لا تفحص صحة شهادتك.</p>
   <p>إن كانت الشهادة كاذبة، بقي الكود خاطئًا، وقد يعمل مرة ويخفق مرة بلا رسالة واضحة.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>اكتب <code dir="ltr">move |n| n + step</code>. تنتقل الخطوة إلى الدالة الصغيرة، ثم <code dir="ltr">add(5)</code> تطبع 6.</p>
+  <p>اكتب <code>move |n| n + step</code>. تنتقل الخطوة إلى الدالة الصغيرة، ثم <code>add(5)</code> تطبع 6.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p>أضف دالة <code dir="ltr">inc</code> تعيد <code dir="ltr">n + 1</code>. ثم اكتب الـ <code dir="ltr">array</code> بثلاث خانات:</p>
-  <pre class="snippet"><code dir="ltr">let operations: [fn(i32) -&gt; i32; 3] = [double, square, inc];</code></pre>
-  <p>الحلقة نفسها تطبع بعدها <code dir="ltr">op 0: 6</code> ثم <code dir="ltr">op 1: 9</code> ثم <code dir="ltr">op 2: 4</code>.</p>
+  <p>أضف دالة <code>inc</code> تعيد <code>n + 1</code>. ثم اكتب الـ <code>array</code> بثلاث خانات:</p>
+  <pre class="snippet"><code>let operations: [fn(i32) -&gt; i32; 3] = [double, square, inc];</code></pre>
+  <p>الحلقة نفسها تطبع بعدها <code>op 0: 6</code> ثم <code>op 1: 9</code> ثم <code>op 2: 4</code>.</p>
 </details>
 
 <details>
   <summary>حل التمرين الخامس: قسمة آمنة في ظاهرها</summary>
   <p>الدالة تحسب الوسط، ثم تبني نصفين من رقم المكان. التعليق يقول لماذا لا يتداخل النصفان.</p>
-  <p>بعد التعديل صارت القائمة <code dir="ltr">[10, 2, 40, 4, 5]</code>.</p>
+  <p>بعد التعديل صارت القائمة <code>[10, 2, 40, 4, 5]</code>.</p>
   <figure class="code" id="block-ex24-unsafe">
   <div class="code__bar"><span class="code__name">code/exercises/ex24-unsafe.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn split_two(slice: &amp;mut [i32]) -&gt; (&amp;mut [i32], &amp;mut [i32]) {
@@ -493,7 +493,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين السادس: عدّاد يخرج من دالته</summary>
-  <p><code dir="ltr">move</code> تنقل <code dir="ltr">current</code> إلى داخل العدّاد. كل استدعاء يزيده واحدًا ثم يعيده.</p>
+  <p><code>move</code> تنقل <code>current</code> إلى داخل العدّاد. كل استدعاء يزيده واحدًا ثم يعيده.</p>
   <figure class="code" id="block-ex25-closures">
   <div class="code__bar"><span class="code__name">code/exercises/ex25-closures.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn make_counter(start: i32) -&gt; impl FnMut() -&gt; i32 {
@@ -518,18 +518,18 @@ fn main() {
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب دالة آمنة تأخذ قائمة قابلة للتعديل، وتبدّل أول عنصر بآخر عنصر. استعمل <code dir="ltr">raw pointer</code> في الداخل، واكتب تعليق <code dir="ltr">SAFETY</code> يقول لماذا الفهرسان داخل القائمة، ولماذا لا تتعارض الكتابتان.</p>
-  <p>ثم اكتب دالة تعيد عدّادًا، وشغّله ثلاث مرات. إن نسيت ما الذي لا يضمنه رقم المكان، فارجع إلى الدرس <a href="#raw">الثاني</a> ثم عُد.</p>
+  <p>اكتب دالة آمنة تأخذ قائمة قابلة للتعديل، وتبدّل أول عنصر بآخر عنصر. استعمل <code>raw pointer</code> في الداخل، واكتب تعليق <code>SAFETY</code> يقول لماذا الفهرسان داخل القائمة، ولماذا لا تتعارض الكتابتان.</p>
+  <p>ثم اكتب دالة تعيد عدّادًا، وشغّله ثلاث مرات. إن نسيت ما الذي لا يضمنه رقم المكان، فارجع إلى القسم <a href="#raw">الثاني</a> ثم عُد.</p>
 </div>
 
 <h2 id="summary">القسم 6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أربع جمل تحمل الفصل كله.</p>
 
 <ol class="rules">
-  <li><b><code dir="ltr">unsafe</code> تفتح خمس عمليات.</b><span>وتبقى الأنواع، وتبقى <code dir="ltr">ownership</code> مفحوصة.</span></li>
-  <li><b><code dir="ltr">raw pointer</code> رقم مكان بلا وعد.</b><span>أخذه آمن، والقراءة منه تحتاج شهادتك.</span></li>
+  <li><b><code>unsafe</code> تفتح خمس عمليات.</b><span>وتبقى الأنواع، وتبقى <code>ownership</code> مفحوصة.</span></li>
+  <li><b><code>raw pointer</code> رقم مكان بلا وعد.</b><span>أخذه آمن، والقراءة منه تحتاج شهادتك.</span></li>
   <li><b>اسم الدالة بلا قوسين قيمة.</b><span>وهذه القيمة لا تحمل بيانات معها.</span></li>
-  <li><b><code dir="ltr">move</code> تنقل ما تحتاجه الـ <code dir="ltr">closure</code>.</b><span>واستعملها حين تخرج الدالة الصغيرة من مكان ميلادها.</span></li>
+  <li><b><code>move</code> تنقل ما تحتاجه الـ <code>closure</code>.</b><span>واستعملها حين تخرج الدالة الصغيرة من مكان ميلادها.</span></li>
 </ol>
 
 <p>في الفصل الأخير تجمع ما تعلّمته في خادم صغير: عمال ينتظرون عملًا، وطلب يصل نصًا، وردّ يُكتب. هذا في <a href="final-project.html">الفصل التالي</a>.</p>

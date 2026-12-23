@@ -60,12 +60,12 @@
     <span class="err-code">E0505</span>
     <h1>لماذا لا يعمل <bdi>move</bdi> لقيمة مُستعارة؟</h1>
   </div>
-  <p class="lede">لأن <code dir="ltr">reference</code> إليها ما يزال حيًّا، وكان سيشير إلى <code dir="ltr">owner</code> جديد بعد الـ <bdi>move</bdi>.</p>
+  <p class="lede">لأن <code>reference</code> إليها ما يزال حيًّا، وكان سيشير إلى <code>owner</code> جديد بعد الـ <bdi>move</bdi>.</p>
   <div class="meta">
-    <span>الرسالة: <code dir="ltr">cannot move out of `s` because it is borrowed</code></span>
+    <span>الرسالة: <code>cannot move out of `s` because it is borrowed</code></span>
     <span>القسم: <a href="../chapters/ownership.html#move">ownership · الـ move</a></span>
   </div>
-  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code dir="ltr">move</code> (نقل الملكية)، <code dir="ltr">ownership</code> (الملكية)، الـ <code dir="ltr">reference</code> (المرجع)</p>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>move</code> (نقل الملكية)، <code>ownership</code> (الملكية)، الـ <code>reference</code> (المرجع)</p>
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يجوز نقل قيمة وهي مُستعارة.</p>
 </header>
 
@@ -91,9 +91,9 @@
   <li>
     <h3>لماذا رُفض</h3>
     <p>
-  <code dir="ltr">let r = &amp;s;</code> أنشأ <code dir="ltr">reference</code> حيًّا. ثم <code dir="ltr">let t = s;</code> حاول أن
-  ينقل الـ <bdi>ownership</bdi> إلى <code dir="ltr">t</code>. لو نجح، لصار <code dir="ltr">r</code> يشير إلى متغيّر لم يعد <bdi>owner</bdi>ًا،
-  وإلى بيانات قد تُحرَّر عند نهاية <bdi>scope</bdi> الـ <code dir="ltr">t</code>، وهذا ما يسمح بالوصول إلى ذاكرة محرَّرة.
+  <code>let r = &amp;s;</code> أنشأ <code>reference</code> حيًّا. ثم <code>let t = s;</code> حاول أن
+  ينقل الـ <bdi>ownership</bdi> إلى <code>t</code>. لو نجح، لصار <code>r</code> يشير إلى متغيّر لم يعد <bdi>owner</bdi>ًا،
+  وإلى بيانات قد تُحرَّر عند نهاية <bdi>scope</bdi> الـ <code>t</code>، وهذا ما يسمح بالوصول إلى ذاكرة محرَّرة.
 </p>
 <p>
   المترجم يمنع الـ <bdi>move</bdi>، لا الـ <bdi>borrow</bdi>، لأن الـ <bdi>borrow</bdi> أسبق. ورسالته تشير إلى السطرين معًا لترى الترتيب.
@@ -113,12 +113,12 @@
   <div class="code__out">hello hello</div>
 </figure>
     <p>
-  الإصلاح أعلاه يعمل <code dir="ltr">clone</code> قبل أن يأخذ الـ <code dir="ltr">reference</code>، فيصبح لكل من
-  <code dir="ltr">t</code> ونظيره <code dir="ltr">s</code> بياناته. وهذا صحيح إن كنت تحتاج الاثنين.
+  الإصلاح أعلاه يعمل <code>clone</code> قبل أن يأخذ الـ <code>reference</code>، فيصبح لكل من
+  <code>t</code> ونظيره <code>s</code> بياناته. وهذا صحيح إن كنت تحتاج الاثنين.
 </p>
 <p>
-  والخيار الثاني أن تنتهي من <code dir="ltr">r</code> أولًا ثم تعمل <code dir="ltr">move</code> لـ <code dir="ltr">s</code>، والثالث
-  أن تعمل <code dir="ltr">move</code> ثم تمرّر <code dir="ltr">&amp;t</code> بدل أن تستعير قبل الـ <bdi>move</bdi>. 
+  والخيار الثاني أن تنتهي من <code>r</code> أولًا ثم تعمل <code>move</code> لـ <code>s</code>، والثالث
+  أن تعمل <code>move</code> ثم تمرّر <code>&amp;t</code> بدل أن تستعير قبل الـ <bdi>move</bdi>. 
 </p>
   </li>
   <li>
@@ -130,7 +130,7 @@
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code dir="ltr">rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0505]</span>: cannot move out of `s` because it is borrowed
@@ -162,8 +162,8 @@ For more information about this error, try `rustc --explain E0505`.</pre>
 
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
-  <a href="e0502.html"><small>الخطأ السابق</small><strong>E0502 · لماذا لا يجتمع <code dir="ltr">&amp;mut</code> مع <code dir="ltr">&amp;</code>؟</strong></a>
-  <a href="e0507.html"><small>الخطأ التالي</small><strong>E0507 · لماذا لا يمكن سحب عنصر من داخل <code dir="ltr">Vec</code>؟</strong></a>
+  <a href="e0502.html"><small>الخطأ السابق</small><strong>E0502 · لماذا لا يجتمع <code>&amp;mut</code> مع <code>&amp;</code>؟</strong></a>
+  <a href="e0507.html"><small>الخطأ التالي</small><strong>E0507 · لماذا لا يمكن سحب عنصر من داخل <code>Vec</code>؟</strong></a>
 </nav>
 
 </main>

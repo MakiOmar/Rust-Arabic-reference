@@ -74,9 +74,9 @@
   <span class="note__label">قبل أن تبدأ</span>
   <p>تحتاج ثلاثة أشياء:</p>
   <ul>
-    <li>المتغيّر، و <code dir="ltr">mut</code>، و <code dir="ltr">String</code>، من <a href="variables.html">فصل المتغيّرات</a>.</li>
+    <li>المتغيّر، و <code>mut</code>، و <code>String</code>، من <a href="variables.html">فصل المتغيّرات</a>.</li>
     <li>الدالة ومعاملاتها، من <a href="functions.html">فصل الدوال</a>.</li>
-    <li>الكتلة بين <code dir="ltr">{ }</code>، من الفصل نفسه.</li>
+    <li>الكتلة بين <code>{ }</code>، من الفصل نفسه.</li>
   </ul>
   <p>هذا الفصل أطول من الفصول السابقة. اقرأه على جلستين إن احتجت، وجرّب كل مثال بنفسك.</p>
 </div>
@@ -90,20 +90,20 @@
 let s2 = s1;
 println!("{s1}"); // rejected</code></pre>
 
-<p>تتوقّع أن يصير عندك نصّان، وأن يطبع السطر الثالث <code dir="ltr">hello</code>. لكن المترجم (compiler) يرفض البرنامج.</p>
-<p>لماذا؟ لأن <code dir="ltr">String</code> ليست عددًا. حروفها محفوظة في مكان منفصل في الذاكرة، والمتغيّر يحمل فقط طريقة الوصول إليها. سنرى هذا بالتفصيل في الدرس <a href="#stack">الخامس</a>.</p>
+<p>تتوقّع أن يصير عندك نصّان، وأن يطبع السطر الثالث <code>hello</code>. لكن المترجم (compiler) يرفض البرنامج.</p>
+<p>لماذا؟ لأن <code>String</code> ليست عددًا. حروفها محفوظة في مكان منفصل في الذاكرة، والمتغيّر يحمل فقط طريقة الوصول إليها. سنرى هذا بالتفصيل في القسم <a href="#stack">الخامس</a>.</p>
 <p>لو نسخ الإسناد طريقة الوصول فقط، لبقي النص نفسه، ولصار له متغيّران. وحين ينتهي أحد الاسمين، قد يُحرَّر مكان الحروف بينما الاسم الآخر ما زال يقرؤها.</p>
-<p>لذلك اختارت Rust قاعدة أخرى: بعد السطر الثاني، صار <code dir="ltr">s2</code> وحده هو المسؤول عن النص. أما <code dir="ltr">s1</code> فلم يعد يشير إلى شيء يمكن استخدامه.</p>
+<p>لذلك اختارت Rust قاعدة أخرى: بعد السطر الثاني، صار <code>s2</code> وحده هو المسؤول عن النص. أما <code>s1</code> فلم يعد يشير إلى شيء يمكن استخدامه.</p>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: بعد السطرين أعلاه، ماذا يحدث لو أضفت <code dir="ltr">println!("{s1}");</code>؟</p>
+  <p class="q">توقّع: بعد السطرين أعلاه، ماذا يحدث لو أضفت <code>println!("{s1}");</code>؟</p>
   <details>
     <summary>يطبع hello، لأن لكل متغيّر نسخته.</summary>
-    <p>هذا صحيح مع العدد. أما مع <code dir="ltr">String</code> فالبرنامج لا ينشئ نسخة ثانية من الحروف، فلا يوجد نصّان.</p>
+    <p>هذا صحيح مع العدد. أما مع <code>String</code> فالبرنامج لا ينشئ نسخة ثانية من الحروف، فلا يوجد نصّان.</p>
   </details>
   <details>
     <summary>يرفض المترجم البرنامج، ولا يعمل.</summary>
-    <p>نعم. المترجم يرى أن <code dir="ltr">s1</code> لم يعد مسؤولًا عن النص، فيمنع قراءته. اسم هذا الخطأ E0382، وستقرأ رسالته في الدرس <a href="#err">الثالث</a>.</p>
+    <p>نعم. المترجم يرى أن <code>s1</code> لم يعد مسؤولًا عن النص، فيمنع قراءته. اسم هذا الخطأ E0382، وستقرأ رسالته في القسم <a href="#err">الثالث</a>.</p>
   </details>
   <details>
     <summary>يطبع سطرًا فارغًا.</summary>
@@ -117,7 +117,7 @@ println!("{s1}"); // rejected</code></pre>
 
 <div class="two">
   <div><b>في C</b><span>تطلب الذاكرة بيدك، وتعيدها بيدك. إن نسيت، بقيت محجوزة. وإن أعدتها مرتين، فسد البرنامج.</span></div>
-  <div><b>في Java، وفي Go</b><span>برنامج آخر، اسمه <code dir="ltr">garbage collector</code> (جامع المهملات)، يمرّ أثناء التشغيل ويحرّر ما لم يعد مستخدمًا. هذا أريح، لكنه يوقف برنامجك لحظات لا تختارها أنت.</span></div>
+  <div><b>في Java، وفي Go</b><span>برنامج آخر، اسمه <code>garbage collector</code> (جامع المهملات)، يمرّ أثناء التشغيل ويحرّر ما لم يعد مستخدمًا. هذا أريح، لكنه يوقف برنامجك لحظات لا تختارها أنت.</span></div>
 </div>
 
 <p>Rust اختارت طريقًا ثالثًا. المترجم يتتبّع، قبل التشغيل، المتغيّر المسؤول عن كل قيمة. وحين ينتهي دور هذا المتغيّر، يضع المترجم في البرنامج أمر تحرير الذاكرة.</p>
@@ -125,7 +125,7 @@ println!("{s1}"); // rejected</code></pre>
 <p>الثمن أنك ستتعلّم قواعد يفحصها المترجم، وأن بعض الأسطر التي تبدو طبيعية ستُرفض حتى تصلحها.</p>
 
 <h2 id="trap">القسم 2. الحل السريع الذي يخفي المشكلة<a class="anchor" href="#trap" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> لماذا إضافة <code dir="ltr">clone</code> عند أول خطأ ليست الطريقة التي تريد أن تتعلّمها.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا إضافة <code>clone</code> عند أول خطأ ليست الطريقة التي تريد أن تتعلّمها.</p>
 
 <p>أول ما يفعله كثيرون حين يرون الرفض هو هذا:</p>
 
@@ -135,17 +135,17 @@ println!("{s1}"); // rejected</code></pre>
 let s2 = s1.clone();
 println!("{s1} {s2}");</code></pre>
   <p>هذا يعمل، ويطبع hello مرتين. ولهذا يبدو حلًّا.</p>
-  <p>لكن <code dir="ltr">clone</code> ينسخ الحروف كلها إلى ذاكرة جديدة. إن فعلت ذلك في كل مرة، صار البرنامج ينسخ نصوصًا لا يحتاج نسخها.</p>
+  <p>لكن <code>clone</code> ينسخ الحروف كلها إلى ذاكرة جديدة. إن فعلت ذلك في كل مرة، صار البرنامج ينسخ نصوصًا لا يحتاج نسخها.</p>
   <p>والأهم: المترجم سكت، وأنت لم تعرف لماذا رفض السطر الأول.</p>
 </div>
 
-<p>كلمة <code dir="ltr">clone</code> (الاستنساخ) تعني: اصنع نسخة مستقلة. هي أداة صحيحة حين تحتاج نسختين فعلًا. سنعود إليها في الدرس <a href="#clone-copy">الثامن</a>.</p>
+<p>كلمة <code>clone</code> (الاستنساخ) تعني: اصنع نسخة مستقلة. هي أداة صحيحة حين تحتاج نسختين فعلًا. سنعود إليها في القسم <a href="#clone-copy">الثامن</a>.</p>
 <p>لكن إن صارت أول ردّ لك على كل رسالة رفض، فأنت لم تتعلّم القاعدة. تعلّمت فقط كيف تجعل الرسالة تختفي.</p>
 
 <h2 id="err">القسم 3. قراءة رسالة الرفض<a class="anchor" href="#err" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ رسالة المترجم عن هذا الخطأ، سطرًا سطرًا.</p>
 
-<p>هذه رسالة المترجم حين تطبع <code dir="ltr">s1</code> بعد أن أسندته إلى <code dir="ltr">s2</code>:</p>
+<p>هذه رسالة المترجم حين تطبع <code>s1</code> بعد أن أسندته إلى <code>s2</code>:</p>
 
 <div class="errbox">
   <div class="head">error[E0382]: <bdi>borrow</bdi> of moved value: `s1`</div>
@@ -172,45 +172,45 @@ For more information about this error, try `rustc --explain E0382`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى أول سطر</dt>
-      <dd><bdi>borrow</bdi> of moved value معناها: استُخدمت قيمة بعد أن نُقلت. وكلمة <bdi>borrow</bdi> سنشرحها في الدرس <a href="#borrow">العاشر</a>. هنا يكفي أن تعرف أن <code dir="ltr">s1</code> قُرئ بعد أن لم يعد يملك النص.</dd>
+      <dd><bdi>borrow</bdi> of moved value معناها: استُخدمت قيمة بعد أن نُقلت. وكلمة <bdi>borrow</bdi> سنشرحها في القسم <a href="#borrow">العاشر</a>. هنا يكفي أن تعرف أن <code>s1</code> قُرئ بعد أن لم يعد يملك النص.</dd>
       <dt>أين الخطأ</dt>
-      <dd>السطر 5، عند <code dir="ltr">s1</code> داخل <code dir="ltr">println!</code>.</dd>
+      <dd>السطر 5، عند <code>s1</code> داخل <code>println!</code>.</dd>
       <dt>ماذا حدث قبل ذلك</dt>
       <dd>السطر 3 نقل القيمة. والرسالة تقول moved here، أي «نُقلت هنا».</dd>
       <dt>كيف تُصلحه</dt>
-      <dd>اسأل: هل تحتاج <code dir="ltr">s1</code> بعد هذا السطر؟ إن كانت الإجابة نعم، فلا تنقل القيمة. إمّا أن تطبع <code dir="ltr">s2</code>، وإمّا أن تطلب نسخة بـ <code dir="ltr">clone</code> إن كنت تحتاج النسختين.</dd>
+      <dd>اسأل: هل تحتاج <code>s1</code> بعد هذا السطر؟ إن كانت الإجابة نعم، فلا تنقل القيمة. إمّا أن تطبع <code>s2</code>، وإمّا أن تطلب نسخة بـ <code>clone</code> إن كنت تحتاج النسختين.</dd>
     </dl>
   </div>
 </div>
 
-<p>في الرسالة كلمتان من فصل لاحق: <code dir="ltr">Copy</code>، و <code dir="ltr">trait</code>. <code dir="ltr">trait</code> مشروح في <a href="traits.html">فصل trait</a>. لا تحتاجه الآن. الجملة المفيدة هي: نوع <code dir="ltr">String</code> لا يُنسخ تلقائيًا، لذلك حدث النقل.</p>
+<p>في الرسالة كلمتان من فصل لاحق: <code>Copy</code>، و <code>trait</code>. <code>trait</code> مشروح في <a href="traits.html">فصل trait</a>. لا تحتاجه الآن. الجملة المفيدة هي: نوع <code>String</code> لا يُنسخ تلقائيًا، لذلك حدث النقل.</p>
 <p>الصفحة الكاملة لهذا الخطأ، مع الكود الخاطئ والإصلاح، هي <a href="../errors/e0382.html">E0382</a>.</p>
 
 <h2 id="idea">القسم 4. القاعدة في ثلاث جمل<a class="anchor" href="#idea" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> معنى <bdi>ownership</bdi>، ومن هو المسؤول عن القيمة، ومتى تنتهي مسؤوليته.</p>
 
-<p>اسم القاعدة <code dir="ltr">ownership</code> (الملكية). هي مجموعة قواعد يعرف بها المترجم، لكل قيمة، أي متغيّر مسؤول عنها.</p>
-<p>المتغيّر المسؤول اسمه <code dir="ltr">owner</code> (المالك). مسؤوليته أن تُحرَّر ذاكرة القيمة حين ينتهي دوره.</p>
+<p>اسم القاعدة <code>ownership</code> (الملكية). هي مجموعة قواعد يعرف بها المترجم، لكل قيمة، أي متغيّر مسؤول عنها.</p>
+<p>المتغيّر المسؤول اسمه <code>owner</code> (المالك). مسؤوليته أن تُحرَّر ذاكرة القيمة حين ينتهي دوره.</p>
 
 <ol class="rules">
-  <li><b>لكل قيمة <code dir="ltr">owner</code> واحد.</b><span>لا توجد قيمة بلا متغيّر مسؤول عنها.</span></li>
-  <li><b>لا يكون للقيمة <code dir="ltr">owner</code> اثنان في الوقت نفسه.</b><span>حتى لا يحرّر اثنان الذاكرة نفسها.</span></li>
-  <li><b>حين ينتهي <code dir="ltr">scope</code> (النطاق) الذي فيه الـ <code dir="ltr">owner</code>، تُحرَّر القيمة.</b><span>الـ <code dir="ltr">scope</code> هو الجزء من البرنامج الذي يكون فيه الاسم معروفًا. هنا هو الكتلة بين القوسين <code dir="ltr">{</code>، و <code dir="ltr">}</code>.</span></li>
+  <li><b>لكل قيمة <code>owner</code> واحد.</b><span>لا توجد قيمة بلا متغيّر مسؤول عنها.</span></li>
+  <li><b>لا يكون للقيمة <code>owner</code> اثنان في الوقت نفسه.</b><span>حتى لا يحرّر اثنان الذاكرة نفسها.</span></li>
+  <li><b>حين ينتهي <code>scope</code> (النطاق) الذي فيه الـ <code>owner</code>، تُحرَّر القيمة.</b><span>الـ <code>scope</code> هو الجزء من البرنامج الذي يكون فيه الاسم معروفًا. هنا هو الكتلة بين القوسين <code>{</code>، و <code>}</code>.</span></li>
 </ol>
 
 <p>كل خطأ في هذا الفصل سببه مخالفة واحدة من هذه القواعد الثلاث.</p>
-<p>القاعدة الثانية هي التي تربك. في لغات أخرى يمكن لمتغيّرين أن يدلا على النص نفسه. هنا، في اللحظة التي ينتقل فيها النص إلى متغيّر ثانٍ، يتوقف الأول عن أن يكون الـ <code dir="ltr">owner</code>.</p>
-<p>هذا الانتقال اسمه <code dir="ltr">move</code> (نقل الملكية). سنراه سطرًا سطرًا في الدرس <a href="#move">السادس</a>.</p>
+<p>القاعدة الثانية هي التي تربك. في لغات أخرى يمكن لمتغيّرين أن يدلا على النص نفسه. هنا، في اللحظة التي ينتقل فيها النص إلى متغيّر ثانٍ، يتوقف الأول عن أن يكون الـ <code>owner</code>.</p>
+<p>هذا الانتقال اسمه <code>move</code> (نقل الملكية). سنراه سطرًا سطرًا في القسم <a href="#move">السادس</a>.</p>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: متى تنتهي مسؤولية الـ <code dir="ltr">owner</code> عن قيمته؟</p>
+  <p class="q">توقّع: متى تنتهي مسؤولية الـ <code>owner</code> عن قيمته؟</p>
   <details>
     <summary>حين تمتلئ ذاكرة الجهاز.</summary>
     <p>لا. المترجم لا ينتظر ذلك. هو يقرّر لحظة التحرير من نص البرنامج، قبل أن يعمل.</p>
   </details>
   <details>
-    <summary>حين يخرج الاسم من الـ <code dir="ltr">scope</code>، أي عند القوس الذي يغلق كتلته.</summary>
-    <p>نعم. نهاية الدالة تغلق الـ <code dir="ltr">scope</code> لكل ما عُرِّف فيها. والكتلة الداخلية تُغلق الـ <code dir="ltr">scope</code> لما عُرِّف داخلها فقط. الدرس <a href="#scope">السابع</a> يوضّح الفرق.</p>
+    <summary>حين يخرج الاسم من الـ <code>scope</code>، أي عند القوس الذي يغلق كتلته.</summary>
+    <p>نعم. نهاية الدالة تغلق الـ <code>scope</code> لكل ما عُرِّف فيها. والكتلة الداخلية تُغلق الـ <code>scope</code> لما عُرِّف داخلها فقط. القسم <a href="#scope">السابع</a> يوضّح الفرق.</p>
   </details>
   <details>
     <summary>حين تنتهي الدالة فقط، ولا قبل ذلك.</summary>
@@ -219,52 +219,52 @@ For more information about this error, try `rustc --explain E0382`.</div>
 </div>
 
 <h2 id="stack">القسم 5. أين توضع القيمة في الذاكرة؟<a class="anchor" href="#stack" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <code dir="ltr">stack</code>، و <code dir="ltr">heap</code>، ولماذا يغيّر هذا الفرق طريقة نسخ القيمة.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <code>stack</code>، و <code>heap</code>، ولماذا يغيّر هذا الفرق طريقة نسخ القيمة.</p>
 
 <p>حتى الآن حفظنا أعدادًا ونصوصًا دون أن نسأل أين توضع. مكان القيمة يحدّد هل الإسناد ينسخها أم ينقلها.</p>
-<p>للبرنامج مكانان يضع فيهما قيمه: <code dir="ltr">stack</code> (المكدس)، و <code dir="ltr">heap</code> (الكومة).</p>
+<p>للبرنامج مكانان يضع فيهما قيمه: <code>stack</code> (المكدس)، و <code>heap</code> (الكومة).</p>
 
 <div class="two">
   <div><b><bdi>stack</bdi></b><span>مكان مرتّب. المترجم يعرف حجم كل قيمة فيه قبل أن يعمل البرنامج. الإضافة والحذف فيه سريعان.</span></div>
   <div><b><bdi>heap</bdi></b><span>مكان أوسع. يُطلب منه حجم معيّن أثناء عمل البرنامج، وقد يُرفض الطلب إن لم تبقَ مساحة.</span></div>
 </div>
 
-<p>تخيّل الـ <code dir="ltr">stack</code> رصّة صحون: آخر صحن وضعته هو أول صحن ترفعه. هذا يناسب القيم التي حجمها معروف مسبقًا، مثل العدد.</p>
-<p>الـ <code dir="ltr">heap</code> أشبه بمخزن. تطلب مساحة بطول معيّن، فيُعطى برنامجك <code dir="ltr">address</code> (العنوان): رقم يدلّ على مكان البداية.</p>
-<p>بين الطلب والاستلام يعمل جزء من البرنامج اسمه <code dir="ltr">allocator</code> (الموزّع). هو الذي يبحث عن مساحة فارغة. لذلك الطلب أبطأ من وضع قيمة على الـ <code dir="ltr">stack</code>، وقد يفشل.</p>
+<p>تخيّل الـ <code>stack</code> رصّة صحون: آخر صحن وضعته هو أول صحن ترفعه. هذا يناسب القيم التي حجمها معروف مسبقًا، مثل العدد.</p>
+<p>الـ <code>heap</code> أشبه بمخزن. تطلب مساحة بطول معيّن، فيُعطى برنامجك <code>address</code> (العنوان): رقم يدلّ على مكان البداية.</p>
+<p>بين الطلب والاستلام يعمل جزء من البرنامج اسمه <code>allocator</code> (الموزّع). هو الذي يبحث عن مساحة فارغة. لذلك الطلب أبطأ من وضع قيمة على الـ <code>stack</code>، وقد يفشل.</p>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لماذا لا توضع كل القيم على الـ <code dir="ltr">stack</code>؟</p>
+  <p class="q">توقّع: لماذا لا توضع كل القيم على الـ <code>stack</code>؟</p>
   <details>
-    <summary>لأن الـ <code dir="ltr">stack</code> أصغر من الـ <code dir="ltr">heap</code> في كل جهاز.</summary>
-    <p>الحجم ليس السبب الذي يهمّك هنا. السبب أن الـ <code dir="ltr">stack</code> يحتاج أن يعرف الحجم قبل التشغيل.</p>
+    <summary>لأن الـ <code>stack</code> أصغر من الـ <code>heap</code> في كل جهاز.</summary>
+    <p>الحجم ليس السبب الذي يهمّك هنا. السبب أن الـ <code>stack</code> يحتاج أن يعرف الحجم قبل التشغيل.</p>
   </details>
   <details>
-    <summary>لأن حجم القيمة على الـ <code dir="ltr">stack</code> يجب أن يكون معروفًا قبل التشغيل، والنص قد يطول.</summary>
-    <p>نعم. العدد حجمه ثابت. أما <code dir="ltr">String</code> فقد تطول بعد إنشائها، فلا يمكن حجز حجمها النهائي على الـ <code dir="ltr">stack</code>.</p>
+    <summary>لأن حجم القيمة على الـ <code>stack</code> يجب أن يكون معروفًا قبل التشغيل، والنص قد يطول.</summary>
+    <p>نعم. العدد حجمه ثابت. أما <code>String</code> فقد تطول بعد إنشائها، فلا يمكن حجز حجمها النهائي على الـ <code>stack</code>.</p>
   </details>
   <details>
-    <summary>لأن القراءة من الـ <code dir="ltr">heap</code> أسرع.</summary>
-    <p>العكس هو الصحيح. الـ <code dir="ltr">stack</code> أسرع، لأن الوصول إليه لا يحتاج بحث الـ <code dir="ltr">allocator</code> عن مساحة.</p>
+    <summary>لأن القراءة من الـ <code>heap</code> أسرع.</summary>
+    <p>العكس هو الصحيح. الـ <code>stack</code> أسرع، لأن الوصول إليه لا يحتاج بحث الـ <code>allocator</code> عن مساحة.</p>
   </details>
 </div>
 
-<p>ماذا يحدث إذًا لـ <code dir="ltr">String</code>؟ الحروف نفسها توضع على الـ <code dir="ltr">heap</code>. وعلى الـ <code dir="ltr">stack</code> تبقى ثلاثة أرقام تصفها:</p>
+<p>ماذا يحدث إذًا لـ <code>String</code>؟ الحروف نفسها توضع على الـ <code>heap</code>. وعلى الـ <code>stack</code> تبقى ثلاثة أرقام تصفها:</p>
 <ul>
-  <li><code dir="ltr">address</code> أول حرف.</li>
+  <li><code>address</code> أول حرف.</li>
   <li>الطول: كم حرفًا مستخدمًا الآن. في Rust الطول هنا بالبايت، لا بعدد الحروف التي تراها.</li>
   <li>السعة: كم بايتًا حُجز للنص، حتى لو لم تكن كلها مستخدمة.</li>
 </ul>
 
 <h2 id="move">القسم 6. ماذا ينتقل عند الإسناد؟<a class="anchor" href="#move" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> أي جزء من <code dir="ltr">String</code> ينتقل عند <code dir="ltr">let s2 = s1;</code>، ولماذا يُرفض استخدام <code dir="ltr">s1</code> بعده.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> أي جزء من <code>String</code> ينتقل عند <code>let s2 = s1;</code>، ولماذا يُرفض استخدام <code>s1</code> بعده.</p>
 
 <p>عُد إلى السطر الذي رفضه المترجم في أول الفصل:</p>
 
-<pre class="snippet"><code dir="ltr">let s2 = s1;</code></pre>
+<pre class="snippet"><code>let s2 = s1;</code></pre>
 
-<p>الذي انتقل هو الأرقام الثلاثة: الـ <code dir="ltr">address</code>، والطول، والسعة. الحروف على الـ <code dir="ltr">heap</code> لم تُنسخ. بقي نص واحد.</p>
-<p>بعد السطر، <code dir="ltr">s2</code> هو الـ <code dir="ltr">owner</code>. أما <code dir="ltr">s1</code> لم يعد يملك شيئًا. لو بقي الاثنان مالكَين، لحاول كل منهما تحرير النص نفسه عند نهاية الـ <code dir="ltr">scope</code>.</p>
+<p>الذي انتقل هو الأرقام الثلاثة: الـ <code>address</code>، والطول، والسعة. الحروف على الـ <code>heap</code> لم تُنسخ. بقي نص واحد.</p>
+<p>بعد السطر، <code>s2</code> هو الـ <code>owner</code>. أما <code>s1</code> لم يعد يملك شيئًا. لو بقي الاثنان مالكَين، لحاول كل منهما تحرير النص نفسه عند نهاية الـ <code>scope</code>.</p>
 
 <figure class="diagram">
   <div class="fig">
@@ -302,9 +302,9 @@ For more information about this error, try `rustc --explain E0382`.</div>
   <div class="code__out">hello</div>
 </figure>
 
-<p>البرنامج يطبع <code dir="ltr">hello</code>، لأننا طبعنا <code dir="ltr">s2</code>. السطر الذي يطبع <code dir="ltr">s1</code> مكتوب داخل تعليق، أي أن المترجم يتجاهله.</p>
-<p>احذف <code dir="ltr">//</code> من أول ذلك السطر، ثم شغّل البرنامج. سيرفضه المترجم بالخطأ <a href="../errors/e0382.html">E0382</a>، وهو الخطأ الذي قرأت رسالته في الدرس <a href="#err">الثالث</a>.</p>
-<p>اسم <code dir="ltr">move</code> دقيق: النص انتقل من مسؤولية إلى مسؤولية. لم يصبح نصّين.</p>
+<p>البرنامج يطبع <code>hello</code>، لأننا طبعنا <code>s2</code>. السطر الذي يطبع <code>s1</code> مكتوب داخل تعليق، أي أن المترجم يتجاهله.</p>
+<p>احذف <code>//</code> من أول ذلك السطر، ثم شغّل البرنامج. سيرفضه المترجم بالخطأ <a href="../errors/e0382.html">E0382</a>، وهو الخطأ الذي قرأت رسالته في القسم <a href="#err">الثالث</a>.</p>
+<p>اسم <code>move</code> دقيق: النص انتقل من مسؤولية إلى مسؤولية. لم يصبح نصّين.</p>
 
 <p>هناك رفض آخر قريب من هذا. يحدث حين يكون أحد قد بدأ قراءة القيمة، ثم تحاول نقلها:</p>
 
@@ -335,15 +335,15 @@ For more information about this error, try `rustc --explain E0505`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى أول سطر</dt>
-      <dd>cannot <bdi>move</bdi> out of s1 because it is borrowed: لا يمكن نقل <code dir="ltr">s1</code> لأن قيمته قيد القراءة الآن.</dd>
+      <dd>cannot <bdi>move</bdi> out of s1 because it is borrowed: لا يمكن نقل <code>s1</code> لأن قيمته قيد القراءة الآن.</dd>
       <dt>أين الخطأ</dt>
-      <dd>السطر 4، عند <code dir="ltr">s1</code> في <code dir="ltr">let s2 = s1;</code>.</dd>
+      <dd>السطر 4، عند <code>s1</code> في <code>let s2 = s1;</code>.</dd>
       <dt>ماذا حدث قبل ذلك</dt>
-      <dd>السطر 3 كتب <code dir="ltr">let r = &amp;s1;</code>. العلامة <code dir="ltr">&amp;</code> هنا تعني: اقرأ <code dir="ltr">s1</code> دون أن تنقله. هذا هو موضوع <a href="#borrow">10</a>.</dd>
+      <dd>السطر 3 كتب <code>let r = &amp;s1;</code>. العلامة <code>&amp;</code> هنا تعني: اقرأ <code>s1</code> دون أن تنقله. هذا هو موضوع <a href="#borrow">10</a>.</dd>
       <dt>لماذا يُرفض النقل</dt>
-      <dd>السطر 6 ما زال يستخدم <code dir="ltr">r</code>. لو انتقل النص، لبقي <code dir="ltr">r</code> يشير إلى مكان لم يعد مضمونًا.</dd>
+      <dd>السطر 6 ما زال يستخدم <code>r</code>. لو انتقل النص، لبقي <code>r</code> يشير إلى مكان لم يعد مضمونًا.</dd>
       <dt>كيف تُصلحه</dt>
-      <dd>أنهِ القراءة أولًا: انقل السطر الذي يستخدم <code dir="ltr">r</code> إلى ما قبل النقل، أو انقل القيمة بعد آخر استخدام لـ <code dir="ltr">r</code>.</dd>
+      <dd>أنهِ القراءة أولًا: انقل السطر الذي يستخدم <code>r</code> إلى ما قبل النقل، أو انقل القيمة بعد آخر استخدام لـ <code>r</code>.</dd>
     </dl>
   </div>
 </div>
@@ -351,8 +351,8 @@ For more information about this error, try `rustc --explain E0505`.</div>
 <h2 id="scope">القسم 7. متى تُحرَّر الذاكرة؟<a class="anchor" href="#scope" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> اللحظة التي تُحرَّر فيها ذاكرة القيمة، وترتيب التحرير إن كان في الدالة أكثر من قيمة.</p>
 
-<p>كل اسم تعرّفه بـ <code dir="ltr">let</code> له <code dir="ltr">scope</code>: يبدأ عند سطر التعريف، وينتهي عند القوس <code dir="ltr">}</code> الذي يغلق الكتلة.</p>
-<p>عند ذلك القوس، يضع المترجم أمرًا اسمه <code dir="ltr">drop</code> (التحرير التلقائي). هذا الأمر يعيد ذاكرة القيمة إلى الجهاز. أنت لا تكتبه.</p>
+<p>كل اسم تعرّفه بـ <code>let</code> له <code>scope</code>: يبدأ عند سطر التعريف، وينتهي عند القوس <code>}</code> الذي يغلق الكتلة.</p>
+<p>عند ذلك القوس، يضع المترجم أمرًا اسمه <code>drop</code> (التحرير التلقائي). هذا الأمر يعيد ذاكرة القيمة إلى الجهاز. أنت لا تكتبه.</p>
 
 <figure class="code" id="block-01-scope">
   <div class="code__bar"><span class="code__name">code/chapters/01-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -369,8 +369,8 @@ For more information about this error, try `rustc --explain E0505`.</div>
 after the block</div>
 </figure>
 
-<p>داخل الأقواس الداخلية، الاسم <code dir="ltr">s</code> معروف، فيُطبع النص. بعد القوس الذي يغلق تلك الكتلة، الاسم <code dir="ltr">s</code> لم يعد موجودًا، وذاكرته حُرِّرت. لذلك يطبع السطر الأخير <code dir="ltr">after the block</code> فقط.</p>
-<p>لو حاولت طباعة <code dir="ltr">s</code> بعد تلك الكتلة، لرفض المترجم، لأن الاسم لم يعد في الـ <code dir="ltr">scope</code>.</p>
+<p>داخل الأقواس الداخلية، الاسم <code>s</code> معروف، فيُطبع النص. بعد القوس الذي يغلق تلك الكتلة، الاسم <code>s</code> لم يعد موجودًا، وذاكرته حُرِّرت. لذلك يطبع السطر الأخير <code>after the block</code> فقط.</p>
+<p>لو حاولت طباعة <code>s</code> بعد تلك الكتلة، لرفض المترجم، لأن الاسم لم يعد في الـ <code>scope</code>.</p>
 
 <div class="predict" data-kind="concept" data-value="none">
   <p class="q">توقّع: أنشأت قيمتين في دالة واحدة، الأولى ثم الثانية. أيّهما تُحرَّر أولًا عند نهاية الدالة؟</p>
@@ -404,11 +404,11 @@ after the block</div>
   <div class="code__out">s1 = hello, s2 = hello</div>
 </figure>
 
-<p><code dir="ltr">s1.clone()</code> يطلب ذاكرة جديدة، وينسخ الحروف إليها. بعدها <code dir="ltr">s1</code>، و <code dir="ltr">s2</code> كل منهما <code dir="ltr">owner</code> لنصّه. لذلك تطبع <code dir="ltr">s1</code> بعد النسخ، والبرنامج يعمل.</p>
-<p>الثمن ظاهر في السطر: كلمة <code dir="ltr">clone</code> تقول للقارئ إن هنا نسخة كاملة.</p>
+<p><code>s1.clone()</code> يطلب ذاكرة جديدة، وينسخ الحروف إليها. بعدها <code>s1</code>، و <code>s2</code> كل منهما <code>owner</code> لنصّه. لذلك تطبع <code>s1</code> بعد النسخ، والبرنامج يعمل.</p>
+<p>الثمن ظاهر في السطر: كلمة <code>clone</code> تقول للقارئ إن هنا نسخة كاملة.</p>
 
-<p>بعض الأنواع لا تحتاج هذا. العدد، والقيمة المنطقية، والحرف: حجمها ثابت، وهي على الـ <code dir="ltr">stack</code> وحدها. نسخها رخيص، ولا توجد حروف في مكان آخر يمكن أن يحرّرها اثنان.</p>
-<p>هذه الأنواع تطبّق <code dir="ltr">Copy</code> (النسخ التلقائي). معناها: عند الإسناد، تُنسخ القيمة، ويبقى المتغيّر الأول صالحًا.</p>
+<p>بعض الأنواع لا تحتاج هذا. العدد، والقيمة المنطقية، والحرف: حجمها ثابت، وهي على الـ <code>stack</code> وحدها. نسخها رخيص، ولا توجد حروف في مكان آخر يمكن أن يحرّرها اثنان.</p>
+<p>هذه الأنواع تطبّق <code>Copy</code> (النسخ التلقائي). معناها: عند الإسناد، تُنسخ القيمة، ويبقى المتغيّر الأول صالحًا.</p>
 
 <figure class="code" id="block-07-copy">
   <div class="code__bar"><span class="code__name">code/chapters/07-copy.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -426,35 +426,35 @@ after the block</div>
 (1, 2.5, true) and (1, 2.5, true)</div>
 </figure>
 
-<p>بعد <code dir="ltr">let y = x;</code> بقي <code dir="ltr">x</code> يساوي 5، و <code dir="ltr">y</code> يساوي 5 أيضًا. لذلك طُبع الاثنان.</p>
-<p>السطر الذي فيه <code dir="ltr">(1, 2.5, true)</code> يسمّى <code dir="ltr">tuple</code> (الصف): عدة قيم في قيمة واحدة، بالترتيب. الرمز <code dir="ltr">:?</code> داخل الطباعة يطلب شكلًا للعرض غير الشكل العادي. الـ <code dir="ltr">tuple</code> الذي كل قيمه من أنواع <code dir="ltr">Copy</code> هو نفسه <code dir="ltr">Copy</code>، لذلك بقي <code dir="ltr">t</code> صالحًا بعد <code dir="ltr">let u = t;</code>.</p>
+<p>بعد <code>let y = x;</code> بقي <code>x</code> يساوي 5، و <code>y</code> يساوي 5 أيضًا. لذلك طُبع الاثنان.</p>
+<p>السطر الذي فيه <code>(1, 2.5, true)</code> يسمّى <code>tuple</code> (الصف): عدة قيم في قيمة واحدة، بالترتيب. الرمز <code>:?</code> داخل الطباعة يطلب شكلًا للعرض غير الشكل العادي. الـ <code>tuple</code> الذي كل قيمه من أنواع <code>Copy</code> هو نفسه <code>Copy</code>، لذلك بقي <code>t</code> صالحًا بعد <code>let u = t;</code>.</p>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لماذا لا يكون <code dir="ltr">String</code> من أنواع <code dir="ltr">Copy</code>؟</p>
+  <p class="q">توقّع: لماذا لا يكون <code>String</code> من أنواع <code>Copy</code>؟</p>
   <details>
-    <summary>لأن <code dir="ltr">String</code> قد تكون طويلة، ونسخها بطيء.</summary>
+    <summary>لأن <code>String</code> قد تكون طويلة، ونسخها بطيء.</summary>
     <p>البطء ليس سبب القاعدة. المترجم لا يقرّر النسخ حسب طول النص. نص من حرف واحد يُنقل أيضًا.</p>
   </details>
   <details>
     <summary>لأن نسخ الأرقام الثلاثة فقط يترك الحروف نفسها لمالكَين.</summary>
-    <p>نعم. لو نُسخت الأرقام وبقيت الحروف واحدة، لصار للنص <code dir="ltr">owner</code> اثنان. ونهاية الـ <code dir="ltr">scope</code> تحرّر الذاكرة مرتين.</p>
+    <p>نعم. لو نُسخت الأرقام وبقيت الحروف واحدة، لصار للنص <code>owner</code> اثنان. ونهاية الـ <code>scope</code> تحرّر الذاكرة مرتين.</p>
   </details>
   <details>
-    <summary>لأن <code dir="ltr">String</code> نوع من المكتبة، لا من اللغة نفسها.</summary>
-    <p>لا. أنواع كثيرة في المكتبة تطبّق <code dir="ltr">Copy</code> حين يكون ذلك آمنًا. المصدر ليس هو السبب.</p>
+    <summary>لأن <code>String</code> نوع من المكتبة، لا من اللغة نفسها.</summary>
+    <p>لا. أنواع كثيرة في المكتبة تطبّق <code>Copy</code> حين يكون ذلك آمنًا. المصدر ليس هو السبب.</p>
   </details>
 </div>
 
-<p>القاعدة التي تجمع الحالتين: النوع الذي يملك ذاكرة على الـ <code dir="ltr">heap</code> لا يكون <code dir="ltr">Copy</code>. ولو كان <code dir="ltr">Copy</code>، لصار للنص الواحد أكثر من مسؤول عن تحريره.</p>
-<p>هناك أنواع أخرى لا تكون <code dir="ltr">Copy</code> لسبب مشابه، وستراها حين تصل إلى <code dir="ltr">Drop</code> في <a href="smart-pointers.html">فصل المؤشرات</a>. لا تحتاجه الآن.</p>
+<p>القاعدة التي تجمع الحالتين: النوع الذي يملك ذاكرة على الـ <code>heap</code> لا يكون <code>Copy</code>. ولو كان <code>Copy</code>، لصار للنص الواحد أكثر من مسؤول عن تحريره.</p>
+<p>هناك أنواع أخرى لا تكون <code>Copy</code> لسبب مشابه، وستراها حين تصل إلى <code>Drop</code> في <a href="smart-pointers.html">فصل المؤشرات</a>. لا تحتاجه الآن.</p>
 
 <h2 id="functions">القسم 9. ماذا يحدث حين تمرّر القيمة إلى دالة؟<a class="anchor" href="#functions" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا قد تفقد المتغيّر بعد نداء دالة، وكيف تعيد الدالة النص الذي أخذته.</p>
 
 <p>معامل الدالة متغيّر جديد. لذلك تمرير قيمة إلى دالة يتبع القاعدة نفسها التي يتبعها الإسناد.</p>
 <ul>
-  <li>إن كان النوع <code dir="ltr">Copy</code>، مثل <code dir="ltr">i32</code>، تُنسخ القيمة. ويبقى متغيّرك صالحًا.</li>
-  <li>إن كان النوع <code dir="ltr">String</code>، تنتقل الـ <code dir="ltr">ownership</code> إلى المعامل. ومتغيّرك لم يعد صالحًا بعد النداء.</li>
+  <li>إن كان النوع <code>Copy</code>، مثل <code>i32</code>، تُنسخ القيمة. ويبقى متغيّرك صالحًا.</li>
+  <li>إن كان النوع <code>String</code>، تنتقل الـ <code>ownership</code> إلى المعامل. ومتغيّرك لم يعد صالحًا بعد النداء.</li>
 </ul>
 
 <figure class="code" id="block-08-ownership-functions">
@@ -503,27 +503,27 @@ from the function has 17 bytes</div>
 
 <p>اقرأ المخرجات مع الأسطر:</p>
 <ol>
-  <li><code dir="ltr">takes_ownership(s)</code> نقل <code dir="ltr">hello</code> إلى الدالة. الدالة طبعته. وعند نهاية الدالة حُرِّر النص. لذلك سطر الطباعة التالي مكتوب في تعليق: لو أظهرته لرُفض البرنامج.</li>
-  <li><code dir="ltr">makes_copy(n)</code> نسخ العدد 5. بعد النداء بقي <code dir="ltr">n</code> صالحًا، فطُبع <code dir="ltr">n is still 5</code>.</li>
-  <li><code dir="ltr">gives_ownership</code> أنشأت نصًا وأعادته. صار <code dir="ltr">s2</code> هو الـ <code dir="ltr">owner</code>.</li>
-  <li><code dir="ltr">takes_and_gives_back</code> أخذت النص ثم أعادته. صار <code dir="ltr">s3</code> هو الـ <code dir="ltr">owner</code>.</li>
-  <li><code dir="ltr">calculate_length</code> أخذت النص، وحسبت طوله، وأعادت الاثنين في <code dir="ltr">tuple</code>. <code dir="ltr">let (s4, len)</code> يفكّ الـ <code dir="ltr">tuple</code>: الاسم الأول للنص، والثاني للطول. لذلك طُبع <code dir="ltr">from the function has 17 bytes</code>.</li>
+  <li><code>takes_ownership(s)</code> نقل <code>hello</code> إلى الدالة. الدالة طبعته. وعند نهاية الدالة حُرِّر النص. لذلك سطر الطباعة التالي مكتوب في تعليق: لو أظهرته لرُفض البرنامج.</li>
+  <li><code>makes_copy(n)</code> نسخ العدد 5. بعد النداء بقي <code>n</code> صالحًا، فطُبع <code>n is still 5</code>.</li>
+  <li><code>gives_ownership</code> أنشأت نصًا وأعادته. صار <code>s2</code> هو الـ <code>owner</code>.</li>
+  <li><code>takes_and_gives_back</code> أخذت النص ثم أعادته. صار <code>s3</code> هو الـ <code>owner</code>.</li>
+  <li><code>calculate_length</code> أخذت النص، وحسبت طوله، وأعادت الاثنين في <code>tuple</code>. <code>let (s4, len)</code> يفكّ الـ <code>tuple</code>: الاسم الأول للنص، والثاني للطول. لذلك طُبع <code>from the function has 17 bytes</code>.</li>
 </ol>
-<p>النوع <code dir="ltr">usize</code> هو نوع العدد الذي تعيده <code dir="ltr">len</code>. هو عدد صحيح لا يكون سالبًا، وحجمه يتبع الجهاز.</p>
+<p>النوع <code>usize</code> هو نوع العدد الذي تعيده <code>len</code>. هو عدد صحيح لا يكون سالبًا، وحجمه يتبع الجهاز.</p>
 
 <div class="predict" data-kind="concept">
   <p class="q">توقّع: دالة تحتاج طول نص، وتريد أن يبقى النص عند من ناداها. ما الحل قبل أن نتعلّم القراءة دون نقل؟</p>
   <details>
     <summary>تعيد الطول فقط، والنص يبقى عند من نادى الدالة.</summary>
-    <p>لا يمكن إن كانت الدالة تأخذ <code dir="ltr">String</code>. أخذ <code dir="ltr">String</code> ينقل الـ <code dir="ltr">ownership</code>، والنص يُحرَّر عند نهاية الدالة ما لم تُعده.</p>
+    <p>لا يمكن إن كانت الدالة تأخذ <code>String</code>. أخذ <code>String</code> ينقل الـ <code>ownership</code>، والنص يُحرَّر عند نهاية الدالة ما لم تُعده.</p>
   </details>
   <details>
-    <summary>تعيد النص والطول معًا في <code dir="ltr">tuple</code>.</summary>
-    <p>نعم. هذا ما يفعله <code dir="ltr">calculate_length</code> في المثال. يعمل، لكنه يجبرك على استلام النص من جديد في كل مرة تريد فيها قراءة طوله.</p>
+    <summary>تعيد النص والطول معًا في <code>tuple</code>.</summary>
+    <p>نعم. هذا ما يفعله <code>calculate_length</code> في المثال. يعمل، لكنه يجبرك على استلام النص من جديد في كل مرة تريد فيها قراءة طوله.</p>
   </details>
   <details>
-    <summary>تنسخ النص داخل الدالة بـ <code dir="ltr">clone</code>.</summary>
-    <p>يعمل أيضًا. لكنه ينسخ الحروف كلها من أجل قراءة الطول. هذا هو الحل السريع الذي رأيناه في الدرس <a href="#trap">الثاني</a>.</p>
+    <summary>تنسخ النص داخل الدالة بـ <code>clone</code>.</summary>
+    <p>يعمل أيضًا. لكنه ينسخ الحروف كلها من أجل قراءة الطول. هذا هو الحل السريع الذي رأيناه في القسم <a href="#trap">الثاني</a>.</p>
   </details>
 </div>
 
@@ -533,8 +533,8 @@ from the function has 17 bytes</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> معنى <bdi>reference</bdi>، وكيف تمرّر قيمة إلى دالة ثم تستخدمها بعدها.</p>
 
 <p>الدالة التي تريد قراءة نص لا تحتاج أن تملكه. يكفيها أن تعرف أين هو.</p>
-<p>لهذا يوجد <code dir="ltr">reference</code> (المرجع): قيمة تدلّ على قيمة أخرى، دون أن تصير هي الـ <code dir="ltr">owner</code>. تكتبه بوضع <code dir="ltr">&amp;</code> قبل الاسم.</p>
-<p>الفعل نفسه اسمه <code dir="ltr">borrow</code> (الاستعارة): الدالة تقرأ القيمة، ثم تنتهي القراءة، ويبقى الـ <code dir="ltr">owner</code> كما كان.</p>
+<p>لهذا يوجد <code>reference</code> (المرجع): قيمة تدلّ على قيمة أخرى، دون أن تصير هي الـ <code>owner</code>. تكتبه بوضع <code>&amp;</code> قبل الاسم.</p>
+<p>الفعل نفسه اسمه <code>borrow</code> (الاستعارة): الدالة تقرأ القيمة، ثم تنتهي القراءة، ويبقى الـ <code>owner</code> كما كان.</p>
 
 <figure class="diagram">
   <div class="fig">
@@ -574,19 +574,19 @@ fn calculate_length(s: &amp;String) -&gt; usize {
   <div class="code__out">the length of 'hello' is 5</div>
 </figure>
 
-<p>في <code dir="ltr">main</code>، النداء هو <code dir="ltr">calculate_length(&amp;s1)</code>. العلامة <code dir="ltr">&amp;</code> هنا تعني: مرّر طريقة الوصول إلى <code dir="ltr">s1</code>، ولا تنقل <code dir="ltr">s1</code>.</p>
-<p>نوع المعامل <code dir="ltr">&amp;String</code>، أي <bdi>reference</bdi> إلى <code dir="ltr">String</code>. بعد النداء طُبع <code dir="ltr">s1</code> نفسه، لأن <code dir="ltr">s1</code> ما زال الـ <code dir="ltr">owner</code>.</p>
-<p>السطر <code dir="ltr">#[allow(clippy::ptr_arg)]</code> يطلب من أداة الفحص أن تسكت عن ملاحظة. لست مطالبًا بكتابته. هو موجود لأن نوع المعامل هنا مقصود للشرح.</p>
-<p>في برنامجك، اكتب نوع المعامل <code dir="ltr">&amp;str</code> بدل <code dir="ltr">&amp;String</code> حين تكون الدالة تقرأ النص فقط. <code dir="ltr">&amp;str</code> يقبل <code dir="ltr">String</code> ويقبل النص المكتوب بين علامتي تنصيص.</p>
+<p>في <code>main</code>، النداء هو <code>calculate_length(&amp;s1)</code>. العلامة <code>&amp;</code> هنا تعني: مرّر طريقة الوصول إلى <code>s1</code>، ولا تنقل <code>s1</code>.</p>
+<p>نوع المعامل <code>&amp;String</code>، أي <bdi>reference</bdi> إلى <code>String</code>. بعد النداء طُبع <code>s1</code> نفسه، لأن <code>s1</code> ما زال الـ <code>owner</code>.</p>
+<p>السطر <code>#[allow(clippy::ptr_arg)]</code> يطلب من أداة الفحص أن تسكت عن ملاحظة. لست مطالبًا بكتابته. هو موجود لأن نوع المعامل هنا مقصود للشرح.</p>
+<p>في برنامجك، اكتب نوع المعامل <code>&amp;str</code> بدل <code>&amp;String</code> حين تكون الدالة تقرأ النص فقط. <code>&amp;str</code> يقبل <code>String</code> ويقبل النص المكتوب بين علامتي تنصيص.</p>
 
 <h2 id="mut-borrow">القسم 11. لماذا <bdi>reference</bdi> واحد للتعديل في كل لحظة؟<a class="anchor" href="#mut-borrow" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تسمح لدالة أن تعدّل قيمة لا تملكها، وما القاعدة التي تمنع قراءتين متعارضتين.</p>
 
-<p>القراءة ليست كل ما تحتاجه. أحيانًا تريد أن تعدّل النص دون أن تنقله. عندها تمرّر <code dir="ltr">&amp;mut</code>.</p>
+<p>القراءة ليست كل ما تحتاجه. أحيانًا تريد أن تعدّل النص دون أن تنقله. عندها تمرّر <code>&amp;mut</code>.</p>
 <p>الشرطان معًا:</p>
 <ul>
-  <li>المتغيّر نفسه مكتوب بـ <code dir="ltr">mut</code>، لأن قيمته ستتغيّر.</li>
-  <li>ما تمرّره مكتوب <code dir="ltr">&amp;mut</code>، لأن الدالة ستعدّل.</li>
+  <li>المتغيّر نفسه مكتوب بـ <code>mut</code>، لأن قيمته ستتغيّر.</li>
+  <li>ما تمرّره مكتوب <code>&amp;mut</code>، لأن الدالة ستعدّل.</li>
 </ul>
 <p>واحد منهما لا يكفي.</p>
 
@@ -604,11 +604,11 @@ fn change(some_string: &amp;mut String) {
   <div class="code__out">hello, world</div>
 </figure>
 
-<p><code dir="ltr">change</code> أخذت <code dir="ltr">&amp;mut s</code>، وأضافت <code dir="ltr">", world"</code>. بعد النداء طبع <code dir="ltr">main</code> النص كاملًا: <code dir="ltr">hello, world</code>. الـ <code dir="ltr">ownership</code> لم تنتقل، والتعديل ظهر في المتغيّر الأصلي.</p>
+<p><code>change</code> أخذت <code>&amp;mut s</code>، وأضافت <code>", world"</code>. بعد النداء طبع <code>main</code> النص كاملًا: <code>hello, world</code>. الـ <code>ownership</code> لم تنتقل، والتعديل ظهر في المتغيّر الأصلي.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>في اللحظة الواحدة، إمّا <code dir="ltr">&amp;mut</code> واحد، وإمّا أي عدد من <code dir="ltr">&amp;</code> للقراءة. لا يجتمع الاثنان على القيمة نفسها.</p>
+  <p>في اللحظة الواحدة، إمّا <code>&amp;mut</code> واحد، وإمّا أي عدد من <code>&amp;</code> للقراءة. لا يجتمع الاثنان على القيمة نفسها.</p>
 </div>
 
 <p>لماذا؟ لأن من يقرأ يفترض أن النص لن يتغيّر أثناء قراءته. ومن يعدّل قد يغيّر الطول، وقد يطلب ذاكرة جديدة، فيتغيّر مكان الحروف. لو حدث الأمران معًا، لقرأ القارئ ذاكرة لم تعد هي النص.</p>
@@ -624,7 +624,7 @@ println!("{r} {m}");</code></pre>
     <p>الرفض ليس بسبب الشكل. لو سُمح بالتعديل أثناء القراءة، فقد يرى القارئ نصًا تغيّر في منتصف القراءة.</p>
   </details>
   <details>
-    <summary>لأن <code dir="ltr">r</code> يقرأ النص، و <code dir="ltr">m</code> قد يعدّله، والطباعة تستخدم الاثنين.</summary>
+    <summary>لأن <code>r</code> يقرأ النص، و <code>m</code> قد يعدّله، والطباعة تستخدم الاثنين.</summary>
     <p>نعم. القراءة ما زالت مستخدمة في سطر الطباعة، والتعديل بدأ قبل أن تنتهي. هذا هو التعارض الذي تمنعه القاعدة.</p>
   </details>
   <details>
@@ -633,7 +633,7 @@ println!("{r} {m}");</code></pre>
   </details>
 </div>
 
-<p>محاولة إنشاء <code dir="ltr">&amp;mut</code> مرتين في الوقت نفسه تُرفض بالخطأ <a href="../errors/e0499.html">E0499</a>. ومحاولة الجمع بين <code dir="ltr">&amp;mut</code>، و <code dir="ltr">&amp;</code> تُرفض بالخطأ <a href="../errors/e0502.html">E0502</a>.</p>
+<p>محاولة إنشاء <code>&amp;mut</code> مرتين في الوقت نفسه تُرفض بالخطأ <a href="../errors/e0499.html">E0499</a>. ومحاولة الجمع بين <code>&amp;mut</code>، و <code>&amp;</code> تُرفض بالخطأ <a href="../errors/e0502.html">E0502</a>.</p>
 
 <div class="errbox">
   <div class="head">error[E0499]: cannot <bdi>borrow</bdi> `s1` as <bdi>mutable</bdi> more than once at a time</div>
@@ -655,20 +655,20 @@ For more information about this error, try `rustc --explain E0499`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى أول سطر</dt>
-      <dd>cannot <bdi>borrow</bdi> s1 as <bdi>mutable</bdi> more than once at a time: لا يمكن أخذ <code dir="ltr">s1</code> للتعديل مرتين في الوقت نفسه.</dd>
+      <dd>cannot <bdi>borrow</bdi> s1 as <bdi>mutable</bdi> more than once at a time: لا يمكن أخذ <code>s1</code> للتعديل مرتين في الوقت نفسه.</dd>
       <dt>أين الخطأ</dt>
-      <dd>السطر 4، عند <code dir="ltr">&amp;mut s1</code> الثاني.</dd>
+      <dd>السطر 4، عند <code>&amp;mut s1</code> الثاني.</dd>
       <dt>أين الأول</dt>
-      <dd>السطر 3. والرسالة تقول first <bdi>mutable</bdi> <bdi>borrow</bdi>، أي أول <code dir="ltr">borrow</code> للتعديل.</dd>
+      <dd>السطر 3. والرسالة تقول first <bdi>mutable</bdi> <bdi>borrow</bdi>، أي أول <code>borrow</code> للتعديل.</dd>
       <dt>لماذا لم ينتهِ الأول</dt>
-      <dd>السطر 6 يطبع <code dir="ltr">r1</code>. فما دام هذا السطر موجودًا، فالـ <code dir="ltr">borrow</code> الأولى ما زالت مستخدمة.</dd>
+      <dd>السطر 6 يطبع <code>r1</code>. فما دام هذا السطر موجودًا، فالـ <code>borrow</code> الأولى ما زالت مستخدمة.</dd>
       <dt>كيف تُصلحه</dt>
-      <dd>استخدم <code dir="ltr">r1</code> وانتهِ منه، ثم أنشئ <code dir="ltr">r2</code>. أو اطبع واحدًا فقط إن كنت لا تحتاج الاثنين.</dd>
+      <dd>استخدم <code>r1</code> وانتهِ منه، ثم أنشئ <code>r2</code>. أو اطبع واحدًا فقط إن كنت لا تحتاج الاثنين.</dd>
     </dl>
   </div>
 </div>
 
-<p>القاعدة ليست «لا تكتب اثنين من الـ <code dir="ltr">reference</code> في الملف». هي «لا تستخدمهما معًا». الـ <code dir="ltr">borrow</code> تنتهي عند آخر سطر يستخدمها، لا عند قوس الكتلة.</p>
+<p>القاعدة ليست «لا تكتب اثنين من الـ <code>reference</code> في الملف». هي «لا تستخدمهما معًا». الـ <code>borrow</code> تنتهي عند آخر سطر يستخدمها، لا عند قوس الكتلة.</p>
 
 <figure class="code" id="block-11-borrow-scope">
   <div class="code__bar"><span class="code__name">code/chapters/11-borrow-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -690,16 +690,16 @@ hello!</div>
 
 <p>في هذا المثال:</p>
 <ol>
-  <li><code dir="ltr">r1</code>، و <code dir="ltr">r2</code> اثنان من الـ <code dir="ltr">reference</code> للقراءة. يجوز اجتماعهما، فطُبع <code dir="ltr">hello and hello</code>.</li>
-  <li>بعد سطر الطباعة لم يعد أحد يستخدم <code dir="ltr">r1</code> أو <code dir="ltr">r2</code>. انتهت الـ <code dir="ltr">borrow</code> في الحالتين.</li>
-  <li>عندها صار <code dir="ltr">&amp;mut s</code> مسموحًا. أضاف <code dir="ltr">!</code>، فطُبع <code dir="ltr">hello!</code>.</li>
+  <li><code>r1</code>، و <code>r2</code> اثنان من الـ <code>reference</code> للقراءة. يجوز اجتماعهما، فطُبع <code>hello and hello</code>.</li>
+  <li>بعد سطر الطباعة لم يعد أحد يستخدم <code>r1</code> أو <code>r2</code>. انتهت الـ <code>borrow</code> في الحالتين.</li>
+  <li>عندها صار <code>&amp;mut s</code> مسموحًا. أضاف <code>!</code>، فطُبع <code>hello!</code>.</li>
 </ol>
-<p>لو نقلت سطر <code dir="ltr">println!("{r1} and {r2}");</code> إلى ما بعد التعديل، لرُفض البرنامج، لأن القراءة تكون ما زالت مستخدمة.</p>
+<p>لو نقلت سطر <code>println!("{r1} and {r2}");</code> إلى ما بعد التعديل، لرُفض البرنامج، لأن القراءة تكون ما زالت مستخدمة.</p>
 
 <h2 id="dangling">القسم 12. لماذا لا تعيد <bdi>reference</bdi> إلى متغيّر داخل الدالة؟<a class="anchor" href="#dangling" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ماذا يحدث لو أعادت دالة <bdi>reference</bdi> إلى قيمة تنتهي مع نهاية الدالة، وكيف تصلح ذلك.</p>
 
-<p>المتغيّر الذي تنشئه داخل دالة ينتهي الـ <code dir="ltr">scope</code> عند نهاية الدالة، وتُحرَّر قيمته. لذلك لا يصح أن تعيد <bdi>reference</bdi> إليه: من ينادي الدالة سيحصل على <code dir="ltr">address</code> لذاكرة لم تعد مملوكة.</p>
+<p>المتغيّر الذي تنشئه داخل دالة ينتهي الـ <code>scope</code> عند نهاية الدالة، وتُحرَّر قيمته. لذلك لا يصح أن تعيد <bdi>reference</bdi> إليه: من ينادي الدالة سيحصل على <code>address</code> لذاكرة لم تعد مملوكة.</p>
 <p>هذا الخطأ اسمه الشائع الذاكرة المعلّقة. في بعض اللغات يقع أثناء التشغيل. في Rust يرفضه المترجم قبل التشغيل.</p>
 
 <figure class="code" id="block-e0106-bad">
@@ -715,8 +715,8 @@ fn main() {
 }</code></pre>
 </figure>
 
-<p><code dir="ltr">dangle</code> تنشئ <code dir="ltr">s</code>، ثم تحاول إعادة <code dir="ltr">&amp;s</code>. عند نهاية الدالة يُحرَّر <code dir="ltr">s</code>. فلا يبقى نص يشير إليه الـ <bdi>reference</bdi>.</p>
-<p>المترجم يرفض الملف بالخطأ <a href="../errors/e0106.html">E0106</a>. الرسالة تطلب منك أن تكتب إلى متى يبقى الـ <code dir="ltr">reference</code> صالحًا. اسم هذه المدة <code dir="ltr">lifetime</code> (مدة الصلاحية). شرحها الكامل في <a href="lifetimes.html">فصل lifetime</a>.</p>
+<p><code>dangle</code> تنشئ <code>s</code>، ثم تحاول إعادة <code>&amp;s</code>. عند نهاية الدالة يُحرَّر <code>s</code>. فلا يبقى نص يشير إليه الـ <bdi>reference</bdi>.</p>
+<p>المترجم يرفض الملف بالخطأ <a href="../errors/e0106.html">E0106</a>. الرسالة تطلب منك أن تكتب إلى متى يبقى الـ <code>reference</code> صالحًا. اسم هذه المدة <code>lifetime</code> (مدة الصلاحية). شرحها الكامل في <a href="lifetimes.html">فصل lifetime</a>.</p>
 <p>هنا يكفي الجواب العملي: لا يوجد مصدر يبقى بعد الدالة، لذلك لا يوجد <bdi>reference</bdi> صالح يمكن إعادته.</p>
 
 <figure class="code" id="block-e0106-good">
@@ -732,31 +732,31 @@ fn main() {
   <div class="code__out">hello</div>
 </figure>
 
-<p><code dir="ltr">no_dangle</code> تعيد <code dir="ltr">String</code> نفسها، لا <bdi>reference</bdi> إليها. النص ينتقل إلى من نادى الدالة، فيطبع <code dir="ltr">main</code> كلمة <code dir="ltr">hello</code>.</p>
+<p><code>no_dangle</code> تعيد <code>String</code> نفسها، لا <bdi>reference</bdi> إليها. النص ينتقل إلى من نادى الدالة، فيطبع <code>main</code> كلمة <code>hello</code>.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ما الإصلاح الصحيح للدالة <code dir="ltr">dangle</code>؟ <a class="ref-block" href="#block-e0106-good">(انظر الكتلة <code dir="ltr">code/errors/e0106-good.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ما الإصلاح الصحيح للدالة <code>dangle</code>؟ <a class="ref-block" href="#block-e0106-good">(انظر الكتلة <code>code/errors/e0106-good.rs</code>&#8288;)</a></p>
   <details>
-    <summary>إعادة الـ <code dir="ltr">address</code> نفسه، مع كتابة مدة أطول.</summary>
+    <summary>إعادة الـ <code>address</code> نفسه، مع كتابة مدة أطول.</summary>
     <p>كتابة مدة أطول لا تُبقي النص. النص يُحرَّر عند نهاية الدالة، مهما كتبت في التوقيع.</p>
   </details>
   <details>
-    <summary>إعادة <code dir="ltr">String</code> نفسها، لا <bdi>reference</bdi> إليها.</summary>
-    <p>نعم. هذا ما تفعله الدالة في الكتلة المشار إليها. الـ <code dir="ltr">ownership</code> تنتقل إلى من نادى الدالة، فيبقى النص صالحًا.</p>
+    <summary>إعادة <code>String</code> نفسها، لا <bdi>reference</bdi> إليها.</summary>
+    <p>نعم. هذا ما تفعله الدالة في الكتلة المشار إليها. الـ <code>ownership</code> تنتقل إلى من نادى الدالة، فيبقى النص صالحًا.</p>
   </details>
   <details>
-    <summary>كتابة <code dir="ltr">'static</code> على نوع الإرجاع.</summary>
-    <p><code dir="ltr">'static</code> تعني أن النص يعيش طوال عمل البرنامج. النص الذي أنشأته الدالة لا يعيش هذه المدة، والمترجم يرفض ذلك.</p>
+    <summary>كتابة <code>'static</code> على نوع الإرجاع.</summary>
+    <p><code>'static</code> تعني أن النص يعيش طوال عمل البرنامج. النص الذي أنشأته الدالة لا يعيش هذه المدة، والمترجم يرفض ذلك.</p>
   </details>
 </div>
 
 <h2 id="struct">القسم 13. القاعدة نفسها حين تجمع قيمًا في نوع واحد<a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أن قواعد هذا الفصل لا تتوقف عند المتغيّر المفرد.</p>
 
-<p>في <a href="structs.html">الفصل التالي</a> ستجمع عدة قيم في نوع واحد، اسمه <code dir="ltr">struct</code>. كل قيمة داخله تسمّى <code dir="ltr">field</code> (الحقل).</p>
-<p>القواعد الثلاث لا تتغيّر. من يملك الـ <code dir="ltr">struct</code> يملك ما في حقوله. وحين ينتهي الـ <code dir="ltr">scope</code>، تُحرَّر الحقول معه.</p>
-<p>وإن أخذت حقلًا من نوع <code dir="ltr">String</code> وأعطيته لمتغيّر آخر، فهذه <code dir="ltr">ownership</code> انتقلت، مثل <code dir="ltr">let s2 = s1;</code>.</p>
-<p>لا تحتاج أن تحفظ شكل الـ <code dir="ltr">struct</code> الآن. يكفي أن تعرف أن الفصل التالي يطبّق ما قرأته هنا، ولا يبدأ قاعدة جديدة.</p>
+<p>في <a href="structs.html">الفصل التالي</a> ستجمع عدة قيم في نوع واحد، اسمه <code>struct</code>. كل قيمة داخله تسمّى <code>field</code> (الحقل).</p>
+<p>القواعد الثلاث لا تتغيّر. من يملك الـ <code>struct</code> يملك ما في حقوله. وحين ينتهي الـ <code>scope</code>، تُحرَّر الحقول معه.</p>
+<p>وإن أخذت حقلًا من نوع <code>String</code> وأعطيته لمتغيّر آخر، فهذه <code>ownership</code> انتقلت، مثل <code>let s2 = s1;</code>.</p>
+<p>لا تحتاج أن تحفظ شكل الـ <code>struct</code> الآن. يكفي أن تعرف أن الفصل التالي يطبّق ما قرأته هنا، ولا يبدأ قاعدة جديدة.</p>
 
 <h2 id="errors">القسم 14. الأخطاء التي ستقابلها<a class="anchor" href="#errors" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> سبعة أخطاء من هذا الفصل، وأين تقرأ كل واحد منها.</p>
@@ -772,15 +772,15 @@ fn main() {
     <tr><td><a href="../errors/e0382.html">E0382</a></td><td>استخدام قيمة بعد أن انتقلت</td><td><a href="#move">6</a></td></tr>
     <tr><td><a href="../errors/e0505.html">E0505</a></td><td>نقل قيمة بينما هي قيد القراءة</td><td><a href="#move">6</a></td></tr>
     <tr><td><a href="../errors/e0507.html">E0507</a></td><td>أخذ عنصر من مجموعة كأن الإسناد ينسخه</td><td><a href="collections.html">المجموعات</a></td></tr>
-    <tr><td><a href="../errors/e0499.html">E0499</a></td><td><code dir="ltr">&amp;mut</code> مرتان في الوقت نفسه</td><td><a href="#mut-borrow">11</a></td></tr>
-    <tr><td><a href="../errors/e0502.html">E0502</a></td><td><code dir="ltr">&amp;mut</code> مع <code dir="ltr">&amp;</code> في الوقت نفسه</td><td><a href="#mut-borrow">11</a></td></tr>
+    <tr><td><a href="../errors/e0499.html">E0499</a></td><td><code>&amp;mut</code> مرتان في الوقت نفسه</td><td><a href="#mut-borrow">11</a></td></tr>
+    <tr><td><a href="../errors/e0502.html">E0502</a></td><td><code>&amp;mut</code> مع <code>&amp;</code> في الوقت نفسه</td><td><a href="#mut-borrow">11</a></td></tr>
     <tr><td><a href="../errors/e0716.html">E0716</a></td><td><bdi>reference</bdi> إلى قيمة انتهت قبل انتهاء القراءة</td><td><a href="#dangling">12</a></td></tr>
     <tr><td><a href="../errors/e0106.html">E0106</a></td><td>دالة تعيد <bdi>reference</bdi> بلا مصدر يبقى بعدها</td><td><a href="#dangling">12</a></td></tr>
   </tbody>
 </table>
 </div>
 
-<p>الخطأ E0507 يستخدم مجموعة اسمها <code dir="ltr">Vec</code>، وهي في <a href="collections.html">فصل المجموعات</a>. إن فتحت صفحته الآن فسترى كودًا لم تتعلّمه بعد. ارجع إليه بعد ذلك الفصل. والخطأ E0716 قريب من الدرس <a href="#dangling">الثاني عشر</a>: القراءة بقيت بعد أن انتهت القيمة.</p>
+<p>الخطأ E0507 يستخدم مجموعة اسمها <code>Vec</code>، وهي في <a href="collections.html">فصل المجموعات</a>. إن فتحت صفحته الآن فسترى كودًا لم تتعلّمه بعد. ارجع إليه بعد ذلك الفصل. والخطأ E0716 قريب من القسم <a href="#dangling">الثاني عشر</a>: القراءة بقيت بعد أن انتهت القيمة.</p>
 
 <h2 id="exercises">القسم 15. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من التوقّع إلى كتابة دالة.</p>
@@ -789,11 +789,11 @@ fn main() {
 
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يعمل الكود في الكتلة التالية؟ وإن عمل، فماذا يطبع؟</span></li>
-  <li><b>اشرح</b><span>لماذا نجح التمرين الأول، بينما رُفض <code dir="ltr">let s2 = s1;</code> ثم طباعة <code dir="ltr">s1</code> في أول الفصل؟ اكتب السبب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>الدالة في الكود أدناه تأخذ الاسم، ثم يحاول <code dir="ltr">main</code> طباعته. أصلح البرنامج بأقل تغيير، بحيث يطبع سطرين: <code dir="ltr">hello Omar</code> ثم <code dir="ltr">still here: Omar</code>.</span></li>
-  <li><b>عدّل</b><span>الدالة <code dir="ltr">add_tag</code> أدناه تضيف الوسم حتى لو كان موجودًا. عدّلها بحيث تطبع <code dir="ltr">already there: ownership</code> عند التكرار، وتطبع في النهاية <code dir="ltr">rust, ownership</code> مرة واحدة.</span></li>
-  <li><b>ابنِ</b><span>اكتب دالتين: <code dir="ltr">read_it</code> تأخذ <code dir="ltr">&amp;String</code> وتطبع النص، و <code dir="ltr">take_it</code> تأخذ <code dir="ltr">String</code> وتطبعه. في <code dir="ltr">main</code> نادِ الأولى ثم اطبع النص، ثم نادِ الثانية. بعد ذلك حاول طباعة النص مرة أخرى، واكتب في تعليق لماذا يُرفض هذا السطر.</span></li>
-  <li><b>انقل</b><span>اكتب <code dir="ltr">first_word</code> تعيد أول كلمة كـ <code dir="ltr">&amp;str</code> من النص نفسه، بلا نسخ. يجب أن تعمل على <code dir="ltr">"ownership is the hardest part"</code> فتطبع <code dir="ltr">ownership</code>، وعلى <code>"سلام عليكم جميعًا"</code> فتطبع <code>سلام</code>.</span></li>
+  <li><b>اشرح</b><span>لماذا نجح التمرين الأول، بينما رُفض <code>let s2 = s1;</code> ثم طباعة <code>s1</code> في أول الفصل؟ اكتب السبب بجملة من عندك.</span></li>
+  <li><b>أصلح</b><span>الدالة في الكود أدناه تأخذ الاسم، ثم يحاول <code>main</code> طباعته. أصلح البرنامج بأقل تغيير، بحيث يطبع سطرين: <code>hello Omar</code> ثم <code>still here: Omar</code>.</span></li>
+  <li><b>عدّل</b><span>الدالة <code>add_tag</code> أدناه تضيف الوسم حتى لو كان موجودًا. عدّلها بحيث تطبع <code>already there: ownership</code> عند التكرار، وتطبع في النهاية <code>rust, ownership</code> مرة واحدة.</span></li>
+  <li><b>ابنِ</b><span>اكتب دالتين: <code>read_it</code> تأخذ <code>&amp;String</code> وتطبع النص، و <code>take_it</code> تأخذ <code>String</code> وتطبعه. في <code>main</code> نادِ الأولى ثم اطبع النص، ثم نادِ الثانية. بعد ذلك حاول طباعة النص مرة أخرى، واكتب في تعليق لماذا يُرفض هذا السطر.</span></li>
+  <li><b>انقل</b><span>اكتب <code>first_word</code> تعيد أول كلمة كـ <code>&amp;str</code> من النص نفسه، بلا نسخ. يجب أن تعمل على <code>"ownership is the hardest part"</code> فتطبع <code>ownership</code>، وعلى <code>"سلام عليكم جميعًا"</code> فتطبع <code>سلام</code>.</span></li>
 </ol>
 
 <p>كود التمرين الأول:</p>
@@ -835,21 +835,21 @@ fn main() {
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ للتمرين الثالث: أين التغيير؟</summary>
-  <p>نوع المعامل <code dir="ltr">String</code> ينقل الـ <code dir="ltr">ownership</code> عند النداء. غيّر نوع المعامل، وغيّر النداء ليطابقه. لا تكتفِ بتغيير سطر الطباعة.</p>
+  <p>نوع المعامل <code>String</code> ينقل الـ <code>ownership</code> عند النداء. غيّر نوع المعامل، وغيّر النداء ليطابقه. لا تكتفِ بتغيير سطر الطباعة.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول والثاني</summary>
-  <p>الأول يعمل، ويطبع <code dir="ltr">5 5</code>. العدد <code dir="ltr">i32</code> من أنواع <code dir="ltr">Copy</code>، فالإسناد نسخه.</p>
-  <p>الثاني: <code dir="ltr">String</code> تملك حروفًا على الـ <code dir="ltr">heap</code>، فالإسناد ينقل الـ <code dir="ltr">ownership</code>. بعدها لا يبقى <code dir="ltr">s1</code> صالحًا.</p>
+  <p>الأول يعمل، ويطبع <code>5 5</code>. العدد <code>i32</code> من أنواع <code>Copy</code>، فالإسناد نسخه.</p>
+  <p>الثاني: <code>String</code> تملك حروفًا على الـ <code>heap</code>، فالإسناد ينقل الـ <code>ownership</code>. بعدها لا يبقى <code>s1</code> صالحًا.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>اجعل التوقيع <code dir="ltr">fn greet(who: &amp;str)</code>، ونادِ <code dir="ltr">greet(&amp;name);</code>. الدالة تقرأ ولا تملك، فيبقى <code dir="ltr">name</code> صالحًا للطباعة بعدها.</p>
+  <p>اجعل التوقيع <code>fn greet(who: &amp;str)</code>، ونادِ <code>greet(&amp;name);</code>. الدالة تقرأ ولا تملك، فيبقى <code>name</code> صالحًا للطباعة بعدها.</p>
 </details>
 
 <details>
   <summary>حل التمرين الرابع: add_tag</summary>
-  <p><code dir="ltr">contains</code> تسأل هل النص يحتوي الوسم. إن كان موجودًا، تطبع الدالة السطر وتعود بـ <code dir="ltr">return</code> دون إضافة.</p>
+  <p><code>contains</code> تسأل هل النص يحتوي الوسم. إن كان موجودًا، تطبع الدالة السطر وتعود بـ <code>return</code> دون إضافة.</p>
   <figure class="code" id="block-ex2-append">
   <div class="code__bar"><span class="code__name">code/exercises/ex2-append.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn add_tag(tags: &amp;mut String, tag: &amp;str) {
@@ -878,7 +878,7 @@ rust, <bdi>ownership</bdi></div>
 
 <details>
   <summary>حل التمرين الخامس: قراءة ثم أخذ</summary>
-  <p>بعد <code dir="ltr">read_it</code> تبقى الطباعة ممكنة. بعد <code dir="ltr">take_it</code> انتقلت الـ <code dir="ltr">ownership</code>، فسطر الطباعة الأخير مرفوض. لذلك هو مكتوب في تعليق.</p>
+  <p>بعد <code>read_it</code> تبقى الطباعة ممكنة. بعد <code>take_it</code> انتقلت الـ <code>ownership</code>، فسطر الطباعة الأخير مرفوض. لذلك هو مكتوب في تعليق.</p>
   <figure class="code" id="block-ex4-cart">
   <div class="code__bar"><span class="code__name">code/exercises/ex4-cart.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn read_it(text: &amp;String) {
@@ -907,7 +907,7 @@ took: <bdi>ownership</bdi></div>
 <details>
   <summary>حل التمرين السادس: first_word</summary>
   <p>الحل يمرّ على البايتات، ويقف عند أول مسافة. المسافة بايت واحد حتى في النص العربي، لذلك موضعها حدّ صالح للقطع. القطع عند رقم حرف عربي كان سيقع في منتصف الحرف.</p>
-  <p>في الحل القديم كان المرور يقطع النص بايتًا بايتًا بـ <code dir="ltr">&amp;text[i..i + 1]</code>. هذا يعمل مع الإنجليزية، ويتوقف مع العربية. النسخة الحالية تقارن البايتات، فلا تقطع الحرف.</p>
+  <p>في الحل القديم كان المرور يقطع النص بايتًا بايتًا بـ <code>&amp;text[i..i + 1]</code>. هذا يعمل مع الإنجليزية، ويتوقف مع العربية. النسخة الحالية تقارن البايتات، فلا تقطع الحرف.</p>
   <figure class="code" id="block-ex3-longest-word">
   <div class="code__bar"><span class="code__name">code/exercises/ex3-longest-word.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first_word(text: &amp;str) -&gt; &amp;str {
@@ -940,8 +940,8 @@ fn main() {
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب دالة تأخذ <code dir="ltr">&amp;str</code> وتعيد <code dir="ltr">&amp;str</code> يشير إلى أول كلمة مكرّرة في النص، دون نسخ الحروف، ودون أن تفقد النص في <code dir="ltr">main</code> بعد النداء. إن لم تتكرر أي كلمة، فأعد <code dir="ltr">slice</code> فارغًا بالشكل <code dir="ltr">&amp;text[..0]</code>، واكتب في تعليق لماذا اخترت ذلك بدل نوع اسمه <code dir="ltr">Option</code>. هذا النوع في <a href="enums.html">فصل enum</a>، ولم تصل إليه بعد.</p>
-  <p>إن احتجت شكل الدالة التي تعيد <code dir="ltr">slice</code>، فأعد قراءة الدرس <a href="#borrow">العاشر</a> والـ <bdi>slice</bdi> في الفصل السابع (الذاكرة والـ slices).</p>
+  <p>اكتب دالة تأخذ <code>&amp;str</code> وتعيد <code>&amp;str</code> يشير إلى أول كلمة مكرّرة في النص، دون نسخ الحروف، ودون أن تفقد النص في <code>main</code> بعد النداء. إن لم تتكرر أي كلمة، فأعد <code>slice</code> فارغًا بالشكل <code>&amp;text[..0]</code>، واكتب في تعليق لماذا اخترت ذلك بدل نوع اسمه <code>Option</code>. هذا النوع في <a href="enums.html">فصل enum</a>، ولم تصل إليه بعد.</p>
+  <p>إن احتجت شكل الدالة التي تعيد <code>slice</code>، فأعد قراءة القسم <a href="#borrow">العاشر</a> والـ <bdi>slice</bdi> في الفصل السابع (الذاكرة والـ slices).</p>
 </div>
 
 <h2 id="summary">القسم 16. كيف تختار بين النقل والنسخ والقراءة<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -955,23 +955,23 @@ fn main() {
     <tr><th>ما تحتاجه الدالة</th><th>ماذا تمرّر</th><th>ماذا يبقى عندك</th></tr>
   </thead>
   <tbody>
-    <tr><td>قراءة فقط</td><td><code dir="ltr">&amp;T</code> أو <code dir="ltr">&amp;str</code></td><td>القيمة تبقى صالحة</td></tr>
-    <tr><td>تعديل</td><td><code dir="ltr">&amp;mut T</code></td><td>القيمة تبقى عندك، والتعديل يظهر فيها</td></tr>
-    <tr><td>الاحتفاظ بالقيمة</td><td><code dir="ltr">T</code>، فتنتقل الـ <code dir="ltr">ownership</code></td><td>لا تستخدم المتغيّر بعد النداء</td></tr>
-    <tr><td>نسختان مستقلتان</td><td><code dir="ltr">clone()</code></td><td>كل نسخة لها مالكها</td></tr>
-    <tr><td>نوع صغير من أنواع <code dir="ltr">Copy</code></td><td>القيمة نفسها</td><td>الإسناد ينسخ، والمتغيّر الأول يبقى</td></tr>
+    <tr><td>قراءة فقط</td><td><code>&amp;T</code> أو <code>&amp;str</code></td><td>القيمة تبقى صالحة</td></tr>
+    <tr><td>تعديل</td><td><code>&amp;mut T</code></td><td>القيمة تبقى عندك، والتعديل يظهر فيها</td></tr>
+    <tr><td>الاحتفاظ بالقيمة</td><td><code>T</code>، فتنتقل الـ <code>ownership</code></td><td>لا تستخدم المتغيّر بعد النداء</td></tr>
+    <tr><td>نسختان مستقلتان</td><td><code>clone()</code></td><td>كل نسخة لها مالكها</td></tr>
+    <tr><td>نوع صغير من أنواع <code>Copy</code></td><td>القيمة نفسها</td><td>الإسناد ينسخ، والمتغيّر الأول يبقى</td></tr>
   </tbody>
 </table>
 </div>
 
 <ol class="rules">
-  <li><b>لكل قيمة <code dir="ltr">owner</code> واحد.</b><span>هو المسؤول عن تحرير ذاكرتها.</span></li>
-  <li><b>إسناد <code dir="ltr">String</code> ينقل الـ <code dir="ltr">ownership</code>.</b><span>وإسناد العدد ينسخه، لأن العدد من أنواع <code dir="ltr">Copy</code>.</span></li>
-  <li><b>القراءة تكون بـ <code dir="ltr">&amp;</code>، والتعديل بـ <code dir="ltr">&amp;mut</code>.</b><span>ولا يجتمع التعديل مع قراءة أخرى في اللحظة نفسها.</span></li>
+  <li><b>لكل قيمة <code>owner</code> واحد.</b><span>هو المسؤول عن تحرير ذاكرتها.</span></li>
+  <li><b>إسناد <code>String</code> ينقل الـ <code>ownership</code>.</b><span>وإسناد العدد ينسخه، لأن العدد من أنواع <code>Copy</code>.</span></li>
+  <li><b>القراءة تكون بـ <code>&amp;</code>، والتعديل بـ <code>&amp;mut</code>.</b><span>ولا يجتمع التعديل مع قراءة أخرى في اللحظة نفسها.</span></li>
   <li><b>لا تعد <bdi>reference</bdi> إلى قيمة تنتهي مع نهاية الدالة.</b><span>أعد القيمة نفسها إن كانت قد أُنشئت داخل الدالة.</span></li>
 </ol>
 
-<p>ابدأ دائمًا بالقراءة بـ <code dir="ltr">&amp;</code>. إن رفض المترجم لأن الدالة تحتاج أن تحتفظ بالقيمة، فانقل الـ <code dir="ltr">ownership</code>. ولا تستخدم <code dir="ltr">clone</code> إلا حين تحتاج نسختين فعلًا.</p>
+<p>ابدأ دائمًا بالقراءة بـ <code>&amp;</code>. إن رفض المترجم لأن الدالة تحتاج أن تحتفظ بالقيمة، فانقل الـ <code>ownership</code>. ولا تستخدم <code>clone</code> إلا حين تحتاج نسختين فعلًا.</p>
 
 <div class="ask"><strong>سؤال:</strong> وإن لم تعرف أي سطر من الجدول تختار؟</div>
 <p>اسأل: من يجب أن يبقى مسؤولًا عن هذه القيمة بعد نهاية الدالة؟ إن كان من نادى الدالة، فمرّر <bdi>reference</bdi>. وإن كانت الدالة، فانقل القيمة.</p>

@@ -58,21 +58,21 @@
   <p class="eyebrow">خطأ مترجم · E0502</p>
   <div class="err-head">
     <span class="err-code">E0502</span>
-    <h1>لماذا لا يجتمع <code dir="ltr">&amp;mut</code> مع <code dir="ltr">&amp;</code>؟</h1>
+    <h1>لماذا لا يجتمع <code>&amp;mut</code> مع <code>&amp;</code>؟</h1>
   </div>
   <p class="lede">لأن القارئ قد يرى شيئًا لم يعد موجودًا. لا يُعدَّل شيء وهناك من يقرأ منه في اللحظة نفسها.</p>
   <div class="meta">
-    <span>الرسالة: <code dir="ltr">cannot borrow `s` as mutable because it is also borrowed as immutable</code></span>
+    <span>الرسالة: <code>cannot borrow `s` as mutable because it is also borrowed as immutable</code></span>
     <span>القسم: <a href="../chapters/memory.html#slices">memory · الـ slice</a></span>
   </div>
-  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code dir="ltr">slice</code> (المقطع)، الـ <code dir="ltr">reference</code> (المرجع)، الـ <code dir="ltr">&amp;mut</code> (مرجع قابل للتغيير)</p>
-  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يجتمع <code dir="ltr">&amp;mut</code> مع <code dir="ltr">&amp;</code>.</p>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>slice</code> (المقطع)، الـ <code>reference</code> (المرجع)، الـ <code>&amp;mut</code> (مرجع قابل للتغيير)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يجتمع <code>&amp;mut</code> مع <code>&amp;</code>.</p>
 </header>
 
 <ol class="steps">
   <li>
     <h3>المشكلة</h3>
-    هذا الخطأ هو السبب الذي جعل الكتاب يعيد <code dir="ltr">&amp;str</code> من دالة الكلمة الأولى بدلًا من رقم. حين يعيد الـ <code dir="ltr">reference</code>، يعرف المترجم أن النتيجة مرتبطة بالنص، فيمنع تعديل النص ما دامت النتيجة مستخدمة.
+    هذا الخطأ هو السبب الذي جعل الكتاب يعيد <code>&amp;str</code> من دالة الكلمة الأولى بدلًا من رقم. حين يعيد الـ <code>reference</code>، يعرف المترجم أن النتيجة مرتبطة بالنص، فيمنع تعديل النص ما دامت النتيجة مستخدمة.
   </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
@@ -103,14 +103,14 @@ fn first_word(s: &amp;str) -&gt; &amp;str {
   <li>
     <h3>لماذا رُفض</h3>
     <p>
-  <code dir="ltr">first_word(&amp;s)</code> أنشأ <code dir="ltr">&amp;</code> يعيش داخل <code dir="ltr">word</code>. ثم جاء
-  <code dir="ltr">s.clear()</code> وطلب <code dir="ltr">&amp;mut</code>، وهو ما يعني تعديل البيانات التي يقرأ منها
-  <code dir="ltr">word</code>. المترجم يرفض الاثنين معًا.
+  <code>first_word(&amp;s)</code> أنشأ <code>&amp;</code> يعيش داخل <code>word</code>. ثم جاء
+  <code>s.clear()</code> وطلب <code>&amp;mut</code>، وهو ما يعني تعديل البيانات التي يقرأ منها
+  <code>word</code>. المترجم يرفض الاثنين معًا.
 </p>
 <p>
-  الاعتراض ليس على <code dir="ltr">clear</code> بحد ذاتها، بل على أن <code dir="ltr">word</code> ما يزال مستخدمًا بعدها في
-  <code dir="ltr">println!</code>. لو كان استخدام <code dir="ltr">word</code> قبل <code dir="ltr">clear</code>، لانتهى الـ
-  <code dir="ltr">reference</code> عنده ولقُبل الملف.
+  الاعتراض ليس على <code>clear</code> بحد ذاتها، بل على أن <code>word</code> ما يزال مستخدمًا بعدها في
+  <code>println!</code>. لو كان استخدام <code>word</code> قبل <code>clear</code>، لانتهى الـ
+  <code>reference</code> عنده ولقُبل الملف.
 </p>
   </li>
   <li>
@@ -140,23 +140,23 @@ fn first_word(s: &amp;str) -&gt; &amp;str {
   <div class="code__out">hello</div>
 </figure>
     <p>
-  الحل أعلاه يحوّل الـ <code dir="ltr">slice</code> إلى <code dir="ltr">String</code> مستقلة قبل التعديل، فينفصل عمر النتيجة
+  الحل أعلاه يحوّل الـ <code>slice</code> إلى <code>String</code> مستقلة قبل التعديل، فينفصل عمر النتيجة
   عن عمر المصدر. الثمن نسخة صغيرة، ومقبول لأن الكلمة قصيرة ولأن النتيجة ستعيش أطول من التعديل.
 </p>
 <p>
-  ولو كنت تحتاج الطول فقط، فالأرخص أن تأخذ <code dir="ltr">first_word(&amp;s).len()</code> وتحتفظ برقم. 
+  ولو كنت تحتاج الطول فقط، فالأرخص أن تأخذ <code>first_word(&amp;s).len()</code> وتحتفظ برقم. 
 </p>
   </li>
   <li>
     <h3>القاعدة</h3>
     <div class="note note--rule">
-  <p>إن كانت النتيجة ستعيش بعد التعديل، فامتلكها. وإن كانت ستُستهلك قبله، فأبقها <code dir="ltr">reference</code>.</p>
+  <p>إن كانت النتيجة ستعيش بعد التعديل، فامتلكها. وإن كانت ستُستهلك قبله، فأبقها <code>reference</code>.</p>
 </div>
   </li>
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code dir="ltr">rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0502]</span>: cannot borrow `s` as mutable because it is also borrowed as immutable
@@ -181,7 +181,7 @@ For more information about this error, try `rustc --explain E0502`.</pre>
 
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
-  <a href="e0499.html"><small>الخطأ السابق</small><strong>E0499 · لماذا لا يسمح المترجم بـ <code dir="ltr">&amp;mut</code> مرتين؟</strong></a>
+  <a href="e0499.html"><small>الخطأ السابق</small><strong>E0499 · لماذا لا يسمح المترجم بـ <code>&amp;mut</code> مرتين؟</strong></a>
   <a href="e0505.html"><small>الخطأ التالي</small><strong>E0505 · لماذا لا يعمل move لقيمة مُستعارة؟</strong></a>
 </nav>
 

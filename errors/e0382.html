@@ -58,14 +58,14 @@
   <p class="eyebrow">خطأ مترجم · E0382</p>
   <div class="err-head">
     <span class="err-code">E0382</span>
-    <h1>لماذا لا تعمل <code dir="ltr">s</code> بعد <code dir="ltr">let t = s</code>؟</h1>
+    <h1>لماذا لا تعمل <code>s</code> بعد <code>let t = s</code>؟</h1>
   </div>
-  <p class="lede">لأن الـ <bdi>move</bdi> نقل الـ <bdi>ownership</bdi> إلى <code dir="ltr">t</code>، ولم يبقَ لـ <code dir="ltr">s</code> شيء تملكه.</p>
+  <p class="lede">لأن الـ <bdi>move</bdi> نقل الـ <bdi>ownership</bdi> إلى <code>t</code>، ولم يبقَ لـ <code>s</code> شيء تملكه.</p>
   <div class="meta">
-    <span>الرسالة: <code dir="ltr">borrow of moved value: `s`</code></span>
+    <span>الرسالة: <code>borrow of moved value: `s`</code></span>
     <span>القسم: <a href="../chapters/ownership.html#move">ownership · الـ move</a></span>
   </div>
-  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code dir="ltr">move</code> (نقل الملكية)، <code dir="ltr">ownership</code> (الملكية)، <code dir="ltr">clone</code> (استنساخ)، <code dir="ltr">reference</code> (المرجع)</p>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>move</code> (نقل الملكية)، <code>ownership</code> (الملكية)، <code>clone</code> (استنساخ)، <code>reference</code> (المرجع)</p>
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يصير المتغيّر غير صالح بعد الـ <bdi>move</bdi>.</p>
 </header>
 
@@ -90,14 +90,14 @@
   <li>
     <h3>لماذا رُفض</h3>
     <p>
-  الرسالة تقول ثلاثة أشياء في وقت واحد. الأول أن <code dir="ltr">s</code> من نوع <code dir="ltr">String</code>، وهذا النوع
-  لا يطبّق <code dir="ltr">Copy</code>، لذلك لا يُنسخ تلقائيًا عند الإسناد. الثاني أن الـ <bdi>ownership</bdi> انتقلت في السطر
-  <code dir="ltr">let t = s;</code>. الثالث أن <code dir="ltr">println!</code> حاول أن يستعير <code dir="ltr">s</code> بعد ذلك، فلا
+  الرسالة تقول ثلاثة أشياء في وقت واحد. الأول أن <code>s</code> من نوع <code>String</code>، وهذا النوع
+  لا يطبّق <code>Copy</code>، لذلك لا يُنسخ تلقائيًا عند الإسناد. الثاني أن الـ <bdi>ownership</bdi> انتقلت في السطر
+  <code>let t = s;</code>. الثالث أن <code>println!</code> حاول أن يستعير <code>s</code> بعد ذلك، فلا
   يجد شيئًا يستعيره.
 </p>
 <p>
-  المترجم لا يقول «لا تستخدم <code dir="ltr">s</code> بعد الـ <bdi>move</bdi>» فقط، بل يقترح الحل أيضًا: اعمل
-  <code dir="ltr">clone</code>. الاقتراح صحيح حين تحتاج نسختين، وخاطئ حين تحتاج قراءة فقط. المترجم يعرف الأنواع،
+  المترجم لا يقول «لا تستخدم <code>s</code> بعد الـ <bdi>move</bdi>» فقط، بل يقترح الحل أيضًا: اعمل
+  <code>clone</code>. الاقتراح صحيح حين تحتاج نسختين، وخاطئ حين تحتاج قراءة فقط. المترجم يعرف الأنواع،
   ولا يعرف نيتك.
 </p>
   </li>
@@ -116,23 +116,23 @@
 hello</div>
 </figure>
     <p>
-  الإصلاح أعلاه يستخدم <code dir="ltr">clone</code>، وهو صحيح إن كنت تحتاج فعلًا قيمتين مستقلتين تُعدَّل كل واحدة
-  على حدة. أما إن كنت تقرأ فقط، فالأرخص أن تأخذ <code dir="ltr">reference</code>: <code dir="ltr">let t = &amp;s;</code>،
-  فيبقى <code dir="ltr">s</code> هو الـ <bdi>owner</bdi>، بينما <code dir="ltr">t</code> يشير إليه. الفرق في الثمن: <code dir="ltr">clone</code> تنسخ
-  البيانات على الـ <bdi>heap</bdi>، والـ <code dir="ltr">reference</code> لا تنسخ شيئًا.
+  الإصلاح أعلاه يستخدم <code>clone</code>، وهو صحيح إن كنت تحتاج فعلًا قيمتين مستقلتين تُعدَّل كل واحدة
+  على حدة. أما إن كنت تقرأ فقط، فالأرخص أن تأخذ <code>reference</code>: <code>let t = &amp;s;</code>،
+  فيبقى <code>s</code> هو الـ <bdi>owner</bdi>، بينما <code>t</code> يشير إليه. الفرق في الثمن: <code>clone</code> تنسخ
+  البيانات على الـ <bdi>heap</bdi>، والـ <code>reference</code> لا تنسخ شيئًا.
 </p>
 
   </li>
   <li>
     <h3>القاعدة</h3>
     <div class="note note--rule">
-  <p>إن كان الهدف قراءة، فخذ <code dir="ltr">&amp;</code>. وإن كان الهدف نسخة تعيش بعد الأصل، فاعمل <code dir="ltr">clone</code> صراحة.</p>
+  <p>إن كان الهدف قراءة، فخذ <code>&amp;</code>. وإن كان الهدف نسخة تعيش بعد الأصل، فاعمل <code>clone</code> صراحة.</p>
 </div>
   </li>
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code dir="ltr">rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0382]</span>: borrow of moved value: `s`
@@ -161,7 +161,7 @@ For more information about this error, try `rustc --explain E0382`.</pre>
 
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
-  <a href="e0369.html"><small>الخطأ السابق</small><strong>E0369 · لماذا لا يستطيع المترجم أن يقارن <code dir="ltr">T</code>؟</strong></a>
+  <a href="e0369.html"><small>الخطأ السابق</small><strong>E0369 · لماذا لا يستطيع المترجم أن يقارن <code>T</code>؟</strong></a>
   <a href="e0384.html"><small>الخطأ التالي</small><strong>E0384 · لماذا يرفض المترجم إسنادًا ثانيًا؟</strong></a>
 </nav>
 

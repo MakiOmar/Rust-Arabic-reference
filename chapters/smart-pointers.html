@@ -58,7 +58,7 @@
   <p class="eyebrow">الفصل 20 · من الكتاب الرسمي (فصل 15 في الكتاب)</p>
   <h1>smart pointers: قيمة معها سلوك</h1>
   <p class="lede">
-    قواعد <code dir="ltr">ownership</code> (الملكية) تمنع بعض البرامج المفيدة. <code dir="ltr">ownership</code> تعني أن لكل قيمة مسؤولًا واحدًا يحرّرها. تريد نوعًا يشير إلى نفسه، أو أكثر من <code dir="ltr">owner</code> (المالك) لقيمة واحدة.
+    قواعد <code>ownership</code> (الملكية) تمنع بعض البرامج المفيدة. <code>ownership</code> تعني أن لكل قيمة مسؤولًا واحدًا يحرّرها. تريد نوعًا يشير إلى نفسه، أو أكثر من <code>owner</code> (المالك) لقيمة واحدة.
     في هذا الفصل ترى البرنامج الذي يُرفض، ثم الأداة التي تحلّ ذلك الرفض وحده.
   </p>
   <div class="meta">
@@ -71,48 +71,48 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج ثلاث أفكار سابقة. من <a href="ownership.html">فصل ownership</a>: لكل قيمة <code dir="ltr">owner</code> واحد، والـ <code dir="ltr">reference</code> يستعير ولا يملك.</p>
-  <p>من <a href="enums.html">فصل enum</a> (التعداد): الـ <code dir="ltr">match</code> (المطابقة) تفرّق بين حالات النوع. ومن <a href="traits.html">فصل traits</a> (السمة): كلمة <code dir="ltr">impl</code> تضيف سلوكًا لنوع.</p>
-  <p>جرّب كل مثال بنفسك: انسخه إلى <code dir="ltr">src/main.rs</code>، ثم شغّله بالأمر <code dir="ltr">cargo run</code>.</p>
+  <p>تحتاج ثلاث أفكار سابقة. من <a href="ownership.html">فصل ownership</a>: لكل قيمة <code>owner</code> واحد، والـ <code>reference</code> يستعير ولا يملك.</p>
+  <p>من <a href="enums.html">فصل enum</a> (التعداد): الـ <code>match</code> (المطابقة) تفرّق بين حالات النوع. ومن <a href="traits.html">فصل traits</a> (السمة): كلمة <code>impl</code> تضيف سلوكًا لنوع.</p>
+  <p>جرّب كل مثال بنفسك: انسخه إلى <code>src/main.rs</code>، ثم شغّله بالأمر <code>cargo run</code>.</p>
 </div>
 
 <h2 id="idea">القسم 1. ما الذي يجعل الـ <bdi>pointer</bdi> ذكيًا<a class="anchor" href="#idea" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <code dir="ltr">address</code> يشير إلى قيمة، ونوع يملك القيمة التي يشير إليها.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين <code>address</code> يشير إلى قيمة، ونوع يملك القيمة التي يشير إليها.</p>
 
 <p>تخيّل ورقة فيها رقم بيت. الورقة تدلّك على البيت، لكنها لا تملك البيت.</p>
-<p>الـ <code dir="ltr">reference</code> (المرجع) يشبه هذه الورقة. <b>هو <code dir="ltr">address</code> (عنوان) في الذاكرة، يشير إلى قيمة يملكها غيره.</b></p>
+<p>الـ <code>reference</code> (المرجع) يشبه هذه الورقة. <b>هو <code>address</code> (عنوان) في الذاكرة، يشير إلى قيمة يملكها غيره.</b></p>
 
-<p>في <a href="ownership.html">فصل ownership</a> رأيت مكانين للقيم. الـ <code dir="ltr">stack</code> (المكدس) يحفظ ما حجمه معلوم وثابت. والـ <code dir="ltr">heap</code> (الكومة) تحفظ ما قد يطول، مثل حروف <code dir="ltr">String</code>.</p>
+<p>في <a href="ownership.html">فصل ownership</a> رأيت مكانين للقيم. الـ <code>stack</code> (المكدس) يحفظ ما حجمه معلوم وثابت. والـ <code>heap</code> (الكومة) تحفظ ما قد يطول، مثل حروف <code>String</code>.</p>
 
-<p>الـ <code dir="ltr">pointer</code> (المؤشر) اسم عام لأي قيمة تحمل <code dir="ltr">address</code>. والـ <code dir="ltr">reference</code> نوع من الـ <code dir="ltr">pointer</code>، لكنه لا يملك ما يشير إليه.</p>
-<p>الـ smart <bdi>pointer</bdi> نوع يستعمل كالـ <code dir="ltr">reference</code> في القراءة. ويزيد عليه أمرًا واحدًا: <b>يملك القيمة، ويعرف متى يحرّرها.</b></p>
-<p><code dir="ltr">Deref</code> قاعدة تقول للمترجم كيف يقرأ القيمة التي يشير إليها النوع. ثم <code dir="ltr">Drop</code> عمل يحرّر القيمة حين ينتهي الـ <code dir="ltr">scope</code> (النطاق). شرح كل اسم يأتي في درسه.</p>
+<p>الـ <code>pointer</code> (المؤشر) اسم عام لأي قيمة تحمل <code>address</code>. والـ <code>reference</code> نوع من الـ <code>pointer</code>، لكنه لا يملك ما يشير إليه.</p>
+<p>الـ smart <bdi>pointer</bdi> نوع يستعمل كالـ <code>reference</code> في القراءة. ويزيد عليه أمرًا واحدًا: <b>يملك القيمة، ويعرف متى يحرّرها.</b></p>
+<p><code>Deref</code> قاعدة تقول للمترجم كيف يقرأ القيمة التي يشير إليها النوع. ثم <code>Drop</code> عمل يحرّر القيمة حين ينتهي الـ <code>scope</code> (النطاق). شرح كل اسم يأتي في درسه.</p>
 
-<p>استعملت نوعين من هذا القبيل من قبل، دون هذا الاسم. <code dir="ltr">String</code>، <code dir="ltr">Vec</code> يملكان بيانات على الـ <code dir="ltr">heap</code>. وحين ينتهي الـ <code dir="ltr">scope</code>، يُحرَّر ذلك المكان.</p>
+<p>استعملت نوعين من هذا القبيل من قبل، دون هذا الاسم. <code>String</code>، <code>Vec</code> يملكان بيانات على الـ <code>heap</code>. وحين ينتهي الـ <code>scope</code>، يُحرَّر ذلك المكان.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>الـ <code dir="ltr">reference</code> يشير ولا يملك. والـ smart <bdi>pointer</bdi> يشير، ويملك، ويحرّر عند نهاية الـ <code dir="ltr">scope</code>.</p>
+  <p>الـ <code>reference</code> يشير ولا يملك. والـ smart <bdi>pointer</bdi> يشير، ويملك، ويحرّر عند نهاية الـ <code>scope</code>.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ما الفرق الذي يهمّك بين <code dir="ltr">reference</code> وبين smart <bdi>pointer</bdi>؟</p>
+  <p class="q">توقّع: ما الفرق الذي يهمّك بين <code>reference</code> وبين smart <bdi>pointer</bdi>؟</p>
   <details>
-    <summary>لا فرق، فكلاهما <code dir="ltr">address</code> في الذاكرة.</summary>
-    <p>الـ <code dir="ltr">address</code> جزء من الصورة. الفرق أن الـ smart <bdi>pointer</bdi> يملك القيمة، ويعرف متى يحرّرها. والـ <code dir="ltr">reference</code> لا يفعل ذلك.</p>
+    <summary>لا فرق، فكلاهما <code>address</code> في الذاكرة.</summary>
+    <p>الـ <code>address</code> جزء من الصورة. الفرق أن الـ smart <bdi>pointer</bdi> يملك القيمة، ويعرف متى يحرّرها. والـ <code>reference</code> لا يفعل ذلك.</p>
   </details>
   <details>
     <summary>الـ smart <bdi>pointer</bdi> يملك القيمة التي يشير إليها.</summary>
-    <p>نعم. لذلك يستطيع أن يحرّرها وحده حين ينتهي الـ <code dir="ltr">scope</code>، بلا أن تكتب أنت أمر التحرير.</p>
+    <p>نعم. لذلك يستطيع أن يحرّرها وحده حين ينتهي الـ <code>scope</code>، بلا أن تكتب أنت أمر التحرير.</p>
   </details>
   <details>
-    <summary>الـ <code dir="ltr">reference</code> أسرع، لذلك لا نستعمل غيره.</summary>
-    <p>السرعة ليست السؤال هنا. السؤال من يملك القيمة، ومن يحرّرها. بعض البرامج تحتاج أكثر من <code dir="ltr">owner</code> للقيمة نفسها، وتحتاج مع ذلك أن تعرف أين تسكن القيمة.</p>
+    <summary>الـ <code>reference</code> أسرع، لذلك لا نستعمل غيره.</summary>
+    <p>السرعة ليست السؤال هنا. السؤال من يملك القيمة، ومن يحرّرها. بعض البرامج تحتاج أكثر من <code>owner</code> للقيمة نفسها، وتحتاج مع ذلك أن تعرف أين تسكن القيمة.</p>
   </details>
 </div>
 
 <h2 id="box">القسم 2. Box: حين يرفض المترجم نوعًا يشير إلى نفسه<a class="anchor" href="#box" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض النوع الذي يحتوي نفسه، وكيف يقطع <code dir="ltr">Box</code> هذه السلسلة.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض النوع الذي يحتوي نفسه، وكيف يقطع <code>Box</code> هذه السلسلة.</p>
 
 <p>تريد قائمة: رقم، ثم بقية القائمة، أو نهاية. هذا شكل طبيعي لسلسلة من الأرقام.</p>
 <p>لنجرّب كتابته كما تخطر على البال، بلا أداة جديدة:</p>
@@ -122,26 +122,26 @@
     End,
 }</code></pre>
 
-<p>يرفض المترجم (compiler) هذا التعريف. لم يصل بعد إلى <code dir="ltr">main</code>.</p>
-<p>السبب: كل <code dir="ltr">Item</code> يحتوي <code dir="ltr">List</code> كاملة. وتلك الـ <code dir="ltr">List</code> قد تكون <code dir="ltr">Item</code> أخرى، بلا نهاية.</p>
-<p>المترجم يحتاج حجم النوع قبل التشغيل. وهنا الحجم يكبر بلا حدّ، فلا يستطيع حسابه. رقم هذا الخطأ <code dir="ltr">E0072</code>.</p>
+<p>يرفض المترجم (compiler) هذا التعريف. لم يصل بعد إلى <code>main</code>.</p>
+<p>السبب: كل <code>Item</code> يحتوي <code>List</code> كاملة. وتلك الـ <code>List</code> قد تكون <code>Item</code> أخرى، بلا نهاية.</p>
+<p>المترجم يحتاج حجم النوع قبل التشغيل. وهنا الحجم يكبر بلا حدّ، فلا يستطيع حسابه. رقم هذا الخطأ <code>E0072</code>.</p>
 
 <div class="ask"><strong>سؤال:</strong> لماذا لا يكفي أن أضع نهاية في آخر القائمة؟</div>
 <p>لأن الحجم يُحسب للنوع كله، لا لقائمة واحدة كتبتها. النوع يسمح بسلسلة بلا نهاية، فالمترجم يرى حجمًا بلا نهاية.</p>
 
-<p><code dir="ltr">Box&lt;T&gt;</code> يحلّ هذا الرفض وحده. <b><code dir="ltr">Box</code> يضع قيمة واحدة على الـ <code dir="ltr">heap</code>، ويحمل على الـ <code dir="ltr">stack</code> الـ <code dir="ltr">address</code> الخاص بها فقط.</b></p>
+<p><code>Box&lt;T&gt;</code> يحلّ هذا الرفض وحده. <b><code>Box</code> يضع قيمة واحدة على الـ <code>heap</code>، ويحمل على الـ <code>stack</code> الـ <code>address</code> الخاص بها فقط.</b></p>
 <p>تخيّله ملصقًا على مكتبك، والصندوق في المخزن. الملصق حجمه ثابت. وحين ينتهي الملصق، يُحرَّر الصندوق معه.</p>
 
-<p>الحرف <code dir="ltr">T</code> مكان لأي نوع. رأيته في <a href="generics.html">فصل generics</a> (التعميم). هنا <code dir="ltr">Box&lt;List&gt;</code> يعني صندوقًا يحمل قيمة من نوع <code dir="ltr">List</code>.</p>
+<p>الحرف <code>T</code> مكان لأي نوع. رأيته في <a href="generics.html">فصل generics</a> (التعميم). هنا <code>Box&lt;List&gt;</code> يعني صندوقًا يحمل قيمة من نوع <code>List</code>.</p>
 
 <pre class="snippet"><code>enum List {
     Item(i32, Box&lt;List&gt;),
     End,
 }</code></pre>
 
-<p>الآن <code dir="ltr">Item</code> يحمل رقمًا، و <code dir="ltr">address</code> ثابت الحجم. السلسلة انقطعت، فصار للمترجم حجم يحسبه.</p>
+<p>الآن <code>Item</code> يحمل رقمًا، و <code>address</code> ثابت الحجم. السلسلة انقطعت، فصار للمترجم حجم يحسبه.</p>
 
-<p>هذا برنامج كامل. يبني قائمة من رقمين، ويجمعها، ثم يضع عددًا داخل <code dir="ltr">Box</code>.</p>
+<p>هذا برنامج كامل. يبني قائمة من رقمين، ويجمعها، ثم يضع عددًا داخل <code>Box</code>.</p>
 
 <figure class="code" id="block-100-box">
   <div class="code__bar"><span class="code__name">code/chapters/100-box.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -174,53 +174,53 @@ total: 3
 43</div>
 </figure>
 
-<p>اقرأ التعريف والدالة قبل <code dir="ltr">main</code>:</p>
+<p>اقرأ التعريف والدالة قبل <code>main</code>:</p>
 <ol>
-  <li><code dir="ltr">#[derive(Debug)]</code> يسمح بطباعة القيمة بشكل تقريبي. رأيته في فصل سابق، ولا تحتاج كتابته من حفظك الآن.</li>
-  <li><code dir="ltr">Item(i32, Box&lt;List&gt;)</code> هي <code dir="ltr">variant</code> (الصيغة) تحمل رقمًا، ثم صندوقًا فيه بقية القائمة. <code dir="ltr">variant</code> تعني حالة واحدة من حالات النوع.</li>
-  <li><code dir="ltr">End</code> <code dir="ltr">variant</code> بلا بيانات، وهي آخر القائمة.</li>
-  <li><code dir="ltr">total</code> تأخذ <code dir="ltr">reference</code> إلى القائمة. إن رأت <code dir="ltr">Item</code> جمعت الرقم مع مجموع البقية. وإن رأت <code dir="ltr">End</code> أعادت 0.</li>
+  <li><code>#[derive(Debug)]</code> يسمح بطباعة القيمة بشكل تقريبي. رأيته في فصل سابق، ولا تحتاج كتابته من حفظك الآن.</li>
+  <li><code>Item(i32, Box&lt;List&gt;)</code> هي <code>variant</code> (الصيغة) تحمل رقمًا، ثم صندوقًا فيه بقية القائمة. <code>variant</code> تعني حالة واحدة من حالات النوع.</li>
+  <li><code>End</code> <code>variant</code> بلا بيانات، وهي آخر القائمة.</li>
+  <li><code>total</code> تأخذ <code>reference</code> إلى القائمة. إن رأت <code>Item</code> جمعت الرقم مع مجموع البقية. وإن رأت <code>End</code> أعادت 0.</li>
 </ol>
 
-<p>في <code dir="ltr">total(rest)</code> تكون <code dir="ltr">rest</code> من نوع فيه <code dir="ltr">Box</code>. والدالة تطلب <code dir="ltr">&amp;List</code>. هذا يعمل، وسببه في الدرس <a href="#deref">الثالث</a>.</p>
+<p>في <code>total(rest)</code> تكون <code>rest</code> من نوع فيه <code>Box</code>. والدالة تطلب <code>&amp;List</code>. هذا يعمل، وسببه في القسم <a href="#deref">الثالث</a>.</p>
 
-<p>الآن <code dir="ltr">main</code>، بالقيم التي كُتبت:</p>
+<p>الآن <code>main</code>، بالقيم التي كُتبت:</p>
 <ol>
-  <li>القائمة <code dir="ltr">1</code> ثم <code dir="ltr">2</code> ثم <code dir="ltr">End</code>. تُطبع بشكلها، ثم <code dir="ltr">total: 3</code>.</li>
-  <li><code dir="ltr">Box::new(41 + 1)</code> يضع 42، فتُطبع 42.</li>
-  <li><code dir="ltr">*boxed + 1</code> يعطي 43، وهذا ما طُبع أخيرًا.</li>
+  <li>القائمة <code>1</code> ثم <code>2</code> ثم <code>End</code>. تُطبع بشكلها، ثم <code>total: 3</code>.</li>
+  <li><code>Box::new(41 + 1)</code> يضع 42، فتُطبع 42.</li>
+  <li><code>*boxed + 1</code> يعطي 43، وهذا ما طُبع أخيرًا.</li>
 </ol>
 
-<p>علامة <code dir="ltr">*</code> هنا تفتح الصندوق وتصل إلى القيمة. ستراها مرة أخرى في الدرس <a href="#deref">الثالث</a>، مع نوع تصنعه أنت.</p>
+<p>علامة <code>*</code> هنا تفتح الصندوق وتصل إلى القيمة. ستراها مرة أخرى في القسم <a href="#deref">الثالث</a>، مع نوع تصنعه أنت.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>قد تظن أن <code dir="ltr">Box::new(5)</code> هو العدد 5 نفسه. هو صندوق يحمل 5. لذلك يُرفض <code dir="ltr">let n: i32 = Box::new(5);</code>، لأن النوعين مختلفان.</p>
+  <p>قد تظن أن <code>Box::new(5)</code> هو العدد 5 نفسه. هو صندوق يحمل 5. لذلك يُرفض <code>let n: i32 = Box::new(5);</code>، لأن النوعين مختلفان.</p>
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو حذفت <code dir="ltr">Box</code> من تعريف <code dir="ltr">List</code>؟ <a class="ref-block" href="#block-100-box">(انظر الكتلة <code dir="ltr">code/chapters/100-box.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يحدث لو حذفت <code>Box</code> من تعريف <code>List</code>؟ <a class="ref-block" href="#block-100-box">(انظر الكتلة <code>code/chapters/100-box.rs</code>&#8288;)</a></p>
   <details>
     <summary>يعمل البرنامج، ويكون الحجم أصغر.</summary>
-    <p>الحجم لا يصغر. الـ <code dir="ltr">variant</code> المسماة <code dir="ltr">Item</code> كانت ستحتوي <code dir="ltr">List</code> كاملة، وتلك تحتوي <code dir="ltr">List</code> أخرى بلا حدّ.</p>
+    <p>الحجم لا يصغر. الـ <code>variant</code> المسماة <code>Item</code> كانت ستحتوي <code>List</code> كاملة، وتلك تحتوي <code>List</code> أخرى بلا حدّ.</p>
   </details>
   <details>
-    <summary>يرفض المترجم النوع قبل أن يصل إلى <code dir="ltr">main</code>.</summary>
-    <p>نعم. الحجم يجب أن يُعرف قبل التشغيل، والنوع الذي يحتوي نفسه بلا <code dir="ltr">address</code> لا يُحسب حجمه. هذا هو الخطأ <code dir="ltr">E0072</code>.</p>
+    <summary>يرفض المترجم النوع قبل أن يصل إلى <code>main</code>.</summary>
+    <p>نعم. الحجم يجب أن يُعرف قبل التشغيل، والنوع الذي يحتوي نفسه بلا <code>address</code> لا يُحسب حجمه. هذا هو الخطأ <code>E0072</code>.</p>
   </details>
   <details>
-    <summary>يُطبع الـ <code dir="ltr">address</code> بدل القيمة.</summary>
+    <summary>يُطبع الـ <code>address</code> بدل القيمة.</summary>
     <p>الرفض يحدث في التعريف نفسه. لا يصل البرنامج إلى الطباعة أصلًا.</p>
   </details>
 </div>
 
 <h2 id="deref">القسم 3. Deref: لماذا يُعامل الصندوق كأنه القيمة<a class="anchor" href="#deref" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ماذا تفعل علامة <code dir="ltr">*</code>، ولماذا تقبل دالةٌ تطلب <code dir="ltr">&amp;str</code> قيمةً ملفوفة.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> ماذا تفعل علامة <code>*</code>، ولماذا تقبل دالةٌ تطلب <code>&amp;str</code> قيمةً ملفوفة.</p>
 
-<p>دالة تطلب <code dir="ltr">&amp;str</code>، وأنت تحمل <code dir="ltr">Box&lt;String&gt;</code>. لا تعيد كتابة الدالة إن عرف الغلاف كيف يُظهر ما بداخله.</p>
-<p><b><code dir="ltr">Deref</code> تعلّم النوع كيف يُقرأ ما يشير إليه.</b> علامة <code dir="ltr">*</code> تطلب هذه القراءة. وأحيانًا ينزل المترجم النوع حتى يصل إلى ما طلبته الدالة.</p>
+<p>دالة تطلب <code>&amp;str</code>، وأنت تحمل <code>Box&lt;String&gt;</code>. لا تعيد كتابة الدالة إن عرف الغلاف كيف يُظهر ما بداخله.</p>
+<p><b><code>Deref</code> تعلّم النوع كيف يُقرأ ما يشير إليه.</b> علامة <code>*</code> تطلب هذه القراءة. وأحيانًا ينزل المترجم النوع حتى يصل إلى ما طلبته الدالة.</p>
 
-<p>هذا برنامج كامل. فيه <code dir="ltr">Box</code> جاهز، ونوع تصنعه أنت اسمه <code dir="ltr">Wrapper</code>.</p>
+<p>هذا برنامج كامل. فيه <code>Box</code> جاهز، ونوع تصنعه أنت اسمه <code>Wrapper</code>.</p>
 
 <figure class="code" id="block-101-deref">
   <div class="code__bar"><span class="code__name">code/chapters/101-deref.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -253,68 +253,68 @@ length: 7
 WRAPPED!</div>
 </figure>
 
-<p>السطر <code dir="ltr">use std::ops::Deref;</code> يجلب القاعدة من المكتبة. الكلمة <code dir="ltr">use</code> رأيتها في <a href="modules.html">فصل modules</a>.</p>
+<p>السطر <code>use std::ops::Deref;</code> يجلب القاعدة من المكتبة. الكلمة <code>use</code> رأيتها في <a href="modules.html">فصل modules</a>.</p>
 
-<p>اقرأ تنفيذ <code dir="ltr">Deref</code> لـ <code dir="ltr">Wrapper</code>:</p>
+<p>اقرأ تنفيذ <code>Deref</code> لـ <code>Wrapper</code>:</p>
 <div class="table-wrap">
 <table>
   <thead>
     <tr><th>القطعة</th><th>معناها هنا</th></tr>
   </thead>
   <tbody>
-    <tr><td><code dir="ltr">impl Deref for Wrapper</code></td><td>أضف قاعدة القراءة إلى <code dir="ltr">Wrapper</code>.</td></tr>
-    <tr><td><code dir="ltr">type Target = String</code></td><td>بعد القراءة نصل إلى <code dir="ltr">String</code>. شرح <code dir="ltr">type</code> داخل <code dir="ltr">impl</code> في <a href="advanced-traits.html">فصل advanced traits</a>.</td></tr>
-    <tr><td><code dir="ltr">fn deref(&amp;self)</code></td><td>الدالة تقرأ <code dir="ltr">Wrapper</code> ولا تملكه. <code dir="ltr">&amp;self</code> هو <code dir="ltr">reference</code> إلى القيمة الحالية.</td></tr>
-    <tr><td><code dir="ltr">-&gt; &amp;String</code></td><td>الناتج <code dir="ltr">reference</code> إلى النص الداخلي.</td></tr>
-    <tr><td><code dir="ltr">&amp;self.0</code></td><td><code dir="ltr">Wrapper</code> بلا أسماء أجزاء، فالجزء الأول رقمه 0. والعلامة <code dir="ltr">&amp;</code> تعطي <code dir="ltr">reference</code> إليه.</td></tr>
+    <tr><td><code>impl Deref for Wrapper</code></td><td>أضف قاعدة القراءة إلى <code>Wrapper</code>.</td></tr>
+    <tr><td><code>type Target = String</code></td><td>بعد القراءة نصل إلى <code>String</code>. شرح <code>type</code> داخل <code>impl</code> في <a href="advanced-traits.html">فصل advanced traits</a>.</td></tr>
+    <tr><td><code>fn deref(&amp;self)</code></td><td>الدالة تقرأ <code>Wrapper</code> ولا تملكه. <code>&amp;self</code> هو <code>reference</code> إلى القيمة الحالية.</td></tr>
+    <tr><td><code>-&gt; &amp;String</code></td><td>الناتج <code>reference</code> إلى النص الداخلي.</td></tr>
+    <tr><td><code>&amp;self.0</code></td><td><code>Wrapper</code> بلا أسماء أجزاء، فالجزء الأول رقمه 0. والعلامة <code>&amp;</code> تعطي <code>reference</code> إليه.</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>الدالة <code dir="ltr">shout</code> تطلب <code dir="ltr">text: &amp;str</code>. ثم تطبع النص بعد <code dir="ltr">to_uppercase</code>، مع علامة <code dir="ltr">!</code>.</p>
+<p>الدالة <code>shout</code> تطلب <code>text: &amp;str</code>. ثم تطبع النص بعد <code>to_uppercase</code>، مع علامة <code>!</code>.</p>
 
-<p>في <code dir="ltr">main</code> يحدث هذا بالترتيب:</p>
+<p>في <code>main</code> يحدث هذا بالترتيب:</p>
 <ol>
-  <li><code dir="ltr">shout(&amp;boxed)</code> ينزل من الصندوق إلى <code dir="ltr">String</code> ثم إلى <code dir="ltr">&amp;str</code>، فيُطبع <code dir="ltr">HELLO!</code>.</li>
-  <li><code dir="ltr">wrapped.len()</code> تعمل لأن <code dir="ltr">len</code> في <code dir="ltr">String</code>. الطول 7، وهذا ما طُبع.</li>
-  <li><code dir="ltr">shout(&amp;wrapped)</code> ينزل إلى النص، فيُطبع <code dir="ltr">WRAPPED!</code>.</li>
+  <li><code>shout(&amp;boxed)</code> ينزل من الصندوق إلى <code>String</code> ثم إلى <code>&amp;str</code>، فيُطبع <code>HELLO!</code>.</li>
+  <li><code>wrapped.len()</code> تعمل لأن <code>len</code> في <code>String</code>. الطول 7، وهذا ما طُبع.</li>
+  <li><code>shout(&amp;wrapped)</code> ينزل إلى النص، فيُطبع <code>WRAPPED!</code>.</li>
 </ol>
 
-<div class="ask"><strong>سؤال:</strong> هل أستطيع أن أصعد من <code dir="ltr">&amp;str</code> إلى <code dir="ltr">String</code> بالطريقة نفسها؟</div>
-<p>لا. النزول من النوع الأغنى إلى الأبسط لا ينسخ الحروف. أما بناء <code dir="ltr">String</code> من <code dir="ltr">&amp;str</code> فيحتاج نسخًا، والمترجم لا ينسخ في الخفاء.</p>
+<div class="ask"><strong>سؤال:</strong> هل أستطيع أن أصعد من <code>&amp;str</code> إلى <code>String</code> بالطريقة نفسها؟</div>
+<p>لا. النزول من النوع الأغنى إلى الأبسط لا ينسخ الحروف. أما بناء <code>String</code> من <code>&amp;str</code> فيحتاج نسخًا، والمترجم لا ينسخ في الخفاء.</p>
 
 <pre class="snippet"><code>let text = String::from("hello");
 let borrowed: &amp;str = &amp;text;
 let owned: String = borrowed; // rejected</code></pre>
 
-<p>هذا الكود مرفوض. النوع المطلوب <code dir="ltr">String</code>، والموجود <code dir="ltr">&amp;str</code>. <code dir="ltr">Deref</code> لا يقلب هذا الاتجاه.</p>
+<p>هذا الكود مرفوض. النوع المطلوب <code>String</code>، والموجود <code>&amp;str</code>. <code>Deref</code> لا يقلب هذا الاتجاه.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>إن نفّذ النوع <code dir="ltr">Deref</code>، جاز أن يُقرأ كالقيمة التي يشير إليها. والصعود إلى نوع أغنى يبقى بطلب صريح منك.</p>
+  <p>إن نفّذ النوع <code>Deref</code>، جاز أن يُقرأ كالقيمة التي يشير إليها. والصعود إلى نوع أغنى يبقى بطلب صريح منك.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لماذا قبلت <code dir="ltr">shout</code> قيمة <code dir="ltr">&amp;Box&lt;String&gt;</code> وهي تطلب <code dir="ltr">&amp;str</code>؟</p>
+  <p class="q">توقّع: لماذا قبلت <code>shout</code> قيمة <code>&amp;Box&lt;String&gt;</code> وهي تطلب <code>&amp;str</code>؟</p>
   <details>
-    <summary>لأن <code dir="ltr">Box</code>، <code dir="ltr">&amp;str</code> نوع واحد في نظر المترجم.</summary>
+    <summary>لأن <code>Box</code>، <code>&amp;str</code> نوع واحد في نظر المترجم.</summary>
     <p>ليسا نوعًا واحدًا. المترجم قبل القيمة لأنه استطاع أن ينزل من الغلاف إلى النص الذي تطلبه الدالة.</p>
   </details>
   <details>
-    <summary>لأن <code dir="ltr">Box</code> ينفّذ <code dir="ltr">Deref</code>، فوصل المترجم إلى النص.</summary>
-    <p>نعم. النزول تم على درجتين: من الصندوق إلى <code dir="ltr">String</code>، ثم من <code dir="ltr">String</code> إلى <code dir="ltr">&amp;str</code>.</p>
+    <summary>لأن <code>Box</code> ينفّذ <code>Deref</code>، فوصل المترجم إلى النص.</summary>
+    <p>نعم. النزول تم على درجتين: من الصندوق إلى <code>String</code>، ثم من <code>String</code> إلى <code>&amp;str</code>.</p>
   </details>
   <details>
     <summary>لأن الدالة تطبع أي قيمة بلا نظر إلى نوعها.</summary>
-    <p>الدالة تطلب نوعًا محددًا هو <code dir="ltr">&amp;str</code>. لو لم يصل المترجم إلى هذا النوع لرفض النداء.</p>
+    <p>الدالة تطلب نوعًا محددًا هو <code>&amp;str</code>. لو لم يصل المترجم إلى هذا النوع لرفض النداء.</p>
   </details>
 </div>
 
 <h2 id="drop">القسم 4. Drop: ماذا يحدث حين ينتهي الـ <bdi>scope</bdi><a class="anchor" href="#drop" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> متى تُحرَّر القيمة، وكيف تضيف عملًا إلى لحظة التحرير.</p>
 
-<p>فتحت ملفًا وتريد إغلاقه حين ينتهي العمل. حين ينتهي <code dir="ltr">scope</code> القيمة، تُحرَّر. هذا اسمه <code dir="ltr">drop</code> (التحرير التلقائي).</p>
-<p><b><code dir="ltr">Drop</code> يعطيك تلك اللحظة لتكتب عملًا يخصّ نوعك.</b></p>
+<p>فتحت ملفًا وتريد إغلاقه حين ينتهي العمل. حين ينتهي <code>scope</code> القيمة، تُحرَّر. هذا اسمه <code>drop</code> (التحرير التلقائي).</p>
+<p><b><code>Drop</code> يعطيك تلك اللحظة لتكتب عملًا يخصّ نوعك.</b></p>
 
 <p>هذا برنامج يطبع رسالة حين تُحرَّر القيمة. راقب ترتيب الرسائل.</p>
 
@@ -342,15 +342,15 @@ after the block
 dropping outer</div>
 </figure>
 
-<p><code dir="ltr">&amp;'static str</code> نص يعيش طول البرنامج. رأيته في <a href="lifetimes.html#static">فصل lifetimes</a>. والدالة <code dir="ltr">drop</code> تطبع <code dir="ltr">self.0</code>.</p>
+<p><code>&amp;'static str</code> نص يعيش طول البرنامج. رأيته في <a href="lifetimes.html#static">فصل lifetimes</a>. والدالة <code>drop</code> تطبع <code>self.0</code>.</p>
 
 <ol>
-  <li>تُطبع <code dir="ltr">inside the block</code> والقيمتان موجودتان.</li>
-  <li>عند إغلاق الكتلة تُحرَّر <code dir="ltr">_inner</code>، فتظهر <code dir="ltr">dropping inner</code>.</li>
-  <li>بعد <code dir="ltr">after the block</code> ينتهي <code dir="ltr">main</code>، فتظهر <code dir="ltr">dropping outer</code>.</li>
+  <li>تُطبع <code>inside the block</code> والقيمتان موجودتان.</li>
+  <li>عند إغلاق الكتلة تُحرَّر <code>_inner</code>، فتظهر <code>dropping inner</code>.</li>
+  <li>بعد <code>after the block</code> ينتهي <code>main</code>، فتظهر <code>dropping outer</code>.</li>
 </ol>
 
-<p>البرنامج التالي يضع قيمتين في الـ <code dir="ltr">scope</code> نفسه، ليظهر الترتيب بلا كتلة داخلية.</p>
+<p>البرنامج التالي يضع قيمتين في الـ <code>scope</code> نفسه، ليظهر الترتيب بلا كتلة داخلية.</p>
 
 <figure class="code" id="block-103-drop-order">
   <div class="code__bar"><span class="code__name">code/chapters/103-drop-order.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -373,15 +373,15 @@ dropping second
 dropping first</div>
 </figure>
 
-<p>الطباعة تقول <code dir="ltr">end of main: first second</code>، والقيمتان ما زالتا صالحتين. ثم تُحرَّر <code dir="ltr">second</code> أولًا، فتظهر <code dir="ltr">dropping second</code> قبل <code dir="ltr">dropping first</code>.</p>
+<p>الطباعة تقول <code>end of main: first second</code>، والقيمتان ما زالتا صالحتين. ثم تُحرَّر <code>second</code> أولًا، فتظهر <code>dropping second</code> قبل <code>dropping first</code>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>تُحرَّر القيم عند نهاية الـ <code dir="ltr">scope</code>، بعكس ترتيب إنشائها: الأخيرة أولًا.</p>
+  <p>تُحرَّر القيم عند نهاية الـ <code>scope</code>، بعكس ترتيب إنشائها: الأخيرة أولًا.</p>
 </div>
 
-<p>ماذا لو حمل النوع <code dir="ltr">Drop</code>، ثم حاولت أن تسحب <code dir="ltr">field</code> منه؟ هنا <code dir="ltr">field</code> (الحقل)، أي جزء له اسم داخل النوع.</p>
-<p>السحب ينقل <code dir="ltr">ownership</code> الخاصة بالـ <code dir="ltr">field</code>، فيبقى النوع ناقصًا. لكن <code dir="ltr">Drop</code> يحتاج القيمة كاملة حين يعمل. لذلك يرفض المترجم هذا السحب.</p>
+<p>ماذا لو حمل النوع <code>Drop</code>، ثم حاولت أن تسحب <code>field</code> منه؟ هنا <code>field</code> (الحقل)، أي جزء له اسم داخل النوع.</p>
+<p>السحب ينقل <code>ownership</code> الخاصة بالـ <code>field</code>، فيبقى النوع ناقصًا. لكن <code>Drop</code> يحتاج القيمة كاملة حين يعمل. لذلك يرفض المترجم هذا السحب.</p>
 
 <div class="errbox">
   <div class="head">error[E0509]: cannot <bdi>move</bdi> out of type `Holder`, which implements the `Drop` <bdi>trait</bdi></div>
@@ -412,39 +412,39 @@ For more information about this error, try `rustc --explain E0509`.</div>
       <dt>معنى الرسالة</dt>
       <dd>cannot <bdi>move</bdi> out معناها «لا يمكن النقل إلى خارج». وعبارة implements the Drop <bdi>trait</bdi> معناها «ينفّذ Drop».</dd>
       <dt>أين الخطأ</dt>
-      <dd>في أخذ <code dir="ltr">holder.value</code>. هذا الـ <code dir="ltr">field</code> نص، والنص لا يُنسخ تلقائيًا.</dd>
+      <dd>في أخذ <code>holder.value</code>. هذا الـ <code>field</code> نص، والنص لا يُنسخ تلقائيًا.</dd>
       <dt>ماذا كان المترجم ينتظر</dt>
-      <dd>أن تبقى القيمة كاملة حتى يعمل <code dir="ltr">Drop</code>. لذلك اقترح <code dir="ltr">reference</code> أو <code dir="ltr">clone</code>.</dd>
+      <dd>أن تبقى القيمة كاملة حتى يعمل <code>Drop</code>. لذلك اقترح <code>reference</code> أو <code>clone</code>.</dd>
       <dt>ماذا وجد</dt>
-      <dd>نقلًا للـ <code dir="ltr">field</code>. كلمة <bdi>move</bdi> تعني <code dir="ltr">move</code> (نقل الملكية)، أي أن القيمة صارت لمتغيّر آخر.</dd>
+      <dd>نقلًا للـ <code>field</code>. كلمة <bdi>move</bdi> تعني <code>move</code> (نقل الملكية)، أي أن القيمة صارت لمتغيّر آخر.</dd>
       <dt>كيف تصلحه</dt>
-      <dd>خذ <code dir="ltr">reference</code> للقراءة، أو انقل القيمة واترك بديلًا في مكانها.</dd>
+      <dd>خذ <code>reference</code> للقراءة، أو انقل القيمة واترك بديلًا في مكانها.</dd>
     </dl>
   </div>
 </div>
 
-<p>كلمة <code dir="ltr">trait</code> (السمة) في الرسالة تعني القاعدة التي ينفّذها النوع. ثم إن <code dir="ltr">Drop</code> واحدة من هذه القواعد.</p>
+<p>كلمة <code>trait</code> (السمة) في الرسالة تعني القاعدة التي ينفّذها النوع. ثم إن <code>Drop</code> واحدة من هذه القواعد.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>لا تستدع <code dir="ltr">drop</code> على قيمة ما زلت تحتاجها. والدالة داخل <code dir="ltr">impl Drop</code> يستدعيها البرنامج وحده.</p>
+  <p>لا تستدع <code>drop</code> على قيمة ما زلت تحتاجها. والدالة داخل <code>impl Drop</code> يستدعيها البرنامج وحده.</p>
 </div>
 
-<h2 id="rc">القسم 5. Rc: حين تريد أكثر من <code dir="ltr">owner</code> لقيمة واحدة<a class="anchor" href="#rc" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض أن يملك متغيّران <code dir="ltr">String</code> واحدة، وكيف يعدّ <code dir="ltr">Rc</code> قيم <code dir="ltr">owner</code> سطرًا سطرًا.</p>
+<h2 id="rc">القسم 5. Rc: حين تريد أكثر من <code>owner</code> لقيمة واحدة<a class="anchor" href="#rc" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض أن يملك متغيّران <code>String</code> واحدة، وكيف يعدّ <code>Rc</code> قيم <code>owner</code> سطرًا سطرًا.</p>
 
-<p>عندك نص واحد، وتريد اسمين يقرآنه. القواعد السابقة تعطي النص لـ <code dir="ltr">owner</code> واحد فقط.</p>
+<p>عندك نص واحد، وتريد اسمين يقرآنه. القواعد السابقة تعطي النص لـ <code>owner</code> واحد فقط.</p>
 
 <pre class="snippet"><code>let shared = String::from("shared text");
 let a = shared;
 let b = shared; // rejected</code></pre>
 
-<p><code dir="ltr">let a = shared;</code> ينقل النص إلى <code dir="ltr">a</code>. لذلك يُرفض <code dir="ltr">let b = shared;</code> بالخطأ <code dir="ltr">E0382</code>.</p>
-<p><code dir="ltr">clone</code> (الاستنساخ) ينسخ الحروف كلها. أنت أردت قيمة واحدة يراها الاسمان.</p>
+<p><code>let a = shared;</code> ينقل النص إلى <code>a</code>. لذلك يُرفض <code>let b = shared;</code> بالخطأ <code>E0382</code>.</p>
+<p><code>clone</code> (الاستنساخ) ينسخ الحروف كلها. أنت أردت قيمة واحدة يراها الاسمان.</p>
 
-<p><code dir="ltr">Rc&lt;T&gt;</code> يحلّ هذا الرفض. <b><code dir="ltr">Rc</code> يسمح لأكثر من متغيّر أن يملك القيمة نفسها، ويحفظ عدد من يملكها.</b></p>
-<p>الحرفان من <bdi>reference</bdi> counting، أي عدّ الإحالات إلى القيمة. كل <code dir="ltr">owner</code> حيّ يزيد العدد واحدًا.</p>
-<p>تخيّله كتابًا على بطاقته عدد المستعيرين. <code dir="ltr">Rc</code> يعطي قراءة مشتركة، ولا يعطي تعديلًا للجميع.</p>
+<p><code>Rc&lt;T&gt;</code> يحلّ هذا الرفض. <b><code>Rc</code> يسمح لأكثر من متغيّر أن يملك القيمة نفسها، ويحفظ عدد من يملكها.</b></p>
+<p>الحرفان من <bdi>reference</bdi> counting، أي عدّ الإحالات إلى القيمة. كل <code>owner</code> حيّ يزيد العدد واحدًا.</p>
+<p>تخيّله كتابًا على بطاقته عدد المستعيرين. <code>Rc</code> يعطي قراءة مشتركة، ولا يعطي تعديلًا للجميع.</p>
 
 <p>هذا برنامج الدرس. يطبع العدد في موضعين فقط. لذلك سنتتبّع العدد بعد كل سطر، ثم نطابق ما طُبع.</p>
 
@@ -469,12 +469,12 @@ shared text / shared text / shared text</div>
 
 <p>تتبّع العدد بعد كل سطر مهم:</p>
 <ol>
-  <li><code dir="ltr">let shared = Rc::new(...);</code> ينشئ القيمة. العدد الآن 1، لأن <code dir="ltr">shared</code> هو الـ <code dir="ltr">owner</code> الوحيد.</li>
-  <li>الطباعة الأولى تسأل <code dir="ltr">Rc::strong_count(&amp;shared)</code>. العدد 1، لذلك ظهر <code dir="ltr">count before: 1</code>.</li>
-  <li>السطر الذي ينشئ <code dir="ltr">a</code> يستدعي <code dir="ltr">Rc::clone</code>. هو لا ينسخ النص. ينسخ حق الوصول، ويزيد العدد. العدد الآن 2.</li>
-  <li>السطر الذي ينشئ <code dir="ltr">b</code> يفعل الشيء نفسه. العدد الآن 3.</li>
-  <li>الطباعة الثانية ترى العدد 3، لذلك ظهر <code dir="ltr">count after: 3</code>.</li>
-  <li>السطر الأخير يطبع النص ثلاث مرات: من <code dir="ltr">shared</code>، ومن <code dir="ltr">a</code>، ومن <code dir="ltr">b</code>. النص واحد، لذلك تكرّر <code dir="ltr">shared text</code>.</li>
+  <li><code>let shared = Rc::new(...);</code> ينشئ القيمة. العدد الآن 1، لأن <code>shared</code> هو الـ <code>owner</code> الوحيد.</li>
+  <li>الطباعة الأولى تسأل <code>Rc::strong_count(&amp;shared)</code>. العدد 1، لذلك ظهر <code>count before: 1</code>.</li>
+  <li>السطر الذي ينشئ <code>a</code> يستدعي <code>Rc::clone</code>. هو لا ينسخ النص. ينسخ حق الوصول، ويزيد العدد. العدد الآن 2.</li>
+  <li>السطر الذي ينشئ <code>b</code> يفعل الشيء نفسه. العدد الآن 3.</li>
+  <li>الطباعة الثانية ترى العدد 3، لذلك ظهر <code>count after: 3</code>.</li>
+  <li>السطر الأخير يطبع النص ثلاث مرات: من <code>shared</code>، ومن <code>a</code>، ومن <code>b</code>. النص واحد، لذلك تكرّر <code>shared text</code>.</li>
 </ol>
 
 <p>هذا البرنامج القصير يطبع العدد بعد كل خطوة، حتى ترى النقص بعينك:</p>
@@ -490,54 +490,54 @@ fn main() {
     println!("{}", Rc::strong_count(&amp;shared));
 }</code></pre>
 
-<p>تظهر ثلاثة أسطر: <code dir="ltr">1</code> ثم <code dir="ltr">2</code> ثم <code dir="ltr">1</code>. الأخير بعد تحرير <code dir="ltr">a</code> قبل نهاية <code dir="ltr">main</code>.</p>
+<p>تظهر ثلاثة أسطر: <code>1</code> ثم <code>2</code> ثم <code>1</code>. الأخير بعد تحرير <code>a</code> قبل نهاية <code>main</code>.</p>
 
-<div class="ask"><strong>سؤال:</strong> لماذا نكتب <code dir="ltr">Rc::clone</code> ولا نكتب <code dir="ltr">clone</code> على <code dir="ltr">shared</code>؟</div>
-<p>الكتابتان تزيدان العدد، ولا تنسخان النص. الكتابة الأولى تذكّرك أنك تزيد <code dir="ltr">owner</code>، ولا تصنع نصًا جديدًا. لذلك يستعملها هذا الفصل.</p>
+<div class="ask"><strong>سؤال:</strong> لماذا نكتب <code>Rc::clone</code> ولا نكتب <code>clone</code> على <code>shared</code>؟</div>
+<p>الكتابتان تزيدان العدد، ولا تنسخان النص. الكتابة الأولى تذكّرك أنك تزيد <code>owner</code>، ولا تصنع نصًا جديدًا. لذلك يستعملها هذا الفصل.</p>
 
-<p><code dir="ltr">Rc</code> مخصّص لعمل يجري في مسار واحد. عدّاده لا يحمي نفسه إن لمسه مساران في اللحظة نفسها. الفصل القادم يعطي البديل حين يتعدّد المسار.</p>
+<p><code>Rc</code> مخصّص لعمل يجري في مسار واحد. عدّاده لا يحمي نفسه إن لمسه مساران في اللحظة نفسها. الفصل القادم يعطي البديل حين يتعدّد المسار.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>كل <code dir="ltr">Rc::clone</code> يزيد العدد واحدًا. وكل <code dir="ltr">owner</code> ينتهي ينقصه واحدًا. والقيمة تُحرَّر حين يصير العدد صفرًا.</p>
+  <p>كل <code>Rc::clone</code> يزيد العدد واحدًا. وكل <code>owner</code> ينتهي ينقصه واحدًا. والقيمة تُحرَّر حين يصير العدد صفرًا.</p>
 </div>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>لا تظن أن <code dir="ltr">Rc::clone</code> ينسخ البيانات. لو كان العدد 2، فالنص ما زال واحدًا. الذي تكرّر هو حقّ الوصول إليه.</p>
+  <p>لا تظن أن <code>Rc::clone</code> ينسخ البيانات. لو كان العدد 2، فالنص ما زال واحدًا. الذي تكرّر هو حقّ الوصول إليه.</p>
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يصير العدد لو حرّرت <code dir="ltr">a</code> بعد آخر طباعة في هذا البرنامج؟ <a class="ref-block" href="#block-104-rc">(انظر الكتلة <code dir="ltr">code/chapters/104-rc.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يصير العدد لو حرّرت <code>a</code> بعد آخر طباعة في هذا البرنامج؟ <a class="ref-block" href="#block-104-rc">(انظر الكتلة <code>code/chapters/104-rc.rs</code>&#8288;)</a></p>
   <details>
     <summary>يبقى 3، لأن النص لم يتغيّر.</summary>
-    <p>العدد لا يتبع شكل النص. هو يتبع من بقي من <code dir="ltr">owner</code>. وتحرير <code dir="ltr">a</code> ينقص واحدًا.</p>
+    <p>العدد لا يتبع شكل النص. هو يتبع من بقي من <code>owner</code>. وتحرير <code>a</code> ينقص واحدًا.</p>
   </details>
   <details>
-    <summary>يصير 2، لأن <code dir="ltr">shared</code>، <code dir="ltr">b</code> ما زالا حيّين.</summary>
-    <p>نعم. كان العدد 3، وبعد تحرير <code dir="ltr">a</code> يبقى اثنان من <code dir="ltr">owner</code>. والقيمة لا تُحرَّر، لأن العدد لم يصل إلى صفر.</p>
+    <summary>يصير 2، لأن <code>shared</code>، <code>b</code> ما زالا حيّين.</summary>
+    <p>نعم. كان العدد 3، وبعد تحرير <code>a</code> يبقى اثنان من <code>owner</code>. والقيمة لا تُحرَّر، لأن العدد لم يصل إلى صفر.</p>
   </details>
   <details>
     <summary>يصير 0، فتُحرَّر القيمة فورًا.</summary>
-    <p>الصفر يحتاج أن ينتهي كل <code dir="ltr">owner</code>. تحرير <code dir="ltr">owner</code> واحد لا يكفي ما دام غيره حيًّا.</p>
+    <p>الصفر يحتاج أن ينتهي كل <code>owner</code>. تحرير <code>owner</code> واحد لا يكفي ما دام غيره حيًّا.</p>
   </details>
 </div>
 
-<h2 id="refcell">القسم 6. RefCell: حين يمنعك <code dir="ltr">borrow</code> من التعديل<a class="anchor" href="#refcell" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض التعديل أثناء قراءة قائمة، وكيف ينقل <code dir="ltr">RefCell</code> الفحص إلى وقت التشغيل.</p>
+<h2 id="refcell">القسم 6. RefCell: حين يمنعك <code>borrow</code> من التعديل<a class="anchor" href="#refcell" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض التعديل أثناء قراءة قائمة، وكيف ينقل <code>RefCell</code> الفحص إلى وقت التشغيل.</p>
 
-<p>عندك عدد تقرأه الآن، وتريد زيادته في السطر نفسه. قواعد <code dir="ltr">borrow</code> (الاستعارة) تمنع هذا إن بقيت القراءة قائمة.</p>
-<p><code dir="ltr">borrow</code> تعني أن تأخذ <code dir="ltr">reference</code> من غير أن تملك القيمة.</p>
+<p>عندك عدد تقرأه الآن، وتريد زيادته في السطر نفسه. قواعد <code>borrow</code> (الاستعارة) تمنع هذا إن بقيت القراءة قائمة.</p>
+<p><code>borrow</code> تعني أن تأخذ <code>reference</code> من غير أن تملك القيمة.</p>
 
 <pre class="snippet"><code>let mut count = 0;
 let view = &amp;count;
 count += 1; // rejected
 println!("{view}");</code></pre>
 
-<p>يرفض المترجم <code dir="ltr">count += 1</code>، لأن <code dir="ltr">view</code> ما زال يقرأ. القاعدة: قرّاء متعددون، أو كاتب واحد، لا الاثنان معًا.</p>
+<p>يرفض المترجم <code>count += 1</code>، لأن <code>view</code> ما زال يقرأ. القاعدة: قرّاء متعددون، أو كاتب واحد، لا الاثنان معًا.</p>
 
-<p><code dir="ltr">RefCell&lt;T&gt;</code> لا يلغي القاعدة. <b>هو ينقل فحصها من وقت الترجمة إلى وقت تشغيل البرنامج.</b></p>
-<p>عند التشغيل يعدّ <code dir="ltr">RefCell</code> القرّاء والكتّاب. إن تعارض الطلبان، رُفض الطلب في تلك اللحظة.</p>
+<p><code>RefCell&lt;T&gt;</code> لا يلغي القاعدة. <b>هو ينقل فحصها من وقت الترجمة إلى وقت تشغيل البرنامج.</b></p>
+<p>عند التشغيل يعدّ <code>RefCell</code> القرّاء والكتّاب. إن تعارض الطلبان، رُفض الطلب في تلك اللحظة.</p>
 
 <p>هذا برنامج كامل. يعدّل مرة، ثم يحاول تعديلًا ثانيًا والقيمة ما زالت محجوزة.</p>
 
@@ -565,42 +565,42 @@ after release: 1</div>
 </figure>
 
 <ol>
-  <li><code dir="ltr">*cell.borrow_mut() += 1</code> يجعل العدد 1. الحجز ينتهي عند نهاية السطر، فيُطبع <code dir="ltr">after one change: 1</code>.</li>
-  <li><code dir="ltr">held</code> يحفظ حق الكتابة. لذلك تفشل <code dir="ltr">try_borrow_mut</code>، ويُطبع <code dir="ltr">refused: RefCell already borrowed</code>.</li>
-  <li>بعد استدعاء <code dir="ltr">drop</code> على <code dir="ltr">held</code>، يُطبع <code dir="ltr">after release: 1</code>.</li>
+  <li><code>*cell.borrow_mut() += 1</code> يجعل العدد 1. الحجز ينتهي عند نهاية السطر، فيُطبع <code>after one change: 1</code>.</li>
+  <li><code>held</code> يحفظ حق الكتابة. لذلك تفشل <code>try_borrow_mut</code>، ويُطبع <code>refused: RefCell already borrowed</code>.</li>
+  <li>بعد استدعاء <code>drop</code> على <code>held</code>، يُطبع <code>after release: 1</code>.</li>
 </ol>
 
-<p>عبارة RefCell already borrowed معناها أن الخلية محجوزة الآن. أما <code dir="ltr">try_borrow_mut</code> فتعيد هذا الرفض بهدوء، داخل <code dir="ltr">match</code>.</p>
-<p>لو كتبت <code dir="ltr">borrow_mut</code> مرة ثانية بدل <code dir="ltr">try_borrow_mut</code>، لتوقف البرنامج. رسالة التوقف تكون <code dir="ltr">already borrowed: BorrowMutError</code>.</p>
+<p>عبارة RefCell already borrowed معناها أن الخلية محجوزة الآن. أما <code>try_borrow_mut</code> فتعيد هذا الرفض بهدوء، داخل <code>match</code>.</p>
+<p>لو كتبت <code>borrow_mut</code> مرة ثانية بدل <code>try_borrow_mut</code>، لتوقف البرنامج. رسالة التوقف تكون <code>already borrowed: BorrowMutError</code>.</p>
 
 <pre class="snippet"><code>let cell = RefCell::new(0);
 let first = cell.borrow_mut();
 let second = cell.borrow_mut(); // stops at run time
 println!("{first} {second}");</code></pre>
 
-<p>هذا الكود يمرّ من المترجم. ثم يتوقف عند السطر الثالث أثناء التشغيل، لأن الكتابة الأولى ما زالت محفوظة في <code dir="ltr">first</code>.</p>
+<p>هذا الكود يمرّ من المترجم. ثم يتوقف عند السطر الثالث أثناء التشغيل، لأن الكتابة الأولى ما زالت محفوظة في <code>first</code>.</p>
 
-<div class="ask"><strong>سؤال:</strong> متى أختار <code dir="ltr">RefCell</code> بدل <code dir="ltr">mut</code> العادي؟</div>
-<p>اختر <code dir="ltr">mut</code> كلما استطعت. واستعمل <code dir="ltr">RefCell</code> حين يرفض المترجم الشكل، وأنت تعرف أن الطلبات لن تتعارض.</p>
+<div class="ask"><strong>سؤال:</strong> متى أختار <code>RefCell</code> بدل <code>mut</code> العادي؟</div>
+<p>اختر <code>mut</code> كلما استطعت. واستعمل <code>RefCell</code> حين يرفض المترجم الشكل، وأنت تعرف أن الطلبات لن تتعارض.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p><code dir="ltr">RefCell</code> يبقي قاعدة <code dir="ltr">borrow</code> كما هي. الفرق أن المخالفة تظهر عند التشغيل، لا عند الترجمة.</p>
+  <p><code>RefCell</code> يبقي قاعدة <code>borrow</code> كما هي. الفرق أن المخالفة تظهر عند التشغيل، لا عند الترجمة.</p>
 </div>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>لا تحفظ ناتج <code dir="ltr">borrow_mut</code> ثم تطلب كتابة ثانية في المدى نفسه. إمّا أن تنهي الحجز الأول، وإمّا أن تفحص بـ <code dir="ltr">try_borrow_mut</code> إن لم تكن واثقًا.</p>
+  <p>لا تحفظ ناتج <code>borrow_mut</code> ثم تطلب كتابة ثانية في المدى نفسه. إمّا أن تنهي الحجز الأول، وإمّا أن تفحص بـ <code>try_borrow_mut</code> إن لم تكن واثقًا.</p>
 </div>
 
-<h2 id="combo">القسم 7. Rc مع RefCell: أكثر من <code dir="ltr">owner</code>، وأحدهم يعدّل<a class="anchor" href="#combo" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يكفي <code dir="ltr">Rc</code> وحده حين تريد التعديل، وكيف يعمل الغلافان معًا.</p>
+<h2 id="combo">القسم 7. Rc مع RefCell: أكثر من <code>owner</code>، وأحدهم يعدّل<a class="anchor" href="#combo" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يكفي <code>Rc</code> وحده حين تريد التعديل، وكيف يعمل الغلافان معًا.</p>
 
 <p>عندك سجلّ مهام. جزء من البرنامج يعرض السجلّ، وجزء آخر يضيف إليه. الاثنان يحتاجان القيمة نفسها.</p>
-<p><code dir="ltr">Rc</code> يعطي أكثر من <code dir="ltr">owner</code>، لكنه يعطي قراءة. أما <code dir="ltr">RefCell</code> فيسمح بالتعديل، لكنه لا يوزّع <code dir="ltr">ownership</code> وحده.</p>
-<p>لذلك نضع <code dir="ltr">RefCell</code> في الداخل، و <code dir="ltr">Rc</code> في الخارج. <b>الخارج يوزّع <code dir="ltr">ownership</code>، والداخل يسمح بالتعديل بفحص وقت التشغيل.</b></p>
+<p><code>Rc</code> يعطي أكثر من <code>owner</code>، لكنه يعطي قراءة. أما <code>RefCell</code> فيسمح بالتعديل، لكنه لا يوزّع <code>ownership</code> وحده.</p>
+<p>لذلك نضع <code>RefCell</code> في الداخل، و <code>Rc</code> في الخارج. <b>الخارج يوزّع <code>ownership</code>، والداخل يسمح بالتعديل بفحص وقت التشغيل.</b></p>
 
-<p>هذا برنامج كامل. الاسم <code dir="ltr">writer</code> يضيف سطرين، ثم تُطبع الأسطر، ويُطبع عدد قيم <code dir="ltr">owner</code>.</p>
+<p>هذا برنامج كامل. الاسم <code>writer</code> يضيف سطرين، ثم تُطبع الأسطر، ويُطبع عدد قيم <code>owner</code>.</p>
 
 <figure class="code" id="block-106-rc-refcell">
   <div class="code__bar"><span class="code__name">code/chapters/106-rc-refcell.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -626,29 +626,29 @@ line: second</div>
 </figure>
 
 <ol>
-  <li>بعد إنشاء <code dir="ltr">log</code>، <code dir="ltr">writer</code>، <code dir="ltr">reader</code> يصير العدد 3.</li>
-  <li><code dir="ltr">writer</code> يضيف <code dir="ltr">first</code> ثم <code dir="ltr">second</code>. كل حجز ينتهي عند نهاية سطره.</li>
-  <li>يُطبع <code dir="ltr">shared count: 3</code>، ثم السطران من قراءة <code dir="ltr">reader</code>.</li>
+  <li>بعد إنشاء <code>log</code>، <code>writer</code>، <code>reader</code> يصير العدد 3.</li>
+  <li><code>writer</code> يضيف <code>first</code> ثم <code>second</code>. كل حجز ينتهي عند نهاية سطره.</li>
+  <li>يُطبع <code>shared count: 3</code>، ثم السطران من قراءة <code>reader</code>.</li>
 </ol>
 
-<div class="ask"><strong>سؤال:</strong> لماذا لم نحتج <code dir="ltr">drop</code> بعد كل <code dir="ltr">borrow_mut</code>؟</div>
-<p>لأن ناتج <code dir="ltr">borrow_mut</code> لم يُحفظ في متغيّر. الحجز انتهى عند نهاية ذلك السطر، فصار السطر التالي قادرًا على الكتابة.</p>
+<div class="ask"><strong>سؤال:</strong> لماذا لم نحتج <code>drop</code> بعد كل <code>borrow_mut</code>؟</div>
+<p>لأن ناتج <code>borrow_mut</code> لم يُحفظ في متغيّر. الحجز انتهى عند نهاية ذلك السطر، فصار السطر التالي قادرًا على الكتابة.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>لا تطلب قراءة وكتابة معًا على الخلية نفسها في اللحظة نفسها. حتى مع <code dir="ltr">Rc</code>، يبقى <code dir="ltr">RefCell</code> هو الحارس. وإن تعارض الطلبان توقف البرنامج عند التشغيل.</p>
+  <p>لا تطلب قراءة وكتابة معًا على الخلية نفسها في اللحظة نفسها. حتى مع <code>Rc</code>، يبقى <code>RefCell</code> هو الحارس. وإن تعارض الطلبان توقف البرنامج عند التشغيل.</p>
 </div>
 
 <h2 id="weak">القسم 8. Weak: حين يشير طرفان كل منهما إلى الآخر<a class="anchor" href="#weak" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يصل العدّاد إلى صفر إن حمل كل طرف الآخر، وكيف تمنع <code dir="ltr">Weak</code> هذا الحبس.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يصل العدّاد إلى صفر إن حمل كل طرف الآخر، وكيف تمنع <code>Weak</code> هذا الحبس.</p>
 
-<p>أب يعرف ابنه، وابن يعرف أباه. إن كان كل طريق <code dir="ltr">owner</code>، بقي كل طرف يمسك الآخر، فلا يصل العدّاد إلى صفر.</p>
-<p>هذه دورة إحالات. لو كُتبت بـ <code dir="ltr">Rc</code> في الاتجاهين، لصار عدّاد كل طرف 2، وبقيت الذاكرة محجوزة بعد <code dir="ltr">main</code>.</p>
+<p>أب يعرف ابنه، وابن يعرف أباه. إن كان كل طريق <code>owner</code>، بقي كل طرف يمسك الآخر، فلا يصل العدّاد إلى صفر.</p>
+<p>هذه دورة إحالات. لو كُتبت بـ <code>Rc</code> في الاتجاهين، لصار عدّاد كل طرف 2، وبقيت الذاكرة محجوزة بعد <code>main</code>.</p>
 
-<p><code dir="ltr">Weak&lt;T&gt;</code> يحلّ هذا. <b><code dir="ltr">Weak</code> يشير إلى القيمة، ولا يُحسب <code dir="ltr">owner</code>، ولا يزيد عدّاد قيم <code dir="ltr">owner</code>.</b></p>
-<p>هو يشبه ورقة الـ <code dir="ltr">address</code> في الدرس <a href="#idea">الأول</a>: تدلّ على القيمة، ولا تبقيها حيّة وحدها. والفرق عن <code dir="ltr">reference</code> العادي أن <code dir="ltr">Weak</code> يعرف إن كانت القيمة قد حُرّرت.</p>
+<p><code>Weak&lt;T&gt;</code> يحلّ هذا. <b><code>Weak</code> يشير إلى القيمة، ولا يُحسب <code>owner</code>، ولا يزيد عدّاد قيم <code>owner</code>.</b></p>
+<p>هو يشبه ورقة الـ <code>address</code> في القسم <a href="#idea">الأول</a>: تدلّ على القيمة، ولا تبقيها حيّة وحدها. والفرق عن <code>reference</code> العادي أن <code>Weak</code> يعرف إن كانت القيمة قد حُرّرت.</p>
 
-<p>هذا برنامج كامل. كل طرف يحمل رابطًا إلى الآخر، والرابطان من نوع <code dir="ltr">Weak</code>.</p>
+<p>هذا برنامج كامل. كل طرف يحمل رابطًا إلى الآخر، والرابطان من نوع <code>Weak</code>.</p>
 
 <figure class="code" id="block-107-weak">
   <div class="code__bar"><span class="code__name">code/chapters/107-weak.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -694,16 +694,16 @@ child name: child
 child sees parent</div>
 </figure>
 
-<p>في <code dir="ltr">Parent</code>، <code dir="ltr">Child</code> اسم ورابط قد يكون فارغًا. <code dir="ltr">Option</code> تعني أن الرابط قد يوجد. ثم إن <code dir="ltr">RefCell</code> يسمح بتغييره بعد الإنشاء.</p>
+<p>في <code>Parent</code>، <code>Child</code> اسم ورابط قد يكون فارغًا. <code>Option</code> تعني أن الرابط قد يوجد. ثم إن <code>RefCell</code> يسمح بتغييره بعد الإنشاء.</p>
 
-<p>لا نضع <code dir="ltr">Child</code> مباشرة داخل <code dir="ltr">Parent</code>، لأن كل نوع سيحتوي الآخر بلا حدّ. <code dir="ltr">Weak</code> حجمه حجم <code dir="ltr">address</code>، فيقطع السلسلة.</p>
+<p>لا نضع <code>Child</code> مباشرة داخل <code>Parent</code>، لأن كل نوع سيحتوي الآخر بلا حدّ. <code>Weak</code> حجمه حجم <code>address</code>، فيقطع السلسلة.</p>
 
-<p>الآن <code dir="ltr">main</code>، مع العدّاد:</p>
+<p>الآن <code>main</code>، مع العدّاد:</p>
 <ol>
   <li>بعد إنشاء الطرفين، عدّاد كل منهما 1.</li>
-  <li><code dir="ltr">Rc::downgrade</code> يصنع <code dir="ltr">Weak</code>، ولا يزيد العدّاد. لذلك طُبع <code dir="ltr">parent strong: 1</code>، ثم <code dir="ltr">child strong: 1</code>.</li>
-  <li>لو كان الرابطان <code dir="ltr">Rc</code> لصار كل عدّاد 2.</li>
-  <li><code dir="ltr">child.name</code> تعمل لأن <code dir="ltr">Rc</code> ينفّذ <code dir="ltr">Deref</code>. طُبع <code dir="ltr">child name: child</code>.</li>
+  <li><code>Rc::downgrade</code> يصنع <code>Weak</code>، ولا يزيد العدّاد. لذلك طُبع <code>parent strong: 1</code>، ثم <code>child strong: 1</code>.</li>
+  <li>لو كان الرابطان <code>Rc</code> لصار كل عدّاد 2.</li>
+  <li><code>child.name</code> تعمل لأن <code>Rc</code> ينفّذ <code>Deref</code>. طُبع <code>child name: child</code>.</li>
 </ol>
 
 <p>السطر الطويل بعد ذلك يستحق أن يُقرأ قطعة قطعة:</p>
@@ -713,35 +713,35 @@ child sees parent</div>
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code dir="ltr">child.parent.borrow()</code></td><td>اقرأ <code dir="ltr">field</code> الأب قراءة مؤقتة.</td></tr>
-    <tr><td><code dir="ltr">as_ref()</code></td><td>حوّل <code dir="ltr">Option</code> المحفوظ إلى شكل يمكن فحصه دون نقل ما بداخله.</td></tr>
-    <tr><td><code dir="ltr">and_then(Weak::upgrade)</code></td><td>إن وُجد رابط، حاول أن تجعله <code dir="ltr">Rc</code> من جديد. إن كانت القيمة ما زالت حيّة يعود <code dir="ltr">Some</code>.</td></tr>
-    <tr><td><code dir="ltr">Weak::upgrade</code></td><td>إن نجح الرجوع، زاد عدّاد الأب مؤقتًا، لأن الناتج <code dir="ltr">owner</code> جديد.</td></tr>
+    <tr><td><code>child.parent.borrow()</code></td><td>اقرأ <code>field</code> الأب قراءة مؤقتة.</td></tr>
+    <tr><td><code>as_ref()</code></td><td>حوّل <code>Option</code> المحفوظ إلى شكل يمكن فحصه دون نقل ما بداخله.</td></tr>
+    <tr><td><code>and_then(Weak::upgrade)</code></td><td>إن وُجد رابط، حاول أن تجعله <code>Rc</code> من جديد. إن كانت القيمة ما زالت حيّة يعود <code>Some</code>.</td></tr>
+    <tr><td><code>Weak::upgrade</code></td><td>إن نجح الرجوع، زاد عدّاد الأب مؤقتًا، لأن الناتج <code>owner</code> جديد.</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>بعد هذا السطر، <code dir="ltr">back</code> يحمل <code dir="ltr">Some</code>، لأن الأب ما زال حيًّا. لذلك دخلت <code dir="ltr">match</code> فرع <code dir="ltr">Some</code>، وطُبع <code dir="ltr">child sees parent</code>.</p>
-<p>لو حُرّر الأب قبل هذه المحاولة، لعادت <code dir="ltr">upgrade</code> بـ <code dir="ltr">None</code>، ولطُبع <code dir="ltr">parent is gone</code>.</p>
+<p>بعد هذا السطر، <code>back</code> يحمل <code>Some</code>، لأن الأب ما زال حيًّا. لذلك دخلت <code>match</code> فرع <code>Some</code>، وطُبع <code>child sees parent</code>.</p>
+<p>لو حُرّر الأب قبل هذه المحاولة، لعادت <code>upgrade</code> بـ <code>None</code>، ولطُبع <code>parent is gone</code>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>في هذا البرنامج الرابطان <code dir="ltr">Weak</code>، لأن <code dir="ltr">main</code> يملك الطرفين. إن ملك طرفٌ الآخر بـ <code dir="ltr">Rc</code>، فاجعل الطريق الراجع <code dir="ltr">Weak</code>.</p>
+  <p>في هذا البرنامج الرابطان <code>Weak</code>، لأن <code>main</code> يملك الطرفين. إن ملك طرفٌ الآخر بـ <code>Rc</code>، فاجعل الطريق الراجع <code>Weak</code>.</p>
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: كم يصير العدّاد في الطرفين لو صار الرابطان <code dir="ltr">Rc</code> بدل <code dir="ltr">Weak</code>؟ <a class="ref-block" href="#block-107-weak">(انظر الكتلة <code dir="ltr">code/chapters/107-weak.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: كم يصير العدّاد في الطرفين لو صار الرابطان <code>Rc</code> بدل <code>Weak</code>؟ <a class="ref-block" href="#block-107-weak">(انظر الكتلة <code>code/chapters/107-weak.rs</code>&#8288;)</a></p>
   <details>
     <summary>يبقى 1، لأن الرابط لا يُحسب.</summary>
-    <p>هذا يصحّ لـ <code dir="ltr">Weak</code> فقط. كل <code dir="ltr">Rc</code> جديد يُحسب <code dir="ltr">owner</code>، فيزيد العدد.</p>
+    <p>هذا يصحّ لـ <code>Weak</code> فقط. كل <code>Rc</code> جديد يُحسب <code>owner</code>، فيزيد العدد.</p>
   </details>
   <details>
     <summary>يصير 2 في كل طرف، ولا يصل العدد إلى صفر بعد ذلك وحده.</summary>
-    <p>نعم. كل طرف يمسك الآخر. حتى لو انتهت الأسماء في <code dir="ltr">main</code>، يبقى كل عدّاد عند 1 على الأقل بسبب الطرف الآخر.</p>
+    <p>نعم. كل طرف يمسك الآخر. حتى لو انتهت الأسماء في <code>main</code>، يبقى كل عدّاد عند 1 على الأقل بسبب الطرف الآخر.</p>
   </details>
   <details>
-    <summary>يصير 0 عند نهاية <code dir="ltr">main</code>.</summary>
-    <p>نهاية <code dir="ltr">main</code> تحرّر أسماء <code dir="ltr">main</code> فقط. وهي لا تحرّر <code dir="ltr">owner</code> ما زال محفوظًا داخل القيمة الأخرى.</p>
+    <summary>يصير 0 عند نهاية <code>main</code>.</summary>
+    <p>نهاية <code>main</code> تحرّر أسماء <code>main</code> فقط. وهي لا تحرّر <code>owner</code> ما زال محفوظًا داخل القيمة الأخرى.</p>
   </details>
 </div>
 
@@ -749,13 +749,13 @@ child sees parent</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> سبعة تمارين، تبدأ بالتوقّع وتنتهي بإشارة راجعة لا تحبس القيمة.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>هل يقبل المترجم هذا السطر؟ <code dir="ltr">let n: i32 = Box::new(5);</code> إن رُفض، فما النوع الذي وُجد؟</span></li>
-  <li><b>اشرح</b><span>لماذا يقبل المترجم <code dir="ltr">Box&lt;List&gt;</code> داخل <code dir="ltr">List</code>، ويرفض <code dir="ltr">List</code> وحدها داخل <code dir="ltr">List</code>؟ أجب بجملتين.</span></li>
-  <li><b>أصلح</b><span>الشيفرة بعد السلّم تنقل <code dir="ltr">field</code> من نوع ينفّذ <code dir="ltr">Drop</code>. أصلحها بلا <code dir="ltr">clone</code>، واطبع القيمة المنقولة. يجب أن تظهر <code dir="ltr">data</code>، ثم رسالة التحرير.</span></li>
-  <li><b>عدّل</b><span>في برنامج <code dir="ltr">Rc</code> اطبع العدد بعد <code dir="ltr">a</code>، <code dir="ltr">b</code>، ثم بعد تحرير <code dir="ltr">a</code>. يجب أن ترى 3 ثم 2.</span></li>
+  <li><b>توقّع</b><span>هل يقبل المترجم هذا السطر؟ <code>let n: i32 = Box::new(5);</code> إن رُفض، فما النوع الذي وُجد؟</span></li>
+  <li><b>اشرح</b><span>لماذا يقبل المترجم <code>Box&lt;List&gt;</code> داخل <code>List</code>، ويرفض <code>List</code> وحدها داخل <code>List</code>؟ أجب بجملتين.</span></li>
+  <li><b>أصلح</b><span>الشيفرة بعد السلّم تنقل <code>field</code> من نوع ينفّذ <code>Drop</code>. أصلحها بلا <code>clone</code>، واطبع القيمة المنقولة. يجب أن تظهر <code>data</code>، ثم رسالة التحرير.</span></li>
+  <li><b>عدّل</b><span>في برنامج <code>Rc</code> اطبع العدد بعد <code>a</code>، <code>b</code>، ثم بعد تحرير <code>a</code>. يجب أن ترى 3 ثم 2.</span></li>
   <li><b>ابنِ</b><span>اكتب نوعًا لشجرة حساب: رقم، أو جمع فرعين، أو ضرب فرعين. ابنِ الشجرة 2 + (3 × 4)، واطبع قيمتها. يجب أن تُطبع 14.</span></li>
-  <li><b>انقل</b><span>ضع <code dir="ltr">Config</code> في <code dir="ltr">Rc</code>. اطبع العدد بعد <code dir="ltr">clone</code>، ثم داخل كتلة، ثم بعدها. يجب أن ترى 2 ثم 3 ثم 2.</span></li>
-  <li><b>انقل</b><span>اجعل نوعين يشير كل منهما إلى الآخر. اتجاه واحد <code dir="ltr">Rc</code>، والراجع <code dir="ltr">Weak</code>. اطبع عدّاد قيم <code dir="ltr">owner</code> في الطرفين. عدّاد الطرف الذي يملكه الطرف الآخر يصير 2. وعدّاد الطرف الآخر يبقى 1.</span></li>
+  <li><b>انقل</b><span>ضع <code>Config</code> في <code>Rc</code>. اطبع العدد بعد <code>clone</code>، ثم داخل كتلة، ثم بعدها. يجب أن ترى 2 ثم 3 ثم 2.</span></li>
+  <li><b>انقل</b><span>اجعل نوعين يشير كل منهما إلى الآخر. اتجاه واحد <code>Rc</code>، والراجع <code>Weak</code>. اطبع عدّاد قيم <code>owner</code> في الطرفين. عدّاد الطرف الذي يملكه الطرف الآخر يصير 2. وعدّاد الطرف الآخر يبقى 1.</span></li>
 </ol>
 
 <p>التمرين الثالث، بالشيفرة المرفوضة:</p>
@@ -778,37 +778,37 @@ fn main() {
 
 <details class="hint">
   <summary>تلميح أول: من أين أبدأ في التمرين الثالث؟</summary>
-  <p>اسأل ماذا يبقى في <code dir="ltr">holder</code> بعد نقل <code dir="ltr">value</code>. قاعدة <code dir="ltr">Drop</code> ستعمل لاحقًا على <code dir="ltr">holder</code> كاملًا.</p>
+  <p>اسأل ماذا يبقى في <code>holder</code> بعد نقل <code>value</code>. قاعدة <code>Drop</code> ستعمل لاحقًا على <code>holder</code> كاملًا.</p>
 </details>
 <details class="hint">
-  <summary>تلميح ثانٍ: ما الذي يجب أن يبقى في الـ <code dir="ltr">field</code>؟</summary>
-  <p>انقل النص، واترك في الـ <code dir="ltr">field</code> نصًا فارغًا. الدالة <code dir="ltr">std::mem::take</code> تفعل ذلك. وهي تحتاج <code dir="ltr">let mut holder</code>، لأن الـ <code dir="ltr">field</code> سيتغيّر.</p>
+  <summary>تلميح ثانٍ: ما الذي يجب أن يبقى في الـ <code>field</code>؟</summary>
+  <p>انقل النص، واترك في الـ <code>field</code> نصًا فارغًا. الدالة <code>std::mem::take</code> تفعل ذلك. وهي تحتاج <code>let mut holder</code>، لأن الـ <code>field</code> سيتغيّر.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول</summary>
-  <p>يرفض المترجم السطر. النوع المطلوب <code dir="ltr">i32</code>، والموجود <code dir="ltr">Box</code> يحمل عددًا. إن أردت العدد نفسه فاكتب <code dir="ltr">let n: i32 = *Box::new(5);</code>.</p>
+  <p>يرفض المترجم السطر. النوع المطلوب <code>i32</code>، والموجود <code>Box</code> يحمل عددًا. إن أردت العدد نفسه فاكتب <code>let n: i32 = *Box::new(5);</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
-  <p><code dir="ltr">List</code> داخل <code dir="ltr">List</code> تجعل الحجم يكبر بلا حدّ، لأن كل طبقة تحتوي النوع كاملًا.</p>
-  <p><code dir="ltr">Box&lt;List&gt;</code> حجمه حجم <code dir="ltr">address</code> واحد. القيمة نفسها على الـ <code dir="ltr">heap</code>، فيستطيع المترجم أن يحسب حجم <code dir="ltr">List</code>.</p>
+  <p><code>List</code> داخل <code>List</code> تجعل الحجم يكبر بلا حدّ، لأن كل طبقة تحتوي النوع كاملًا.</p>
+  <p><code>Box&lt;List&gt;</code> حجمه حجم <code>address</code> واحد. القيمة نفسها على الـ <code>heap</code>، فيستطيع المترجم أن يحسب حجم <code>List</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
   <p>اكتب السطرين التاليين بدل سطر النقل المرفوض:</p>
   <pre class="snippet"><code>let mut holder = Holder { value: String::from("data") };
 let taken = std::mem::take(&amp;mut holder.value);</code></pre>
-  <p>تُطبع <code dir="ltr">data</code>، ثم تعمل رسالة التحرير على نص فارغ بقي في الـ <code dir="ltr">field</code>.</p>
+  <p>تُطبع <code>data</code>، ثم تعمل رسالة التحرير على نص فارغ بقي في الـ <code>field</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p>بعد إنشاء <code dir="ltr">b</code> اطبع عدد قيم <code dir="ltr">owner</code>. العدد 3.</p>
-  <p>ثم اكتب <code dir="ltr">drop(a);</code> واطبع العدد مرة أخرى. يصير 2، لأن <code dir="ltr">shared</code>، <code dir="ltr">b</code> ما زالا حيّين.</p>
+  <p>بعد إنشاء <code>b</code> اطبع عدد قيم <code>owner</code>. العدد 3.</p>
+  <p>ثم اكتب <code>drop(a);</code> واطبع العدد مرة أخرى. يصير 2، لأن <code>shared</code>، <code>b</code> ما زالا حيّين.</p>
 </details>
 
 <details>
   <summary>حل التمرين الخامس: شجرة الحساب</summary>
-  <p>كل فرع في <code dir="ltr">Box</code>. الناتج 14، لأن 3 × 4 = 12 ثم 2 + 12 = 14.</p>
+  <p>كل فرع في <code>Box</code>. الناتج 14، لأن 3 × 4 = 12 ثم 2 + 12 = 14.</p>
   <figure class="code" id="block-ex10-box">
   <div class="code__bar"><span class="code__name">code/exercises/ex10-box.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
@@ -844,7 +844,7 @@ value: 14</div>
 
 <details>
   <summary>حل التمرين السادس: Config مشترك</summary>
-  <p>العدد 2 قبل الكتلة، و3 داخلها، ثم 2 بعد تحرير <code dir="ltr">second</code>.</p>
+  <p>العدد 2 قبل الكتلة، و3 داخلها، ثم 2 بعد تحرير <code>second</code>.</p>
   <figure class="code" id="block-ex11-rc">
   <div class="code__bar"><span class="code__name">code/exercises/ex11-rc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::rc::Rc;
@@ -878,29 +878,29 @@ after: 2</div>
 
 <details>
   <summary>حل التمرين السابع: إشارة راجعة بـ Weak</summary>
-  <p>برنامج الدرس <a href="#weak">الثامن</a> يجعل الرابطين <code dir="ltr">Weak</code>، فيبقى العدّاد 1 في الطرفين. في هذا التمرين اتجاه واحد <code dir="ltr">Rc</code>. لذلك يصير عدّاد الطرف المملوك 2، ويبقى عدّاد الطرف الآخر 1.</p>
+  <p>برنامج القسم <a href="#weak">الثامن</a> يجعل الرابطين <code>Weak</code>، فيبقى العدّاد 1 في الطرفين. في هذا التمرين اتجاه واحد <code>Rc</code>. لذلك يصير عدّاد الطرف المملوك 2، ويبقى عدّاد الطرف الآخر 1.</p>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>أنشئ قائمة مهام أولًا. ثم شاركها مع اسمين: <code dir="ltr">view</code>، <code dir="ltr">add</code>. استعمل <code dir="ltr">Rc</code>، <code dir="ltr">RefCell</code>.</p>
-  <p>أضف <code dir="ltr">buy milk</code> عبر <code dir="ltr">add</code>. اطبع العدد، ويجب أن يكون 3. ثم حرّر <code dir="ltr">add</code>، واطبع العدد 2، واطبع المهمة من <code dir="ltr">view</code>.</p>
+  <p>أنشئ قائمة مهام أولًا. ثم شاركها مع اسمين: <code>view</code>، <code>add</code>. استعمل <code>Rc</code>، <code>RefCell</code>.</p>
+  <p>أضف <code>buy milk</code> عبر <code>add</code>. اطبع العدد، ويجب أن يكون 3. ثم حرّر <code>add</code>، واطبع العدد 2، واطبع المهمة من <code>view</code>.</p>
 </div>
 
 <h2 id="summary">القسم 10. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أي أداة تختار، ومتى تكفي القاعدة القديمة.</p>
 
 <ol class="rules">
-  <li><b><code dir="ltr">Box</code> يعطي <code dir="ltr">owner</code> واحدًا، ويضع القيمة على الـ <code dir="ltr">heap</code>.</b><span>استعمله حين لا يعرف المترجم حجم النوع، كما في قائمة تشير إلى نفسها.</span></li>
-  <li><b><code dir="ltr">Deref</code> يعلّم الغلاف كيف تُقرأ قيمته.</b><span>لذلك تقبل دالة تطلب نصًا قيمة ملفوفة، إن أمكن النزول إلى ذلك النص.</span></li>
-  <li><b><code dir="ltr">Drop</code> يعمل عند نهاية الـ <code dir="ltr">scope</code>.</b><span>والتحرير يبدأ من آخر قيمة أُنشئت.</span></li>
-  <li><b><code dir="ltr">Rc</code> يعدّ قيم <code dir="ltr">owner</code>.</b><span>عملية <code dir="ltr">clone</code> تزيد العدد، والتحرير ينقصه، والقيمة تبقى حتى يصير العدد صفرًا.</span></li>
-  <li><b><code dir="ltr">RefCell</code> يفحص <code dir="ltr">borrow</code> عند التشغيل.</b><span>استعمله حين لا يقبل المترجم الشكل، وأنت تعرف أن الطلبات لن تتعارض.</span></li>
-  <li><b><code dir="ltr">Weak</code> يشير ولا يملك.</b><span>به تمنع دورة تجعل عدّادين لا يصلان إلى صفر.</span></li>
+  <li><b><code>Box</code> يعطي <code>owner</code> واحدًا، ويضع القيمة على الـ <code>heap</code>.</b><span>استعمله حين لا يعرف المترجم حجم النوع، كما في قائمة تشير إلى نفسها.</span></li>
+  <li><b><code>Deref</code> يعلّم الغلاف كيف تُقرأ قيمته.</b><span>لذلك تقبل دالة تطلب نصًا قيمة ملفوفة، إن أمكن النزول إلى ذلك النص.</span></li>
+  <li><b><code>Drop</code> يعمل عند نهاية الـ <code>scope</code>.</b><span>والتحرير يبدأ من آخر قيمة أُنشئت.</span></li>
+  <li><b><code>Rc</code> يعدّ قيم <code>owner</code>.</b><span>عملية <code>clone</code> تزيد العدد، والتحرير ينقصه، والقيمة تبقى حتى يصير العدد صفرًا.</span></li>
+  <li><b><code>RefCell</code> يفحص <code>borrow</code> عند التشغيل.</b><span>استعمله حين لا يقبل المترجم الشكل، وأنت تعرف أن الطلبات لن تتعارض.</span></li>
+  <li><b><code>Weak</code> يشير ولا يملك.</b><span>به تمنع دورة تجعل عدّادين لا يصلان إلى صفر.</span></li>
 </ol>
 
-<p>إن كان <code dir="ltr">reference</code> يكفي، فلا حاجة إلى أدوات هذا الفصل.</p>
-<p>الفصل القادم <a href="concurrency.html">concurrency</a> يشغّل أكثر من عمل معًا، ولا يكفي فيه <code dir="ltr">Rc</code>.</p>
+<p>إن كان <code>reference</code> يكفي، فلا حاجة إلى أدوات هذا الفصل.</p>
+<p>الفصل القادم <a href="concurrency.html">concurrency</a> يشغّل أكثر من عمل معًا، ولا يكفي فيه <code>Rc</code>.</p>
 
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">

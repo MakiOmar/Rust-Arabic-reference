@@ -72,8 +72,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج ثلاثة أشياء من فصول سابقة. من <a href="variables.html">فصل المتغيّرات</a>: <code dir="ltr">let</code>، و <code dir="ltr">mut</code>، وأنواع مثل <code dir="ltr">String</code>، <code dir="ltr">u32</code>، <code dir="ltr">bool</code>.</p>
-  <p>من <a href="functions.html">فصل الدوال</a>: كيف تكتب دالة، وكيف تعيد قيمة. ومن <a href="ownership.html">فصل <code dir="ltr">ownership</code> (الملكية)</a>: أن <code dir="ltr">move</code> (نقل الملكية) يعطي <code dir="ltr">String</code> اسمًا جديدًا ويوقف القديم، وأن <code dir="ltr">borrow</code> (الاستعارة) تقرأ القيمة دون أن تأخذها.</p>
+  <p>تحتاج ثلاثة أشياء من فصول سابقة. من <a href="variables.html">فصل المتغيّرات</a>: <code>let</code>، و <code>mut</code>، وأنواع مثل <code>String</code>، <code>u32</code>، <code>bool</code>.</p>
+  <p>من <a href="functions.html">فصل الدوال</a>: كيف تكتب دالة، وكيف تعيد قيمة. ومن <a href="ownership.html">فصل <code>ownership</code> (الملكية)</a>: أن <code>move</code> (نقل الملكية) يعطي <code>String</code> اسمًا جديدًا ويوقف القديم، وأن <code>borrow</code> (الاستعارة) تقرأ القيمة دون أن تأخذها.</p>
 </div>
 
 <h2 id="why">القسم 1. من بيانات متفرقة إلى نوع واحد<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
@@ -82,9 +82,9 @@
 <p>تخيّل أن برنامجك يعرف عن كل مستخدم ثلاثة أشياء: اسمه، وعمره، وهل حسابه نشط.</p>
 <p>يمكنك أن تحفظ كل شيء في متغيّر وحده. لكن حين تمرّرها إلى دالة، تصير ثلاثة وسائط منفصلة.</p>
 <p>ولا شيء يمنعك من تمرير العمر مكان الاسم. والمترجم لا يعرف أن الثلاثة تخصّ شخصًا واحدًا.</p>
-<p>الأسهل أن تقول: هذه الثلاثة معًا تصف مستخدمًا. هذا هو <code dir="ltr">struct</code> (الهيكل): <b>نوع تكتبه أنت، ويجمع قيمًا مترابطة تحت اسم واحد.</b></p>
+<p>الأسهل أن تقول: هذه الثلاثة معًا تصف مستخدمًا. هذا هو <code>struct</code> (الهيكل): <b>نوع تكتبه أنت، ويجمع قيمًا مترابطة تحت اسم واحد.</b></p>
 <p>تخيّله بطاقة عليها خانات مكتوبة. كل خانة لها اسم ونوع، والبطاقة كلها شيء واحد.</p>
-<p>المقارنة تتوقف هنا: البطاقة الورقية لا تمنعك من ترك خانة فارغة. أما <code dir="ltr">struct</code> فيطلب منك أن تملأ كل خانة عند الإنشاء.</p>
+<p>المقارنة تتوقف هنا: البطاقة الورقية لا تمنعك من ترك خانة فارغة. أما <code>struct</code> فيطلب منك أن تملأ كل خانة عند الإنشاء.</p>
 
 <pre class="snippet"><code>struct User {
     name: String,
@@ -100,17 +100,17 @@
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code dir="ltr">struct</code></td><td>سأعرّف نوعًا جديدًا.</td></tr>
-    <tr><td><code dir="ltr">User</code></td><td>اسم النوع. يبدأ بحرف كبير، كما جرت العادة في Rust.</td></tr>
-    <tr><td><code dir="ltr">name: String</code></td><td>خانة اسمها <code dir="ltr">name</code>، ونوعها <code dir="ltr">String</code>.</td></tr>
-    <tr><td><code dir="ltr">,</code></td><td>فاصلة بين الخانات. وتجوز بعد الخانة الأخيرة أيضًا.</td></tr>
-    <tr><td><code dir="ltr">{ }</code></td><td>بداية التعريف ونهايته. ولا فاصلة منقوطة بعد القوس الأخير.</td></tr>
+    <tr><td><code>struct</code></td><td>سأعرّف نوعًا جديدًا.</td></tr>
+    <tr><td><code>User</code></td><td>اسم النوع. يبدأ بحرف كبير، كما جرت العادة في Rust.</td></tr>
+    <tr><td><code>name: String</code></td><td>خانة اسمها <code>name</code>، ونوعها <code>String</code>.</td></tr>
+    <tr><td><code>,</code></td><td>فاصلة بين الخانات. وتجوز بعد الخانة الأخيرة أيضًا.</td></tr>
+    <tr><td><code>{ }</code></td><td>بداية التعريف ونهايته. ولا فاصلة منقوطة بعد القوس الأخير.</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>كل خانة اسمها <code dir="ltr">field</code> (الحقل). <b>الـ <code dir="ltr">field</code> اسم داخل النوع، وله نوع خاص به.</b></p>
-<p>هذا برنامج كامل. يعرّف <code dir="ltr">User</code>، ثم ينشئ قيمة منه، ثم يطبعها ويغيّر عمرها.</p>
+<p>كل خانة اسمها <code>field</code> (الحقل). <b>الـ <code>field</code> اسم داخل النوع، وله نوع خاص به.</b></p>
+<p>هذا برنامج كامل. يعرّف <code>User</code>، ثم ينشئ قيمة منه، ثم يطبعها ويغيّر عمرها.</p>
 
 <figure class="code" id="block-20-struct-basic">
   <div class="code__bar"><span class="code__name">code/chapters/20-struct-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -148,61 +148,61 @@ Omar is now 41
 Sara is 33</div>
 </figure>
 
-<p>انظر أولًا إلى إنشاء القيمة داخل <code dir="ltr">main</code>:</p>
+<p>انظر أولًا إلى إنشاء القيمة داخل <code>main</code>:</p>
 <ol>
-  <li>كتبنا <code dir="ltr">User</code> ثم قوسين معقوفين. هذا يعني: أنشئ قيمة من هذا النوع.</li>
-  <li>داخل القوسين كتبنا كل <code dir="ltr">field</code> باسمه، ثم نقطتين، ثم قيمته.</li>
-  <li><code dir="ltr">name</code> أخذ <code dir="ltr">String::from("Omar")</code>. النص صار ملك هذه القيمة، لا ملك متغيّر منفصل.</li>
-  <li><code dir="ltr">age</code> أخذ 40، و <code dir="ltr">active</code> أخذ <code dir="ltr">true</code>.</li>
-  <li>وضعنا القيمة كلها في المتغيّر <code dir="ltr">user</code>. وكتبنا <code dir="ltr">mut</code> لأننا سنغيّر العمر لاحقًا.</li>
+  <li>كتبنا <code>User</code> ثم قوسين معقوفين. هذا يعني: أنشئ قيمة من هذا النوع.</li>
+  <li>داخل القوسين كتبنا كل <code>field</code> باسمه، ثم نقطتين، ثم قيمته.</li>
+  <li><code>name</code> أخذ <code>String::from("Omar")</code>. النص صار ملك هذه القيمة، لا ملك متغيّر منفصل.</li>
+  <li><code>age</code> أخذ 40، و <code>active</code> أخذ <code>true</code>.</li>
+  <li>وضعنا القيمة كلها في المتغيّر <code>user</code>. وكتبنا <code>mut</code> لأننا سنغيّر العمر لاحقًا.</li>
 </ol>
 
-<p>بعد الإنشاء نقرأ كل <code dir="ltr">field</code> بالنقطة: <code dir="ltr">user.name</code>، <code dir="ltr">user.age</code>. النقطة معناها: خذ هذا الجزء من هذه القيمة.</p>
-<p>لذلك طُبع السطر الأول: <code dir="ltr">Omar is 40 (active: true)</code>. الاسم والعمر والحالة جاءت من القيمة نفسها.</p>
-<p>ثم كتبنا <code dir="ltr">user.age = 41</code>. صار العمر 41، وهذا ما ظهر في السطر الثاني: <code dir="ltr">Omar is now 41</code>.</p>
+<p>بعد الإنشاء نقرأ كل <code>field</code> بالنقطة: <code>user.name</code>، <code>user.age</code>. النقطة معناها: خذ هذا الجزء من هذه القيمة.</p>
+<p>لذلك طُبع السطر الأول: <code>Omar is 40 (active: true)</code>. الاسم والعمر والحالة جاءت من القيمة نفسها.</p>
+<p>ثم كتبنا <code>user.age = 41</code>. صار العمر 41، وهذا ما ظهر في السطر الثاني: <code>Omar is now 41</code>.</p>
 
-<div class="ask"><strong>سؤال:</strong> لماذا نجح <code dir="ltr">user.age = 41</code>؟ أليس <code dir="ltr">let</code> يجعل القيمة ثابتة؟</div>
-<p>لأننا كتبنا <code dir="ltr">let mut user</code>. كتبنا <code dir="ltr">mut</code>، لذلك يجوز تغيير <code dir="ltr">field</code> داخل المتغيّر. ولو نسينا <code dir="ltr">mut</code> لرفض المترجم هذا السطر.</p>
+<div class="ask"><strong>سؤال:</strong> لماذا نجح <code>user.age = 41</code>؟ أليس <code>let</code> يجعل القيمة ثابتة؟</div>
+<p>لأننا كتبنا <code>let mut user</code>. كتبنا <code>mut</code>، لذلك يجوز تغيير <code>field</code> داخل المتغيّر. ولو نسينا <code>mut</code> لرفض المترجم هذا السطر.</p>
 
-<p>آخر جزء في البرنامج دالة <code dir="ltr">build_user</code>. تأخذ اسمًا وعمرًا، وتعيد <code dir="ltr">User</code>.</p>
+<p>آخر جزء في البرنامج دالة <code>build_user</code>. تأخذ اسمًا وعمرًا، وتعيد <code>User</code>.</p>
 <ol>
-  <li>داخل الدالة أنشأنا <code dir="ltr">User</code> من جديد.</li>
-  <li>كتبنا <code dir="ltr">name</code> وحدها، بلا <code dir="ltr">name: name</code>. هذا اختصار: اسم الـ <code dir="ltr">field</code> هو اسم المعامل نفسه.</li>
-  <li>فعلنا الشيء نفسه مع <code dir="ltr">age</code>. أما <code dir="ltr">active</code> فكتبناها كاملة، لأن قيمتها ثابتة هنا: <code dir="ltr">true</code>.</li>
-  <li>استدعينا الدالة بـ <code dir="ltr">Sara</code> و 33، فطُبع <code dir="ltr">Sara is 33</code>.</li>
+  <li>داخل الدالة أنشأنا <code>User</code> من جديد.</li>
+  <li>كتبنا <code>name</code> وحدها، بلا <code>name: name</code>. هذا اختصار: اسم الـ <code>field</code> هو اسم المعامل نفسه.</li>
+  <li>فعلنا الشيء نفسه مع <code>age</code>. أما <code>active</code> فكتبناها كاملة، لأن قيمتها ثابتة هنا: <code>true</code>.</li>
+  <li>استدعينا الدالة بـ <code>Sara</code> و 33، فطُبع <code>Sara is 33</code>.</li>
 </ol>
 
-<p>هنا يظهر <code dir="ltr">move</code> مرة أخرى: حين تمرّر <code dir="ltr">String</code> إلى الدالة، يأخذها معامل الدالة. والاستدعاء هنا لم يحفظ النص في متغيّر، فلا يبقى اسم تقرؤه بعده.</p>
+<p>هنا يظهر <code>move</code> مرة أخرى: حين تمرّر <code>String</code> إلى الدالة، يأخذها معامل الدالة. والاستدعاء هنا لم يحفظ النص في متغيّر، فلا يبقى اسم تقرؤه بعده.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>عند إنشاء قيمة من <code dir="ltr">struct</code> اكتب كل <code dir="ltr">field</code> باسمه، وأعطه قيمة من نوعه. لا تترك خانة بلا قيمة.</p>
+  <p>عند إنشاء قيمة من <code>struct</code> اكتب كل <code>field</code> باسمه، وأعطه قيمة من نوعه. لا تترك خانة بلا قيمة.</p>
 </div>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>نسيان <code dir="ltr">field</code> واحد عند الإنشاء. المترجم يرفض البرنامج، ويسمّي الـ <code dir="ltr">field</code> الناقص. رقم هذا الخطأ <code dir="ltr">E0063</code>.</p>
-  <p>وكتابة اسم غير موجود خطأ آخر. لو كتبت <code dir="ltr">years</code> بدل <code dir="ltr">age</code>، فالرقم <code dir="ltr">E0560</code>. سنقرأ رسالته في الدرس <a href="#errors">السادس</a>.</p>
+  <p>نسيان <code>field</code> واحد عند الإنشاء. المترجم يرفض البرنامج، ويسمّي الـ <code>field</code> الناقص. رقم هذا الخطأ <code>E0063</code>.</p>
+  <p>وكتابة اسم غير موجود خطأ آخر. لو كتبت <code>years</code> بدل <code>age</code>، فالرقم <code>E0560</code>. سنقرأ رسالته في القسم <a href="#errors">السادس</a>.</p>
 </div>
 
 <div class="predict" data-value="none">
-  <p class="q">توقّع: ماذا يحدث لو نسيت <code dir="ltr">field</code> واحدًا عند إنشاء قيمة <code dir="ltr">User</code>؟ <a class="ref-block" href="#block-20-struct-basic">(انظر الكتلة <code dir="ltr">code/chapters/20-struct-basic.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يحدث لو نسيت <code>field</code> واحدًا عند إنشاء قيمة <code>User</code>؟ <a class="ref-block" href="#block-20-struct-basic">(انظر الكتلة <code>code/chapters/20-struct-basic.rs</code>&#8288;)</a></p>
   <details>
-    <summary>يُعطى الـ <code dir="ltr">field</code> قيمة افتراضية تلقائيًا.</summary>
+    <summary>يُعطى الـ <code>field</code> قيمة افتراضية تلقائيًا.</summary>
     <p>لا. لا تخترع Rust قيمة من عندها. إن نقصت خانة، فالإنشاء ناقص، والبرنامج لا يُبنى.</p>
   </details>
   <details>
-    <summary>يرفض المترجم البرنامج ويسمّي الـ <code dir="ltr">field</code> الناقص.</summary>
-    <p>نعم. الرسالة تقول مثلًا <code dir="ltr">missing field `active`</code>، ورقمها <code dir="ltr">E0063</code>. أما <code dir="ltr">E0560</code> فيظهر حين تكتب اسمًا لا يوجد في النوع.</p>
+    <summary>يرفض المترجم البرنامج ويسمّي الـ <code>field</code> الناقص.</summary>
+    <p>نعم. الرسالة تقول مثلًا <code>missing field `active`</code>، ورقمها <code>E0063</code>. أما <code>E0560</code> فيظهر حين تكتب اسمًا لا يوجد في النوع.</p>
   </details>
   <details>
-    <summary>يُقبل، ويصبح الـ <code dir="ltr">field</code> <code dir="ltr">None</code>.</summary>
-    <p>لا. <code dir="ltr">None</code> من نوع آخر اسمه <code dir="ltr">Option</code>، وستراه في الفصل القادم. هنا الغياب خطأ في الكتابة، لا قيمة محفوظة.</p>
+    <summary>يُقبل، ويصبح الـ <code>field</code> <code>None</code>.</summary>
+    <p>لا. <code>None</code> من نوع آخر اسمه <code>Option</code>، وستراه في الفصل القادم. هنا الغياب خطأ في الكتابة، لا قيمة محفوظة.</p>
   </details>
 </div>
 
 <h2 id="update">القسم 2. تحديث قيمة من قيمة أخرى<a class="anchor" href="#update" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تنسخ معظم الأجزاء من قيمة قديمة، وتغيّر واحدًا، وتعرف ماذا يحدث لـ <code dir="ltr">ownership</code>.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تنسخ معظم الأجزاء من قيمة قديمة، وتغيّر واحدًا، وتعرف ماذا يحدث لـ <code>ownership</code>.</p>
 
 <p>عندك إعدادات برنامج: شكل الألوان، وحجم الخط، والحفظ التلقائي. تريد نسخة جديدة يختلف فيها حجم الخط فقط.</p>
 <p>كتابة الأجزاء الثلاثة من جديد تعمل، لكنها تطول حين تكثر الأجزاء. لذلك تعطيك Rust اختصارًا.</p>
@@ -243,10 +243,10 @@ fn main() {
 bigger: dark / 18 / true</div>
 </figure>
 
-<p>السطر <code dir="ltr">#[derive(Debug, Clone)]</code> اسمه <code dir="ltr">derive</code> (الاشتقاق). <b>الـ <code dir="ltr">derive</code> يطلب من المترجم أن يكتب لك قدرات جاهزة على هذا النوع.</b></p>
-<p>هنا طلبنا قدرتين. <code dir="ltr">Debug</code> تسمح بطباعة القيمة للمبرمج. أما <code dir="ltr">Clone</code> فتسمح بعمل نسخة ثانية من القيمة. تفصيل القدرات نفسها يأتي في فصل لاحق. يكفيك الآن أن تعرف لماذا كُتب هذا السطر.</p>
+<p>السطر <code>#[derive(Debug, Clone)]</code> اسمه <code>derive</code> (الاشتقاق). <b>الـ <code>derive</code> يطلب من المترجم أن يكتب لك قدرات جاهزة على هذا النوع.</b></p>
+<p>هنا طلبنا قدرتين. <code>Debug</code> تسمح بطباعة القيمة للمبرمج. أما <code>Clone</code> فتسمح بعمل نسخة ثانية من القيمة. تفصيل القدرات نفسها يأتي في فصل لاحق. يكفيك الآن أن تعرف لماذا كُتب هذا السطر.</p>
 
-<p>ثم أنشأنا <code dir="ltr">base</code> بالطريقة التي تعلّمتها في الدرس <a href="#why">الأول</a>: قيمة <code dir="ltr">theme</code> هي <code dir="ltr">dark</code>، وحجم الخط 14، والحفظ التلقائي <code dir="ltr">true</code>.</p>
+<p>ثم أنشأنا <code>base</code> بالطريقة التي تعلّمتها في القسم <a href="#why">الأول</a>: قيمة <code>theme</code> هي <code>dark</code>، وحجم الخط 14، والحفظ التلقائي <code>true</code>.</p>
 
 <p>الإنشاء الثاني هو الاختصار:</p>
 
@@ -256,14 +256,14 @@ bigger: dark / 18 / true</div>
 };</code></pre>
 
 <ol>
-  <li>كتبنا <code dir="ltr">font_size: 18</code> لأن هذا هو الجزء الذي نريد تغييره.</li>
-  <li>النقطتان <code dir="ltr">..</code> تعنيان: خذ بقية الأجزاء من القيمة التي بعدهما.</li>
-  <li>كتبنا <code dir="ltr">base.clone()</code> لا <code dir="ltr">base</code> وحدها. الـ <code dir="ltr">clone</code> (الاستنساخ) يصنع نسخة مستقلة، فيبقى <code dir="ltr">base</code> صالحًا.</li>
-  <li>لذلك طُبع <code dir="ltr">base</code> كما هو: <code dir="ltr">dark / 14 / true</code>. وطُبع <code dir="ltr">bigger</code>: <code dir="ltr">dark / 18 / true</code>.</li>
+  <li>كتبنا <code>font_size: 18</code> لأن هذا هو الجزء الذي نريد تغييره.</li>
+  <li>النقطتان <code>..</code> تعنيان: خذ بقية الأجزاء من القيمة التي بعدهما.</li>
+  <li>كتبنا <code>base.clone()</code> لا <code>base</code> وحدها. الـ <code>clone</code> (الاستنساخ) يصنع نسخة مستقلة، فيبقى <code>base</code> صالحًا.</li>
+  <li>لذلك طُبع <code>base</code> كما هو: <code>dark / 14 / true</code>. وطُبع <code>bigger</code>: <code>dark / 18 / true</code>.</li>
 </ol>
 
-<p>لماذا احتجنا <code dir="ltr">clone</code>؟ لأن <code dir="ltr">theme</code> من نوع <code dir="ltr">String</code>. ولو كتبنا <code dir="ltr">..base</code> لحدث <code dir="ltr">move</code>: يأخذ <code dir="ltr">bigger</code> ذلك النص، ويتوقف <code dir="ltr">base</code> عن العمل.</p>
-<p>الأجزاء التي نوعها من عائلة <code dir="ltr">Copy</code> (النسخ التلقائي) تُنسخ وحدها، مثل <code dir="ltr">font_size</code>، <code dir="ltr">autosave</code>. أما <code dir="ltr">String</code> فلا تنتمي إلى <code dir="ltr">Copy</code>.</p>
+<p>لماذا احتجنا <code>clone</code>؟ لأن <code>theme</code> من نوع <code>String</code>. ولو كتبنا <code>..base</code> لحدث <code>move</code>: يأخذ <code>bigger</code> ذلك النص، ويتوقف <code>base</code> عن العمل.</p>
+<p>الأجزاء التي نوعها من عائلة <code>Copy</code> (النسخ التلقائي) تُنسخ وحدها، مثل <code>font_size</code>، <code>autosave</code>. أما <code>String</code> فلا تنتمي إلى <code>Copy</code>.</p>
 
 <div class="wrong">
   <span class="tag">طريق مغرٍ</span>
@@ -271,24 +271,24 @@ bigger: dark / 18 / true</div>
     font_size: 18,
     ..base
 };</code></pre>
-  <p>يبدو أقصر، ويُترجم إن لم تستخدم <code dir="ltr">base</code> بعده.</p>
-  <p>لكن إن طبعت <code dir="ltr">base.theme</code> بعد هذا السطر، يرفض المترجم البرنامج. رقم الخطأ <code dir="ltr">E0382</code>، ومعناه أن القيمة استُخدمت بعد أن انتقلت ملكيتها.</p>
-  <p>الحل أن تعرف حاجتك: <code dir="ltr">clone</code> إن أردت الأصل بعد السطر، أو <code dir="ltr">move</code> إن لم تعد تحتاجه.</p>
+  <p>يبدو أقصر، ويُترجم إن لم تستخدم <code>base</code> بعده.</p>
+  <p>لكن إن طبعت <code>base.theme</code> بعد هذا السطر، يرفض المترجم البرنامج. رقم الخطأ <code>E0382</code>، ومعناه أن القيمة استُخدمت بعد أن انتقلت ملكيتها.</p>
+  <p>الحل أن تعرف حاجتك: <code>clone</code> إن أردت الأصل بعد السطر، أو <code>move</code> إن لم تعد تحتاجه.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لماذا بقي <code dir="ltr">base</code> صالحًا في برنامج هذا الدرس بعد إنشاء <code dir="ltr">bigger</code>؟</p>
+  <p class="q">توقّع: لماذا بقي <code>base</code> صالحًا في برنامج هذا الدرس بعد إنشاء <code>bigger</code>؟</p>
   <details>
-    <summary>لأن الاختصار <code dir="ltr">..</code> ينسخ دائمًا، ولا ينقل شيئًا.</summary>
-    <p>لا. الاختصار يأخذ البقية من القيمة التي تسمّيها. إن سمّيت الأصل نفسه، فقد يحدث <code dir="ltr">move</code> للأجزاء التي ليست من <code dir="ltr">Copy</code>.</p>
+    <summary>لأن الاختصار <code>..</code> ينسخ دائمًا، ولا ينقل شيئًا.</summary>
+    <p>لا. الاختصار يأخذ البقية من القيمة التي تسمّيها. إن سمّيت الأصل نفسه، فقد يحدث <code>move</code> للأجزاء التي ليست من <code>Copy</code>.</p>
   </details>
   <details>
-    <summary>لأننا أعطيناه نسخة من <code dir="ltr">base</code>، لا <code dir="ltr">base</code> نفسه.</summary>
-    <p>نعم. <code dir="ltr">base.clone()</code> صنع قيمة ثانية. أخذ الاختصار بقية الأجزاء من النسخة، وبقي الأصل في مكانه.</p>
+    <summary>لأننا أعطيناه نسخة من <code>base</code>، لا <code>base</code> نفسه.</summary>
+    <p>نعم. <code>base.clone()</code> صنع قيمة ثانية. أخذ الاختصار بقية الأجزاء من النسخة، وبقي الأصل في مكانه.</p>
   </details>
   <details>
-    <summary>لأن <code dir="ltr">font_size</code> تغيّر، فتغيّر الاسم وحده.</summary>
-    <p>لا. تغيّر حجم الخط لا يحمي <code dir="ltr">base</code>. الحماية جاءت من النسخة، لا من الجزء الذي كتبته صراحة.</p>
+    <summary>لأن <code>font_size</code> تغيّر، فتغيّر الاسم وحده.</summary>
+    <p>لا. تغيّر حجم الخط لا يحمي <code>base</code>. الحماية جاءت من النسخة، لا من الجزء الذي كتبته صراحة.</p>
   </details>
 </div>
 
@@ -296,7 +296,7 @@ bigger: dark / 18 / true</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> متى يكفي ترتيب القيم، ومتى يكفي وجود النوع نفسه بلا بيانات.</p>
 
 <p>أحيانًا تكون القيم قليلة، وترتيبها واضح. نقطة على الشاشة مثلًا: رقم للمكان الأفقي، ورقم للمكان الرأسي.</p>
-<p>يمكنك أن تكتب <code dir="ltr">struct</code> بأسماء. ويمكنك شكلًا أقصر، بلا أسماء للأجزاء.</p>
+<p>يمكنك أن تكتب <code>struct</code> بأسماء. ويمكنك شكلًا أقصر، بلا أسماء للأجزاء.</p>
 
 <figure class="code" id="block-22-struct-tuple">
   <div class="code__bar"><span class="code__name">code/chapters/22-struct-tuple.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -318,29 +318,29 @@ fn main() {
 point = (3, 4)</div>
 </figure>
 
-<p>السطر <code dir="ltr">struct Point(f64, f64);</code> يعرّف شكلًا اسمه <code dir="ltr">tuple struct</code>. <b>هذا الشكل نوع له اسم، وأجزاؤه مرتّبة بلا أسماء.</b></p>
-<p>هو قريب من <code dir="ltr">tuple</code> (الصف): مجموعة قيم مرتّبة. الفرق أن <code dir="ltr">Point</code> نوع مستقل. الدالة التي تطلب <code dir="ltr">Point</code> لا تقبل أي زوج من <code dir="ltr">f64</code>.</p>
+<p>السطر <code>struct Point(f64, f64);</code> يعرّف شكلًا اسمه <code>tuple struct</code>. <b>هذا الشكل نوع له اسم، وأجزاؤه مرتّبة بلا أسماء.</b></p>
+<p>هو قريب من <code>tuple</code> (الصف): مجموعة قيم مرتّبة. الفرق أن <code>Point</code> نوع مستقل. الدالة التي تطلب <code>Point</code> لا تقبل أي زوج من <code>f64</code>.</p>
 
 <ol>
-  <li>أنشأنا <code dir="ltr">origin</code> بكتابة <code dir="ltr">Point(0.0, 0.0)</code>. القوسان هنا مثل استدعاء، لا مثل خانات مسماة.</li>
-  <li>السطر <code dir="ltr">let Point(x, y) = origin;</code> يفكّ القيمة: <code dir="ltr">x</code> صار 0، و <code dir="ltr">y</code> صار 0. العددان من نوع <code dir="ltr">f64</code>، وهذا النوع يُنسخ. لذلك يبقى <code dir="ltr">origin</code> صالحًا بعد التفكيك. لو كان الجزء <code dir="ltr">String</code> لانتقل.</li>
-  <li>لذلك طُبع <code dir="ltr">x = 0, y = 0</code>. لاحظ أن الطباعة حذفت النقطة العشرية وما بعدها، لأن <code dir="ltr">{}</code> يطبع العدد العشري 0.0 على هيئة 0.</li>
-  <li>ثم أنشأنا <code dir="ltr">p</code> بالقيم 3 و 4. قرأنا الجزأين بالترتيب: <code dir="ltr">p.0</code> هو الأول، و <code dir="ltr">p.1</code> هو الثاني. فطُبع <code dir="ltr">point = (3, 4)</code>.</li>
+  <li>أنشأنا <code>origin</code> بكتابة <code>Point(0.0, 0.0)</code>. القوسان هنا مثل استدعاء، لا مثل خانات مسماة.</li>
+  <li>السطر <code>let Point(x, y) = origin;</code> يفكّ القيمة: <code>x</code> صار 0، و <code>y</code> صار 0. العددان من نوع <code>f64</code>، وهذا النوع يُنسخ. لذلك يبقى <code>origin</code> صالحًا بعد التفكيك. لو كان الجزء <code>String</code> لانتقل.</li>
+  <li>لذلك طُبع <code>x = 0, y = 0</code>. لاحظ أن الطباعة حذفت النقطة العشرية وما بعدها، لأن <code>{}</code> يطبع العدد العشري 0.0 على هيئة 0.</li>
+  <li>ثم أنشأنا <code>p</code> بالقيم 3 و 4. قرأنا الجزأين بالترتيب: <code>p.0</code> هو الأول، و <code>p.1</code> هو الثاني. فطُبع <code>point = (3, 4)</code>.</li>
 </ol>
 
-<p>السطر <code dir="ltr">struct Always;</code> يعرّف شكلًا اسمه <code dir="ltr">unit struct</code>. <b>هذا الشكل نوع بلا بيانات، ووجود قيمته هو معناه.</b></p>
-<p>أنشأنا منه قيمة بكتابة الاسم وحده: <code dir="ltr">let _unit = Always;</code>. الشرطة السفلية في أول الاسم تقول للمترجم: أعرف أنني لا أستخدم هذه القيمة.</p>
+<p>السطر <code>struct Always;</code> يعرّف شكلًا اسمه <code>unit struct</code>. <b>هذا الشكل نوع بلا بيانات، ووجود قيمته هو معناه.</b></p>
+<p>أنشأنا منه قيمة بكتابة الاسم وحده: <code>let _unit = Always;</code>. الشرطة السفلية في أول الاسم تقول للمترجم: أعرف أنني لا أستخدم هذه القيمة.</p>
 <p>متى تحتاجه؟ حين تريد أن تميّز حالة أو علامة، ولا تحتاج أن تحمل معها رقمًا أو نصًا. سترى أفكارًا قريبة في الفصل القادم.</p>
 
 <div class="predict">
-  <p class="q">توقّع: لماذا لا نستخدم <code dir="ltr">(f64, f64)</code> مباشرة بدل <code dir="ltr">Point</code>؟ <a class="ref-block" href="#block-22-struct-tuple">(انظر الكتلة <code dir="ltr">code/chapters/22-struct-tuple.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: لماذا لا نستخدم <code>(f64, f64)</code> مباشرة بدل <code>Point</code>؟ <a class="ref-block" href="#block-22-struct-tuple">(انظر الكتلة <code>code/chapters/22-struct-tuple.rs</code>&#8288;)</a></p>
   <details>
     <summary>لأن الزوج المرتّب لا يمكن طباعته.</summary>
-    <p>لا. يمكن طباعة أجزائه كما طبعنا <code dir="ltr">p.0</code>. المشكلة ليست في الطباعة.</p>
+    <p>لا. يمكن طباعة أجزائه كما طبعنا <code>p.0</code>. المشكلة ليست في الطباعة.</p>
   </details>
   <details>
-    <summary>لأن النوع الجديد يمنع الخلط: <code dir="ltr">Point</code> ليست أي زوج يشبهها.</summary>
-    <p>نعم. لو كانت عندك نقطة ولون، وكلاهما زوجان من أعداد، فالمترجم يفرّق بين <code dir="ltr">Point</code> والنوع الآخر. الزوج الخام لا يفرّق.</p>
+    <summary>لأن النوع الجديد يمنع الخلط: <code>Point</code> ليست أي زوج يشبهها.</summary>
+    <p>نعم. لو كانت عندك نقطة ولون، وكلاهما زوجان من أعداد، فالمترجم يفرّق بين <code>Point</code> والنوع الآخر. الزوج الخام لا يفرّق.</p>
   </details>
   <details>
     <summary>لأن الزوج أبطأ في الذاكرة.</summary>
@@ -400,13 +400,13 @@ area after scale = 48
 square = 8x8</div>
 </figure>
 
-<p>الكلمة <code dir="ltr">impl</code> تعني: هنا تنفيذ يخص هذا النوع. داخلها تكتب الدوال.</p>
-<p>الدالة التي تأخذ القيمة نفسها اسمها <code dir="ltr">method</code> (الدالة التابعة). <b>هي دالة تُستدعى على قيمة، وتصل إلى أجزائها.</b></p>
-<p>وتستدعيها بالنقطة: <code dir="ltr">rect.area()</code>. النقطة هنا كما في قراءة الـ <code dir="ltr">field</code>، وبعد الاسم قوسان لأن هذه دالة.</p>
+<p>الكلمة <code>impl</code> تعني: هنا تنفيذ يخص هذا النوع. داخلها تكتب الدوال.</p>
+<p>الدالة التي تأخذ القيمة نفسها اسمها <code>method</code> (الدالة التابعة). <b>هي دالة تُستدعى على قيمة، وتصل إلى أجزائها.</b></p>
+<p>وتستدعيها بالنقطة: <code>rect.area()</code>. النقطة هنا كما في قراءة الـ <code>field</code>، وبعد الاسم قوسان لأن هذه دالة.</p>
 
-<p>أول دالة داخل <code dir="ltr">impl</code> هي <code dir="ltr">new</code>. لا تأخذ <code dir="ltr">self</code>. لذلك هي <code dir="ltr">associated function</code> (الدالة المرتبطة): <b>تعيش مع النوع، ولا تُستدعى على قيمة موجودة.</b></p>
-<p>تستدعيها هكذا: <code dir="ltr">Rectangle::new(3, 4)</code>. العلامتان <code dir="ltr">::</code> تعنيان: خذ هذا الاسم من داخل هذا النوع. وقد رأيتهما من قبل في <code dir="ltr">String::from</code>.</p>
-<p>داخل <code dir="ltr">new</code> كتبنا <code dir="ltr">Self</code>. معناها هنا: النوع نفسه، أي <code dir="ltr">Rectangle</code>. والدالة تعيد <code dir="ltr">Self</code>، أي مستطيلًا جديدًا عرضه 3 وارتفاعه 4.</p>
+<p>أول دالة داخل <code>impl</code> هي <code>new</code>. لا تأخذ <code>self</code>. لذلك هي <code>associated function</code> (الدالة المرتبطة): <b>تعيش مع النوع، ولا تُستدعى على قيمة موجودة.</b></p>
+<p>تستدعيها هكذا: <code>Rectangle::new(3, 4)</code>. العلامتان <code>::</code> تعنيان: خذ هذا الاسم من داخل هذا النوع. وقد رأيتهما من قبل في <code>String::from</code>.</p>
+<p>داخل <code>new</code> كتبنا <code>Self</code>. معناها هنا: النوع نفسه، أي <code>Rectangle</code>. والدالة تعيد <code>Self</code>، أي مستطيلًا جديدًا عرضه 3 وارتفاعه 4.</p>
 
 <p>بعد الإنشاء حسبنا المساحة:</p>
 
@@ -415,9 +415,9 @@ square = 8x8</div>
 }</code></pre>
 
 <ol>
-  <li><code dir="ltr">&amp;self</code> تعني: أعطني <code dir="ltr">reference</code> (المرجع) إلى القيمة، أي أن تقرأها دون أن تأخذها. هذه <code dir="ltr">borrow</code>.</li>
-  <li><code dir="ltr">self.width</code> هو 3، و <code dir="ltr">self.height</code> هو 4. حاصل الضرب 12.</li>
-  <li>لذلك طُبع <code dir="ltr">area = 12</code>. وبعد الاستدعاء بقي <code dir="ltr">rect</code> صالحًا، لأننا لم نأخذ ملكيته.</li>
+  <li><code>&amp;self</code> تعني: أعطني <code>reference</code> (المرجع) إلى القيمة، أي أن تقرأها دون أن تأخذها. هذه <code>borrow</code>.</li>
+  <li><code>self.width</code> هو 3، و <code>self.height</code> هو 4. حاصل الضرب 12.</li>
+  <li>لذلك طُبع <code>area = 12</code>. وبعد الاستدعاء بقي <code>rect</code> صالحًا، لأننا لم نأخذ ملكيته.</li>
 </ol>
 
 <p>ثم كبّرنا المستطيل:</p>
@@ -428,9 +428,9 @@ square = 8x8</div>
 }</code></pre>
 
 <ol>
-  <li><code dir="ltr">&amp;mut self</code> تعني <code dir="ltr">borrow</code> تسمح بالتعديل. لذلك كُتب <code dir="ltr">let mut rect</code> عند الإنشاء.</li>
-  <li>استدعينا <code dir="ltr">rect.scale(2)</code>. صار العرض 6، وصار الارتفاع 8.</li>
-  <li>المساحة الجديدة 6 ضرب 8، أي 48. وهذا ما طُبع: <code dir="ltr">area after scale = 48</code>.</li>
+  <li><code>&amp;mut self</code> تعني <code>borrow</code> تسمح بالتعديل. لذلك كُتب <code>let mut rect</code> عند الإنشاء.</li>
+  <li>استدعينا <code>rect.scale(2)</code>. صار العرض 6، وصار الارتفاع 8.</li>
+  <li>المساحة الجديدة 6 ضرب 8، أي 48. وهذا ما طُبع: <code>area after scale = 48</code>.</li>
 </ol>
 
 <p>ثم حوّلنا المستطيل إلى مربع:</p>
@@ -441,51 +441,51 @@ square = 8x8</div>
 }</code></pre>
 
 <ol>
-  <li><code dir="ltr">self</code> وحدها، بلا <code dir="ltr">&amp;</code>، تعني: خذ القيمة كلها بـ <code dir="ltr">move</code>.</li>
-  <li><code dir="ltr">max</code> تختار الأكبر بين 6 و 8، فصار الضلع 8.</li>
-  <li>أُعيد مستطيل جديد عرضه 8 وارتفاعه 8. لذلك طُبع <code dir="ltr">square = 8x8</code>.</li>
-  <li>بعد هذا الاستدعاء لم يعد <code dir="ltr">rect</code> صالحًا. السطر المعلّق في آخر البرنامج كان سيُرفض بالخطأ <code dir="ltr">E0382</code> لو أزلناه من التعليق.</li>
+  <li><code>self</code> وحدها، بلا <code>&amp;</code>، تعني: خذ القيمة كلها بـ <code>move</code>.</li>
+  <li><code>max</code> تختار الأكبر بين 6 و 8، فصار الضلع 8.</li>
+  <li>أُعيد مستطيل جديد عرضه 8 وارتفاعه 8. لذلك طُبع <code>square = 8x8</code>.</li>
+  <li>بعد هذا الاستدعاء لم يعد <code>rect</code> صالحًا. السطر المعلّق في آخر البرنامج كان سيُرفض بالخطأ <code>E0382</code> لو أزلناه من التعليق.</li>
 </ol>
 
 <div class="two">
   <div><b>&amp;self</b><span>تقرأ ولا تعدّل. القيمة تبقى صالحة بعد الاستدعاء.</span></div>
-  <div><b>&amp;mut self</b><span>تعدّل. تحتاج متغيّرًا كُتب عند إنشائه <code dir="ltr">mut</code>.</span></div>
+  <div><b>&amp;mut self</b><span>تعدّل. تحتاج متغيّرًا كُتب عند إنشائه <code>mut</code>.</span></div>
 </div>
 
-<p><code dir="ltr">self</code> وحدها تستهلك القيمة: بعدها لا يبقى للمستدعي شيء. استخدمها حين تنتهي حاجة البرنامج إلى القيمة القديمة.</p>
+<p><code>self</code> وحدها تستهلك القيمة: بعدها لا يبقى للمستدعي شيء. استخدمها حين تنتهي حاجة البرنامج إلى القيمة القديمة.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>اسأل قبل أن تكتب المعامل الأول: هل أحتاج القيمة بعد هذه الـ <code dir="ltr">method</code>؟ إن كانت الإجابة نعم، فاختر <code dir="ltr">&amp;self</code> أو <code dir="ltr">&amp;mut self</code>. وإن كانت لا، فـ <code dir="ltr">self</code> أوضح.</p>
+  <p>اسأل قبل أن تكتب المعامل الأول: هل أحتاج القيمة بعد هذه الـ <code>method</code>؟ إن كانت الإجابة نعم، فاختر <code>&amp;self</code> أو <code>&amp;mut self</code>. وإن كانت لا، فـ <code>self</code> أوضح.</p>
 </div>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>كتابة <code dir="ltr">&amp;self</code> ثم محاولة التعديل. المترجم يرفض ذلك. في التمرين الثالث سترى هذا الخطأ، ورقمه هناك <code dir="ltr">E0594</code> لأن الإسناد نفسه ممنوع على قراءة فقط.</p>
-  <p>وخطأ قريب: المتغيّر بلا <code dir="ltr">mut</code>، ثم استدعاء <code dir="ltr">method</code> تأخذ <code dir="ltr">&amp;mut self</code>. هذا الخطأ رقمه <code dir="ltr">E0596</code>.</p>
+  <p>كتابة <code>&amp;self</code> ثم محاولة التعديل. المترجم يرفض ذلك. في التمرين الثالث سترى هذا الخطأ، ورقمه هناك <code>E0594</code> لأن الإسناد نفسه ممنوع على قراءة فقط.</p>
+  <p>وخطأ قريب: المتغيّر بلا <code>mut</code>، ثم استدعاء <code>method</code> تأخذ <code>&amp;mut self</code>. هذا الخطأ رقمه <code>E0596</code>.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لماذا لا نكتب كل <code dir="ltr">method</code> بـ <code dir="ltr">&amp;self</code> وننتهي؟</p>
+  <p class="q">توقّع: لماذا لا نكتب كل <code>method</code> بـ <code>&amp;self</code> وننتهي؟</p>
   <details>
-    <summary>لأن <code dir="ltr">&amp;self</code> أبطأ من <code dir="ltr">self</code>.</summary>
-    <p>لا. الفرق في <code dir="ltr">ownership</code> وفي السماح بالتعديل، لا في السرعة.</p>
+    <summary>لأن <code>&amp;self</code> أبطأ من <code>self</code>.</summary>
+    <p>لا. الفرق في <code>ownership</code> وفي السماح بالتعديل، لا في السرعة.</p>
   </details>
   <details>
-    <summary>لأن التعديل يحتاج <code dir="ltr">&amp;mut self</code>، والاستهلاك يحتاج <code dir="ltr">self</code>.</summary>
-    <p>نعم. القراءة وحدها تكفيها <code dir="ltr">&amp;self</code>. أما تغيير الأجزاء فيحتاج إذن التعديل. وأخذ القيمة كلها يحتاج <code dir="ltr">self</code>.</p>
+    <summary>لأن التعديل يحتاج <code>&amp;mut self</code>، والاستهلاك يحتاج <code>self</code>.</summary>
+    <p>نعم. القراءة وحدها تكفيها <code>&amp;self</code>. أما تغيير الأجزاء فيحتاج إذن التعديل. وأخذ القيمة كلها يحتاج <code>self</code>.</p>
   </details>
   <details>
-    <summary>لأن <code dir="ltr">&amp;self</code> لا ترى الأجزاء أصلًا.</summary>
-    <p>لا. <code dir="ltr">area</code> قرأت <code dir="ltr">self.width</code>، <code dir="ltr">self.height</code> وهي تأخذ <code dir="ltr">&amp;self</code>. القراءة مسموحة. الممنوع هو التعديل وأخذ <code dir="ltr">ownership</code>.</p>
+    <summary>لأن <code>&amp;self</code> لا ترى الأجزاء أصلًا.</summary>
+    <p>لا. <code>area</code> قرأت <code>self.width</code>، <code>self.height</code> وهي تأخذ <code>&amp;self</code>. القراءة مسموحة. الممنوع هو التعديل وأخذ <code>ownership</code>.</p>
   </details>
 </div>
 
 <h2 id="ownership">القسم 5. من يملك الأجزاء؟<a class="anchor" href="#ownership" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تملك القيمة أجزاءها، ومتى ينتقل جزء إلى المستدعي بـ <code dir="ltr">move</code>.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تملك القيمة أجزاءها، ومتى ينتقل جزء إلى المستدعي بـ <code>move</code>.</p>
 
-<p>تخيّل مقالًا: له <code dir="ltr">title</code>، وله عدد كلمات. الـ <code dir="ltr">title</code> نص يملكه المقال. إن انتهى المقال، انتهى الـ <code dir="ltr">title</code> معه.</p>
-<p>هذا البرنامج يبني مقالًا، ثم يقرأ <code dir="ltr">title</code>، ثم يغيّره، ثم يأخذ <code dir="ltr">title</code> ويترك المقال.</p>
+<p>تخيّل مقالًا: له <code>title</code>، وله عدد كلمات. الـ <code>title</code> نص يملكه المقال. إن انتهى المقال، انتهى الـ <code>title</code> معه.</p>
+<p>هذا البرنامج يبني مقالًا، ثم يقرأ <code>title</code>، ثم يغيّره، ثم يأخذ <code>title</code> ويترك المقال.</p>
 
 <figure class="code" id="block-23-struct-ownership">
   <div class="code__bar"><span class="code__name">code/chapters/23-struct-ownership.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -530,33 +530,33 @@ fn main() {
 <bdi>borrow</bdi></div>
 </figure>
 
-<p>النوع <code dir="ltr">Article</code> فيه <code dir="ltr">field</code> اسمه <code dir="ltr">title</code> من نوع <code dir="ltr">String</code>، و <code dir="ltr">field</code> اسمه <code dir="ltr">words</code> من نوع <code dir="ltr">usize</code>.</p>
-<p><code dir="ltr">usize</code> عدد صحيح بلا سالب، ويُستخدم غالبًا للأعداد والأحجام. هنا حفظنا فيه 1200.</p>
+<p>النوع <code>Article</code> فيه <code>field</code> اسمه <code>title</code> من نوع <code>String</code>، و <code>field</code> اسمه <code>words</code> من نوع <code>usize</code>.</p>
+<p><code>usize</code> عدد صحيح بلا سالب، ويُستخدم غالبًا للأعداد والأحجام. هنا حفظنا فيه 1200.</p>
 
-<p>الدالة <code dir="ltr">new</code> تأخذ <code dir="ltr">title: &amp;str</code>. هذا <code dir="ltr">reference</code> إلى نص، أي <code dir="ltr">borrow</code>: تقرأ الحروف دون أن تأخذها.</p>
-<p>ثم تكتب <code dir="ltr">title.to_string()</code>. هذا يصنع <code dir="ltr">String</code> جديدة يملكها المقال. النص الأصلي يبقى عند صاحبه.</p>
+<p>الدالة <code>new</code> تأخذ <code>title: &amp;str</code>. هذا <code>reference</code> إلى نص، أي <code>borrow</code>: تقرأ الحروف دون أن تأخذها.</p>
+<p>ثم تكتب <code>title.to_string()</code>. هذا يصنع <code>String</code> جديدة يملكها المقال. النص الأصلي يبقى عند صاحبه.</p>
 
 <p>ثلاث دوال، وثلاث طرق لأخذ القيمة:</p>
 <ol>
-  <li><code dir="ltr">title</code> تأخذ <code dir="ltr">&amp;self</code> وتعيد <code dir="ltr">&amp;str</code>. تقرأ الـ <code dir="ltr">title</code>، ولا تنقله. لذلك طبعنا <code dir="ltr">title</code>، وبقي المقال صالحًا.</li>
-  <li><code dir="ltr">rename</code> تأخذ <code dir="ltr">&amp;mut self</code>. تستبدل <code dir="ltr">title</code> بنص جديد. كان النص <code dir="ltr">ownership</code>، فصار <code dir="ltr">borrow</code>، وهذا ما طُبع في السطر الثاني.</li>
-  <li><code dir="ltr">into_title</code> تأخذ <code dir="ltr">self</code>. تعطي <code dir="ltr">title</code> للمستدعي بـ <code dir="ltr">move</code>. لذلك طُبع <code dir="ltr">borrow</code> مرة أخيرة من المتغيّر <code dir="ltr">owned</code>.</li>
+  <li><code>title</code> تأخذ <code>&amp;self</code> وتعيد <code>&amp;str</code>. تقرأ الـ <code>title</code>، ولا تنقله. لذلك طبعنا <code>title</code>، وبقي المقال صالحًا.</li>
+  <li><code>rename</code> تأخذ <code>&amp;mut self</code>. تستبدل <code>title</code> بنص جديد. كان النص <code>ownership</code>، فصار <code>borrow</code>، وهذا ما طُبع في السطر الثاني.</li>
+  <li><code>into_title</code> تأخذ <code>self</code>. تعطي <code>title</code> للمستدعي بـ <code>move</code>. لذلك طُبع <code>borrow</code> مرة أخيرة من المتغيّر <code>owned</code>.</li>
 </ol>
 
-<p>بعد <code dir="ltr">into_title</code> لا تستخدم <code dir="ltr">article</code>. حدث <code dir="ltr">move</code>: انتقلت القيمة كلها إلى الدالة، ثم خرج <code dir="ltr">title</code> منها. وعدد الكلمات اختفى مع بقية المقال، لأن أحدًا لم يعد يملكه.</p>
+<p>بعد <code>into_title</code> لا تستخدم <code>article</code>. حدث <code>move</code>: انتقلت القيمة كلها إلى الدالة، ثم خرج <code>title</code> منها. وعدد الكلمات اختفى مع بقية المقال، لأن أحدًا لم يعد يملكه.</p>
 
 <div class="note">
   <span class="note__label">من درس سابق</span>
-  <p>تذكّر من <a href="ownership.html">فصل <code dir="ltr">ownership</code></a>: لكل قيمة <code dir="ltr">owner</code> (المالك) واحد. الـ <code dir="ltr">field</code> ليس استثناءً. حين تأخذ <code dir="ltr">into_title</code> القيمة كلها، ينتقل <code dir="ltr">title</code> إلى ما تعيده الدالة.</p>
+  <p>تذكّر من <a href="ownership.html">فصل <code>ownership</code></a>: لكل قيمة <code>owner</code> (المالك) واحد. الـ <code>field</code> ليس استثناءً. حين تأخذ <code>into_title</code> القيمة كلها، ينتقل <code>title</code> إلى ما تعيده الدالة.</p>
 </div>
 
-<div class="ask"><strong>سؤال:</strong> لماذا أعادت <code dir="ltr">title</code> قيمة من نوع <code dir="ltr">reference</code>، ولم تُعد <code dir="ltr">String</code>؟</div>
-<p>لأن المستدعي أراد أن يقرأ <code dir="ltr">title</code> فقط. لو أعدنا <code dir="ltr">String</code> جديدة في كل مرة، لنسخنا النص بلا حاجة. والـ <code dir="ltr">reference</code> يقول: اقرأ، ولا تأخذ.</p>
+<div class="ask"><strong>سؤال:</strong> لماذا أعادت <code>title</code> قيمة من نوع <code>reference</code>، ولم تُعد <code>String</code>؟</div>
+<p>لأن المستدعي أراد أن يقرأ <code>title</code> فقط. لو أعدنا <code>String</code> جديدة في كل مرة، لنسخنا النص بلا حاجة. والـ <code>reference</code> يقول: اقرأ، ولا تأخذ.</p>
 
 <h2 id="errors">القسم 6. الأخطاء التي تصطدم بها هنا<a class="anchor" href="#errors" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> رسالتين شائعتين، وكيف تفرّق بين اسم ناقص واسم غير موجود.</p>
 
-<p>الرسالة الأولى تظهر حين تكتب اسم <code dir="ltr">field</code> لا يوجد في النوع. في هذا المثال كُتب <code dir="ltr">years</code>، والنوع يعرف <code dir="ltr">age</code>.</p>
+<p>الرسالة الأولى تظهر حين تكتب اسم <code>field</code> لا يوجد في النوع. في هذا المثال كُتب <code>years</code>، والنوع يعرف <code>age</code>.</p>
 
 <div class="errbox">
   <div class="head">error[E0560]: <bdi>struct</bdi> `User` has no field named `years`</div>
@@ -575,25 +575,25 @@ For more information about this error, try `rustc --explain E0560`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى الرسالة</dt>
-      <dd>العبارة <code dir="ltr">has no field named</code> معناها: لا توجد خانة بهذا الاسم. هنا الاسم المكتوب <code dir="ltr">years</code>.</dd>
+      <dd>العبارة <code>has no field named</code> معناها: لا توجد خانة بهذا الاسم. هنا الاسم المكتوب <code>years</code>.</dd>
       <dt>أين الخطأ؟</dt>
-      <dd>في <code dir="ltr">src/main.rs</code>، السطر 9. السطر الذي تحته يشير إلى كلمة <code dir="ltr">years</code>.</dd>
+      <dd>في <code>src/main.rs</code>، السطر 9. السطر الذي تحته يشير إلى كلمة <code>years</code>.</dd>
       <dt>ماذا كان المترجم ينتظر؟</dt>
-      <dd>اسمًا من أسماء النوع. في آخر الرسالة ملاحظة: <code dir="ltr">available fields are: `age`</code>، أي أن الاسم المتاح هنا <code dir="ltr">age</code>.</dd>
+      <dd>اسمًا من أسماء النوع. في آخر الرسالة ملاحظة: <code>available fields are: `age`</code>، أي أن الاسم المتاح هنا <code>age</code>.</dd>
       <dt>ماذا وجد؟</dt>
-      <dd>وجد <code dir="ltr">years</code>. والنوع لا يعرّف هذا الاسم. لذلك قال: <code dir="ltr">User</code> does not have this field، أي أن <code dir="ltr">User</code> لا يملك هذه الخانة.</dd>
+      <dd>وجد <code>years</code>. والنوع لا يعرّف هذا الاسم. لذلك قال: <code>User</code> does not have this field، أي أن <code>User</code> لا يملك هذه الخانة.</dd>
       <dt>القاعدة التي كُسرت</dt>
       <dd>أسماء الأجزاء عند الإنشاء هي الأسماء المكتوبة في تعريف النوع، حرفًا حرفًا.</dd>
       <dt>كيف تصلحه؟</dt>
-      <dd>افتح تعريف <code dir="ltr">User</code>، وانسخ اسم الجزء كما هو. هنا اكتب <code dir="ltr">age</code> بدل <code dir="ltr">years</code>.</dd>
+      <dd>افتح تعريف <code>User</code>، وانسخ اسم الجزء كما هو. هنا اكتب <code>age</code> بدل <code>years</code>.</dd>
     </dl>
   </div>
 </div>
 
-<p>فرّق بين هذا الخطأ وخطأ النسيان. إن نسيت أن تكتب <code dir="ltr">age</code> أصلًا، فالرقم <code dir="ltr">E0063</code>، والرسالة تقول <code dir="ltr">missing field</code>، أي أن خانة ناقصة.</p>
-<p>وإن كتبت اسمًا لا يوجد، فالرقم <code dir="ltr">E0560</code>. الأول نقص، والثاني اسم خاطئ. صفحة <a href="../errors/e0560.html"><code dir="ltr">E0560</code></a> تشرح الرسالة الثانية وحدها.</p>
+<p>فرّق بين هذا الخطأ وخطأ النسيان. إن نسيت أن تكتب <code>age</code> أصلًا، فالرقم <code>E0063</code>، والرسالة تقول <code>missing field</code>، أي أن خانة ناقصة.</p>
+<p>وإن كتبت اسمًا لا يوجد، فالرقم <code>E0560</code>. الأول نقص، والثاني اسم خاطئ. صفحة <a href="../errors/e0560.html"><code>E0560</code></a> تشرح الرسالة الثانية وحدها.</p>
 
-<p>الرسالة الثانية تظهر حين تستدعي <code dir="ltr">method</code> باسم غير موجود على النوع.</p>
+<p>الرسالة الثانية تظهر حين تستدعي <code>method</code> باسم غير موجود على النوع.</p>
 
 <div class="errbox">
   <div class="head">error[E0599]: no <bdi>method</bdi> named `increment` found for <bdi>struct</bdi> `Counter`</div>
@@ -613,22 +613,22 @@ For more information about this error, try `rustc --explain E0599`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى الرسالة</dt>
-      <dd>العبارة <code dir="ltr">no method named</code> معناها: لا توجد <code dir="ltr">method</code> بهذا الاسم. هنا الاسم <code dir="ltr">increment</code>.</dd>
+      <dd>العبارة <code>no method named</code> معناها: لا توجد <code>method</code> بهذا الاسم. هنا الاسم <code>increment</code>.</dd>
       <dt>أين الخطأ؟</dt>
-      <dd>في السطر 17: <code dir="ltr">counter.increment()</code>. السهم يشير إلى كلمة <code dir="ltr">increment</code>.</dd>
+      <dd>في السطر 17: <code>counter.increment()</code>. السهم يشير إلى كلمة <code>increment</code>.</dd>
       <dt>ماذا كان المترجم ينتظر؟</dt>
-      <dd>اسم دالة مكتوبة داخل <code dir="ltr">impl</code> لهذا النوع. في هذا المثال الدالة الموجودة اسمها <code dir="ltr">bump</code>، لا <code dir="ltr">increment</code>.</dd>
+      <dd>اسم دالة مكتوبة داخل <code>impl</code> لهذا النوع. في هذا المثال الدالة الموجودة اسمها <code>bump</code>، لا <code>increment</code>.</dd>
       <dt>ماذا وجد؟</dt>
-      <dd>وجد الاستدعاء <code dir="ltr">increment</code>. وقال أيضًا <code dir="ltr">method not found in `Counter`</code>، أي أن الاسم غير موجود في <code dir="ltr">Counter</code>.</dd>
+      <dd>وجد الاستدعاء <code>increment</code>. وقال أيضًا <code>method not found in `Counter`</code>، أي أن الاسم غير موجود في <code>Counter</code>.</dd>
       <dt>القاعدة التي كُسرت</dt>
-      <dd>لا تستدعي إلا اسمًا كُتب داخل <code dir="ltr">impl</code>، وبالحروف نفسها.</dd>
+      <dd>لا تستدعي إلا اسمًا كُتب داخل <code>impl</code>، وبالحروف نفسها.</dd>
       <dt>كيف تصلحه؟</dt>
-      <dd>اقرأ كتلة <code dir="ltr">impl</code>. إن كان الاسم الصحيح <code dir="ltr">bump</code>، فاستدع <code dir="ltr">counter.bump()</code>.</dd>
+      <dd>اقرأ كتلة <code>impl</code>. إن كان الاسم الصحيح <code>bump</code>، فاستدع <code>counter.bump()</code>.</dd>
     </dl>
   </div>
 </div>
 
-<p>كلمتان تتكرران في رسائل كثيرة: <code dir="ltr">found</code> معناها «وُجد»، و <code dir="ltr">named</code> معناها «اسمه». ابحث عن الاسم الذي تسمّيه الرسالة، ثم قارنه بما كتبته.</p>
+<p>كلمتان تتكرران في رسائل كثيرة: <code>found</code> معناها «وُجد»، و <code>named</code> معناها «اسمه». ابحث عن الاسم الذي تسمّيه الرسالة، ثم قارنه بما كتبته.</p>
 
 <h2 id="exercises">القسم 7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> سبعة تمارين، تبدأ بالتوقّع وتنتهي ببناء نوع فيه قدرات جاهزة.</p>
@@ -646,12 +646,12 @@ println!("{}", a.name);</code></pre>
 
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يعمل كود التمرين الأول؟ إن رفضه المترجم، فما السبب؟</span></li>
-  <li><b>اشرح</b><span>لماذا بقي <code dir="ltr">base</code> صالحًا في برنامج الدرس <a href="#update">الثاني</a> بعد إنشاء <code dir="ltr">bigger</code>؟ أجب بجملة من عندك.</span></li>
+  <li><b>اشرح</b><span>لماذا بقي <code>base</code> صالحًا في برنامج القسم <a href="#update">الثاني</a> بعد إنشاء <code>bigger</code>؟ أجب بجملة من عندك.</span></li>
   <li><b>أصلح</b><span>الدالة في المقتطف بعد السلّم لا تستطيع التعديل. أصلحها بأقل تغيير، واجعل المتغيّر عند الاستدعاء يقبل التعديل.</span></li>
-  <li><b>عدّل</b><span>أضف إلى <code dir="ltr">Rectangle</code> <code dir="ltr">associated function</code> اسمها <code dir="ltr">square</code>. تأخذ ضلعًا واحدًا من نوع <code dir="ltr">u32</code>، وتعيد مستطيلًا عرضه يساوي ارتفاعه. اطبع عرض الناتج وارتفاعه حين يكون الضلع 5.</span></li>
-  <li><b>ابنِ</b><span>ابنِ نوعًا اسمه <code dir="ltr">Inventory</code>. أضف إليه <code dir="ltr">add</code> لإضافة اسم، و <code dir="ltr">remove</code> لحذف اسم، و <code dir="ltr">count</code> لعدّ العناصر. اطبع العدد قبل الحذف وبعده، واطبع نتيجة حذف اسم موجود واسم غير موجود.</span></li>
-  <li><b>انقل</b><span>اكتب <code dir="ltr">can_hold</code> تأخذ مستطيلًا آخر بـ <code dir="ltr">borrow</code>، وتعيد هل الأول يتسع للثاني في العرض والارتفاع معًا. لا تنسخ أي مستطيل. اطبع النتيجة لمستطيل كبير وصغير، ثم العكس.</span></li>
-  <li><b>انقل</b><span>عرّف <code dir="ltr">Settings</code> ثم اطلب <code dir="ltr">derive</code> للقدرات <code dir="ltr">Default</code>، <code dir="ltr">Clone</code>، <code dir="ltr">PartialEq</code>. ابنِ قيمة بـ <code dir="ltr">Default::default()</code>، ثم قيمة ثانية تغيّر جزءين وتأخذ الباقي بـ <code dir="ltr">..</code>. اطبع القيمتين، ثم قارن نسخة من <code dir="ltr">clone</code> بالأصل.</span></li>
+  <li><b>عدّل</b><span>أضف إلى <code>Rectangle</code> <code>associated function</code> اسمها <code>square</code>. تأخذ ضلعًا واحدًا من نوع <code>u32</code>، وتعيد مستطيلًا عرضه يساوي ارتفاعه. اطبع عرض الناتج وارتفاعه حين يكون الضلع 5.</span></li>
+  <li><b>ابنِ</b><span>ابنِ نوعًا اسمه <code>Inventory</code>. أضف إليه <code>add</code> لإضافة اسم، و <code>remove</code> لحذف اسم، و <code>count</code> لعدّ العناصر. اطبع العدد قبل الحذف وبعده، واطبع نتيجة حذف اسم موجود واسم غير موجود.</span></li>
+  <li><b>انقل</b><span>اكتب <code>can_hold</code> تأخذ مستطيلًا آخر بـ <code>borrow</code>، وتعيد هل الأول يتسع للثاني في العرض والارتفاع معًا. لا تنسخ أي مستطيل. اطبع النتيجة لمستطيل كبير وصغير، ثم العكس.</span></li>
+  <li><b>انقل</b><span>عرّف <code>Settings</code> ثم اطلب <code>derive</code> للقدرات <code>Default</code>، <code>Clone</code>، <code>PartialEq</code>. ابنِ قيمة بـ <code>Default::default()</code>، ثم قيمة ثانية تغيّر جزءين وتأخذ الباقي بـ <code>..</code>. اطبع القيمتين، ثم قارن نسخة من <code>clone</code> بالأصل.</span></li>
 </ol>
 
 <p>التمرين الثالث، بشيفرته التي لا تعدّل:</p>
@@ -662,49 +662,49 @@ println!("{}", a.name);</code></pre>
     }
 }</code></pre>
 
-<p>هذا المقتطف يُرفض. على المترجم المحلي تظهر رسالة رقمها <code dir="ltr">E0594</code>: لا يمكن الإسناد إلى <code dir="ltr">self.width</code> لأن <code dir="ltr">self</code> هنا قراءة فقط.</p>
+<p>هذا المقتطف يُرفض. على المترجم المحلي تظهر رسالة رقمها <code>E0594</code>: لا يمكن الإسناد إلى <code>self.width</code> لأن <code>self</code> هنا قراءة فقط.</p>
 
 <details class="hint">
   <summary>تلميح أول: من أين أبدأ في التمرين الأول؟</summary>
-  <p>انظر إلى نوع <code dir="ltr">name</code>. هل <code dir="ltr">String</code> تُنسخ وحدها عند الإسناد، أم تنتقل ملكيتها؟</p>
+  <p>انظر إلى نوع <code>name</code>. هل <code>String</code> تُنسخ وحدها عند الإسناد، أم تنتقل ملكيتها؟</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: أين الخطأ في التمرين الأول؟</summary>
-  <p>السطر <code dir="ltr">let b = a;</code> عمل <code dir="ltr">move</code> من <code dir="ltr">a</code> إلى <code dir="ltr">b</code>. بعد ذلك لم يعد <code dir="ltr">a</code> صالحًا، فقراءة <code dir="ltr">a.name</code> مرفوضة. هذا <a href="../errors/e0382.html"><code dir="ltr">E0382</code></a>.</p>
+  <p>السطر <code>let b = a;</code> عمل <code>move</code> من <code>a</code> إلى <code>b</code>. بعد ذلك لم يعد <code>a</code> صالحًا، فقراءة <code>a.name</code> مرفوضة. هذا <a href="../errors/e0382.html"><code>E0382</code></a>.</p>
 </details>
 <details class="hint">
   <summary>تلميح أول للتمرين الثالث</summary>
-  <p>اسأل: هل هذه الدالة تقرأ أم تعدّل؟ القراءة تأخذ <code dir="ltr">&amp;self</code>. التعديل يحتاج شكلًا آخر.</p>
+  <p>اسأل: هل هذه الدالة تقرأ أم تعدّل؟ القراءة تأخذ <code>&amp;self</code>. التعديل يحتاج شكلًا آخر.</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ للتمرين الثالث</summary>
-  <p>التعديل يحتاج <code dir="ltr">&amp;mut self</code>. وعند الاستدعاء يجب أن يكون المتغيّر مكتوبًا بـ <code dir="ltr">mut</code>. الأمران معًا.</p>
+  <p>التعديل يحتاج <code>&amp;mut self</code>. وعند الاستدعاء يجب أن يكون المتغيّر مكتوبًا بـ <code>mut</code>. الأمران معًا.</p>
 </details>
 
 <details class="hint">
   <summary>حل التمرين الأول</summary>
-  <p>يرفض المترجم البرنامج. <code dir="ltr">User</code> يملك <code dir="ltr">String</code>، لذلك الإسناد <code dir="ltr">let b = a;</code> يعمل <code dir="ltr">move</code>. طباعة <code dir="ltr">a.name</code> بعد ذلك خطأ.</p>
+  <p>يرفض المترجم البرنامج. <code>User</code> يملك <code>String</code>، لذلك الإسناد <code>let b = a;</code> يعمل <code>move</code>. طباعة <code>a.name</code> بعد ذلك خطأ.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
-  <p>لأن البرنامج أعطى الاختصار نسخة من <code dir="ltr">base</code> عبر <code dir="ltr">clone</code>. بقي الأصل في مكانه، وأخذت <code dir="ltr">bigger</code> بقية الأجزاء من النسخة.</p>
+  <p>لأن البرنامج أعطى الاختصار نسخة من <code>base</code> عبر <code>clone</code>. بقي الأصل في مكانه، وأخذت <code>bigger</code> بقية الأجزاء من النسخة.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>اكتب <code dir="ltr">fn grow(&amp;mut self)</code>. وعند الإنشاء اكتب <code dir="ltr">let mut rect = ...</code>. بعد ذلك يعمل <code dir="ltr">rect.grow()</code> ويزيد العرض واحدًا.</p>
+  <p>اكتب <code>fn grow(&amp;mut self)</code>. وعند الإنشاء اكتب <code>let mut rect = ...</code>. بعد ذلك يعمل <code>rect.grow()</code> ويزيد العرض واحدًا.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p>داخل <code dir="ltr">impl Rectangle</code> اكتب:</p>
+  <p>داخل <code>impl Rectangle</code> اكتب:</p>
   <pre class="snippet"><code>fn square(size: u32) -&gt; Self {
     Self { width: size, height: size }
 }</code></pre>
-  <p>ثم في <code dir="ltr">main</code>: <code dir="ltr">let s = Rectangle::square(5);</code> واطبع <code dir="ltr">s.width</code>، <code dir="ltr">s.height</code>. يجب أن يظهر 5 ثم 5.</p>
+  <p>ثم في <code>main</code>: <code>let s = Rectangle::square(5);</code> واطبع <code>s.width</code>، <code>s.height</code>. يجب أن يظهر 5 ثم 5.</p>
 </details>
 
 <details data-fwd="Vec, Option, Result or the ? operator">
-  <summary>حل التمرين الخامس: <code dir="ltr">Inventory</code></summary>
-  <p>في هذا الحل أشياء من فصول لاحقة: <code dir="ltr">Vec</code> في <a href="collections.html">فصل المجموعات</a>، و <code dir="ltr">Option</code> في <a href="enums.html">الفصل القادم</a>، وعلامة <code dir="ltr">?</code> في <a href="error-handling.html">فصل معالجة الأخطاء</a>. المطلوب الآن أن ترى شكل النوع ودواله، لا أن تحفظ كل سطر.</p>
+  <summary>حل التمرين الخامس: <code>Inventory</code></summary>
+  <p>في هذا الحل أشياء من فصول لاحقة: <code>Vec</code> في <a href="collections.html">فصل المجموعات</a>، و <code>Option</code> في <a href="enums.html">الفصل القادم</a>، وعلامة <code>?</code> في <a href="error-handling.html">فصل معالجة الأخطاء</a>. المطلوب الآن أن ترى شكل النوع ودواله، لا أن تحفظ كل سطر.</p>
   <figure class="code" id="block-ex6-inventory">
   <div class="code__bar"><span class="code__name">code/exercises/ex6-inventory.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Inventory {
@@ -747,15 +747,15 @@ count = 1</div>
 </figure>
   <p>ماذا يطبع الحل؟</p>
   <ol>
-    <li>بعد إضافة <code dir="ltr">keyboard</code>، <code dir="ltr">mouse</code> يصير العدد 2.</li>
-    <li>حذف <code dir="ltr">keyboard</code> ينجح، فيظهر <code dir="ltr">Some("keyboard")</code>.</li>
-    <li>حذف <code dir="ltr">monitor</code> لا يجد شيئًا، فيظهر <code dir="ltr">None</code>.</li>
+    <li>بعد إضافة <code>keyboard</code>، <code>mouse</code> يصير العدد 2.</li>
+    <li>حذف <code>keyboard</code> ينجح، فيظهر <code>Some("keyboard")</code>.</li>
+    <li>حذف <code>monitor</code> لا يجد شيئًا، فيظهر <code>None</code>.</li>
     <li>يبقى عنصر واحد، فيُطبع العدد 1.</li>
   </ol>
 </details>
 
 <details>
-  <summary>حل التمرين السادس: <code dir="ltr">can_hold</code></summary>
+  <summary>حل التمرين السادس: <code>can_hold</code></summary>
   <figure class="code" id="block-ex5-rectangle">
   <div class="code__bar"><span class="code__name">code/exercises/ex5-rectangle.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
@@ -795,14 +795,14 @@ fn main() {
   <div class="code__out">1500 holds 200: true
 small holds big: false</div>
 </figure>
-  <p><code dir="ltr">can_hold</code> تأخذ <code dir="ltr">&amp;self</code>، <code dir="ltr">other: &amp;Rectangle</code>. كلاهما <code dir="ltr">borrow</code>، لذلك بقي المستطيلان صالحين بعد المقارنة.</p>
-  <p>الكبير عرضه 30 وارتفاعه 50. مساحته 1500. والصغير مساحته 200. الكبير يتسع للصغير، فطُبع <code dir="ltr">true</code>. والعكس طبع <code dir="ltr">false</code>.</p>
-  <p>السطر <code dir="ltr">#[derive(Debug)]</code> هنا غير مستخدم في الطباعة. يمكن حذفه، والبرنامج يعمل.</p>
+  <p><code>can_hold</code> تأخذ <code>&amp;self</code>، <code>other: &amp;Rectangle</code>. كلاهما <code>borrow</code>، لذلك بقي المستطيلان صالحين بعد المقارنة.</p>
+  <p>الكبير عرضه 30 وارتفاعه 50. مساحته 1500. والصغير مساحته 200. الكبير يتسع للصغير، فطُبع <code>true</code>. والعكس طبع <code>false</code>.</p>
+  <p>السطر <code>#[derive(Debug)]</code> هنا غير مستخدم في الطباعة. يمكن حذفه، والبرنامج يعمل.</p>
 </details>
 
 <details>
-  <summary>حل التمرين السابع: <code dir="ltr">derive</code> والبناء المختصر</summary>
-  <p>القدرات <code dir="ltr">Default</code>، <code dir="ltr">PartialEq</code> تأتي من فصل الـ <code dir="ltr">trait</code> لاحقًا. هنا راقب النتيجة: قيمة فارغة جاهزة، وقيمة مخصّصة، ومقارنة بعد <code dir="ltr">clone</code>.</p>
+  <summary>حل التمرين السابع: <code>derive</code> والبناء المختصر</summary>
+  <p>القدرات <code>Default</code>، <code>PartialEq</code> تأتي من فصل الـ <code>trait</code> لاحقًا. هنا راقب النتيجة: قيمة فارغة جاهزة، وقيمة مخصّصة، ومقارنة بعد <code>clone</code>.</p>
   <figure class="code" id="block-ex36-derive">
   <div class="code__bar"><span class="code__name">code/exercises/ex36-derive.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, Clone, PartialEq, Default)]
@@ -843,32 +843,32 @@ verbose: false
 Marker { note: "kept" }</div>
 </figure>
   <ol>
-    <li><code dir="ltr">Settings::default()</code> صنعت اسمًا فارغًا، و <code dir="ltr">retries</code> صفرًا، و <code dir="ltr">verbose</code> بقيمة <code dir="ltr">false</code>.</li>
-    <li>القيمة الثانية أخذت الاسم <code dir="ltr">main</code> والعدد 3، وأخذت <code dir="ltr">verbose</code> من القيمة الافتراضية، فبقيت <code dir="ltr">false</code>.</li>
-    <li><code dir="ltr">custom.clone()</code> صنعت نسخة. المقارنة بين النسخة و <code dir="ltr">custom</code> طبعت <code dir="ltr">true</code>، وبقي <code dir="ltr">custom</code> صالحًا بعدها.</li>
-    <li>النوع <code dir="ltr">Marker</code> يحمل <code dir="ltr">&amp;'static str</code>. علامة <code dir="ltr">'static</code> من فصل الـ <code dir="ltr">lifetime</code> لاحقًا. معناها هنا: هذا النص يعيش طوال البرنامج.</li>
-    <li>السطر <code dir="ltr">#[allow(dead_code)]</code> يطلب من المترجم ألا ينبّه على جزء لم يُقرأ. <code dir="ltr">note</code> طُبع مع القيمة كلها، لكن البرنامج لم يقرأ <code dir="ltr">marker.note</code> وحده.</li>
+    <li><code>Settings::default()</code> صنعت اسمًا فارغًا، و <code>retries</code> صفرًا، و <code>verbose</code> بقيمة <code>false</code>.</li>
+    <li>القيمة الثانية أخذت الاسم <code>main</code> والعدد 3، وأخذت <code>verbose</code> من القيمة الافتراضية، فبقيت <code>false</code>.</li>
+    <li><code>custom.clone()</code> صنعت نسخة. المقارنة بين النسخة و <code>custom</code> طبعت <code>true</code>، وبقي <code>custom</code> صالحًا بعدها.</li>
+    <li>النوع <code>Marker</code> يحمل <code>&amp;'static str</code>. علامة <code>'static</code> من فصل الـ <code>lifetime</code> لاحقًا. معناها هنا: هذا النص يعيش طوال البرنامج.</li>
+    <li>السطر <code>#[allow(dead_code)]</code> يطلب من المترجم ألا ينبّه على جزء لم يُقرأ. <code>note</code> طُبع مع القيمة كلها، لكن البرنامج لم يقرأ <code>marker.note</code> وحده.</li>
   </ol>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>ابنِ نوعًا اسمه <code dir="ltr">Library</code> يحمل قائمة كتب. وكل كتاب نوع فيه <code dir="ltr">title</code> واسم مؤلف. أضف دالة تضيف كتابًا، ودالة تجمع <code dir="ltr">reference</code> إلى كتب مؤلف معيّن، ودالة تأخذ كتابًا من المكتبة وتعطيه للمستدعي.</p>
-  <p>القائمة نفسها نوعها <code dir="ltr">Vec</code>، وستتعلّمه في <a href="collections.html">فصل المجموعات</a>. إن وصلت إلى اختيار <code dir="ltr">self</code> فارجع إلى الدرس <a href="#methods">الرابع</a> ثم عُد.</p>
+  <p>ابنِ نوعًا اسمه <code>Library</code> يحمل قائمة كتب. وكل كتاب نوع فيه <code>title</code> واسم مؤلف. أضف دالة تضيف كتابًا، ودالة تجمع <code>reference</code> إلى كتب مؤلف معيّن، ودالة تأخذ كتابًا من المكتبة وتعطيه للمستدعي.</p>
+  <p>القائمة نفسها نوعها <code>Vec</code>، وستتعلّمه في <a href="collections.html">فصل المجموعات</a>. إن وصلت إلى اختيار <code>self</code> فارجع إلى القسم <a href="#methods">الرابع</a> ثم عُد.</p>
 </div>
 
 <h2 id="summary">القسم 8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> الجمل التي تحمل هذا الفصل، وماذا يأتي بعده.</p>
 
 <ol class="rules">
-  <li><b><code dir="ltr">struct</code> يجمع قيمًا مترابطة.</b><span>لكل جزء اسم ونوع، والإنشاء يملأ الأجزاء كلها.</span></li>
-  <li><b>الاسم الخاطئ غير النسيان.</b><span>النسيان <code dir="ltr">E0063</code>. والاسم الذي لا يوجد <code dir="ltr">E0560</code>.</span></li>
-  <li><b>الاختصار <code dir="ltr">..</code> يأخذ البقية.</b><span>إن أخذها من الأصل، فقد يحدث <code dir="ltr">move</code> للأجزاء التي ليست من <code dir="ltr">Copy</code>.</span></li>
-  <li><b>كل <code dir="ltr">method</code> تختار كيف تأخذ القيمة.</b><span><code dir="ltr">&amp;self</code> للقراءة، و <code dir="ltr">&amp;mut self</code> للتعديل، و <code dir="ltr">self</code> للاستهلاك.</span></li>
-  <li><b>القيمة تملك أجزاءها.</b><span>قواعد <code dir="ltr">ownership</code> تسري على كل جزء كما تسري على المتغيّر.</span></li>
+  <li><b><code>struct</code> يجمع قيمًا مترابطة.</b><span>لكل جزء اسم ونوع، والإنشاء يملأ الأجزاء كلها.</span></li>
+  <li><b>الاسم الخاطئ غير النسيان.</b><span>النسيان <code>E0063</code>. والاسم الذي لا يوجد <code>E0560</code>.</span></li>
+  <li><b>الاختصار <code>..</code> يأخذ البقية.</b><span>إن أخذها من الأصل، فقد يحدث <code>move</code> للأجزاء التي ليست من <code>Copy</code>.</span></li>
+  <li><b>كل <code>method</code> تختار كيف تأخذ القيمة.</b><span><code>&amp;self</code> للقراءة، و <code>&amp;mut self</code> للتعديل، و <code>self</code> للاستهلاك.</span></li>
+  <li><b>القيمة تملك أجزاءها.</b><span>قواعد <code>ownership</code> تسري على كل جزء كما تسري على المتغيّر.</span></li>
 </ol>
 
-<p>في الفصل القادم تصف قيمة لها شكل واحد من عدة أشكال. هذا هو <code dir="ltr">enum</code>، ومعه <code dir="ltr">match</code> التي تطلب جوابًا لكل شكل. <a href="enums.html">الفصل التالي</a>.</p>
+<p>في الفصل القادم تصف قيمة لها شكل واحد من عدة أشكال. هذا هو <code>enum</code>، ومعه <code>match</code> التي تطلب جوابًا لكل شكل. <a href="enums.html">الفصل التالي</a>.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="ownership.html"><small>السابق</small><strong>ownership: من يملك البيانات</strong></a>

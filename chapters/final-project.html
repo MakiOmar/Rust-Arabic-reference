@@ -71,9 +71,9 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج ثلاثة أشياء. الأول: <code dir="ltr">thread</code>، ثم <code dir="ltr">channel</code>، ثم <code dir="ltr">Mutex</code>، وكلها من <a href="concurrency.html">فصل concurrency</a>.</p>
-  <p>الثاني: <code dir="ltr">Drop</code> من <a href="smart-pointers.html">فصل المؤشّرات الذكية</a>، أي ما يحدث حين ينتهي عمر القيمة.</p>
-  <p>الثالث: <code dir="ltr">FnOnce</code> من <a href="unsafe.html">الفصل السابق</a>، ثم علامة <code dir="ltr">?</code> مع <code dir="ltr">Option</code> من فصل الأخطاء وفصل الـ <code dir="ltr">enum</code>.</p>
+  <p>تحتاج ثلاثة أشياء. الأول: <code>thread</code>، ثم <code>channel</code>، ثم <code>Mutex</code>، وكلها من <a href="concurrency.html">فصل concurrency</a>.</p>
+  <p>الثاني: <code>Drop</code> من <a href="smart-pointers.html">فصل المؤشّرات الذكية</a>، أي ما يحدث حين ينتهي عمر القيمة.</p>
+  <p>الثالث: <code>FnOnce</code> من <a href="unsafe.html">الفصل السابق</a>، ثم علامة <code>?</code> مع <code>Option</code> من فصل الأخطاء وفصل الـ <code>enum</code>.</p>
 </div>
 
 <h2 id="plan">القسم 1. الخطة قبل الشيفرة<a class="anchor" href="#plan" aria-hidden="true">#</a></h2>
@@ -103,7 +103,7 @@
   <p class="q">توقّع: لماذا نختبر قطعة قراءة النص قبل أن نفتح باب الشبكة؟</p>
   <details>
     <summary>لأن النص لا يمكن قراءته إلا بعد فتح الباب.</summary>
-    <p>لا. النص يمكن كتابته في البرنامج نفسه، كما سنفعل في الدرس <a href="#request">الثالث</a>. الشبكة ليست شرطًا لتجربة القراءة.</p>
+    <p>لا. النص يمكن كتابته في البرنامج نفسه، كما سنفعل في القسم <a href="#request">الثالث</a>. الشبكة ليست شرطًا لتجربة القراءة.</p>
   </details>
   <details>
     <summary>حتى إن فشلت القراءة، نعرف أن الخطأ فيها، لا في الشبكة.</summary>
@@ -120,14 +120,14 @@
 
 <p>تخيّل ثلاثة طلبات تصل في وقت متقارب. لو أنشأت عاملًا جديدًا لكل طلب، صار عندك عمال بلا حد.</p>
 <p>الأوفر أن تنشئ عاملين مرة واحدة. كل عامل ينتظر. وحين يصل عمل، يأخذه عامل فارغ، ثم يعود لينتظر.</p>
-<p>هذه المجموعة اسمها <code dir="ltr">thread pool</code> (مجموعة خيوط). العامل هنا <code dir="ltr">thread</code>، كما في فصل التزامن.</p>
+<p>هذه المجموعة اسمها <code>thread pool</code> (مجموعة خيوط). العامل هنا <code>thread</code>، كما في فصل التزامن.</p>
 
-<p>العمل ينتقل إلى العامل عبر قناة. القناة اسمها <code dir="ltr">channel</code> (القناة): طرف يرسل، وطرف يستقبل.</p>
+<p>العمل ينتقل إلى العامل عبر قناة. القناة اسمها <code>channel</code> (القناة): طرف يرسل، وطرف يستقبل.</p>
 <p>والعمل نفسه دالة تُنفَّذ مرة واحدة. نوعها في المثال طويل، وسنقرأه بعد قليل.</p>
 
 <p>قبل البرنامج، انظر إلى نوع العمل وحده:</p>
 
-<pre class="snippet"><code dir="ltr">type Job = Box&lt;dyn FnOnce() + Send + 'static&gt;;</code></pre>
+<pre class="snippet"><code>type Job = Box&lt;dyn FnOnce() + Send + 'static&gt;;</code></pre>
 
 <div class="table-wrap">
 <table>
@@ -135,16 +135,16 @@
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code dir="ltr">type Job</code></td><td>اسم جديد لنوع طويل، حتى لا نعيد كتابته.</td></tr>
-    <tr><td><code dir="ltr">Box&lt;...&gt;</code></td><td>يضع القيمة في مكان ثابت الحجم. رأيته في فصل المؤشّرات الذكية.</td></tr>
-    <tr><td><code dir="ltr">dyn FnOnce()</code></td><td>دالة تُستدعى مرة واحدة، بلا معاملات. ثم إن <code dir="ltr">dyn</code> تخفي نوعها الخاص.</td></tr>
-    <tr><td><code dir="ltr">Send</code></td><td>يجوز نقل هذه القيمة إلى عامل آخر. الشرط مشروح في فصل التزامن.</td></tr>
-    <tr><td><code dir="ltr">'static</code></td><td>القيمة لا تعتمد على شيء ينتهي قبلها. العلامة <code dir="ltr">'</code> هنا بداية اسم هذه المدة.</td></tr>
+    <tr><td><code>type Job</code></td><td>اسم جديد لنوع طويل، حتى لا نعيد كتابته.</td></tr>
+    <tr><td><code>Box&lt;...&gt;</code></td><td>يضع القيمة في مكان ثابت الحجم. رأيته في فصل المؤشّرات الذكية.</td></tr>
+    <tr><td><code>dyn FnOnce()</code></td><td>دالة تُستدعى مرة واحدة، بلا معاملات. ثم إن <code>dyn</code> تخفي نوعها الخاص.</td></tr>
+    <tr><td><code>Send</code></td><td>يجوز نقل هذه القيمة إلى عامل آخر. الشرط مشروح في فصل التزامن.</td></tr>
+    <tr><td><code>'static</code></td><td>القيمة لا تعتمد على شيء ينتهي قبلها. العلامة <code>'</code> هنا بداية اسم هذه المدة.</td></tr>
   </tbody>
 </table>
 </div>
 
-<p><code dir="ltr">'static</code> هي <code dir="ltr">lifetime</code> (مدة الصلاحية): إلى متى تبقى القيمة صالحة للاستعمال. هنا نشترط ألا تحمل العمل إشارة إلى قيمة محلّية قصيرة العمر.</p>
+<p><code>'static</code> هي <code>lifetime</code> (مدة الصلاحية): إلى متى تبقى القيمة صالحة للاستعمال. هنا نشترط ألا تحمل العمل إشارة إلى قيمة محلّية قصيرة العمر.</p>
 <p>السبب أن العامل قد ينفّذ العمل بعد انتهاء الدالة التي أرسلته. فما داخل العمل يجب أن يعيش مع العامل.</p>
 
 <figure class="code" id="block-180-thread-pool">
@@ -219,27 +219,27 @@ fn main() {
   <div class="code__out">squares: [1, 4, 9]</div>
 </figure>
 
-<p>اقرأ <code dir="ltr">Pool::new</code> بالترتيب:</p>
+<p>اقرأ <code>Pool::new</code> بالترتيب:</p>
 <ol>
   <li>القناة تُنشأ أولًا. المرسل يبقى مع المجموعة، والمستقبل يذهب إلى العمال.</li>
-  <li>المستقبل واحد، والعمال اثنان. لذلك يوضع المستقبل داخل <code dir="ltr">Mutex</code>، ثم يُشارك بـ <code dir="ltr">Arc</code>. هذا ما فعلته في درس المشاركة من فصل التزامن.</li>
+  <li>المستقبل واحد، والعمال اثنان. لذلك يوضع المستقبل داخل <code>Mutex</code>، ثم يُشارك بـ <code>Arc</code>. هذا ما فعلته في درس المشاركة من فصل التزامن.</li>
   <li>الحلقة تنشئ عاملين. كل عامل ينتظر رسالة، فإن وصلت دالة شغّلها، ثم عاد ينتظر.</li>
   <li>إن أُغلق طرف الإرسال، ينتهي الانتظار، ويتوقف العامل.</li>
 </ol>
 
-<p><code dir="ltr">run</code> ترسل العمل إلى القناة. بعدها لا تعرف المجموعة متى ينتهي العمل. هي سلّمته فقط.</p>
+<p><code>run</code> ترسل العمل إلى القناة. بعدها لا تعرف المجموعة متى ينتهي العمل. هي سلّمته فقط.</p>
 
-<p>في <code dir="ltr">main</code> تُرسل ثلاثة أعداد: 3 ثم 1 ثم 2. كل عمل يحسب مربّع عدده ويحفظه في قائمة مشتركة.</p>
+<p>في <code>main</code> تُرسل ثلاثة أعداد: 3 ثم 1 ثم 2. كل عمل يحسب مربّع عدده ويحفظه في قائمة مشتركة.</p>
 <p>المربّعات هي 9 و 1 و 4. وترتيب حفظها قد يختلف، لأن أي عامل قد يسبق الآخر.</p>
-<p>لذلك يرتّب البرنامج القائمة قبل الطباعة. فيصير المطبوع ثابتًا: <code dir="ltr">squares: [1, 4, 9]</code>.</p>
+<p>لذلك يرتّب البرنامج القائمة قبل الطباعة. فيصير المطبوع ثابتًا: <code>squares: [1, 4, 9]</code>.</p>
 
-<p>قبل قراءة النتائج يحرّر <code dir="ltr">main</code> المجموعة. في الكود يظهر هذا بذكر <code dir="ltr">drop</code> ثم اسم المجموعة بين قوسين.</p>
-<p><code dir="ltr">Drop</code> (التحرير التلقائي) هنا يغلق طرف الإرسال أولًا. عندها يعرف العمال أن لا عمل جديد سيصل.</p>
+<p>قبل قراءة النتائج يحرّر <code>main</code> المجموعة. في الكود يظهر هذا بذكر <code>drop</code> ثم اسم المجموعة بين قوسين.</p>
+<p><code>Drop</code> (التحرير التلقائي) هنا يغلق طرف الإرسال أولًا. عندها يعرف العمال أن لا عمل جديد سيصل.</p>
 <p>ثم ينتظر البرنامج كل عامل حتى ينتهي. بعدها فقط تكون القائمة كاملة، فيصحّ قراءتها.</p>
 
 <div class="ask"><strong>سؤال:</strong> لماذا القفل حول المستقبل، لا حول كل عامل؟</div>
 <p>لأن المستقبل واحد. لو سحب عاملان منه في اللحظة نفسها، لتنازعا الرسالة التالية.</p>
-<p>القفل يجعل السحب يحدث لعامل واحد في كل مرة. ثم يسمح <code dir="ltr">Arc</code> للعاملين أن يصلا إلى القفل نفسه.</p>
+<p>القفل يجعل السحب يحدث لعامل واحد في كل مرة. ثم يسمح <code>Arc</code> للعاملين أن يصلا إلى القفل نفسه.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
@@ -249,7 +249,7 @@ fn main() {
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ما أكبر مربّع في مخرجات هذا المثال؟ <a class="ref-block" href="#block-180-thread-pool">(انظر الكتلة <code dir="ltr">code/chapters/180-thread-pool.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ما أكبر مربّع في مخرجات هذا المثال؟ <a class="ref-block" href="#block-180-thread-pool">(انظر الكتلة <code>code/chapters/180-thread-pool.rs</code>&#8288;)</a></p>
   <details>
     <summary>3، لأنه أكبر عدد أُرسل.</summary>
     <p>لا. العدد 3 أُرسل إلى عامل ليحسب مربّعه. المربّع هو 3 ضرب 3، أي 9.</p>
@@ -268,8 +268,8 @@ fn main() {
 <p class="learn"><b>ماذا ستتعلّم:</b> ماذا يرسل المتصفح حين تطلب صفحة، وكيف تقرأ أول سطر من ذلك النص.</p>
 
 <p>حين تكتب اسم صفحة وتضغط إدخال، لا يرسل المتصفح صورة ولا زرًا. هو يرسل نصًا.</p>
-<p>هذا النص طلب مكتوب بقواعد متفق عليها. اسم القواعد <code dir="ltr">HTTP</code> (قواعد نص الطلب والرد).</p>
-<p>والطلب نفسه اسمه <code dir="ltr">HTTP request</code> (طلب صفحة): رسالة تقول ماذا يريد المتصفح، ومن أي برنامج.</p>
+<p>هذا النص طلب مكتوب بقواعد متفق عليها. اسم القواعد <code>HTTP</code> (قواعد نص الطلب والرد).</p>
+<p>والطلب نفسه اسمه <code>HTTP request</code> (طلب صفحة): رسالة تقول ماذا يريد المتصفح، ومن أي برنامج.</p>
 
 <p>أقصر طلب تحتاجه هنا يشبه هذا:</p>
 
@@ -278,14 +278,14 @@ Host: localhost</code></pre>
 
 <p>السطر الأول ثلاث كلمات تفصلها مسافات:</p>
 <ol>
-  <li><code dir="ltr">GET</code>: نوع الطلب. معناه هنا: أعطني هذه الصفحة. الكلمة اسمها <code dir="ltr">method</code> (طريقة الطلب).</li>
-  <li><code dir="ltr">/hello</code>: اسم الصفحة المطلوبة. هذا الاسم هو <code dir="ltr">path</code> (مسار الصفحة) داخل البرنامج.</li>
-  <li><code dir="ltr">HTTP/1.1</code>: رقم قواعد الكتابة التي يتبعها المتصفح.</li>
+  <li><code>GET</code>: نوع الطلب. معناه هنا: أعطني هذه الصفحة. الكلمة اسمها <code>method</code> (طريقة الطلب).</li>
+  <li><code>/hello</code>: اسم الصفحة المطلوبة. هذا الاسم هو <code>path</code> (مسار الصفحة) داخل البرنامج.</li>
+  <li><code>HTTP/1.1</code>: رقم قواعد الكتابة التي يتبعها المتصفح.</li>
 </ol>
 
-<p>السطر <code dir="ltr">Host: localhost</code> معلومة إضافية. اسم هذا النوع من الأسطر <code dir="ltr">header</code> (سطر إضافي).</p>
+<p>السطر <code>Host: localhost</code> معلومة إضافية. اسم هذا النوع من الأسطر <code>header</code> (سطر إضافي).</p>
 <p>بعد الأسطر الإضافية يأتي سطر فارغ. السطر الفارغ يقول: انتهى الطلب.</p>
-<p>في النص الحقيقي ينتهي كل سطر بعلامتين خفيتين: رجوع ثم سطر جديد. في Rust تكتبهما <code dir="ltr">\r\n</code>.</p>
+<p>في النص الحقيقي ينتهي كل سطر بعلامتين خفيتين: رجوع ثم سطر جديد. في Rust تكتبهما <code>\r\n</code>.</p>
 
 <p>الرد أيضًا نص. أقصر رد ناجح يبدأ بسطر حالة، ثم سطر فارغ، ثم جسم الصفحة:</p>
 
@@ -293,11 +293,11 @@ Host: localhost</code></pre>
 
 hello</code></pre>
 
-<p>العدد <code dir="ltr">200</code> يعني: الطلب مفهوم، وهذه الصفحة. والعدد <code dir="ltr">404</code> يعني: لا صفحة بهذا الاسم.</p>
+<p>العدد <code>200</code> يعني: الطلب مفهوم، وهذه الصفحة. والعدد <code>404</code> يعني: لا صفحة بهذا الاسم.</p>
 <p>المتصفح يقرأ سطر الحالة أولًا، ثم يعرض الجسم. لذلك يجب أن يفصل سطر فارغ بين الأسطر الأولى والجسم.</p>
 
 <p>الدالة التي تقرأ الطلب قد تستقبل نصًا ناقصًا. المتصفح برنامج آخر، وقد يصل نص مشوّه.</p>
-<p>لذلك تعيد الدالة <code dir="ltr">Option</code>: إمّا طلب مفهوم، وإمّا لا شيء. الرفض جزء من العمل.</p>
+<p>لذلك تعيد الدالة <code>Option</code>: إمّا طلب مفهوم، وإمّا لا شيء. الرفض جزء من العمل.</p>
 
 <figure class="code" id="block-181-request">
   <div class="code__bar"><span class="code__name">code/chapters/181-request.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -347,18 +347,18 @@ bad: true
 404: HTTP/1.1 404 NOT FOUND</div>
 </figure>
 
-<p>اقرأ <code dir="ltr">parse</code> على النص <code dir="ltr">GET /hello HTTP/1.1</code>:</p>
+<p>اقرأ <code>parse</code> على النص <code>GET /hello HTTP/1.1</code>:</p>
 <ol>
-  <li><code dir="ltr">raw.lines().next()</code> تأخذ أول سطر. وعلامة <code dir="ltr">?</code> تقول: إن لم يوجد سطر، فارجع بلا طلب.</li>
-  <li><code dir="ltr">split_whitespace</code> تقسم السطر عند المسافات. فتخرج الكلمات الثلاث.</li>
-  <li>الكلمة الأولى تصير <code dir="ltr">method</code>، وقيمتها <code dir="ltr">GET</code>. والثانية تصير <code dir="ltr">path</code>، وقيمتها <code dir="ltr">/hello</code>.</li>
-  <li>الكلمة الثالثة يجب أن تبدأ بـ <code dir="ltr">HTTP/</code>. وإلا ترجع الدالة بلا طلب.</li>
-  <li>إن اكتملت الكلمات، تعيد الدالة <code dir="ltr">Request</code> فيها الطريقة والمسار.</li>
+  <li><code>raw.lines().next()</code> تأخذ أول سطر. وعلامة <code>?</code> تقول: إن لم يوجد سطر، فارجع بلا طلب.</li>
+  <li><code>split_whitespace</code> تقسم السطر عند المسافات. فتخرج الكلمات الثلاث.</li>
+  <li>الكلمة الأولى تصير <code>method</code>، وقيمتها <code>GET</code>. والثانية تصير <code>path</code>، وقيمتها <code>/hello</code>.</li>
+  <li>الكلمة الثالثة يجب أن تبدأ بـ <code>HTTP/</code>. وإلا ترجع الدالة بلا طلب.</li>
+  <li>إن اكتملت الكلمات، تعيد الدالة <code>Request</code> فيها الطريقة والمسار.</li>
 </ol>
-<p>لذلك طبع البرنامج <code dir="ltr">GET /hello</code>. ثم بنت <code dir="ltr">response</code> ردًا، وطبع البرنامج سطر حالته: <code dir="ltr">HTTP/1.1 200 OK</code>.</p>
+<p>لذلك طبع البرنامج <code>GET /hello</code>. ثم بنت <code>response</code> ردًا، وطبع البرنامج سطر حالته: <code>HTTP/1.1 200 OK</code>.</p>
 
-<p>النص <code dir="ltr">nonsense</code> ليس طلبًا. أول سطر كلمة واحدة، فلا مسار. لذلك <code dir="ltr">parse</code> تعيد لا شيء، وطُبع <code dir="ltr">bad: true</code>.</p>
-<p>والمسار <code dir="ltr">/nope</code> غير معروف لـ <code dir="ltr">response</code>، فسطر الحالة <code dir="ltr">HTTP/1.1 404 NOT FOUND</code>.</p>
+<p>النص <code>nonsense</code> ليس طلبًا. أول سطر كلمة واحدة، فلا مسار. لذلك <code>parse</code> تعيد لا شيء، وطُبع <code>bad: true</code>.</p>
+<p>والمسار <code>/nope</code> غير معروف لـ <code>response</code>، فسطر الحالة <code>HTTP/1.1 404 NOT FOUND</code>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
@@ -369,52 +369,52 @@ bad: true
   <span class="tag">خطأ شائع</span>
   <pre><code>let line = raw.lines().next().unwrap();
 let method = line.split_whitespace().next().unwrap();</code></pre>
-  <p><code dir="ltr">unwrap</code> تقول: أنا واثق أن القيمة موجودة. على طلب صحيح قد تعمل. وعلى نص فارغ توقف البرنامج.</p>
-  <p>عند حدود البرنامج، أي حيث يدخل كلام طرف آخر، لا تستعمل <code dir="ltr">unwrap</code>. أعد <code dir="ltr">Option</code> أو <code dir="ltr">Result</code>.</p>
+  <p><code>unwrap</code> تقول: أنا واثق أن القيمة موجودة. على طلب صحيح قد تعمل. وعلى نص فارغ توقف البرنامج.</p>
+  <p>عند حدود البرنامج، أي حيث يدخل كلام طرف آخر، لا تستعمل <code>unwrap</code>. أعد <code>Option</code> أو <code>Result</code>.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا تعيد <code dir="ltr">parse</code> إن وصلها النص <code dir="ltr">GET /hello</code> بلا رقم القواعد؟ <a class="ref-block" href="#block-181-request">(انظر الكتلة <code dir="ltr">code/chapters/181-request.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا تعيد <code>parse</code> إن وصلها النص <code>GET /hello</code> بلا رقم القواعد؟ <a class="ref-block" href="#block-181-request">(انظر الكتلة <code>code/chapters/181-request.rs</code>&#8288;)</a></p>
   <details>
-    <summary>طلبًا فيه <code dir="ltr">GET</code> ثم <code dir="ltr">/hello</code>، لأن الكلمتين المهمتين موجودتان.</summary>
-    <p>لا. الدالة تطلب كلمة ثالثة تبدأ بـ <code dir="ltr">HTTP/</code>. غيابها يجعل النص ناقصًا.</p>
+    <summary>طلبًا فيه <code>GET</code> ثم <code>/hello</code>، لأن الكلمتين المهمتين موجودتان.</summary>
+    <p>لا. الدالة تطلب كلمة ثالثة تبدأ بـ <code>HTTP/</code>. غيابها يجعل النص ناقصًا.</p>
   </details>
   <details>
     <summary>لا شيء، لأن الكلمة الثالثة غير موجودة.</summary>
-    <p>نعم. <code dir="ltr">parts.next()</code> للرقم تعيد لا شيء، وعلامة <code dir="ltr">?</code> تخرج من الدالة بلا طلب.</p>
+    <p>نعم. <code>parts.next()</code> للرقم تعيد لا شيء، وعلامة <code>?</code> تخرج من الدالة بلا طلب.</p>
   </details>
   <details>
-    <summary>تتوقف الدالة، لأن <code dir="ltr">unwrap</code> لا تجد الكلمة.</summary>
-    <p>لا. هذا المثال لا يستعمل <code dir="ltr">unwrap</code> في <code dir="ltr">parse</code>. هو يعيد <code dir="ltr">None</code>، والبرنامج يتابع.</p>
+    <summary>تتوقف الدالة، لأن <code>unwrap</code> لا تجد الكلمة.</summary>
+    <p>لا. هذا المثال لا يستعمل <code>unwrap</code> في <code>parse</code>. هو يعيد <code>None</code>، والبرنامج يتابع.</p>
   </details>
 </div>
 
 <h2 id="server">القسم 4. الخادم والمنفذ: باب على رقم معروف<a class="anchor" href="#server" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ما الخادم، وما المنفذ، وكيف تنتظر اتصالًا واحدًا ثم تكتب الرد.</p>
 
-<p>البرنامج الذي ينتظر الطلبات اسمه <code dir="ltr">server</code> (الخادم). والمتصفح الذي يرسل الطلب اسمه العميل.</p>
+<p>البرنامج الذي ينتظر الطلبات اسمه <code>server</code> (الخادم). والمتصفح الذي يرسل الطلب اسمه العميل.</p>
 <p>الخادم لا يبحث عن المتصفح. هو يفتح بابًا، وينتظر. من يريد صفحة يطرق هذا الباب.</p>
 
 <p>الجهاز الواحد يشغّل برامج كثيرة. وكل برنامج يحتاج رقمًا يميّز بابه عن أبواب البرامج الأخرى.</p>
-<p>هذا الرقم اسمه <code dir="ltr">port</code> (المنفذ). تشبيهه رقم شقة في مبنى: المبنى هو الجهاز، والشقة هي البرنامج.</p>
+<p>هذا الرقم اسمه <code>port</code> (المنفذ). تشبيهه رقم شقة في مبنى: المبنى هو الجهاز، والشقة هي البرنامج.</p>
 <p>المقارنة تقف عند الباب. المنفذ لا يحفظ الصفحة. هو فقط الرقم الذي يصل عليه الطرق.</p>
 
-<p>الـ <code dir="ltr">address</code> (العنوان) <code dir="ltr">127.0.0.1</code> يعني: هذا الجهاز نفسه، لا جهازًا آخر على الشبكة.</p>
-<p>وحين تكتب الـ <code dir="ltr">address</code> مع المنفذ، تفصل بينهما نقطتان، مثل <code dir="ltr">127.0.0.1:7878</code>. الرقم بعد النقطتين هو المنفذ.</p>
+<p>الـ <code>address</code> (العنوان) <code>127.0.0.1</code> يعني: هذا الجهاز نفسه، لا جهازًا آخر على الشبكة.</p>
+<p>وحين تكتب الـ <code>address</code> مع المنفذ، تفصل بينهما نقطتان، مثل <code>127.0.0.1:7878</code>. الرقم بعد النقطتين هو المنفذ.</p>
 
-<p>في المثال سنكتب المنفذ <code dir="ltr">0</code>. الصفر هنا ليس بابًا حقيقيًا. هو طلب من نظام التشغيل: اختر منفذًا فارغًا الآن.</p>
+<p>في المثال سنكتب المنفذ <code>0</code>. الصفر هنا ليس بابًا حقيقيًا. هو طلب من نظام التشغيل: اختر منفذًا فارغًا الآن.</p>
 <p>هذا يجعل المثال يعمل على أي جهاز، بلا أن يصطدم ببرنامج آخر حجز رقمًا ثابتًا.</p>
 
 <p>ثلاث خطوات تكفي لاتصال واحد:</p>
 <ol>
-  <li><code dir="ltr">bind</code>: احجز الـ <code dir="ltr">address</code> والمنفذ. بعدها يصير الباب مفتوحًا للانتظار.</li>
-  <li><code dir="ltr">accept</code>: انتظر حتى يطرق أحد. وحين يطرق، تعود محادثة خاصة بهذا الطارق.</li>
+  <li><code>bind</code>: احجز الـ <code>address</code> والمنفذ. بعدها يصير الباب مفتوحًا للانتظار.</li>
+  <li><code>accept</code>: انتظر حتى يطرق أحد. وحين يطرق، تعود محادثة خاصة بهذا الطارق.</li>
   <li>اقرأ ما أرسله، واكتب الرد في المحادثة نفسها، ثم أغلقها.</li>
 </ol>
-<p>المحادثة اسمها في المثال <code dir="ltr">stream</code> (مجرى البايتات): طرف تقرأ منه، وطرف تكتب فيه.</p>
+<p>المحادثة اسمها في المثال <code>stream</code> (مجرى البايتات): طرف تقرأ منه، وطرف تكتب فيه.</p>
 
 <p>المثال لا يحتاج متصفحًا حقيقيًا. هو يشغّل عميلًا داخل البرنامج نفسه، على عامل آخر.</p>
-<p>العميل يتصل بالـ <code dir="ltr">address</code> نفسه، ويرسل طلب <code dir="ltr">/hello</code>، ثم يقرأ الرد حتى يغلق الخادم المحادثة.</p>
+<p>العميل يتصل بالـ <code>address</code> نفسه، ويرسل طلب <code>/hello</code>، ثم يقرأ الرد حتى يغلق الخادم المحادثة.</p>
 
 <figure class="code" id="block-182-server">
   <div class="code__bar"><span class="code__name">code/chapters/182-server.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -469,36 +469,36 @@ body: hello</div>
 
 <p>تتبّع ما يحدث:</p>
 <ol>
-  <li><code dir="ltr">bind("127.0.0.1:0")</code> يحجز <code dir="ltr">address</code> محلّيًا ومنفذًا يختاره النظام.</li>
-  <li><code dir="ltr">local_addr</code> يسأل: أي <code dir="ltr">address</code> صار محجوزًا؟ والطباعة تكتفي برقم الجهاز، فتظهر <code dir="ltr">listening on 127.0.0.1</code>.</li>
-  <li>العميل يرسل <code dir="ltr">GET /hello HTTP/1.1</code>. هذا هو النص الذي شرحناه في الدرس <a href="#request">الثالث</a>.</li>
-  <li><code dir="ltr">accept</code> يعيد المحادثة. ثم تقرأ <code dir="ltr">handle</code> أول 256 بايت على الأكثر، وتحوّلها إلى نص.</li>
-  <li>إن بدأ السطر الأول بـ <code dir="ltr">GET /hello </code>، صار الجسم <code dir="ltr">hello</code>. وإلا صار الجسم <code dir="ltr">home</code>.</li>
-  <li>الرد يحمل سطر الحالة، ثم طول الجسم، ثم سطرًا فارغًا، ثم الجسم. لذلك قرأ العميل <code dir="ltr">HTTP/1.1 200 OK</code> ثم <code dir="ltr">hello</code>.</li>
+  <li><code>bind("127.0.0.1:0")</code> يحجز <code>address</code> محلّيًا ومنفذًا يختاره النظام.</li>
+  <li><code>local_addr</code> يسأل: أي <code>address</code> صار محجوزًا؟ والطباعة تكتفي برقم الجهاز، فتظهر <code>listening on 127.0.0.1</code>.</li>
+  <li>العميل يرسل <code>GET /hello HTTP/1.1</code>. هذا هو النص الذي شرحناه في القسم <a href="#request">الثالث</a>.</li>
+  <li><code>accept</code> يعيد المحادثة. ثم تقرأ <code>handle</code> أول 256 بايت على الأكثر، وتحوّلها إلى نص.</li>
+  <li>إن بدأ السطر الأول بـ <code>GET /hello </code>، صار الجسم <code>hello</code>. وإلا صار الجسم <code>home</code>.</li>
+  <li>الرد يحمل سطر الحالة، ثم طول الجسم، ثم سطرًا فارغًا، ثم الجسم. لذلك قرأ العميل <code>HTTP/1.1 200 OK</code> ثم <code>hello</code>.</li>
 </ol>
 
-<p><code dir="ltr">Content-Length</code> يخبر القارئ بعدد أحرف الجسم. هنا كلمة <code dir="ltr">hello</code> طولها 5.</p>
-<p>و <code dir="ltr">read_to_string</code> عند العميل تقرأ حتى تُغلق المحادثة. الخادم يغلقها حين تنتهي <code dir="ltr">handle</code>، فينتهي العميل، وينتهي البرنامج.</p>
+<p><code>Content-Length</code> يخبر القارئ بعدد أحرف الجسم. هنا كلمة <code>hello</code> طولها 5.</p>
+<p>و <code>read_to_string</code> عند العميل تقرأ حتى تُغلق المحادثة. الخادم يغلقها حين تنتهي <code>handle</code>، فينتهي العميل، وينتهي البرنامج.</p>
 
-<div class="ask"><strong>سؤال:</strong> لماذا طبع البرنامج <code dir="ltr">address</code> الجهاز بلا رقم المنفذ؟</div>
+<div class="ask"><strong>سؤال:</strong> لماذا طبع البرنامج <code>address</code> الجهاز بلا رقم المنفذ؟</div>
 <p>لأن سطر الطباعة طلب رقم الجهاز فقط. المنفذ موجود في الحجز، لكن هذا السطر لم يطلب طباعته.</p>
-<p>لو طبعت الـ <code dir="ltr">address</code> كاملًا، لظهر رقم منفذ قد يختلف من تشغيل إلى آخر، لأن الصفر يطلب منفذًا فارغًا.</p>
+<p>لو طبعت الـ <code>address</code> كاملًا، لظهر رقم منفذ قد يختلف من تشغيل إلى آخر، لأن الصفر يطلب منفذًا فارغًا.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>أن تخلط بين المنفذ والمسار. المنفذ رقم الباب، مثل 7878. والمسار اسم الصفحة، مثل <code dir="ltr">/hello</code>.</p>
+  <p>أن تخلط بين المنفذ والمسار. المنفذ رقم الباب، مثل 7878. والمسار اسم الصفحة، مثل <code>/hello</code>.</p>
   <p>المتصفح يحتاج الاثنين: يصل إلى الباب بالمنفذ، ثم يقول في الطلب أي صفحة يريد.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا يطبع العميل في جسم الرد إن أرسل طلب <code dir="ltr">/hello</code>؟ <a class="ref-block" href="#block-182-server">(انظر الكتلة <code dir="ltr">code/chapters/182-server.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يطبع العميل في جسم الرد إن أرسل طلب <code>/hello</code>؟ <a class="ref-block" href="#block-182-server">(انظر الكتلة <code>code/chapters/182-server.rs</code>&#8288;)</a></p>
   <details>
-    <summary><code dir="ltr">home</code>، لأن الخادم يرد بالصفحة الأولى دائمًا.</summary>
-    <p>لا. الدالة تنظر إلى أول السطر. طلب <code dir="ltr">/hello</code> يجعل الجسم <code dir="ltr">hello</code>.</p>
+    <summary><code>home</code>، لأن الخادم يرد بالصفحة الأولى دائمًا.</summary>
+    <p>لا. الدالة تنظر إلى أول السطر. طلب <code>/hello</code> يجعل الجسم <code>hello</code>.</p>
   </details>
   <details>
-    <summary><code dir="ltr">hello</code>، لأن أول السطر يبدأ بطلب تلك الصفحة.</summary>
-    <p>نعم. الشرط نجح، فكُتب الجسم <code dir="ltr">hello</code>، وهذا ما طبعه البرنامج في السطر الأخير.</p>
+    <summary><code>hello</code>، لأن أول السطر يبدأ بطلب تلك الصفحة.</summary>
+    <p>نعم. الشرط نجح، فكُتب الجسم <code>hello</code>، وهذا ما طبعه البرنامج في السطر الأخير.</p>
   </details>
   <details>
     <summary>رقم المنفذ، لأن الرد يحمل باب الخادم.</summary>
@@ -512,14 +512,14 @@ body: hello</div>
 <p>المثال السابق ينتظر طارقًا واحدًا، ويرد، ثم ينتهي. الخادم الذي تفتحه في المتصفح لا ينتهي بعد الصفحة الأولى.</p>
 <p>هو يعود إلى الباب، وينتظر الطارق التالي. هذه العودة حلقة.</p>
 
-<p>في المكتبة، المجرى الذي يعطيك المحادثات واحدة بعد الأخرى يأتي من <code dir="ltr">incoming</code> على الباب.</p>
+<p>في المكتبة، المجرى الذي يعطيك المحادثات واحدة بعد الأخرى يأتي من <code>incoming</code> على الباب.</p>
 <p>شكل الحلقة يكون هكذا، بعد أن يكون الباب قد حُجز:</p>
 
 <pre class="snippet"><code>for stream in listener.incoming() {
     // hand each connection to a worker
 }</code></pre>
 
-<p>كل دورة تعطيك محادثة جديدة. وبدل أن تعالجها بنفسك فورًا، تسلّمها إلى مجموعة العمال من الدرس <a href="#pool">الثاني</a>.</p>
+<p>كل دورة تعطيك محادثة جديدة. وبدل أن تعالجها بنفسك فورًا، تسلّمها إلى مجموعة العمال من القسم <a href="#pool">الثاني</a>.</p>
 <p>التعليق في السطر الإنجليزي معناه: سلّم كل اتصال إلى عامل. لم نضع هذا السطر في برنامج موثّق هنا، لأنه يجمع القطع ولم يُختبر في هذا الفصل كبرنامج واحد.</p>
 
 <p>حين يبقى الخادم يعمل، تظهر ثلاثة أخطار لم تظهر في المحادثة الواحدة:</p>
@@ -545,11 +545,11 @@ body: hello</div>
 
 <ol class="ladder">
   <li><b>توقّع</b><span>في مثال العمال، ماذا قد تقرأ من قائمة المربّعات لو لم تحرّر المجموعة، وقرأت القائمة فورًا؟</span></li>
-  <li><b>اشرح</b><span>لماذا يحتاج العمل الذي يُرسل إلى عامل أن يحمل <code dir="ltr">Send</code>، وأن يحمل أيضًا <code dir="ltr">'static</code>؟</span></li>
-  <li><b>أصلح</b><span>الدالة تحت السلّم تستعمل <code dir="ltr">unwrap</code> على طلب قد يكون ناقصًا. أصلحها حتى تعيد خطأ بدل أن تتوقف.</span></li>
-  <li><b>عدّل</b><span>أضف إلى <code dir="ltr">response</code> مسارًا اسمه <code dir="ltr">/boom</code> يعيد سطر الحالة <code dir="ltr">HTTP/1.1 500 INTERNAL SERVER ERROR</code>.</span></li>
-  <li><b>ابنِ</b><span>أنشئ عاملين، وأرسل إليهما الأعداد 1 و 2 و 3 و 4. اجمع ما أخذه العاملان، واطبع <code dir="ltr">total: 10</code>.</span></li>
-  <li><b>انقل</b><span>حوّل <code dir="ltr">parse</code> من الدرس <a href="#request">الثالث</a> إلى دالة تعيد <code dir="ltr">Result</code>. لكل نقص رسالة: فارغ، أو لا مسار، أو لا رقم قواعد، أو رقم غير مناسب.</span></li>
+  <li><b>اشرح</b><span>لماذا يحتاج العمل الذي يُرسل إلى عامل أن يحمل <code>Send</code>، وأن يحمل أيضًا <code>'static</code>؟</span></li>
+  <li><b>أصلح</b><span>الدالة تحت السلّم تستعمل <code>unwrap</code> على طلب قد يكون ناقصًا. أصلحها حتى تعيد خطأ بدل أن تتوقف.</span></li>
+  <li><b>عدّل</b><span>أضف إلى <code>response</code> مسارًا اسمه <code>/boom</code> يعيد سطر الحالة <code>HTTP/1.1 500 INTERNAL SERVER ERROR</code>.</span></li>
+  <li><b>ابنِ</b><span>أنشئ عاملين، وأرسل إليهما الأعداد 1 و 2 و 3 و 4. اجمع ما أخذه العاملان، واطبع <code>total: 10</code>.</span></li>
+  <li><b>انقل</b><span>حوّل <code>parse</code> من القسم <a href="#request">الثالث</a> إلى دالة تعيد <code>Result</code>. لكل نقص رسالة: فارغ، أو لا مسار، أو لا رقم قواعد، أو رقم غير مناسب.</span></li>
 </ol>
 
 <p>التمرين الثالث، بشيفرته التي قد تتوقف:</p>
@@ -568,7 +568,7 @@ body: hello</div>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: أين الخطأ بالتحديد؟</summary>
-  <p>كل <code dir="ltr">unwrap</code> على قيمة غائبة يوقف البرنامج. النص الفارغ يوقف أول <code dir="ltr">unwrap</code>. والكلمة الواحدة توقف ما بعدها.</p>
+  <p>كل <code>unwrap</code> على قيمة غائبة يوقف البرنامج. النص الفارغ يوقف أول <code>unwrap</code>. والكلمة الواحدة توقف ما بعدها.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول</summary>
@@ -577,21 +577,21 @@ body: hello</div>
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
-  <p><code dir="ltr">Send</code> لأن العمل ينتقل من خيط <code dir="ltr">main</code> إلى عامل آخر.</p>
-  <p><code dir="ltr">'static</code> لأن العامل قد ينفّذ العمل بعد انتهاء الدالة التي أرسلته. فلا يجوز أن يحمل إشارة إلى قيمة انتهت.</p>
+  <p><code>Send</code> لأن العمل ينتقل من خيط <code>main</code> إلى عامل آخر.</p>
+  <p><code>'static</code> لأن العامل قد ينفّذ العمل بعد انتهاء الدالة التي أرسلته. فلا يجوز أن يحمل إشارة إلى قيمة انتهت.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>اجعل النوع المعاد <code dir="ltr">Result</code>. واستبدل كل <code dir="ltr">unwrap</code> برفض يعيد رسالة تقول ما الناقص.</p>
-  <p>النص الفارغ مثلًا يعيد رسالة مثل <code dir="ltr">empty</code>، ولا يوقف البرنامج.</p>
+  <p>اجعل النوع المعاد <code>Result</code>. واستبدل كل <code>unwrap</code> برفض يعيد رسالة تقول ما الناقص.</p>
+  <p>النص الفارغ مثلًا يعيد رسالة مثل <code>empty</code>، ولا يوقف البرنامج.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p>أضف ذراعًا في <code dir="ltr">match</code> قبل الذراع الأخيرة:</p>
+  <p>أضف ذراعًا في <code>match</code> قبل الذراع الأخيرة:</p>
   <pre class="snippet"><code>"/boom" =&gt; String::from(
     "HTTP/1.1 500 INTERNAL SERVER ERROR\r\n\r\nerror"
 ),</code></pre>
-  <p>سطر الحالة المطبوع يكون <code dir="ltr">HTTP/1.1 500 INTERNAL SERVER ERROR</code>.</p>
+  <p>سطر الحالة المطبوع يكون <code>HTTP/1.1 500 INTERNAL SERVER ERROR</code>.</p>
 </details>
 
 <details>
@@ -636,7 +636,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين السادس: قراءة الطلب برسالة خطأ</summary>
-  <p>الطلب الكامل يطبع <code dir="ltr">GET /hello</code>. وكل نص ناقص يطبع سبب الرفض، والبرنامج لا يتوقف.</p>
+  <p>الطلب الكامل يطبع <code>GET /hello</code>. وكل نص ناقص يطبع سبب الرفض، والبرنامج لا يتوقف.</p>
   <figure class="code" id="block-ex27-request">
   <div class="code__bar"><span class="code__name">code/exercises/ex27-request.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Request {
@@ -686,9 +686,9 @@ rejected: bad version: SMTP/1.1</div>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب برنامجًا يحجز <code dir="ltr">127.0.0.1:0</code>، ويستقبل اتصالين. سلّم كل اتصال إلى مجموعة بعاملين.</p>
-  <p>اجعل الرد على الطلب الأول يحمل <code dir="ltr">hello</code>، وعلى الثاني يحمل <code dir="ltr">home</code>. ثم اطبع الردّين بعد إغلاق المجموعة.</p>
-  <p>إن نسيت لماذا ينتظر التحرير العمال، فارجع إلى الدرس <a href="#pool">الثاني</a> ثم عُد.</p>
+  <p>اكتب برنامجًا يحجز <code>127.0.0.1:0</code>، ويستقبل اتصالين. سلّم كل اتصال إلى مجموعة بعاملين.</p>
+  <p>اجعل الرد على الطلب الأول يحمل <code>hello</code>، وعلى الثاني يحمل <code>home</code>. ثم اطبع الردّين بعد إغلاق المجموعة.</p>
+  <p>إن نسيت لماذا ينتظر التحرير العمال، فارجع إلى القسم <a href="#pool">الثاني</a> ثم عُد.</p>
 </div>
 
 <h2 id="summary">القسم 7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -698,10 +698,10 @@ rejected: bad version: SMTP/1.1</div>
   <li><b>مجموعة العمال عدد ثابت ينتظر عملًا.</b><span>والتحرير يغلق الإرسال ثم ينتظر العمال.</span></li>
   <li><b>المتصفح يرسل طلبًا نصّيًا.</b><span>أول سطر فيه الطريقة والمسار ورقم القواعد.</span></li>
   <li><b>الخادم ينتظر على منفذ.</b><span>والمنفذ رقم الباب، لا اسم الصفحة.</span></li>
-  <li><b>النص القادم من طرف آخر يُفحص.</b><span>والنقص يعيد خطأ، ولا يوقف البرنامج بـ <code dir="ltr">unwrap</code>.</span></li>
+  <li><b>النص القادم من طرف آخر يُفحص.</b><span>والنقص يعيد خطأ، ولا يوقف البرنامج بـ <code>unwrap</code>.</span></li>
 </ol>
 
-<p>هذا آخر فصل في ترتيب القراءة. بقي خارج هذه الصفحات ما لا يكفي له مثال واحد: حماية الخادم، ومكتبة تشغيل مثل <code dir="ltr">tokio</code> إن أردت انتظارًا بأسلوب <a href="async.html">فصل async</a>.</p>
+<p>هذا آخر فصل في ترتيب القراءة. بقي خارج هذه الصفحات ما لا يكفي له مثال واحد: حماية الخادم، ومكتبة تشغيل مثل <code>tokio</code> إن أردت انتظارًا بأسلوب <a href="async.html">فصل async</a>.</p>
 
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">

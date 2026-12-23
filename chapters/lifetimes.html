@@ -70,7 +70,7 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج <code dir="ltr">reference</code> (المرجع) ثم <code dir="ltr">borrow</code> (الاستعارة) من <a href="ownership.html">فصل ownership</a>: الإشارة تقرأ القيمة ولا تملكها.</p>
+  <p>تحتاج <code>reference</code> (المرجع) ثم <code>borrow</code> (الاستعارة) من <a href="ownership.html">فصل ownership</a>: الإشارة تقرأ القيمة ولا تملكها.</p>
   <p>وتحتاج أن القيمة تنتهي عند آخر موضع تحتاجها فيه. وتحتاج الزاوية من <a href="generics.html">فصل generics</a>.</p>
 </div>
 
@@ -93,20 +93,20 @@ println!("{chosen}");</code></pre>
 <div class="table-wrap">
 <table>
   <thead>
-    <tr><th>السطر</th><th><code dir="ltr">first</code></th><th><code dir="ltr">second</code></th><th><code dir="ltr">chosen</code></th></tr>
+    <tr><th>السطر</th><th><code>first</code></th><th><code>second</code></th><th><code>chosen</code></th></tr>
   </thead>
   <tbody>
-    <tr><td>إنشاء <code dir="ltr">first</code></td><td>يبدأ</td><td>لم يوجد</td><td>لم يوجد</td></tr>
-    <tr><td>إنشاء <code dir="ltr">second</code></td><td>باقٍ</td><td>يبدأ</td><td>لم يوجد</td></tr>
-    <tr><td><code dir="ltr">chosen</code> يشير إلى <code dir="ltr">first</code></td><td>باقٍ</td><td>باقٍ</td><td>يبدأ، ويعتمد على <code dir="ltr">first</code></td></tr>
+    <tr><td>إنشاء <code>first</code></td><td>يبدأ</td><td>لم يوجد</td><td>لم يوجد</td></tr>
+    <tr><td>إنشاء <code>second</code></td><td>باقٍ</td><td>يبدأ</td><td>لم يوجد</td></tr>
+    <tr><td><code>chosen</code> يشير إلى <code>first</code></td><td>باقٍ</td><td>باقٍ</td><td>يبدأ، ويعتمد على <code>first</code></td></tr>
     <tr><td>الطباعة</td><td>ما زال لازمًا</td><td>باقٍ</td><td>يُستعمل هنا</td></tr>
     <tr><td>بعد الطباعة</td><td>يمكن أن ينتهي</td><td>يمكن أن ينتهي</td><td>ينتهي مع آخر استعمال</td></tr>
   </tbody>
 </table>
 </div>
 
-<p><code dir="ltr">chosen</code> صالح ما دام <code dir="ltr">first</code> صالحًا. الطباعة حدثت قبل نهاية <code dir="ltr">first</code>، لذلك هذا الترتيب مقبول.</p>
-<p>لو طُبع <code dir="ltr">chosen</code> بعد نهاية <code dir="ltr">first</code>، لرفض المترجم السطر. هذا الرفض هو موضوع درس لاحق في هذا الفصل.</p>
+<p><code>chosen</code> صالح ما دام <code>first</code> صالحًا. الطباعة حدثت قبل نهاية <code>first</code>، لذلك هذا الترتيب مقبول.</p>
+<p>لو طُبع <code>chosen</code> بعد نهاية <code>first</code>، لرفض المترجم السطر. هذا الرفض هو موضوع درس لاحق في هذا الفصل.</p>
 
 <div class="predict" data-kind="concept">
   <p class="q">توقّع: الإشارة تشير إلى قيمة، ثم انتهت القيمة. ماذا يحدث إن حاولت قراءة الإشارة بعد ذلك؟</p>
@@ -125,29 +125,29 @@ println!("{chosen}");</code></pre>
 </div>
 
 <h2 id="meaning">القسم 2. الاسم يربط موضعين، ولا يطيل العمر<a class="anchor" href="#meaning" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ماذا تعني <code dir="ltr">'a</code> حقًّا، ولماذا لا تجعل القيمة تعيش أطول.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> ماذا تعني <code>'a</code> حقًّا، ولماذا لا تجعل القيمة تعيش أطول.</p>
 
-<p>الاسم <code dir="ltr">lifetime</code> (مدة الصلاحية) يوحي بأنك تحدّد مدة بالثواني أو بعدد الأسطر. هذا الفهم يربك من يقرؤه أول مرة.</p>
-<p><b><code dir="ltr">'a</code> اسم لعلاقة: هذه الإشارة، وهذه القيمة، والاثنتان مربوطتان. الإشارة لا تُستعمل بعد انتهاء ما رُبطت به.</b></p>
+<p>الاسم <code>lifetime</code> (مدة الصلاحية) يوحي بأنك تحدّد مدة بالثواني أو بعدد الأسطر. هذا الفهم يربك من يقرؤه أول مرة.</p>
+<p><b><code>'a</code> اسم لعلاقة: هذه الإشارة، وهذه القيمة، والاثنتان مربوطتان. الإشارة لا تُستعمل بعد انتهاء ما رُبطت به.</b></p>
 
 <div class="two">
-  <div><b>فهم يضلّل</b><span><code dir="ltr">'a</code> مدة تختارها، فتطول حياة الإشارة.</span></div>
-  <div><b>المعنى المقصود</b><span><code dir="ltr">'a</code> رباط بين مواضع. الكتابة تصف الرباط، ولا تغيّر نهاية القيمة.</span></div>
+  <div><b>فهم يضلّل</b><span><code>'a</code> مدة تختارها، فتطول حياة الإشارة.</span></div>
+  <div><b>المعنى المقصود</b><span><code>'a</code> رباط بين مواضع. الكتابة تصف الرباط، ولا تغيّر نهاية القيمة.</span></div>
 </div>
 
-<p>لذلك لا تستطيع أن تطيل عمر قيمة بكتابة <code dir="ltr">'a</code>. إن انتهت القيمة في السطر 6، فالإشارة المربوطة بها لا تُقرأ بعد ذلك السطر، مهما كان الاسم الذي كتبته.</p>
+<p>لذلك لا تستطيع أن تطيل عمر قيمة بكتابة <code>'a</code>. إن انتهت القيمة في السطر 6، فالإشارة المربوطة بها لا تُقرأ بعد ذلك السطر، مهما كان الاسم الذي كتبته.</p>
 <p>وحين تربط معاملين بالاسم نفسه، فالنتيجة المربوطة بهما تبقى صالحة فقط ما دام الاثنان صالحين معًا. الذي ينتهي أولًا هو الذي يحكم.</p>
 
 <div class="ask"><strong>سؤال:</strong> لماذا لا يختار المترجم أطول القيمتين ويعيد نتيجته عليها؟</div>
 <p>لأن الدالة قد تعيد أيًّا من النصّين. المترجم لا يعرف، قبل التشغيل، أيّهما أطول. فيربط النتيجة بالاثنين، ويأخذ الحدّ الأضيق.</p>
 
 <h2 id="syntax">القسم 3. كتابة الرباط في دالة<a class="anchor" href="#syntax" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> أين تُعلن <code dir="ltr">'a</code>، وماذا يعني ذلك للنتيجة التي تعيدها الدالة.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> أين تُعلن <code>'a</code>، وماذا يعني ذلك للنتيجة التي تعيدها الدالة.</p>
 
-<p>الإعلان يُكتب بعد اسم الدالة، داخل الزاوية نفسها التي عرفتها للأنواع. قبل الاسم علامة اقتباس مفردة: <code dir="ltr">'a</code>.</p>
-<p>ثم تضع <code dir="ltr">'a</code> بعد <code dir="ltr">&amp;</code> في كل موضع تريد ربطه بهذا الاسم.</p>
+<p>الإعلان يُكتب بعد اسم الدالة، داخل الزاوية نفسها التي عرفتها للأنواع. قبل الاسم علامة اقتباس مفردة: <code>'a</code>.</p>
+<p>ثم تضع <code>'a</code> بعد <code>&amp;</code> في كل موضع تريد ربطه بهذا الاسم.</p>
 
-<pre class="snippet"><code dir="ltr">fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str</code></pre>
+<pre class="snippet"><code>fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str</code></pre>
 
 <div class="table-wrap">
 <table>
@@ -155,10 +155,10 @@ println!("{chosen}");</code></pre>
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code dir="ltr">&lt;'a&gt;</code></td><td>أعلن اسم رباط. ليس نوعًا، وليس قيمة.</td></tr>
-    <tr><td><code dir="ltr">&amp;'a str</code></td><td>إشارة إلى نص، مربوطة بالاسم <code dir="ltr">'a</code>.</td></tr>
-    <tr><td><code dir="ltr">x</code> ثم <code dir="ltr">y</code></td><td>المعاملان مربوطان بالاسم نفسه.</td></tr>
-    <tr><td><code dir="ltr">-&gt; &amp;'a str</code></td><td>النتيجة مربوطة بذلك الاسم أيضًا.</td></tr>
+    <tr><td><code>&lt;'a&gt;</code></td><td>أعلن اسم رباط. ليس نوعًا، وليس قيمة.</td></tr>
+    <tr><td><code>&amp;'a str</code></td><td>إشارة إلى نص، مربوطة بالاسم <code>'a</code>.</td></tr>
+    <tr><td><code>x</code> ثم <code>y</code></td><td>المعاملان مربوطان بالاسم نفسه.</td></tr>
+    <tr><td><code>-&gt; &amp;'a str</code></td><td>النتيجة مربوطة بذلك الاسم أيضًا.</td></tr>
   </tbody>
 </table>
 </div>
@@ -185,22 +185,22 @@ fn main() {
 </figure>
 
 <ol>
-  <li>الدالة تقارن الطولين بـ <code dir="ltr">len</code>. إن كان <code dir="ltr">x</code> أطول أعادته، وإلا أعادت <code dir="ltr">y</code>.</li>
-  <li><code dir="ltr">first</code> نص يملكه المتغيّر. أما <code dir="ltr">second</code> فنص مكتوب في الكود.</li>
-  <li><code dir="ltr">longest(&amp;first, second)</code> تمرّر إشارة إلى <code dir="ltr">first</code>، وتمرّر <code dir="ltr">second</code> كما هو لأن نوعه أصلًا إشارة إلى نص.</li>
-  <li>طول «طويل جدًا» أكبر من طول «قصير»، فأعادت الدالة الإشارة إلى <code dir="ltr">first</code>.</li>
-  <li>الطباعة حدثت و <code dir="ltr">first</code> ما زال موجودًا، لذلك طُبع <code>طويل جدًا</code>.</li>
+  <li>الدالة تقارن الطولين بـ <code>len</code>. إن كان <code>x</code> أطول أعادته، وإلا أعادت <code>y</code>.</li>
+  <li><code>first</code> نص يملكه المتغيّر. أما <code>second</code> فنص مكتوب في الكود.</li>
+  <li><code>longest(&amp;first, second)</code> تمرّر إشارة إلى <code>first</code>، وتمرّر <code>second</code> كما هو لأن نوعه أصلًا إشارة إلى نص.</li>
+  <li>طول «طويل جدًا» أكبر من طول «قصير»، فأعادت الدالة الإشارة إلى <code>first</code>.</li>
+  <li>الطباعة حدثت و <code>first</code> ما زال موجودًا، لذلك طُبع <code>طويل جدًا</code>.</li>
 </ol>
 
 <div class="table-wrap">
 <table>
   <thead>
-    <tr><th>السطر في <code dir="ltr">main</code></th><th><code dir="ltr">first</code></th><th>نتيجة <code dir="ltr">longest</code></th></tr>
+    <tr><th>السطر في <code>main</code></th><th><code>first</code></th><th>نتيجة <code>longest</code></th></tr>
   </thead>
   <tbody>
-    <tr><td>إنشاء <code dir="ltr">first</code></td><td>يبدأ</td><td>لم توجد</td></tr>
+    <tr><td>إنشاء <code>first</code></td><td>يبدأ</td><td>لم توجد</td></tr>
     <tr><td>الاستدعاء والطباعة</td><td>باقٍ</td><td>تُستعمل هنا، وهي تشير إلى النص الأطول</td></tr>
-    <tr><td>نهاية <code dir="ltr">main</code></td><td>ينتهي</td><td>لا تُستعمل بعد هذا الموضع</td></tr>
+    <tr><td>نهاية <code>main</code></td><td>ينتهي</td><td>لا تُستعمل بعد هذا الموضع</td></tr>
   </tbody>
 </table>
 </div>
@@ -211,7 +211,7 @@ fn main() {
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: نتيجة <code dir="ltr">longest</code> مربوطة بالمعاملَين. ماذا يحدث إن استُعملت بعد انتهاء إحدى القيمتين؟ <a class="ref-block" href="#block-60-lifetime-longest">(انظر الكتلة <code dir="ltr">code/chapters/60-lifetime-longest.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: نتيجة <code>longest</code> مربوطة بالمعاملَين. ماذا يحدث إن استُعملت بعد انتهاء إحدى القيمتين؟ <a class="ref-block" href="#block-60-lifetime-longest">(انظر الكتلة <code>code/chapters/60-lifetime-longest.rs</code>&#8288;)</a></p>
   <details>
     <summary>تعمل، لأن النتيجة تأخذ عمر القيمة الأطول.</summary>
     <p>لا. الرباط يأخذ الحدّ الأضيق. يكفي أن تنتهي قيمة واحدة حتى تصير النتيجة غير مضمونة.</p>
@@ -230,7 +230,7 @@ fn main() {
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف يحمل النوع إشارة، وما الشرط الذي يقبله المترجم.</p>
 
 <p>تريد أن تحفظ جزءًا من نص، بلا نسخ الحروف. الجزء إشارة إلى النص الأصلي.</p>
-<p><b>النوع الذي يحفظ إشارة يكتب <code dir="ltr">'a</code> في تعريفه. النسخة لا تُستعمل بعد انتهاء النص الذي تشير إليه.</b></p>
+<p><b>النوع الذي يحفظ إشارة يكتب <code>'a</code> في تعريفه. النسخة لا تُستعمل بعد انتهاء النص الذي تشير إليه.</b></p>
 
 <figure class="code" id="block-61-lifetime-struct">
   <div class="code__bar"><span class="code__name">code/chapters/61-lifetime-struct.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -249,29 +249,29 @@ fn main() {
 </figure>
 
 <ol>
-  <li><code dir="ltr">Excerpt&lt;'a&gt;</code> يعلن الرباط. الموضع <code dir="ltr">part</code> نوعه <code dir="ltr">&amp;'a str</code>.</li>
-  <li><code dir="ltr">novel</code> يحمل الجملة كلها. يبدأ في أول <code dir="ltr">main</code>.</li>
-  <li><code dir="ltr">split</code> يقسم النص عند النقطة. <code dir="ltr">next</code> يأخذ القطعة الأولى، و <code dir="ltr">expect</code> تتوقف إن لم توجد قطعة.</li>
-  <li><code dir="ltr">excerpt</code> يحفظ إشارة إلى تلك القطعة. القطعة جزء من <code dir="ltr">novel</code>، لذلك يعتمد <code dir="ltr">excerpt</code> على بقاء <code dir="ltr">novel</code>.</li>
+  <li><code>Excerpt&lt;'a&gt;</code> يعلن الرباط. الموضع <code>part</code> نوعه <code>&amp;'a str</code>.</li>
+  <li><code>novel</code> يحمل الجملة كلها. يبدأ في أول <code>main</code>.</li>
+  <li><code>split</code> يقسم النص عند النقطة. <code>next</code> يأخذ القطعة الأولى، و <code>expect</code> تتوقف إن لم توجد قطعة.</li>
+  <li><code>excerpt</code> يحفظ إشارة إلى تلك القطعة. القطعة جزء من <code>novel</code>، لذلك يعتمد <code>excerpt</code> على بقاء <code>novel</code>.</li>
   <li>الطباعة حدثت والقيمتان باقيتان، فظهر <code>في البدء كان النص</code>.</li>
 </ol>
 
 <div class="table-wrap">
 <table>
   <thead>
-    <tr><th>الموضع</th><th><code dir="ltr">novel</code></th><th><code dir="ltr">excerpt</code></th></tr>
+    <tr><th>الموضع</th><th><code>novel</code></th><th><code>excerpt</code></th></tr>
   </thead>
   <tbody>
-    <tr><td>إنشاء <code dir="ltr">novel</code></td><td>يبدأ</td><td>لم يوجد</td></tr>
-    <tr><td>بناء <code dir="ltr">excerpt</code></td><td>باقٍ، والإشارة منه</td><td>يبدأ</td></tr>
-    <tr><td>طباعة <code dir="ltr">excerpt.part</code></td><td>ما زال لازمًا</td><td>يُستعمل هنا</td></tr>
+    <tr><td>إنشاء <code>novel</code></td><td>يبدأ</td><td>لم يوجد</td></tr>
+    <tr><td>بناء <code>excerpt</code></td><td>باقٍ، والإشارة منه</td><td>يبدأ</td></tr>
+    <tr><td>طباعة <code>excerpt.part</code></td><td>ما زال لازمًا</td><td>يُستعمل هنا</td></tr>
     <tr><td>بعد آخر استعمال</td><td>يمكن أن ينتهي</td><td>ينتهي، ولا يُقرأ بعده</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>لو انتهى <code dir="ltr">novel</code> قبل طباعة <code dir="ltr">excerpt</code>، لرفض المترجم الطباعة. الإشارة داخل <code dir="ltr">excerpt</code> لا تعيش بعد النص.</p>
-<p><code dir="ltr">field</code> (الحقل) هنا هو الموضع داخل النوع، كما في فصل <bdi>struct</bdi>. كتبنا <code dir="ltr">part</code> إشارة، لا نصًا مستقلًا.</p>
+<p>لو انتهى <code>novel</code> قبل طباعة <code>excerpt</code>، لرفض المترجم الطباعة. الإشارة داخل <code>excerpt</code> لا تعيش بعد النص.</p>
+<p><code>field</code> (الحقل) هنا هو الموضع داخل النوع، كما في فصل <bdi>struct</bdi>. كتبنا <code>part</code> إشارة، لا نصًا مستقلًا.</p>
 
 <h2 id="missing">القسم 5. رسالة الخطأ: إشارة بلا مصدر في التوقيع<a class="anchor" href="#missing" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ماذا يطلب المترجم حين تعيد الدالة إشارة ولا يظهر في التوقيع من أين جاءت.</p>
@@ -307,24 +307,24 @@ For more information about this error, try `rustc --explain E0106`.</div>
       <dt>معنى الرسالة</dt>
       <dd>missing <bdi>lifetime</bdi> specifier معناها «اسم الرباط ناقص». النوع العائد إشارة، والتوقيع لم يقل إلى متى تبقى.</dd>
       <dt>أين الخطأ؟</dt>
-      <dd>في السطر 1، عند <code dir="ltr">&amp;String</code>. الدالة <code dir="ltr">dangle</code> لا تأخذ أي معامل.</dd>
+      <dd>في السطر 1، عند <code>&amp;String</code>. الدالة <code>dangle</code> لا تأخذ أي معامل.</dd>
       <dt>ماذا كان ينتظر؟</dt>
       <dd>كلمة expected named <bdi>lifetime</bdi> معناها أنه توقّع اسم رباط مكتوبًا، أو معاملًا يدخل وتخرج منه الإشارة.</dd>
       <dt>ماذا وجد؟</dt>
       <dd>وجد إشارة بلا اسم. وسطر help يقول إن القيمة العائدة مستعارة، ولا توجد قيمة في التوقيع تُستعار منها.</dd>
       <dt>كيف تصلحه؟</dt>
-      <dd>أعد النص نفسه لا إشارة إليه. هذا ما يقترحه سطر help الأخير: <code dir="ltr">fn dangle() -&gt; String</code>.</dd>
+      <dd>أعد النص نفسه لا إشارة إليه. هذا ما يقترحه سطر help الأخير: <code>fn dangle() -&gt; String</code>.</dd>
     </dl>
   </div>
 </div>
 
-<p>سطر help يقترح أيضًا <code dir="ltr">'static</code>. هذا أطول رباط معروف، وليس حلّ هذه الدالة. النص المحلي لا يعيش مدة البرنامج.</p>
+<p>سطر help يقترح أيضًا <code>'static</code>. هذا أطول رباط معروف، وليس حلّ هذه الدالة. النص المحلي لا يعيش مدة البرنامج.</p>
 <p>ولو كتبت اسم رباط وبقي الجسم يعيد إشارة إلى النص المحلي، لرفض المترجم الجسم. الاسم لا يطيل عمر النص.</p>
 <p>شرح الرسالة أوسع في صفحة <a href="../errors/e0106.html">E0106</a>.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>لا تصلح هذه الدالة بإضافة <code dir="ltr">'static</code>. أعد القيمة التي تملكها الدالة، أو أعد إشارة جاءت من معامل دخل من الخارج.</p>
+  <p>لا تصلح هذه الدالة بإضافة <code>'static</code>. أعد القيمة التي تملكها الدالة، أو أعد إشارة جاءت من معامل دخل من الخارج.</p>
 </div>
 
 <h2 id="outlive">القسم 6. رسالة الخطأ: القيمة لا تبقى إلى سطر الاستعمال<a class="anchor" href="#outlive" aria-hidden="true">#</a></h2>
@@ -353,15 +353,15 @@ For more information about this error, try `rustc --explain E0597`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى الرسالة</dt>
-      <dd>does not live long enough معناها «لا يبقى مدة كافية». القيمة <code dir="ltr">short</code> تنتهي قبل آخر استعمال للإشارة إليها.</dd>
+      <dd>does not live long enough معناها «لا يبقى مدة كافية». القيمة <code>short</code> تنتهي قبل آخر استعمال للإشارة إليها.</dd>
       <dt>أين الخطأ؟</dt>
-      <dd>في السطر 5، عند <code dir="ltr">&amp;short</code>. هناك حُفظت الإشارة في <code dir="ltr">kept</code>.</dd>
+      <dd>في السطر 5، عند <code>&amp;short</code>. هناك حُفظت الإشارة في <code>kept</code>.</dd>
       <dt>ماذا حدث للقيم؟</dt>
-      <dd><code dir="ltr">short</code> يبدأ في السطر 4. الكتلة تنتهي في السطر 6، وهناك ينتهي <code dir="ltr">short</code>. الطباعة في السطر 7 تستعمل <code dir="ltr">kept</code>.</dd>
+      <dd><code>short</code> يبدأ في السطر 4. الكتلة تنتهي في السطر 6، وهناك ينتهي <code>short</code>. الطباعة في السطر 7 تستعمل <code>kept</code>.</dd>
       <dt>ماذا كان ينتظر؟</dt>
       <dd>كان ينتظر أن تبقى القيمة حتى السطر 7، لأن الإشارة تُقرأ هناك.</dd>
       <dt>كيف تصلحه؟</dt>
-      <dd>انقل النص نفسه إلى <code dir="ltr">kept</code> بدل الإشارة. عندها يملك <code dir="ltr">kept</code> النص، ولا يعتمد على اسم انتهى.</dd>
+      <dd>انقل النص نفسه إلى <code>kept</code> بدل الإشارة. عندها يملك <code>kept</code> النص، ولا يعتمد على اسم انتهى.</dd>
     </dl>
   </div>
 </div>
@@ -371,18 +371,18 @@ For more information about this error, try `rustc --explain E0597`.</div>
 <div class="table-wrap">
 <table>
   <thead>
-    <tr><th>السطر</th><th><code dir="ltr">short</code></th><th><code dir="ltr">kept</code></th></tr>
+    <tr><th>السطر</th><th><code>short</code></th><th><code>kept</code></th></tr>
   </thead>
   <tbody>
     <tr><td>4</td><td>يبدأ، والنص «سطر»</td><td>موجود، وبلا قيمة بعد</td></tr>
-    <tr><td>5</td><td>باقٍ</td><td>يحفظ إشارة إلى <code dir="ltr">short</code></td></tr>
+    <tr><td>5</td><td>باقٍ</td><td>يحفظ إشارة إلى <code>short</code></td></tr>
     <tr><td>6</td><td>ينتهي مع نهاية الكتلة</td><td>الإشارة صارت بلا صاحب</td></tr>
     <tr><td>7</td><td>غير موجود</td><td>الطباعة تطلب الإشارة، فيرفض المترجم</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>الإصلاح ينقل النص: <code dir="ltr">kept = short;</code>. بعد النقل يملك <code dir="ltr">kept</code> الحروف، والطباعة في السطر 7 تقرأ ما يملكه.</p>
+<p>الإصلاح ينقل النص: <code>kept = short;</code>. بعد النقل يملك <code>kept</code> الحروف، والطباعة في السطر 7 تقرأ ما يملكه.</p>
 <p>صفحة <a href="../errors/e0597.html">E0597</a> تعرض الكود والإصلاح كاملين.</p>
 
 <div class="note note--rule">
@@ -393,19 +393,19 @@ For more information about this error, try `rustc --explain E0597`.</div>
 <h2 id="static">القسم 7. متى لا تكتب الرباط، وما معنى static<a class="anchor" href="#static" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> القواعد التي تجعل المترجم يكمل الاسم وحده، ومعنى الرباط الذي يعيش مدة البرنامج.</p>
 
-<p>معظم الدوال التي تعيد إشارة لا تكتب <code dir="ltr">'a</code>. المترجم يطبّق قواعد ثابتة، فإن كفت أغناك عن الكتابة.</p>
-<p>هذا الإكمال وحده اسمه <code dir="ltr">elision</code> (الإغفال). معناه أن الاسم غائب من الكتابة، وحاضر في فحص المترجم.</p>
+<p>معظم الدوال التي تعيد إشارة لا تكتب <code>'a</code>. المترجم يطبّق قواعد ثابتة، فإن كفت أغناك عن الكتابة.</p>
+<p>هذا الإكمال وحده اسمه <code>elision</code> (الإغفال). معناه أن الاسم غائب من الكتابة، وحاضر في فحص المترجم.</p>
 
 <ol class="rules">
   <li><b>لكل إشارة داخلة اسم خاص.</b><span>إن كانت الدالة تأخذ إشارتين، فلكل واحدة رباطها قبل أي إكمال للنتيجة.</span></li>
   <li><b>إن بقي رباط داخل واحد فقط، أخذته النتيجة.</b><span>دالة بمعامل نصّي واحد تعيد إشارة من ذلك المعامل.</span></li>
-  <li><b>إن وُجد <code dir="ltr">&amp;self</code>، أخذت النتيجة رباطه.</b><span>الدالة التي تقرأ النوع وتعيد جزءًا منه تربط النتيجة بصاحبها.</span></li>
+  <li><b>إن وُجد <code>&amp;self</code>، أخذت النتيجة رباطه.</b><span>الدالة التي تقرأ النوع وتعيد جزءًا منه تربط النتيجة بصاحبها.</span></li>
 </ol>
 
-<p>إن بقي معاملان بلا <code dir="ltr">self</code>، ولم يبق رباط واحد فقط، فالمترجم لا يختار. يطلب منك أن تكتب الرباط. هذا سبب وجود الدرس <a href="#syntax">الثالث</a>.</p>
+<p>إن بقي معاملان بلا <code>self</code>، ولم يبق رباط واحد فقط، فالمترجم لا يختار. يطلب منك أن تكتب الرباط. هذا سبب وجود القسم <a href="#syntax">الثالث</a>.</p>
 
-<p><code dir="ltr">'static</code> اسم جاهز لرباط خاص: القيمة المشار إليها تبقى مدة البرنامج كله. النص المكتوب داخل الكود من هذا النوع، مثل <code>"قصير"</code>.</p>
-<p>لا تعط <code dir="ltr">'static</code> لقيمة أنشأتها داخل دالة. تلك القيمة تنتهي مع نهاية الدالة، والاسم الطويل لا يغيّر ذلك.</p>
+<p><code>'static</code> اسم جاهز لرباط خاص: القيمة المشار إليها تبقى مدة البرنامج كله. النص المكتوب داخل الكود من هذا النوع، مثل <code>"قصير"</code>.</p>
+<p>لا تعط <code>'static</code> لقيمة أنشأتها داخل دالة. تلك القيمة تنتهي مع نهاية الدالة، والاسم الطويل لا يغيّر ذلك.</p>
 
 <figure class="code" id="block-190-elision">
   <div class="code__bar"><span class="code__name">code/chapters/190-elision.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -453,14 +453,14 @@ longest: longer</div>
 </figure>
 
 <ol>
-  <li><code dir="ltr">first_word</code> تأخذ إشارة واحدة وتعيد إشارة. الرباط مكتمل وحده، لذلك لم تُكتب <code dir="ltr">'a</code>. طُبع <code dir="ltr">first: alpha</code>.</li>
-  <li><code dir="ltr">word</code> تأخذ <code dir="ltr">&amp;self</code> وتعيد جزءًا من النص المحفوظ. طُبع <code dir="ltr">word: held</code>.</li>
-  <li><code dir="ltr">longest</code> تأخذ إشارتين. هنا كُتب <code dir="ltr">'a</code> لأن القواعد لا تختار بين المعاملين. طُبع <code dir="ltr">longest: longer</code>.</li>
+  <li><code>first_word</code> تأخذ إشارة واحدة وتعيد إشارة. الرباط مكتمل وحده، لذلك لم تُكتب <code>'a</code>. طُبع <code>first: alpha</code>.</li>
+  <li><code>word</code> تأخذ <code>&amp;self</code> وتعيد جزءًا من النص المحفوظ. طُبع <code>word: held</code>.</li>
+  <li><code>longest</code> تأخذ إشارتين. هنا كُتب <code>'a</code> لأن القواعد لا تختار بين المعاملين. طُبع <code>longest: longer</code>.</li>
 </ol>
 
-<p><code dir="ltr">text[..index]</code> تأخذ قطعة من النص حتى موضع الفراغ. هذه القطعة إشارة إلى النص الأصلي، من فصل <bdi>ownership</bdi>.</p>
+<p><code>text[..index]</code> تأخذ قطعة من النص حتى موضع الفراغ. هذه القطعة إشارة إلى النص الأصلي، من فصل <bdi>ownership</bdi>.</p>
 
-<div class="ask"><strong>سؤال:</strong> هل غياب <code dir="ltr">'a</code> من <code dir="ltr">first_word</code> يعني أن النتيجة بلا رباط؟</div>
+<div class="ask"><strong>سؤال:</strong> هل غياب <code>'a</code> من <code>first_word</code> يعني أن النتيجة بلا رباط؟</div>
 <p>لا. الرباط موجود، والمترجم كتبه في الفحص. أنت فقط لم تحتج إلى كتابته، لأن المصدر واحد.</p>
 
 <h2 id="hrtb">القسم 8. رباط لكل استدعاء على حدة<a class="anchor" href="#hrtb" aria-hidden="true">#</a></h2>
@@ -468,11 +468,11 @@ longest: longer</div>
 
 <p>أحيانًا تأخذ الدالة عملًا صغيرًا، وتمرّر إليه نصًا. العمل يعيد إشارة إلى ذلك النص.</p>
 <p>العمر هنا ليس عمرًا واحدًا ثابتًا في البرنامج. كل استدعاء قد يمرّر نصًا بدأ في سطر مختلف.</p>
-<p><b><code dir="ltr">for&lt;'a&gt;</code> تعني: هذا العمل يقبل الإشارة مهما كان رباطها في ذلك الاستدعاء.</b></p>
+<p><b><code>for&lt;'a&gt;</code> تعني: هذا العمل يقبل الإشارة مهما كان رباطها في ذلك الاستدعاء.</b></p>
 
-<pre class="snippet"><code dir="ltr">|text| &amp;text[..1]</code></pre>
-<p>هذا الشكل دالة صغيرة بلا اسم. <code dir="ltr">|text|</code> هو المعامل، وما بعده هو الجواب. الشرح الكامل في <a href="iterators.html">فصل iterator</a>، حيث اسمها <code dir="ltr">closure</code> (الدالة المُغلَقة).</p>
-<p>هذه الكتابة تأخذ أول بايت من النص. على <code dir="ltr">alpha beta</code> هذا البايت هو الحرف <code dir="ltr">a</code>. وعلى كلمة عربية قد يتوقف البرنامج، لأن الحرف العربي أطول من بايت.</p>
+<pre class="snippet"><code>|text| &amp;text[..1]</code></pre>
+<p>هذا الشكل دالة صغيرة بلا اسم. <code>|text|</code> هو المعامل، وما بعده هو الجواب. الشرح الكامل في <a href="iterators.html">فصل iterator</a>، حيث اسمها <code>closure</code> (الدالة المُغلَقة).</p>
+<p>هذه الكتابة تأخذ أول بايت من النص. على <code>alpha beta</code> هذا البايت هو الحرف <code>a</code>. وعلى كلمة عربية قد يتوقف البرنامج، لأن الحرف العربي أطول من بايت.</p>
 
 <figure class="code" id="block-191-hrtb">
   <div class="code__bar"><span class="code__name">code/chapters/191-hrtb.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -500,15 +500,15 @@ gamma</div>
 </figure>
 
 <ol>
-  <li><code dir="ltr">apply</code> تأخذ نصًا، وتأخذ عملًا اسمه <code dir="ltr">f</code>، وتعيد <code dir="ltr">String</code> حتى تملك النتيجة.</li>
-  <li>الشرط <code dir="ltr">for&lt;'a&gt; Fn(...)</code> يقول إن <code dir="ltr">f</code> تعمل على إشارة نص، وتعيد إشارة مربوطة بالنص نفسه.</li>
-  <li>الاستدعاء الأول مرّر الدالة <code dir="ltr">first</code>. أول كلمة من <code dir="ltr">alpha beta</code> هي <code dir="ltr">alpha</code>، وهذا ما طُبع.</li>
-  <li>الاستدعاء الثاني مرّر الدالة الصغيرة. طُبع <code dir="ltr">a</code>.</li>
-  <li>الاستدعاء الثالث مرّر <code dir="ltr">first</code> مرة أخرى على <code dir="ltr">gamma delta</code>، فطُبع <code dir="ltr">gamma</code>.</li>
+  <li><code>apply</code> تأخذ نصًا، وتأخذ عملًا اسمه <code>f</code>، وتعيد <code>String</code> حتى تملك النتيجة.</li>
+  <li>الشرط <code>for&lt;'a&gt; Fn(...)</code> يقول إن <code>f</code> تعمل على إشارة نص، وتعيد إشارة مربوطة بالنص نفسه.</li>
+  <li>الاستدعاء الأول مرّر الدالة <code>first</code>. أول كلمة من <code>alpha beta</code> هي <code>alpha</code>، وهذا ما طُبع.</li>
+  <li>الاستدعاء الثاني مرّر الدالة الصغيرة. طُبع <code>a</code>.</li>
+  <li>الاستدعاء الثالث مرّر <code>first</code> مرة أخرى على <code>gamma delta</code>، فطُبع <code>gamma</code>.</li>
 </ol>
 
-<p><code dir="ltr">where</code> سطر يكتب الشرط تحت التوقيع حتى يبقى السطر الأول مقروءًا. معناه هنا هو معنى الشرط في الزاوية.</p>
-<p><code dir="ltr">Fn</code> تعني أن القيمة عمل يمكن نداؤه. تفصيلها يأتي مع <code dir="ltr">closure</code>.</p>
+<p><code>where</code> سطر يكتب الشرط تحت التوقيع حتى يبقى السطر الأول مقروءًا. معناه هنا هو معنى الشرط في الزاوية.</p>
+<p><code>Fn</code> تعني أن القيمة عمل يمكن نداؤه. تفصيلها يأتي مع <code>closure</code>.</p>
 
 <div class="wrong">
   <span class="tag">شكل يحتاج انتباهًا</span>
@@ -519,8 +519,8 @@ where
     f(text)
 }</code></pre>
   <p>هذا الشكل يقبل المثال أعلاه، لأن النص يأتي من المنادي وتعود النتيجة إليه.</p>
-  <p>لكن <code dir="ltr">'a</code> هنا يختاره ذلك الاستدعاء. إن صنعت الدالة نصًا داخلها ومرّرته إلى <code dir="ltr">f</code>، رفض المترجم: النص الداخلي لا يبقى إلى نهاية <code dir="ltr">'a</code>.</p>
-  <p>إن كان الرباط يخص كل نداء على حدة، فاكتبه <code dir="ltr">for&lt;'a&gt;</code> داخل الشرط، ولا تجعله اسمًا واحدًا اختاره المنادي مرة واحدة.</p>
+  <p>لكن <code>'a</code> هنا يختاره ذلك الاستدعاء. إن صنعت الدالة نصًا داخلها ومرّرته إلى <code>f</code>، رفض المترجم: النص الداخلي لا يبقى إلى نهاية <code>'a</code>.</p>
+  <p>إن كان الرباط يخص كل نداء على حدة، فاكتبه <code>for&lt;'a&gt;</code> داخل الشرط، ولا تجعله اسمًا واحدًا اختاره المنادي مرة واحدة.</p>
 </div>
 
 <h2 id="exercises">القسم 9. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
@@ -529,17 +529,17 @@ where
 <p>حاول أولًا دون فتح الحلول.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>هل تبقى نتيجة الاستدعاء على <code dir="ltr">first</code> ثم <code dir="ltr">second</code> صالحة بعد انتهاء <code dir="ltr">first</code>؟</span></li>
+  <li><b>توقّع</b><span>هل تبقى نتيجة الاستدعاء على <code>first</code> ثم <code>second</code> صالحة بعد انتهاء <code>first</code>؟</span></li>
   <li><b>اشرح</b><span>لماذا لا يكتب المترجم الرباط وحده في دالة تأخذ نصّين وتعيد أحدهما؟</span></li>
   <li><b>أصلح</b><span>أصلح مثال القيمة التي لا تبقى بما يكفي: انقل النص إلى الاسم الخارجي بدل حفظ إشارة. يجب أن تطبع الطباعة كلمة «سطر».</span></li>
-  <li><b>عدّل</b><span>اجعل دالة تعيد أطول نص تقبل ثلاثة نصوص، برباط واحد لها كلها. جرّبها على <code dir="ltr">aa</code> ثم <code dir="ltr">bbbb</code> ثم <code dir="ltr">c</code>، واطبع النتيجة.</span></li>
+  <li><b>عدّل</b><span>اجعل دالة تعيد أطول نص تقبل ثلاثة نصوص، برباط واحد لها كلها. جرّبها على <code>aa</code> ثم <code>bbbb</code> ثم <code>c</code>، واطبع النتيجة.</span></li>
   <li><b>ابنِ</b><span>اكتب نوعًا يحفظ إشارة إلى جملة. أضف عملًا يعيد عدد الكلمات. جرّبه على جملة فيها ثلاث كلمات، واطبع العدد.</span></li>
-  <li><b>انقل</b><span>اكتب دالة تأخذ عملًا بشرط <code dir="ltr">for&lt;'a&gt;</code>، وتمرّر إليه أي نص، ثم تعيد أول كلمة من ذلك النص.</span></li>
+  <li><b>انقل</b><span>اكتب دالة تأخذ عملًا بشرط <code>for&lt;'a&gt;</code>، وتمرّر إليه أي نص، ثم تعيد أول كلمة من ذلك النص.</span></li>
 </ol>
 
 <details class="hint">
   <summary>تلميح أول: من أين يبدأ التمرين الرابع؟</summary>
-  <p>ثلاثة معاملات، والاسم <code dir="ltr">'a</code> على الثلاثة وعلى النتيجة. قارن الأطوال كما قارنت نصّين.</p>
+  <p>ثلاثة معاملات، والاسم <code>'a</code> على الثلاثة وعلى النتيجة. قارن الأطوال كما قارنت نصّين.</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: ترتيب المقارنة في التمرين الرابع</summary>
@@ -547,7 +547,7 @@ where
 </details>
 <details class="hint">
   <summary>حل التمرين الأول والثاني</summary>
-  <p>الأول: لا. النتيجة مربوطة بالمعاملَين، فانتهاء <code dir="ltr">first</code> يكفي لرفض الاستعمال بعدها.</p>
+  <p>الأول: لا. النتيجة مربوطة بالمعاملَين، فانتهاء <code>first</code> يكفي لرفض الاستعمال بعدها.</p>
   <p>الثاني: لأن النتيجة قد تأتي من أيّ النصّين. اختيار أحدهما قرار لا يملكه المترجم من التوقيع وحده.</p>
 </details>
 <details class="hint">
@@ -562,7 +562,7 @@ where
     if z.len() &gt; best.len() { best = z; }
     best
 }</code></pre>
-  <p>على النصوص المذكورة يُطبع <code dir="ltr">bbbb</code>، لأنه الأطول.</p>
+  <p>على النصوص المذكورة يُطبع <code>bbbb</code>، لأنه الأطول.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الخامس</summary>
@@ -574,19 +574,19 @@ impl&lt;'a&gt; Sentence&lt;'a&gt; {
         self.text.split_whitespace().count()
     }
 }</code></pre>
-  <p>العمل يعدّ الكلمات بتقسيم النص عند الفراغ. على جملة من ثلاث كلمات يُطبع <code dir="ltr">3</code>. ويبقى النوع صالحًا ما بقيت الجملة.</p>
+  <p>العمل يعدّ الكلمات بتقسيم النص عند الفراغ. على جملة من ثلاث كلمات يُطبع <code>3</code>. ويبقى النوع صالحًا ما بقيت الجملة.</p>
 </details>
 
 <details>
   <summary>حل التمرين السادس: رباط لكل استدعاء</summary>
-  <p>هذا هو البرنامج نفسه الذي قرأته في الدرس <a href="#hrtb">الثامن</a>. <a class="ref-block" href="#block-191-hrtb">(انظر الكتلة <code dir="ltr">code/chapters/191-hrtb.rs</code>&#8288;)</a></p>
-  <p>الدالة تطلب العمل بشرط الرباط لكل استدعاء، ثم تمرّر النص الذي وصلها. أول كلمة من <code dir="ltr">alpha beta</code> هي <code dir="ltr">alpha</code>.</p>
+  <p>هذا هو البرنامج نفسه الذي قرأته في القسم <a href="#hrtb">الثامن</a>. <a class="ref-block" href="#block-191-hrtb">(انظر الكتلة <code>code/chapters/191-hrtb.rs</code>&#8288;)</a></p>
+  <p>الدالة تطلب العمل بشرط الرباط لكل استدعاء، ثم تمرّر النص الذي وصلها. أول كلمة من <code>alpha beta</code> هي <code>alpha</code>.</p>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>اكتب نوعًا يحفظ إشارة إلى نص، ودالة تأخذ نصّين وتعيد ذلك النوع وفيه الأطول.</p>
-  <p>ثم اكتب في <code dir="ltr">main</code> استعمالًا يقبله المترجم، واستعمالًا يرفضه، واشرح في تعليق سبب الرفض بالأسطر.</p>
+  <p>ثم اكتب في <code>main</code> استعمالًا يقبله المترجم، واستعمالًا يرفضه، واشرح في تعليق سبب الرفض بالأسطر.</p>
 </div>
 
 <h2 id="summary">القسم 10. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -594,11 +594,11 @@ impl&lt;'a&gt; Sentence&lt;'a&gt; {
 
 <ol class="rules">
   <li><b>الإشارة لا تُقرأ بعد نهاية قيمتها.</b><span>المترجم يقارن سطر الاستعمال بسطر النهاية.</span></li>
-  <li><b><code dir="ltr">'a</code> رباط لا مدة تختارها.</b><span>الكتابة تصف العلاقة، ولا تطيل عمر القيمة.</span></li>
+  <li><b><code>'a</code> رباط لا مدة تختارها.</b><span>الكتابة تصف العلاقة، ولا تطيل عمر القيمة.</span></li>
   <li><b>النتيجة المربوطة بمعاملين تتبع أضيقهما.</b><span>استعملها فقط ما دام الاثنان باقيين.</span></li>
   <li><b>النوع الذي يحفظ إشارة يعلن الرباط.</b><span>ولا يُستعمل بعد النص الذي يشير إليه.</span></li>
-  <li><b>المترجم يكمل الرباط حين يكون المصدر واحدًا.</b><span>وإن بقي مصدران بلا <code dir="ltr">self</code>، كتبته أنت.</span></li>
-  <li><b><code dir="ltr">for&lt;'a&gt;</code> لكل استدعاء رباطه.</b><span>العمل يقبل النص الذي يصله في ذلك النداء.</span></li>
+  <li><b>المترجم يكمل الرباط حين يكون المصدر واحدًا.</b><span>وإن بقي مصدران بلا <code>self</code>، كتبته أنت.</span></li>
+  <li><b><code>for&lt;'a&gt;</code> لكل استدعاء رباطه.</b><span>العمل يقبل النص الذي يصله في ذلك النداء.</span></li>
 </ol>
 
 <p>في الفصل القادم تتعلّم أن تكتب فحصًا صغيرًا يثبت أن دوالك تعيد ما تتوقّعه. هذا موضوع <a href="testing.html">الاختبارات</a>.</p>

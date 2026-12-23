@@ -70,8 +70,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج <code dir="ltr">Vec</code>، <code dir="ltr">String</code> من <a href="collections.html">فصل المجموعات</a>. وتحتاج <code dir="ltr">Result</code> من <a href="error-handling.html">فصل معالجة الأخطاء</a>.</p>
-  <p>وتحتاج <code dir="ltr">match</code> من <a href="enums.html">فصل enum</a>. وتحتاج الإشارة إلى قيمة بلا امتلاكها، كما في <a href="lifetimes.html">فصل lifetime</a>.</p>
+  <p>تحتاج <code>Vec</code>، <code>String</code> من <a href="collections.html">فصل المجموعات</a>. وتحتاج <code>Result</code> من <a href="error-handling.html">فصل معالجة الأخطاء</a>.</p>
+  <p>وتحتاج <code>match</code> من <a href="enums.html">فصل enum</a>. وتحتاج الإشارة إلى قيمة بلا امتلاكها، كما في <a href="lifetimes.html">فصل lifetime</a>.</p>
   <p>والاختبار من <a href="testing.html">فصل الاختبارات</a> سيحرس القطع حين نغيّرها لاحقًا.</p>
 </div>
 
@@ -105,8 +105,8 @@
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تجمع أسطر المدخل في قائمة، وماذا تفعل إن فشلت القراءة.</p>
 
 <p>أول قطعة لا تبحث بعد. هي فقط تقرأ كل سطر، وتحفظه، ثم تطبع كم سطرًا وصل.</p>
-<p>القراءة من المدخل قد تنجح، وقد تفشل. لذلك كل سطر يعود داخل <code dir="ltr">Result</code>: إما النص، وإما خطأ.</p>
-<p>نجمع الأسطر الناجحة في <code dir="ltr">Vec&lt;String&gt;</code>. وهي قائمة تنمو، عرفتها في فصل المجموعات.</p>
+<p>القراءة من المدخل قد تنجح، وقد تفشل. لذلك كل سطر يعود داخل <code>Result</code>: إما النص، وإما خطأ.</p>
+<p>نجمع الأسطر الناجحة في <code>Vec&lt;String&gt;</code>. وهي قائمة تنمو، عرفتها في فصل المجموعات.</p>
 
 <p>هذا أصغر شكل للقراءة سطرًا سطرًا. الشرح بعده.</p>
 
@@ -123,18 +123,18 @@
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code dir="ltr">stdin</code></td><td>المدخل القياسي: ما يكتبه المستخدم، أو ما يُوجَّه إلى البرنامج.</td></tr>
-    <tr><td><code dir="ltr">lock()</code></td><td>يحجز المدخل لهذا البرنامج أثناء القراءة.</td></tr>
-    <tr><td><code dir="ltr">lines()</code></td><td>يعطي الأسطر واحدًا بعد واحد، حتى ينتهي المدخل.</td></tr>
-    <tr><td><code dir="ltr">Ok(text)</code></td><td>نجح السطر، والنص داخل <code dir="ltr">text</code>.</td></tr>
-    <tr><td><code dir="ltr">Err(error)</code></td><td>فشلت القراءة، والسبب داخل <code dir="ltr">error</code>.</td></tr>
-    <tr><td><code dir="ltr">push</code></td><td>يضيف عنصرًا في آخر القائمة.</td></tr>
+    <tr><td><code>stdin</code></td><td>المدخل القياسي: ما يكتبه المستخدم، أو ما يُوجَّه إلى البرنامج.</td></tr>
+    <tr><td><code>lock()</code></td><td>يحجز المدخل لهذا البرنامج أثناء القراءة.</td></tr>
+    <tr><td><code>lines()</code></td><td>يعطي الأسطر واحدًا بعد واحد، حتى ينتهي المدخل.</td></tr>
+    <tr><td><code>Ok(text)</code></td><td>نجح السطر، والنص داخل <code>text</code>.</td></tr>
+    <tr><td><code>Err(error)</code></td><td>فشلت القراءة، والسبب داخل <code>error</code>.</td></tr>
+    <tr><td><code>push</code></td><td>يضيف عنصرًا في آخر القائمة.</td></tr>
   </tbody>
 </table>
 </div>
 
-<p><code dir="ltr">BufRead</code> اسم تحتاجه <code dir="ltr">lines()</code>. تجلبه في أعلى الملف مع <code dir="ltr">io</code>. لا تحفظ تفاصيله الآن.</p>
-<p>والكلمة <code dir="ltr">self</code> داخل <code dir="ltr">use std::io::{self, BufRead}</code> تعني وحدة <code dir="ltr">io</code> نفسها، حتى تكتب <code dir="ltr">io::stdin()</code>.</p>
+<p><code>BufRead</code> اسم تحتاجه <code>lines()</code>. تجلبه في أعلى الملف مع <code>io</code>. لا تحفظ تفاصيله الآن.</p>
+<p>والكلمة <code>self</code> داخل <code>use std::io::{self, BufRead}</code> تعني وحدة <code>io</code> نفسها، حتى تكتب <code>io::stdin()</code>.</p>
 
 <figure class="code" id="block-80-read-lines">
   <div class="code__bar"><span class="code__name">code/chapters/80-read-lines.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -160,11 +160,11 @@ fn main() {
 </figure>
 
 <ol>
-  <li>السطر <code dir="ltr">use</code> يجلب أدوات القراءة من المكتبة القياسية.</li>
-  <li><code dir="ltr">io::stdin()</code> يفتح المدخل، ويحفظه في <code dir="ltr">stdin</code>.</li>
-  <li><code dir="ltr">let mut lines</code> قائمة فارغة قابلة للتغيير، لأننا سنضيف إليها.</li>
-  <li>الحلقة تأخذ كل سطر. إن كان <code dir="ltr">Ok</code>، نضيف النص. كانت القائمة فارغة، فصارت تحمل الأسطر.</li>
-  <li>إن كان <code dir="ltr">Err</code>، نطبع السبب بـ <code dir="ltr">eprintln!</code>. هذه تطبع على مجرى الخطأ، لا على المخرج العادي. ثم <code dir="ltr">return</code> تخرج من <code dir="ltr">main</code>.</li>
+  <li>السطر <code>use</code> يجلب أدوات القراءة من المكتبة القياسية.</li>
+  <li><code>io::stdin()</code> يفتح المدخل، ويحفظه في <code>stdin</code>.</li>
+  <li><code>let mut lines</code> قائمة فارغة قابلة للتغيير، لأننا سنضيف إليها.</li>
+  <li>الحلقة تأخذ كل سطر. إن كان <code>Ok</code>، نضيف النص. كانت القائمة فارغة، فصارت تحمل الأسطر.</li>
+  <li>إن كان <code>Err</code>، نطبع السبب بـ <code>eprintln!</code>. هذه تطبع على مجرى الخطأ، لا على المخرج العادي. ثم <code>return</code> تخرج من <code>main</code>.</li>
   <li>بعد انتهاء المدخل نطبع العدد. في هذا التشغيل وصل ثلاثة أسطر، فطُبع 3.</li>
 </ol>
 
@@ -173,16 +173,16 @@ fn main() {
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>تجاهل <code dir="ltr">Err</code> والاكتفاء بـ <code dir="ltr">Ok</code>. إن فشلت القراءة وصمت البرنامج، فلن تعرف لماذا نقصت الأسطر.</p>
+  <p>تجاهل <code>Err</code> والاكتفاء بـ <code>Ok</code>. إن فشلت القراءة وصمت البرنامج، فلن تعرف لماذا نقصت الأسطر.</p>
 </div>
 
 <h2 id="search">القسم 3. القطعة الثانية: دالة البحث<a class="anchor" href="#search" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تعيد الدالة إشارات إلى أسطر موجودة، بلا نسخ النص كله.</p>
 
 <p>عندك قائمة أسطر، وعندك كلمة. تريد قائمة جديدة فيها الأسطر التي تحتوي الكلمة فقط.</p>
-<p>يمكن أن تنسخ كل سطر مطابق إلى <code dir="ltr">String</code> جديدة. هذا يعمل، لكنه ينسخ نصًا موجودًا أصلًا بلا حاجة.</p>
-<p>الأوفر أن تعيد <code dir="ltr">reference</code> (المرجع) إلى السطر الأصلي. هذا الـ <code dir="ltr">reference</code> يشير إلى النص، ولا يملك نسخة ثانية. هذا ما درسته في <a href="ownership.html">فصل <code dir="ltr">ownership</code> (الملكية)</a>.</p>
-<p>ولأن النتيجة تشير إلى النص، يجب أن تبقى صالحة ما دام النص صالحًا. هذا هو <code dir="ltr">lifetime</code> (مدة الصلاحية) من فصل <bdi>lifetime</bdi>.</p>
+<p>يمكن أن تنسخ كل سطر مطابق إلى <code>String</code> جديدة. هذا يعمل، لكنه ينسخ نصًا موجودًا أصلًا بلا حاجة.</p>
+<p>الأوفر أن تعيد <code>reference</code> (المرجع) إلى السطر الأصلي. هذا الـ <code>reference</code> يشير إلى النص، ولا يملك نسخة ثانية. هذا ما درسته في <a href="ownership.html">فصل <code>ownership</code> (الملكية)</a>.</p>
+<p>ولأن النتيجة تشير إلى النص، يجب أن تبقى صالحة ما دام النص صالحًا. هذا هو <code>lifetime</code> (مدة الصلاحية) من فصل <bdi>lifetime</bdi>.</p>
 
 <p>انظر إلى التوقيع قبل الجسم. التوقيع هو سطر الدالة: الاسم، والمعاملات، ونوع ما تعيده.</p>
 
@@ -194,16 +194,16 @@ fn main() {
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code dir="ltr">&lt;'a&gt;</code></td><td>اسم لـ <code dir="ltr">lifetime</code>. الحرف <code dir="ltr">a</code> تختاره أنت، والشرطة قبله لازمة.</td></tr>
-    <tr><td><code dir="ltr">query: &amp;str</code></td><td>كلمة البحث، نقرؤها ولا نملكها.</td></tr>
-    <tr><td><code dir="ltr">lines: &amp;'a [&amp;'a str]</code></td><td>الأسطر: قائمة من <code dir="ltr">reference</code> إلى نصوص، نقرؤها.</td></tr>
-    <tr><td><code dir="ltr">-&gt; Vec&lt;&amp;'a str&gt;</code></td><td>النتيجة قائمة <code dir="ltr">reference</code> إلى أسطر من المدخل نفسه.</td></tr>
+    <tr><td><code>&lt;'a&gt;</code></td><td>اسم لـ <code>lifetime</code>. الحرف <code>a</code> تختاره أنت، والشرطة قبله لازمة.</td></tr>
+    <tr><td><code>query: &amp;str</code></td><td>كلمة البحث، نقرؤها ولا نملكها.</td></tr>
+    <tr><td><code>lines: &amp;'a [&amp;'a str]</code></td><td>الأسطر: قائمة من <code>reference</code> إلى نصوص، نقرؤها.</td></tr>
+    <tr><td><code>-&gt; Vec&lt;&amp;'a str&gt;</code></td><td>النتيجة قائمة <code>reference</code> إلى أسطر من المدخل نفسه.</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>العلامة <code dir="ltr">'a</code> على المدخل وعلى المخرج تقول للمترجم: هذه الـ <code dir="ltr">reference</code> من العائلة نفسها. النتيجة لا تعيش بعد الأسطر.</p>
-<p>أما <code dir="ltr">query</code> فلا تحتاج <code dir="ltr">'a</code> هنا، لأننا لا نعيد <code dir="ltr">reference</code> إليها. نعيد <code dir="ltr">reference</code> إلى الأسطر.</p>
+<p>العلامة <code>'a</code> على المدخل وعلى المخرج تقول للمترجم: هذه الـ <code>reference</code> من العائلة نفسها. النتيجة لا تعيش بعد الأسطر.</p>
+<p>أما <code>query</code> فلا تحتاج <code>'a</code> هنا، لأننا لا نعيد <code>reference</code> إليها. نعيد <code>reference</code> إلى الأسطر.</p>
 
 <figure class="code" id="block-81-search-fn">
   <div class="code__bar"><span class="code__name">code/chapters/81-search-fn.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -236,27 +236,27 @@ fn main() {
 </figure>
 
 <ol>
-  <li>ننشئ قائمة فارغة اسمها <code dir="ltr">found</code>، قابلة للتغيير.</li>
-  <li>الحلقة تمر على كل سطر. <code dir="ltr">line</code> هنا <code dir="ltr">reference</code> إلى <code dir="ltr">reference</code> نصي، لأن القائمة نفسها مأخوذة كذلك.</li>
-  <li><code dir="ltr">contains</code> تسأل: هل يظهر نص <code dir="ltr">query</code> داخل هذا السطر؟ البحث هنا يفرّق بين الحرف الكبير والصغير.</li>
-  <li>إن ظهر، نضيف السطر إلى <code dir="ltr">found</code>. النجمة <code dir="ltr">*</code> تزيل طبقة <code dir="ltr">reference</code> الزائدة، فيصير العنصر <code dir="ltr">&amp;str</code>.</li>
-  <li>في <code dir="ltr">main</code> عندنا ثلاثة أسطر. البحث عن <code dir="ltr">Rust</code> يجد السطر الأول والثالث، لأن الثاني لا يحتوي الكلمة.</li>
+  <li>ننشئ قائمة فارغة اسمها <code>found</code>، قابلة للتغيير.</li>
+  <li>الحلقة تمر على كل سطر. <code>line</code> هنا <code>reference</code> إلى <code>reference</code> نصي، لأن القائمة نفسها مأخوذة كذلك.</li>
+  <li><code>contains</code> تسأل: هل يظهر نص <code>query</code> داخل هذا السطر؟ البحث هنا يفرّق بين الحرف الكبير والصغير.</li>
+  <li>إن ظهر، نضيف السطر إلى <code>found</code>. النجمة <code>*</code> تزيل طبقة <code>reference</code> الزائدة، فيصير العنصر <code>&amp;str</code>.</li>
+  <li>في <code>main</code> عندنا ثلاثة أسطر. البحث عن <code>Rust</code> يجد السطر الأول والثالث، لأن الثاني لا يحتوي الكلمة.</li>
   <li>لذلك طُبع السطران، ثم العدد 2. السطر الأوسط لم يُطبع.</li>
 </ol>
 
-<div class="ask"><strong>سؤال:</strong> لماذا لم نكتب <code dir="ltr">lifetime</code> على <code dir="ltr">query</code> أيضًا؟</div>
-<p>لأن القيمة المعادة لا تشير إلى <code dir="ltr">query</code>. تشير إلى عناصر <code dir="ltr">lines</code>. المترجم يربط مدة النتيجة بما تشير إليه فعلًا.</p>
+<div class="ask"><strong>سؤال:</strong> لماذا لم نكتب <code>lifetime</code> على <code>query</code> أيضًا؟</div>
+<p>لأن القيمة المعادة لا تشير إلى <code>query</code>. تشير إلى عناصر <code>lines</code>. المترجم يربط مدة النتيجة بما تشير إليه فعلًا.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>إن كانت الدالة تعيد <code dir="ltr">reference</code> إلى بيانات دخلت إليها، فاربط مدة النتيجة بمدة تلك البيانات.</p>
+  <p>إن كانت الدالة تعيد <code>reference</code> إلى بيانات دخلت إليها، فاربط مدة النتيجة بمدة تلك البيانات.</p>
 </div>
 
 <h2 id="assemble">القسم 4. تجميع القطع<a class="anchor" href="#assemble" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تصير القراءة والبحث والطباعة برنامجًا واحدًا.</p>
 
 <p>القطعتان تعملان كل على حدة. الآن نضعهما في ملف واحد، ونضيف ما تبقّى من المواصفة.</p>
-<p>الترتيب في <code dir="ltr">main</code>: اقرأ الأسطر، ثم افحص العدد، ثم خذ كلمة البحث، ثم ابحث، ثم اطبع.</p>
+<p>الترتيب في <code>main</code>: اقرأ الأسطر، ثم افحص العدد، ثم خذ كلمة البحث، ثم ابحث، ثم اطبع.</p>
 
 <figure class="code" id="block-82-project">
   <div class="code__bar"><span class="code__name">code/chapters/82-project.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -306,22 +306,22 @@ fn main() {
 عدد النتائج: 2</div>
 </figure>
 
-<p>دالة <code dir="ltr">search</code> هنا قريبة من الدرس السابق، مع فرق واحد في النوع. القائمة الآن <code dir="ltr">Vec&lt;String&gt;</code>، لأن القراءة حفظت نصوصًا تملكها.</p>
-<p>لذلك نمرّر <code dir="ltr">&amp;lines</code>، ونوع المعامل <code dir="ltr">&amp;'a [String]</code>. أما <code dir="ltr">line.as_str()</code> فتعطينا <code dir="ltr">&amp;str</code> يشير إلى داخل تلك <code dir="ltr">String</code>.</p>
+<p>دالة <code>search</code> هنا قريبة من الدرس السابق، مع فرق واحد في النوع. القائمة الآن <code>Vec&lt;String&gt;</code>، لأن القراءة حفظت نصوصًا تملكها.</p>
+<p>لذلك نمرّر <code>&amp;lines</code>، ونوع المعامل <code>&amp;'a [String]</code>. أما <code>line.as_str()</code> فتعطينا <code>&amp;str</code> يشير إلى داخل تلك <code>String</code>.</p>
 
 <ol>
-  <li>القراءة كما في الدرس <a href="#read">الثاني</a>: كل سطر ناجح يدخل <code dir="ltr">lines</code>.</li>
+  <li>القراءة كما في القسم <a href="#read">الثاني</a>: كل سطر ناجح يدخل <code>lines</code>.</li>
   <li>إن كان العدد أقل من 2، نطبع سطر الاستخدام على مجرى الخطأ، ونخرج. سطر واحد لا يكفي: نحتاج كلمة، ونحتاج نصًا.</li>
-  <li><code dir="ltr">lines.remove(0)</code> تأخذ السطر الأول وتخرجه من القائمة. هذا السطر يصير <code dir="ltr">query</code>. بقي في القائمة نص البحث فقط.</li>
-  <li><code dir="ltr">search(&amp;query, &amp;lines)</code> تبحث. الكلمة هنا <code dir="ltr">Rust</code>.</li>
-  <li>حلقة الطباعة تمر على النتائج. <code dir="ltr">enumerate</code> تعطي رقمًا مع كل عنصر. الرقم يبدأ من 0، لذلك نطبع <code dir="ltr">index + 1</code>.</li>
+  <li><code>lines.remove(0)</code> تأخذ السطر الأول وتخرجه من القائمة. هذا السطر يصير <code>query</code>. بقي في القائمة نص البحث فقط.</li>
+  <li><code>search(&amp;query, &amp;lines)</code> تبحث. الكلمة هنا <code>Rust</code>.</li>
+  <li>حلقة الطباعة تمر على النتائج. <code>enumerate</code> تعطي رقمًا مع كل عنصر. الرقم يبدأ من 0، لذلك نطبع <code>index + 1</code>.</li>
   <li>في المخرجات ظهر سطران مطابقان، ثم كلمة البحث، ثم العدد 2.</li>
 </ol>
 
 <div class="ask"><strong>سؤال:</strong> هل الرقم المطبوع هو رقم السطر في النص الأصلي؟</div>
-<p>في هذا البرنامج لا. <code dir="ltr">enumerate</code> ترقّم النتائج نفسها: أول نتيجة تأخذ 1، والثانية تأخذ 2.</p>
+<p>في هذا البرنامج لا. <code>enumerate</code> ترقّم النتائج نفسها: أول نتيجة تأخذ 1، والثانية تأخذ 2.</p>
 <p>لو طابق السطر الأول والثالث من النص، لطبع البرنامج 1 ثم 2، لا 1 ثم 3. تمرين الإتقان يطلب الرقم الأصلي.</p>
-<p>و <code dir="ltr">enumerate</code> نفسها أداة من أدوات المرور على العناصر. شرحها الكامل في <a href="iterators.html">الفصل القادم</a>. هنا يكفي أن تعرف ماذا تطبع.</p>
+<p>و <code>enumerate</code> نفسها أداة من أدوات المرور على العناصر. شرحها الكامل في <a href="iterators.html">الفصل القادم</a>. هنا يكفي أن تعرف ماذا تطبع.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
@@ -329,18 +329,18 @@ fn main() {
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لو أرسلت سطرًا واحدًا فقط إلى البرنامج في <a class="ref-block" href="#block-82-project">(انظر الكتلة <code dir="ltr">code/chapters/82-project.rs</code>&#8288;)</a>، ماذا يحدث؟</p>
+  <p class="q">توقّع: لو أرسلت سطرًا واحدًا فقط إلى البرنامج في <a class="ref-block" href="#block-82-project">(انظر الكتلة <code>code/chapters/82-project.rs</code>&#8288;)</a>، ماذا يحدث؟</p>
   <details>
     <summary>يبحث في نص فارغ، ويطبع أن العدد صفر.</summary>
-    <p>لا. قبل البحث يفحص البرنامج عدد الأسطر. سطر واحد أقل من اثنين، فلا يصل إلى <code dir="ltr">search</code>.</p>
+    <p>لا. قبل البحث يفحص البرنامج عدد الأسطر. سطر واحد أقل من اثنين، فلا يصل إلى <code>search</code>.</p>
   </details>
   <details>
     <summary>يطبع سطر الاستخدام ويخرج، لأن المدخل أقل من سطرين.</summary>
-    <p>نعم. هذا الفحص مكتوب في المواصفة، ومنفَّذ بشرط <code dir="ltr">lines.len() &lt; 2</code>.</p>
+    <p>نعم. هذا الفحص مكتوب في المواصفة، ومنفَّذ بشرط <code>lines.len() &lt; 2</code>.</p>
   </details>
   <details>
     <summary>ينهار البرنامج، لأن السطر الأول لا يكفي وحده.</summary>
-    <p>لا. الشرط يعالج النقص برسالة واضحة. لا يوجد <code dir="ltr">panic</code> في هذا الطريق.</p>
+    <p>لا. الشرط يعالج النقص برسالة واضحة. لا يوجد <code>panic</code> في هذا الطريق.</p>
   </details>
 </div>
 
@@ -361,19 +361,19 @@ fn main() {
 <h2 id="exercises">القسم 6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من التوقّع إلى توسيع الأداة.</p>
 
-<p>اعتمد على البرنامج الكامل في الدرس <a href="#assemble">الرابع</a>. شغّله، ووجّه إليه أسطرًا، وانظر إلى ما يطبع.</p>
+<p>اعتمد على البرنامج الكامل في القسم <a href="#assemble">الرابع</a>. شغّله، ووجّه إليه أسطرًا، وانظر إلى ما يطبع.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>كلمة البحث <code dir="ltr">xyz</code>، والنص سطران لا يحتويانها. ماذا يطبع البرنامج بعد حلقة النتائج؟</span></li>
-  <li><b>اشرح</b><span>لماذا تعيد <code dir="ltr">search</code> قائمة من <code dir="ltr">&amp;str</code>، ولا تعيد قائمة من <code dir="ltr">String</code>؟ أجب بجملتين من عندك.</span></li>
+  <li><b>توقّع</b><span>كلمة البحث <code>xyz</code>، والنص سطران لا يحتويانها. ماذا يطبع البرنامج بعد حلقة النتائج؟</span></li>
+  <li><b>اشرح</b><span>لماذا تعيد <code>search</code> قائمة من <code>&amp;str</code>، ولا تعيد قائمة من <code>String</code>؟ أجب بجملتين من عندك.</span></li>
   <li><b>أصلح</b><span>شغّل البرنامج بلا أي مدخل. يجب أن يطبع سطر الاستخدام، لا أن يصمت ولا أن ينهار. إن لم يفعل، فأصلح الشرط.</span></li>
   <li><b>عدّل</b><span>اجعل البحث لا يفرّق بين الحرف اللاتيني الكبير والصغير. ابحث في نسخة محوّلة، واطبع السطر الأصلي كما كُتب.</span></li>
-  <li><b>ابنِ</b><span>أضف في أعلى <code dir="ltr">main</code> متغيّرًا <code dir="ltr">numbers_only</code> قيمته <code dir="ltr">true</code>. إن كان <code dir="ltr">true</code>، اطبع أرقام النتائج فقط، بلا نصوص الأسطر. العدد وكلمة البحث يبقيان.</span></li>
+  <li><b>ابنِ</b><span>أضف في أعلى <code>main</code> متغيّرًا <code>numbers_only</code> قيمته <code>true</code>. إن كان <code>true</code>، اطبع أرقام النتائج فقط، بلا نصوص الأسطر. العدد وكلمة البحث يبقيان.</span></li>
 </ol>
 
 <details class="hint">
   <summary>تلميح أول: أين يبدأ التمرين الرابع؟</summary>
-  <p>قبل <code dir="ltr">contains</code>، حوّل السطر وكلمة البحث إلى حروف صغيرة بـ <code dir="ltr">to_lowercase</code>. هذه الدالة تعيد <code dir="ltr">String</code> جديدة.</p>
+  <p>قبل <code>contains</code>، حوّل السطر وكلمة البحث إلى حروف صغيرة بـ <code>to_lowercase</code>. هذه الدالة تعيد <code>String</code> جديدة.</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: ماذا تطبع؟</summary>
@@ -385,15 +385,15 @@ fn main() {
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
-  <p>لأن الأسطر موجودة أصلًا في القائمة. <code dir="ltr">&amp;str</code> يشير إليها بلا نسخ. أما <code dir="ltr">String</code> جديدة فكانت ستنسخ كل سطر فيه الكلمة بلا حاجة.</p>
+  <p>لأن الأسطر موجودة أصلًا في القائمة. <code>&amp;str</code> يشير إليها بلا نسخ. أما <code>String</code> جديدة فكانت ستنسخ كل سطر فيه الكلمة بلا حاجة.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>الشرط الحالي <code dir="ltr">lines.len() &lt; 2</code> يشمل الصفر أيضًا. المدخل الفارغ يطبع سطر الاستخدام ويخرج. لا تحتاج إصلاحًا إن كان هذا ما تراه.</p>
+  <p>الشرط الحالي <code>lines.len() &lt; 2</code> يشمل الصفر أيضًا. المدخل الفارغ يطبع سطر الاستخدام ويخرج. لا تحتاج إصلاحًا إن كان هذا ما تراه.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p>داخل الحلقة: حوّل الطرفين، ثم قارن. إن تطابقا، أضف السطر الأصلي بـ <code dir="ltr">line.as_str()</code> كما في البرنامج.</p>
+  <p>داخل الحلقة: حوّل الطرفين، ثم قارن. إن تطابقا، أضف السطر الأصلي بـ <code>line.as_str()</code> كما في البرنامج.</p>
   <pre class="snippet"><code>let hay = line.to_lowercase();
 let needle = query.to_lowercase();
 if hay.contains(&amp;needle) {
@@ -402,7 +402,7 @@ if hay.contains(&amp;needle) {
 </details>
 <details class="hint">
   <summary>حل التمرين الخامس</summary>
-  <p>داخل حلقة الطباعة: إن كان <code dir="ltr">numbers_only</code> صحيحًا، اطبع الرقم وحده. وإلا اطبع الرقم والسطر كما الآن.</p>
+  <p>داخل حلقة الطباعة: إن كان <code>numbers_only</code> صحيحًا، اطبع الرقم وحده. وإلا اطبع الرقم والسطر كما الآن.</p>
   <pre class="snippet"><code>if numbers_only {
     println!("{}", index + 1);
 } else {
@@ -413,8 +413,8 @@ if hay.contains(&amp;needle) {
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>عدّل البحث حتى تطبع، مع كل سطر مطابق، رقمه في النص بعد إخراج كلمة البحث. السطر الأول من النص رقمه 1.</p>
-  <p>ثم اكتب اختبارين لدالة <code dir="ltr">search</code>: نص فيه الكلمة، ونص بلا الكلمة. استخدم أسلوب <a href="testing.html">فصل الاختبارات</a>.</p>
-  <p>إن نسيت شكل التوقيع، فارجع إلى الدرس <a href="#search">الثالث</a> ثم أكمل.</p>
+  <p>ثم اكتب اختبارين لدالة <code>search</code>: نص فيه الكلمة، ونص بلا الكلمة. استخدم أسلوب <a href="testing.html">فصل الاختبارات</a>.</p>
+  <p>إن نسيت شكل التوقيع، فارجع إلى القسم <a href="#search">الثالث</a> ثم أكمل.</p>
 </div>
 
 <h2 id="summary">القسم 7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -423,8 +423,8 @@ if hay.contains(&amp;needle) {
 <ol class="rules">
   <li><b>المواصفة قبل الكود.</b><span>تصف المدخل والمخرج، فتقسم العمل إلى قطع.</span></li>
   <li><b>كل قطعة تعمل وحدها.</b><span>القراءة تحفظ الأسطر، والبحث يختار المطابق.</span></li>
-  <li><b>النتيجة تشير إلى الأسطر.</b><span>لذلك يظهر <code dir="ltr">lifetime</code> في توقيع <code dir="ltr">search</code>.</span></li>
-  <li><b>التجميع يأتي آخرًا.</b><span>بعد أن تنجح القطع، تربطها في <code dir="ltr">main</code>.</span></li>
+  <li><b>النتيجة تشير إلى الأسطر.</b><span>لذلك يظهر <code>lifetime</code> في توقيع <code>search</code>.</span></li>
+  <li><b>التجميع يأتي آخرًا.</b><span>بعد أن تنجح القطع، تربطها في <code>main</code>.</span></li>
 </ol>
 
 <p>في الفصل القادم تختصر حلقات مثل حلقة البحث في أسطر أقل، بعد أن ترى الحلقة العادية أولًا. <a href="iterators.html">iterators، closures</a>.</p>

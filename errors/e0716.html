@@ -58,21 +58,21 @@
   <p class="eyebrow">خطأ مترجم · E0716</p>
   <div class="err-head">
     <span class="err-code">E0716</span>
-    <h1>لماذا انتهى الـ <code dir="ltr">reference</code> قبل أن تستخدمه؟</h1>
+    <h1>لماذا انتهى الـ <code>reference</code> قبل أن تستخدمه؟</h1>
   </div>
-  <p class="lede">القيمة المؤقتة تُحرَّر عند نهاية السطر، والـ <code dir="ltr">reference</code> الذي أخذته منها يبقى بعدها، فيصير معلّقًا.</p>
+  <p class="lede">القيمة المؤقتة تُحرَّر عند نهاية السطر، والـ <code>reference</code> الذي أخذته منها يبقى بعدها، فيصير معلّقًا.</p>
   <div class="meta">
-    <span>الرسالة: <code dir="ltr">temporary value dropped while borrowed</code></span>
+    <span>الرسالة: <code>temporary value dropped while borrowed</code></span>
     <span>القسم: <a href="../chapters/ownership.html#dangling">ownership · الـ reference المعلّق</a></span>
   </div>
-  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code dir="ltr">reference</code> (المرجع)، الـ <code dir="ltr">owner</code> (المالك)، الـ <code dir="ltr">scope</code> (النطاق)</p>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>reference</code> (المرجع)، الـ <code>owner</code> (المالك)، الـ <code>scope</code> (النطاق)</p>
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا ينتهي <bdi>reference</bdi> إلى قيمة مؤقتة.</p>
 </header>
 
 <ol class="steps">
   <li>
     <h3>المشكلة</h3>
-    هذا الخطأ من أذكى ما ينتجه المترجم: يكتشف أنك أخذت <code dir="ltr">reference</code> إلى شيء لم يكن له اسم، ثم حرّره في نهاية السطر، ثم استخدمت الـ <code dir="ltr">reference</code> بعده.
+    هذا الخطأ من أذكى ما ينتجه المترجم: يكتشف أنك أخذت <code>reference</code> إلى شيء لم يكن له اسم، ثم حرّره في نهاية السطر، ثم استخدمت الـ <code>reference</code> بعده.
   </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
@@ -88,13 +88,13 @@
   <li>
     <h3>لماذا رُفض</h3>
     <p>
-  <code dir="ltr">String::from("hello")</code> قيمة مؤقتة: لا متغيّر يحملها، فتُحرَّر عند نهاية الجملة.
-  أما <code dir="ltr">as_str()</code> فتأخذ <code dir="ltr">reference</code> إليها. النتيجة أن <code dir="ltr">s</code> تشير إلى ذاكرة
+  <code>String::from("hello")</code> قيمة مؤقتة: لا متغيّر يحملها، فتُحرَّر عند نهاية الجملة.
+  أما <code>as_str()</code> فتأخذ <code>reference</code> إليها. النتيجة أن <code>s</code> تشير إلى ذاكرة
   حُرِّرت قبل السطر التالي.
 </p>
 <p>
   الرسالة ترسم السهمين بدقة: أين أُنشئت القيمة المؤقتة، وأين حُرِّرت، وأين استُخدم الـ
-  <code dir="ltr">reference</code> بعد ذلك. ثم تقترح الحل بنفسها: اربط القيمة بـ <code dir="ltr">let</code> لتعيش أطول.
+  <code>reference</code> بعد ذلك. ثم تقترح الحل بنفسها: اربط القيمة بـ <code>let</code> لتعيش أطول.
 </p>
   </li>
   <li>
@@ -111,24 +111,24 @@
 </figure>
     <p>
   الإصلاح أعلاه يعطي القيمة المؤقتة اسمًا، فيصبح لها <bdi>owner</bdi> معروف، ويصبح الـ <bdi>scope</bdi> معروفًا، ثم الـ
-  <code dir="ltr">reference</code> إليها صالحًا ما دام الـ <bdi>owner</bdi> حيًّا. هذا هو الفرق بين قيمة لها <bdi>owner</bdi> وقيمة لا
+  <code>reference</code> إليها صالحًا ما دام الـ <bdi>owner</bdi> حيًّا. هذا هو الفرق بين قيمة لها <bdi>owner</bdi> وقيمة لا
   <bdi>owner</bdi> لها: الثانية تعيش سطرًا واحدًا فقط.
 </p>
 <p>
-  ولو كنت تحتاج النص نفسه لا <code dir="ltr">reference</code> إليه، فاستخدم <code dir="ltr">String::from("hello")</code>
-  مباشرة بلا <code dir="ltr">as_str()</code>. 
+  ولو كنت تحتاج النص نفسه لا <code>reference</code> إليه، فاستخدم <code>String::from("hello")</code>
+  مباشرة بلا <code>as_str()</code>. 
 </p>
   </li>
   <li>
     <h3>القاعدة</h3>
     <div class="note note--rule">
-  <p>كل <code dir="ltr">reference</code> يحتاج <bdi>owner</bdi>ًا يعيش بعده، والقيمة المؤقتة ليست <bdi>owner</bdi>ًا.</p>
+  <p>كل <code>reference</code> يحتاج <bdi>owner</bdi>ًا يعيش بعده، والقيمة المؤقتة ليست <bdi>owner</bdi>ًا.</p>
 </div>
   </li>
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code dir="ltr">rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0716]</span>: temporary value dropped while borrowed
@@ -158,8 +158,8 @@ For more information about this error, try `rustc --explain E0716`.</pre>
 
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
-  <a href="e0599.html"><small>الخطأ السابق</small><strong>E0599 · لماذا لا يجد المترجم الـ <code dir="ltr">method</code> التي استدعيتها؟</strong></a>
-  <a href="e0004.html"><small>الخطأ التالي</small><strong>E0004 · لماذا يجب أن يغطّي <code dir="ltr">match</code> كل الـ <code dir="ltr">variants</code>؟</strong></a>
+  <a href="e0599.html"><small>الخطأ السابق</small><strong>E0599 · لماذا لا يجد المترجم الـ <code>method</code> التي استدعيتها؟</strong></a>
+  <a href="e0004.html"><small>الخطأ التالي</small><strong>E0004 · لماذا يجب أن يغطّي <code>match</code> كل الـ <code>variants</code>؟</strong></a>
 </nav>
 
 </main>

@@ -72,8 +72,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج <a href="structs.html">فصل <code dir="ltr">struct</code></a>: كيف تعرّف نوعًا، وكيف تقرأ جزءًا بالنقطة. وتحتاج من <a href="control-flow.html">فصل التحكّم</a> الحلقة <code dir="ltr">for</code> والشرط <code dir="ltr">if</code>.</p>
-  <p>ومن <a href="ownership.html">فصل <code dir="ltr">ownership</code></a>: أن <code dir="ltr">borrow</code> (الاستعارة) تقرأ القيمة دون أن تأخذها، وأن <code dir="ltr">move</code> (نقل الملكية) يعطي القيمة اسمًا جديدًا ويوقف القديم.</p>
+  <p>تحتاج <a href="structs.html">فصل <code>struct</code></a>: كيف تعرّف نوعًا، وكيف تقرأ جزءًا بالنقطة. وتحتاج من <a href="control-flow.html">فصل التحكّم</a> الحلقة <code>for</code> والشرط <code>if</code>.</p>
+  <p>ومن <a href="ownership.html">فصل <code>ownership</code></a>: أن <code>borrow</code> (الاستعارة) تقرأ القيمة دون أن تأخذها، وأن <code>move</code> (نقل الملكية) يعطي القيمة اسمًا جديدًا ويوقف القديم.</p>
 </div>
 
 <h2 id="why">القسم 1. قيمة واحدة من عدة احتمالات<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
@@ -81,9 +81,9 @@
 
 <p>تخيّل صندوق رسائل في لعبة. الرسالة التالية قد تطلب الخروج، أو تحريك قطعة، أو كتابة نص، أو تغيير لون.</p>
 <p>هذه ليست أربعة أشياء حاضرة معًا. في كل لحظة تصل رسالة واحدة، ولها شكل واحد.</p>
-<p>لو حفظت الشكل في نص مثل <code dir="ltr">"quit"</code>، فقد تكتب <code dir="ltr">"qiut"</code> بالخطأ، والمترجم لن يمنعك.</p>
+<p>لو حفظت الشكل في نص مثل <code>"quit"</code>، فقد تكتب <code>"qiut"</code> بالخطأ، والمترجم لن يمنعك.</p>
 
-<p>الأوضح أن تعدّ الأشكال المسموحة كلها. هذا هو <code dir="ltr">enum</code> (التعداد): <b>نوع تكون قيمته واحدة فقط من أشكال تسمّيها أنت.</b></p>
+<p>الأوضح أن تعدّ الأشكال المسموحة كلها. هذا هو <code>enum</code> (التعداد): <b>نوع تكون قيمته واحدة فقط من أشكال تسمّيها أنت.</b></p>
 <p>تخيّله قائمة خيارات في استمارة: تختار خانة واحدة، ولا تختار خانتين معًا. المقارنة تتوقف هنا، لأن بعض الخيارات في Rust تحمل معها بيانات، كما سترى.</p>
 
 <pre class="snippet"><code>enum Message {
@@ -98,15 +98,15 @@
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code dir="ltr">enum</code></td><td>سأعرّف نوعًا أشكاله معدودة.</td></tr>
-    <tr><td><code dir="ltr">Message</code></td><td>اسم النوع.</td></tr>
-    <tr><td><code dir="ltr">Quit</code></td><td>شكل بلا بيانات. وجوده وحده يكفي.</td></tr>
-    <tr><td><code dir="ltr">Write(String)</code></td><td>شكل يحمل معه نصًا من نوع <code dir="ltr">String</code>.</td></tr>
+    <tr><td><code>enum</code></td><td>سأعرّف نوعًا أشكاله معدودة.</td></tr>
+    <tr><td><code>Message</code></td><td>اسم النوع.</td></tr>
+    <tr><td><code>Quit</code></td><td>شكل بلا بيانات. وجوده وحده يكفي.</td></tr>
+    <tr><td><code>Write(String)</code></td><td>شكل يحمل معه نصًا من نوع <code>String</code>.</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>كل شكل داخل <code dir="ltr">enum</code> اسمه <code dir="ltr">variant</code> (الصيغة). <b>الـ <code dir="ltr">variant</code> احتمال واحد من احتمالات النوع.</b></p>
+<p>كل شكل داخل <code>enum</code> اسمه <code>variant</code> (الصيغة). <b>الـ <code>variant</code> احتمال واحد من احتمالات النوع.</b></p>
 <p>هذا برنامج كامل. فيه أربعة أشكال مختلفة، ثم حلقة تمرّ عليها وتصف كل رسالة.</p>
 
 <figure class="code" id="block-30-enum-basic">
@@ -146,29 +146,29 @@ color 120,40,19</div>
 </figure>
 
 <ol>
-  <li><code dir="ltr">Quit</code> بلا بيانات. نكتبه <code dir="ltr">Message::Quit</code>. العلامتان <code dir="ltr">::</code> تعنيان: هذا الشكل يتبع هذا النوع.</li>
-  <li><code dir="ltr">Move { x: i32, y: i32 }</code> شكل له جزءان مسمّيان، مثل <code dir="ltr">struct</code> صغير. أنشأناه بـ <code dir="ltr">Message::Move { x: 3, y: 4 }</code>.</li>
-  <li><code dir="ltr">Write(String)</code> شكل يحمل نصًا. أنشأناه بـ <code dir="ltr">Message::Write(String::from("hello"))</code>. النص صار داخل الرسالة بـ <code dir="ltr">move</code>.</li>
-  <li><code dir="ltr">ChangeColor(u8, u8, u8)</code> شكل يحمل ثلاثة أعداد: 120 و 40 و 19.</li>
-  <li>وضعنا الرسائل الأربع في <code dir="ltr">array</code> (المصفوفة) اسمها <code dir="ltr">inbox</code>. هذا النوع ثابت الحجم. هنا يكفي أن تعرف أنها تحمل أربع رسائل بالترتيب.</li>
+  <li><code>Quit</code> بلا بيانات. نكتبه <code>Message::Quit</code>. العلامتان <code>::</code> تعنيان: هذا الشكل يتبع هذا النوع.</li>
+  <li><code>Move { x: i32, y: i32 }</code> شكل له جزءان مسمّيان، مثل <code>struct</code> صغير. أنشأناه بـ <code>Message::Move { x: 3, y: 4 }</code>.</li>
+  <li><code>Write(String)</code> شكل يحمل نصًا. أنشأناه بـ <code>Message::Write(String::from("hello"))</code>. النص صار داخل الرسالة بـ <code>move</code>.</li>
+  <li><code>ChangeColor(u8, u8, u8)</code> شكل يحمل ثلاثة أعداد: 120 و 40 و 19.</li>
+  <li>وضعنا الرسائل الأربع في <code>array</code> (المصفوفة) اسمها <code>inbox</code>. هذا النوع ثابت الحجم. هنا يكفي أن تعرف أنها تحمل أربع رسائل بالترتيب.</li>
 </ol>
 
-<p>الحلقة <code dir="ltr">for msg in &amp;inbox</code> تمرّ على الرسائل. علامة <code dir="ltr">&amp;</code> تعني <code dir="ltr">borrow</code>: نقرأ كل رسالة دون أن نأخذ الـ <code dir="ltr">array</code>.</p>
-<p>الدالة <code dir="ltr">describe</code> تأخذ <code dir="ltr">&amp;Message</code>، أي قراءة فقط. وفي داخلها <code dir="ltr">match</code> سنشرحها في الدرس التالي. الآن راقب الخرج:</p>
+<p>الحلقة <code>for msg in &amp;inbox</code> تمرّ على الرسائل. علامة <code>&amp;</code> تعني <code>borrow</code>: نقرأ كل رسالة دون أن نأخذ الـ <code>array</code>.</p>
+<p>الدالة <code>describe</code> تأخذ <code>&amp;Message</code>، أي قراءة فقط. وفي داخلها <code>match</code> سنشرحها في الدرس التالي. الآن راقب الخرج:</p>
 <ol>
-  <li>الرسالة الأولى خروج، فطُبع <code dir="ltr">quit</code>.</li>
-  <li>الثانية حركة إلى 3 و 4، فطُبع <code dir="ltr">move to 3,4</code>.</li>
-  <li>الثالثة نص <code dir="ltr">hello</code>، فطُبع <code dir="ltr">write hello</code>.</li>
-  <li>الرابعة لون، فطُبع <code dir="ltr">color 120,40,19</code>.</li>
+  <li>الرسالة الأولى خروج، فطُبع <code>quit</code>.</li>
+  <li>الثانية حركة إلى 3 و 4، فطُبع <code>move to 3,4</code>.</li>
+  <li>الثالثة نص <code>hello</code>، فطُبع <code>write hello</code>.</li>
+  <li>الرابعة لون، فطُبع <code>color 120,40,19</code>.</li>
 </ol>
 
-<div class="ask"><strong>سؤال:</strong> لماذا لم نكتب <code dir="ltr">Quit</code> وحدها بلا اسم النوع؟</div>
-<p>لأن الاسم <code dir="ltr">Quit</code> قد يوجد في نوع آخر. كتابة <code dir="ltr">Message::Quit</code> تخبر المترجم أي نوع تقصد.</p>
+<div class="ask"><strong>سؤال:</strong> لماذا لم نكتب <code>Quit</code> وحدها بلا اسم النوع؟</div>
+<p>لأن الاسم <code>Quit</code> قد يوجد في نوع آخر. كتابة <code>Message::Quit</code> تخبر المترجم أي نوع تقصد.</p>
 
 <div class="predict">
-  <p class="q">توقّع: كم يتسع حجم قيمة <code dir="ltr">Message</code> في الذاكرة؟ <a class="ref-block" href="#block-30-enum-basic">(انظر الكتلة <code dir="ltr">code/chapters/30-enum-basic.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: كم يتسع حجم قيمة <code>Message</code> في الذاكرة؟ <a class="ref-block" href="#block-30-enum-basic">(انظر الكتلة <code>code/chapters/30-enum-basic.rs</code>&#8288;)</a></p>
   <details>
-    <summary>يتسع لأكبر <code dir="ltr">variant</code> فيه، مع مكان صغير يميّز الشكل الحاضر.</summary>
+    <summary>يتسع لأكبر <code>variant</code> فيه، مع مكان صغير يميّز الشكل الحاضر.</summary>
     <p>نعم. القيمة تحمل شكلًا واحدًا في كل لحظة، لكن النوع يجب أن يتسع لأي شكل قد يأتي. لذلك يُحسب الحجم على أكبرها، لا على مجموعها.</p>
   </details>
   <details>
@@ -185,10 +185,10 @@ color 120,40,19</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تغطّي كل الاحتمالات، ولماذا يرفض المترجم التغطية الناقصة.</p>
 
 <p>وصلت رسالة. ماذا يفعل البرنامج؟ إن كانت خروجًا يغلق، وإن كانت نصًا يطبعه. تحتاج أن تسأل: أي شكل هذا؟</p>
-<p>يمكنك سلسلة <code dir="ltr">if</code>. لكن إن نسيت شكلًا، قد يعمل البرنامج ويكمل وكأن شيئًا لم يكن.</p>
-<p>الأداة المخصّصة اسمها <code dir="ltr">match</code> (المطابقة): <b>تأخذ قيمة، وتجرّب أشكالها بالترتيب، وتنفّذ أول جواب يوافقها.</b></p>
+<p>يمكنك سلسلة <code>if</code>. لكن إن نسيت شكلًا، قد يعمل البرنامج ويكمل وكأن شيئًا لم يكن.</p>
+<p>الأداة المخصّصة اسمها <code>match</code> (المطابقة): <b>تأخذ قيمة، وتجرّب أشكالها بالترتيب، وتنفّذ أول جواب يوافقها.</b></p>
 
-<p>قبل الرسائل، انظر إلى <code dir="ltr">match</code> على أعداد. الأشكال هنا أرقام، والفكرة واحدة.</p>
+<p>قبل الرسائل، انظر إلى <code>match</code> على أعداد. الأشكال هنا أرقام، والفكرة واحدة.</p>
 
 <figure class="code" id="block-31-match-basic">
   <div class="code__bar"><span class="code__name">code/chapters/31-match-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -213,7 +213,7 @@ fn label(n: i32) -&gt; &amp;'static str {
 42 -&gt; large</div>
 </figure>
 
-<p>الدالة <code dir="ltr">label</code> تأخذ عددًا وتعيد نصًا. النوع <code dir="ltr">&amp;'static str</code> نص يعيش طوال البرنامج. علامة <code dir="ltr">'static</code> تُشرح في فصل لاحق. هنا اقرأها: نص ثابت مكتوب في الكود.</p>
+<p>الدالة <code>label</code> تأخذ عددًا وتعيد نصًا. النوع <code>&amp;'static str</code> نص يعيش طوال البرنامج. علامة <code>'static</code> تُشرح في فصل لاحق. هنا اقرأها: نص ثابت مكتوب في الكود.</p>
 
 <pre class="snippet"><code>match n {
     0 =&gt; "zero",
@@ -228,32 +228,32 @@ fn label(n: i32) -&gt; &amp;'static str {
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code dir="ltr">match n</code></td><td>انظر إلى قيمة <code dir="ltr">n</code>.</td></tr>
-    <tr><td><code dir="ltr">0 =&gt; "zero"</code></td><td>إن كانت 0، فالجواب <code dir="ltr">zero</code>. السهم <code dir="ltr">=&gt;</code> يفصل السؤال عن الجواب.</td></tr>
-    <tr><td><code dir="ltr">1 | 2</code></td><td>الخط <code dir="ltr">|</code> معناه: أو. أي 1 أو 2.</td></tr>
-    <tr><td><code dir="ltr">3..=9</code></td><td>من 3 إلى 9، والطرفان داخل المدى. تعلّمت هذا المدى مع الحلقات.</td></tr>
-    <tr><td><code dir="ltr">_</code></td><td>أي قيمة أخرى. هنا تغلق الأعداد التي لم تُذكر.</td></tr>
+    <tr><td><code>match n</code></td><td>انظر إلى قيمة <code>n</code>.</td></tr>
+    <tr><td><code>0 =&gt; "zero"</code></td><td>إن كانت 0، فالجواب <code>zero</code>. السهم <code>=&gt;</code> يفصل السؤال عن الجواب.</td></tr>
+    <tr><td><code>1 | 2</code></td><td>الخط <code>|</code> معناه: أو. أي 1 أو 2.</td></tr>
+    <tr><td><code>3..=9</code></td><td>من 3 إلى 9، والطرفان داخل المدى. تعلّمت هذا المدى مع الحلقات.</td></tr>
+    <tr><td><code>_</code></td><td>أي قيمة أخرى. هنا تغلق الأعداد التي لم تُذكر.</td></tr>
   </tbody>
 </table>
 </div>
 
 <p>مرّ البرنامج على الأعداد 0 و 1 و 2 و 7 و 42:</p>
 <ol>
-  <li>0 وافقت السطر الأول، فطُبع <code dir="ltr">0 -&gt; zero</code>.</li>
-  <li>1 ثم 2 وافقتا <code dir="ltr">1 | 2</code>، فطُبع <code dir="ltr">small</code> مرتين.</li>
-  <li>7 داخل المدى 3 إلى 9، فطُبع <code dir="ltr">medium</code>.</li>
-  <li>42 لم توافق شيئًا قبل الأخير، فأخذها <code dir="ltr">_</code> وطُبع <code dir="ltr">large</code>.</li>
+  <li>0 وافقت السطر الأول، فطُبع <code>0 -&gt; zero</code>.</li>
+  <li>1 ثم 2 وافقتا <code>1 | 2</code>، فطُبع <code>small</code> مرتين.</li>
+  <li>7 داخل المدى 3 إلى 9، فطُبع <code>medium</code>.</li>
+  <li>42 لم توافق شيئًا قبل الأخير، فأخذها <code>_</code> وطُبع <code>large</code>.</li>
 </ol>
 
-<p>كل سطر داخل <code dir="ltr">match</code> يُقارن بما تسمّيه <code dir="ltr">pattern</code> (النمط). <b>الـ <code dir="ltr">pattern</code> شكل تتوقعه، وقد يلتقط قيمة ويعطيها اسمًا.</b></p>
-<p>في دالة <code dir="ltr">describe</code> من الدرس <a href="#why">الأول</a>، كل ذراع تلتقط بيانات الشكل. مثلًا <code dir="ltr">Message::Move { x, y }</code> تضع 3 في <code dir="ltr">x</code> و 4 في <code dir="ltr">y</code>، فيُطبع <code dir="ltr">move to 3,4</code>.</p>
+<p>كل سطر داخل <code>match</code> يُقارن بما تسمّيه <code>pattern</code> (النمط). <b>الـ <code>pattern</code> شكل تتوقعه، وقد يلتقط قيمة ويعطيها اسمًا.</b></p>
+<p>في دالة <code>describe</code> من القسم <a href="#why">الأول</a>، كل ذراع تلتقط بيانات الشكل. مثلًا <code>Message::Move { x, y }</code> تضع 3 في <code>x</code> و 4 في <code>y</code>، فيُطبع <code>move to 3,4</code>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>كل قيمة يمكن أن تأخذها <code dir="ltr">match</code> تحتاج جوابًا. إن نسيت <code dir="ltr">variant</code>، رفض المترجم البرنامج وسمّى المنسي.</p>
+  <p>كل قيمة يمكن أن تأخذها <code>match</code> تحتاج جوابًا. إن نسيت <code>variant</code>، رفض المترجم البرنامج وسمّى المنسي.</p>
 </div>
 
-<p>هذا مثال ناقص. النوع فيه أربعة اتجاهات، والـ <code dir="ltr">match</code> تذكر اتجاهين فقط.</p>
+<p>هذا مثال ناقص. النوع فيه أربعة اتجاهات، والـ <code>match</code> تذكر اتجاهين فقط.</p>
 
 <div class="errbox">
   <div class="head">error[E0004]: non-exhaustive patterns: `East` and `West` not covered</div>
@@ -287,33 +287,33 @@ For more information about this error, try `rustc --explain E0004`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى الرسالة</dt>
-      <dd>العبارة <code dir="ltr">non-exhaustive patterns</code> معناها: أشكال الـ <code dir="ltr">pattern</code> لا تغطّي كل الحالات. وعبارة <code dir="ltr">not covered</code> معناها: غير مغطّى.</dd>
+      <dd>العبارة <code>non-exhaustive patterns</code> معناها: أشكال الـ <code>pattern</code> لا تغطّي كل الحالات. وعبارة <code>not covered</code> معناها: غير مغطّى.</dd>
       <dt>أين الخطأ؟</dt>
-      <dd>في السطر 10، عند <code dir="ltr">match d</code>. القيمة <code dir="ltr">d</code> من نوع <code dir="ltr">Direction</code>.</dd>
+      <dd>في السطر 10، عند <code>match d</code>. القيمة <code>d</code> من نوع <code>Direction</code>.</dd>
       <dt>ماذا كان المترجم ينتظر؟</dt>
-      <dd>جوابًا لكل شكل: <code dir="ltr">North</code>، <code dir="ltr">South</code>، <code dir="ltr">East</code>، <code dir="ltr">West</code>. الرسالة تقول إن النوع عُرّف في السطر 1، وتؤشّر على الشكلين المنسيين.</dd>
+      <dd>جوابًا لكل شكل: <code>North</code>، <code>South</code>، <code>East</code>، <code>West</code>. الرسالة تقول إن النوع عُرّف في السطر 1، وتؤشّر على الشكلين المنسيين.</dd>
       <dt>ماذا وجد؟</dt>
-      <dd>وجد جوابين فقط: <code dir="ltr">North</code>، <code dir="ltr">South</code>. لذلك قال إن <code dir="ltr">East</code>، <code dir="ltr">West</code> غير مغطّيين.</dd>
+      <dd>وجد جوابين فقط: <code>North</code>، <code>South</code>. لذلك قال إن <code>East</code>، <code>West</code> غير مغطّيين.</dd>
       <dt>كيف تصلحه؟</dt>
-      <dd>أضف ذراعين للشكلين الناقصين. أو أضف <code dir="ltr">_ =&gt; ...</code> إن كان الباقي لا يهمّك. صفحة <a href="../errors/e0004.html"><code dir="ltr">E0004</code></a> تعيد الرسالة نفسها.</dd>
+      <dd>أضف ذراعين للشكلين الناقصين. أو أضف <code>_ =&gt; ...</code> إن كان الباقي لا يهمّك. صفحة <a href="../errors/e0004.html"><code>E0004</code></a> تعيد الرسالة نفسها.</dd>
     </dl>
   </div>
 </div>
 
-<p>هذا الخطأ يحميك لاحقًا. لو أضفت شكلًا جديدًا إلى نوع قديم، لتوقّف البناء عند كل <code dir="ltr">match</code> لم تذكره. فتعرف أماكن التعديل بدل أن تنساها.</p>
+<p>هذا الخطأ يحميك لاحقًا. لو أضفت شكلًا جديدًا إلى نوع قديم، لتوقّف البناء عند كل <code>match</code> لم تذكره. فتعرف أماكن التعديل بدل أن تنساها.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>وضع <code dir="ltr">_</code> في كل <code dir="ltr">match</code> حتى لو كانت الأشكال قليلة. عندها إن أضفت شكلًا جديدًا، يبتلعه <code dir="ltr">_</code> بصمت، ويفوتك تنبيه المترجم.</p>
+  <p>وضع <code>_</code> في كل <code>match</code> حتى لو كانت الأشكال قليلة. عندها إن أضفت شكلًا جديدًا، يبتلعه <code>_</code> بصمت، ويفوتك تنبيه المترجم.</p>
 </div>
 
 <h2 id="option">القسم 3. Option: حين لا توجد قيمة<a class="anchor" href="#option" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تعبّر عن غياب قيمة، من غير أن تعيد فراغًا صامتًا.</p>
 
-<p>طلبت أول كلمة من جملة. إن كانت الجملة <code dir="ltr">hello world</code> فالجواب <code dir="ltr">hello</code>. وإن كانت الجملة فارغة، فلا كلمة أصلًا.</p>
-<p>في بعض اللغات تعود الدالة بقيمة فارغة اسمها <code dir="ltr">null</code>. وينسى من استدعاها أن يفحصها، فيتوقّف البرنامج لاحقًا.</p>
-<p>تجعل Rust الغياب جزءًا من النوع. اسم النوع <code dir="ltr">Option</code>: <b>قيمة إمّا أن تحمل شيئًا، وإمّا أن تقول إن الشيء غير موجود.</b></p>
-<p><code dir="ltr">Option</code> نفسه <code dir="ltr">enum</code> له شكلان. <code dir="ltr">Some</code> يحمل قيمة، و <code dir="ltr">None</code> يعني لا قيمة. والكتابة <code dir="ltr">Option&lt;T&gt;</code> تعني: الغياب أو الحضور يخص نوعًا سنسمّيه لاحقًا. القوسان <code dir="ltr">&lt;T&gt;</code> من فصل قادم. هنا اقرأ <code dir="ltr">Option&lt;&amp;str&gt;</code>: إمّا نص، وإمّا لا شيء.</p>
+<p>طلبت أول كلمة من جملة. إن كانت الجملة <code>hello world</code> فالجواب <code>hello</code>. وإن كانت الجملة فارغة، فلا كلمة أصلًا.</p>
+<p>في بعض اللغات تعود الدالة بقيمة فارغة اسمها <code>null</code>. وينسى من استدعاها أن يفحصها، فيتوقّف البرنامج لاحقًا.</p>
+<p>تجعل Rust الغياب جزءًا من النوع. اسم النوع <code>Option</code>: <b>قيمة إمّا أن تحمل شيئًا، وإمّا أن تقول إن الشيء غير موجود.</b></p>
+<p><code>Option</code> نفسه <code>enum</code> له شكلان. <code>Some</code> يحمل قيمة، و <code>None</code> يعني لا قيمة. والكتابة <code>Option&lt;T&gt;</code> تعني: الغياب أو الحضور يخص نوعًا سنسمّيه لاحقًا. القوسان <code>&lt;T&gt;</code> من فصل قادم. هنا اقرأ <code>Option&lt;&amp;str&gt;</code>: إمّا نص، وإمّا لا شيء.</p>
 
 <figure class="code" id="block-32-option">
   <div class="code__bar"><span class="code__name">code/chapters/32-option.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -344,13 +344,13 @@ nothing to show
 len = 5</div>
 </figure>
 
-<p>الدالة <code dir="ltr">first_word</code> تأخذ <code dir="ltr">&amp;str</code> وتعيد <code dir="ltr">Option&lt;&amp;str&gt;</code>.</p>
+<p>الدالة <code>first_word</code> تأخذ <code>&amp;str</code> وتعيد <code>Option&lt;&amp;str&gt;</code>.</p>
 <ol>
-  <li><code dir="ltr">split_whitespace</code> تقسم النص عند الفراغات. هذه أداة من المكتبة، وتفصيلها في فصل المجموعات.</li>
-  <li><code dir="ltr">next</code> تأخذ أول قطعة. إن وُجدت أعادت <code dir="ltr">Some</code>، وإن لم توجد أعادت <code dir="ltr">None</code>.</li>
+  <li><code>split_whitespace</code> تقسم النص عند الفراغات. هذه أداة من المكتبة، وتفصيلها في فصل المجموعات.</li>
+  <li><code>next</code> تأخذ أول قطعة. إن وُجدت أعادت <code>Some</code>، وإن لم توجد أعادت <code>None</code>.</li>
 </ol>
 
-<p>الاستدعاء الأول مرّر <code dir="ltr">hello world</code>. أول كلمة <code dir="ltr">hello</code>، فدخلت ذراع <code dir="ltr">Some(word)</code> وطُبع <code dir="ltr">first word: hello</code>.</p>
+<p>الاستدعاء الأول مرّر <code>hello world</code>. أول كلمة <code>hello</code>، فدخلت ذراع <code>Some(word)</code> وطُبع <code>first word: hello</code>.</p>
 
 <p>الطريقة الثانية تختصر حين يهمّك شكل واحد:</p>
 
@@ -361,35 +361,35 @@ len = 5</div>
 }</code></pre>
 
 <ol>
-  <li><code dir="ltr">if let</code> تسأل: هل القيمة توافق هذا الشكل؟</li>
-  <li>النص فارغ، فالجواب <code dir="ltr">None</code>، ولا يوافق <code dir="ltr">Some(word)</code>.</li>
-  <li>لذلك نُفّذ <code dir="ltr">else</code>، وطُبع <code dir="ltr">nothing to show</code>. ولم يُطبع أي كلمة.</li>
+  <li><code>if let</code> تسأل: هل القيمة توافق هذا الشكل؟</li>
+  <li>النص فارغ، فالجواب <code>None</code>، ولا يوافق <code>Some(word)</code>.</li>
+  <li>لذلك نُفّذ <code>else</code>، وطُبع <code>nothing to show</code>. ولم يُطبع أي كلمة.</li>
 </ol>
 
-<p>الطريقة الثالثة تستخدم <code dir="ltr">match</code> لتعيد قيمة، لا لتطبع فقط:</p>
+<p>الطريقة الثالثة تستخدم <code>match</code> لتعيد قيمة، لا لتطبع فقط:</p>
 <ol>
-  <li><code dir="ltr">first_word("hello")</code> أعادت <code dir="ltr">Some</code> ومعها <code dir="ltr">hello</code>.</li>
-  <li>الذراع <code dir="ltr">Some(word)</code> حسبت <code dir="ltr">word.len()</code>، أي عدد البايتات. للنص الإنجليزي هنا العدد 5.</li>
-  <li>لو كان الجواب <code dir="ltr">None</code> لأعادت الذراع الأخرى 0.</li>
-  <li>لذلك طُبع <code dir="ltr">len = 5</code>.</li>
+  <li><code>first_word("hello")</code> أعادت <code>Some</code> ومعها <code>hello</code>.</li>
+  <li>الذراع <code>Some(word)</code> حسبت <code>word.len()</code>، أي عدد البايتات. للنص الإنجليزي هنا العدد 5.</li>
+  <li>لو كان الجواب <code>None</code> لأعادت الذراع الأخرى 0.</li>
+  <li>لذلك طُبع <code>len = 5</code>.</li>
 </ol>
 
-<div class="ask"><strong>سؤال:</strong> متى أستخدم <code dir="ltr">if let</code> بدل <code dir="ltr">match</code> الكاملة؟</div>
-<p>حين يهمّك شكل واحد، والشكل الآخر طريق قصير أو لا شيء. وإن احتجت جوابًا مختلفًا لكل شكل، فـ <code dir="ltr">match</code> أوضح، والمترجم يطالبك بها كلها.</p>
+<div class="ask"><strong>سؤال:</strong> متى أستخدم <code>if let</code> بدل <code>match</code> الكاملة؟</div>
+<p>حين يهمّك شكل واحد، والشكل الآخر طريق قصير أو لا شيء. وإن احتجت جوابًا مختلفًا لكل شكل، فـ <code>match</code> أوضح، والمترجم يطالبك بها كلها.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو نسيت حالة <code dir="ltr">None</code> في <code dir="ltr">match</code> على نتيجة <code dir="ltr">first_word</code>؟ <a class="ref-block" href="#block-32-option">(انظر الكتلة <code dir="ltr">code/chapters/32-option.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يحدث لو نسيت حالة <code>None</code> في <code>match</code> على نتيجة <code>first_word</code>؟ <a class="ref-block" href="#block-32-option">(انظر الكتلة <code>code/chapters/32-option.rs</code>&#8288;)</a></p>
   <details>
     <summary>يعمل البرنامج، ولا يُطبع شيء في تلك الحالة.</summary>
     <p>لا. لا تترك Rust شكلًا بلا جواب. البرنامج لا يُبنى أصلًا، فلا يصل إلى الطباعة.</p>
   </details>
   <details>
-    <summary>يرفض المترجم البرنامج بالخطأ <code dir="ltr">E0004</code>.</summary>
-    <p>نعم. <code dir="ltr">Option</code> له شكلان. نسيان <code dir="ltr">None</code> مثل نسيان <code dir="ltr">East</code> في الدرس السابق.</p>
+    <summary>يرفض المترجم البرنامج بالخطأ <code>E0004</code>.</summary>
+    <p>نعم. <code>Option</code> له شكلان. نسيان <code>None</code> مثل نسيان <code>East</code> في الدرس السابق.</p>
   </details>
   <details>
-    <summary>تُعامل <code dir="ltr">None</code> كأنها نص فارغ تلقائيًا.</summary>
-    <p>لا. لا شيء تلقائي داخل <code dir="ltr">match</code> إلا ما كتبته أنت. الغياب يحتاج ذراعه.</p>
+    <summary>تُعامل <code>None</code> كأنها نص فارغ تلقائيًا.</summary>
+    <p>لا. لا شيء تلقائي داخل <code>match</code> إلا ما كتبته أنت. الغياب يحتاج ذراعه.</p>
   </details>
 </div>
 
@@ -440,35 +440,35 @@ fn area(shape: &amp;Shape) -&gt; f64 {
 7 is a small odd</div>
 </figure>
 
-<p>النوع <code dir="ltr">Shape</code> ثلاثة أشكال. <code dir="ltr">Circle(f64)</code> يحمل نصف القطر، و <code dir="ltr">Square(f64)</code> يحمل الضلع، و <code dir="ltr">Rect { w, h }</code> يحمل العرض والارتفاع.</p>
-<p>الحلقة تمرّ على ثلاثة أشكال بـ <code dir="ltr">borrow</code>، وتطبع مساحة كل واحد.</p>
+<p>النوع <code>Shape</code> ثلاثة أشكال. <code>Circle(f64)</code> يحمل نصف القطر، و <code>Square(f64)</code> يحمل الضلع، و <code>Rect { w, h }</code> يحمل العرض والارتفاع.</p>
+<p>الحلقة تمرّ على ثلاثة أشكال بـ <code>borrow</code>، وتطبع مساحة كل واحد.</p>
 
-<p>انظر إلى أول ذراعين في <code dir="ltr">area</code>:</p>
+<p>انظر إلى أول ذراعين في <code>area</code>:</p>
 
 <pre class="snippet"><code>Shape::Circle(r) if *r &lt;= 0.0 =&gt; 0.0,
 Shape::Circle(r) =&gt; std::f64::consts::PI * r * r,</code></pre>
 
 <ol>
-  <li>الذراع الأولى تلتقط دائرة، وتضع نصف القطر في <code dir="ltr">r</code>.</li>
-  <li>بعد الشكل كُتب <code dir="ltr">if *r &lt;= 0.0</code>. هذا الشرط اسمه حارس. الذراع لا تُختار إلا إذا صدق الشرط.</li>
-  <li>علامة <code dir="ltr">*</code> هنا تقرأ القيمة التي يشير إليها <code dir="ltr">r</code>. لأن <code dir="ltr">shape</code> جاء بـ <code dir="ltr">borrow</code>، فـ <code dir="ltr">r</code> ليس العدد نفسه، بل إشارة إليه. تفصيل الإشارة تعلّمته مع <code dir="ltr">reference</code> في فصل <code dir="ltr">ownership</code>.</li>
-  <li>الدائرة الأولى في البرنامج نصف قطرها 2.0، والشرط لا يصدق. فانتقلت <code dir="ltr">match</code> إلى الذراع التالية.</li>
-  <li>الذراع الثانية تحسب المساحة: النسبة الثابتة <code dir="ltr">PI</code> ضرب 2 ضرب 2. لذلك طُبع <code dir="ltr">12.566370614359172</code>.</li>
+  <li>الذراع الأولى تلتقط دائرة، وتضع نصف القطر في <code>r</code>.</li>
+  <li>بعد الشكل كُتب <code>if *r &lt;= 0.0</code>. هذا الشرط اسمه حارس. الذراع لا تُختار إلا إذا صدق الشرط.</li>
+  <li>علامة <code>*</code> هنا تقرأ القيمة التي يشير إليها <code>r</code>. لأن <code>shape</code> جاء بـ <code>borrow</code>، فـ <code>r</code> ليس العدد نفسه، بل إشارة إليه. تفصيل الإشارة تعلّمته مع <code>reference</code> في فصل <code>ownership</code>.</li>
+  <li>الدائرة الأولى في البرنامج نصف قطرها 2.0، والشرط لا يصدق. فانتقلت <code>match</code> إلى الذراع التالية.</li>
+  <li>الذراع الثانية تحسب المساحة: النسبة الثابتة <code>PI</code> ضرب 2 ضرب 2. لذلك طُبع <code>12.566370614359172</code>.</li>
   <li>المربع ضلعه 3، فطُبع 9. والمستطيل 2 ضرب 5، فطُبع 10.</li>
 </ol>
 
-<p><code dir="ltr">std::f64::consts::PI</code> اسم جاهز في المكتبة للنسبة التقريبية للدائرة. لم نخترع 3.14 من عندنا.</p>
+<p><code>std::f64::consts::PI</code> اسم جاهز في المكتبة للنسبة التقريبية للدائرة. لم نخترع 3.14 من عندنا.</p>
 
 <p>بعد الحلقة مثال ثان على العدد 7:</p>
 <ol>
-  <li>الذراع <code dir="ltr">x if x % 2 == 0</code> تلتقط أي عدد في <code dir="ltr">x</code>، ثم تسأل: هل هو زوجي؟ العدد 7 فردي، فالشرط لا يصدق.</li>
-  <li>الذراع <code dir="ltr">x @ 1..=9</code> تلتقط العدد وتعطيه الاسم <code dir="ltr">x</code>، وتشترط أن يكون بين 1 و 9. علامة <code dir="ltr">@</code> تربط الاسم بالشرط. العدد 7 داخل المدى، فطُبع <code dir="ltr">7 is a small odd</code>.</li>
-  <li>الذراع الأخيرة <code dir="ltr">x</code> لم تُستخدم هنا، لأنها تأتي بعد ذراع وافقت.</li>
+  <li>الذراع <code>x if x % 2 == 0</code> تلتقط أي عدد في <code>x</code>، ثم تسأل: هل هو زوجي؟ العدد 7 فردي، فالشرط لا يصدق.</li>
+  <li>الذراع <code>x @ 1..=9</code> تلتقط العدد وتعطيه الاسم <code>x</code>، وتشترط أن يكون بين 1 و 9. علامة <code>@</code> تربط الاسم بالشرط. العدد 7 داخل المدى، فطُبع <code>7 is a small odd</code>.</li>
+  <li>الذراع الأخيرة <code>x</code> لم تُستخدم هنا، لأنها تأتي بعد ذراع وافقت.</li>
 </ol>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>تجرّب <code dir="ltr">match</code> الأذرع من الأعلى إلى الأسفل، وتتوقّف عند أول ذراع توافق. لذلك يُكتب الشكل الأخص قبل الشكل الأعم.</p>
+  <p>تجرّب <code>match</code> الأذرع من الأعلى إلى الأسفل، وتتوقّف عند أول ذراع توافق. لذلك يُكتب الشكل الأخص قبل الشكل الأعم.</p>
 </div>
 
 <div class="wrong">
@@ -479,15 +479,15 @@ Shape::Circle(r) =&gt; std::f64::consts::PI * r * r,</code></pre>
     _ =&gt; 0.0,
 }</code></pre>
   <p>يبدو مرتبًا. لكن الذراع الأولى تأخذ كل دائرة، ومنها ذات نصف القطر السالب.</p>
-  <p>الذراع الثانية لا تصل إليها أي قيمة. والمترجم ينبّهك بتحذير <code dir="ltr">unreachable pattern</code>، أي <code dir="ltr">pattern</code> لا تصل إليه قيمة. البرنامج قد يُبنى، لكن السطر بلا عمل، ومساحة الدائرة السالبة تصير موجبة بلا معنًى.</p>
+  <p>الذراع الثانية لا تصل إليها أي قيمة. والمترجم ينبّهك بتحذير <code>unreachable pattern</code>، أي <code>pattern</code> لا تصل إليه قيمة. البرنامج قد يُبنى، لكن السطر بلا عمل، ومساحة الدائرة السالبة تصير موجبة بلا معنًى.</p>
   <p>اكتب الحارس أولًا، ثم الشكل العام بعده.</p>
 </div>
 
 <h2 id="methods">القسم 5. سلوك يعيش داخل النوع<a class="anchor" href="#methods" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعطي <code dir="ltr">enum</code> دوال، وكيف تختار القراءة أو التعديل كما في الفصل السابق.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعطي <code>enum</code> دوال، وكيف تختار القراءة أو التعديل كما في الفصل السابق.</p>
 
 <p>حالة مهمة في برنامج قد تكون: خاملة، أو تعمل على مهمّة، أو انتهت. تريد أن تبدأ المهمّة، وأن تسأل هل انتهت.</p>
-<p>يمكنك كتابة <code dir="ltr">match</code> في كل مكان تستعمل فيه الحالة. والأوضح أن تضع السؤال داخل النوع نفسه.</p>
+<p>يمكنك كتابة <code>match</code> في كل مكان تستعمل فيه الحالة. والأوضح أن تضع السؤال داخل النوع نفسه.</p>
 
 <figure class="code" id="block-34-enum-methods">
   <div class="code__bar"><span class="code__name">code/chapters/34-enum-methods.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -522,23 +522,23 @@ fn main() {
 done? true</div>
 </figure>
 
-<p>السطر <code dir="ltr">#[derive(Debug, Clone, PartialEq)]</code> يطلب قدرات جاهزة، كما رأيت في فصل <code dir="ltr">struct</code>. هنا نستخدم <code dir="ltr">Debug</code> حتى تطبع <code dir="ltr">{state:?}</code> شكل القيمة. أما <code dir="ltr">PartialEq</code> فللمقارنة، ولا تظهر في طباعة هذا البرنامج.</p>
+<p>السطر <code>#[derive(Debug, Clone, PartialEq)]</code> يطلب قدرات جاهزة، كما رأيت في فصل <code>struct</code>. هنا نستخدم <code>Debug</code> حتى تطبع <code>{state:?}</code> شكل القيمة. أما <code>PartialEq</code> فللمقارنة، ولا تظهر في طباعة هذا البرنامج.</p>
 
-<p>الدالة <code dir="ltr">start</code> تأخذ <code dir="ltr">&amp;mut self</code> لأنها تغيّر الحالة. تذكّر: <code dir="ltr">borrow</code> مع التعديل تحتاج متغيّرًا كُتب <code dir="ltr">mut</code>.</p>
+<p>الدالة <code>start</code> تأخذ <code>&amp;mut self</code> لأنها تغيّر الحالة. تذكّر: <code>borrow</code> مع التعديل تحتاج متغيّرًا كُتب <code>mut</code>.</p>
 <ol>
-  <li>بدأت الحالة <code dir="ltr">State::Idle</code>.</li>
-  <li>استدعينا <code dir="ltr">state.start("build")</code>.</li>
-  <li>داخل الدالة كُتب <code dir="ltr">*self = State::Running { task: ... }</code>. علامة <code dir="ltr">*</code> تصل إلى القيمة نفسها، ثم تستبدلها بحالة جديدة.</li>
-  <li>النص <code dir="ltr">build</code> صار <code dir="ltr">String</code> تملكه الحالة الجديدة. الحالة القديمة اختفت.</li>
-  <li>لذلك طُبع <code dir="ltr">Running { task: "build" }</code>.</li>
+  <li>بدأت الحالة <code>State::Idle</code>.</li>
+  <li>استدعينا <code>state.start("build")</code>.</li>
+  <li>داخل الدالة كُتب <code>*self = State::Running { task: ... }</code>. علامة <code>*</code> تصل إلى القيمة نفسها، ثم تستبدلها بحالة جديدة.</li>
+  <li>النص <code>build</code> صار <code>String</code> تملكه الحالة الجديدة. الحالة القديمة اختفت.</li>
+  <li>لذلك طُبع <code>Running { task: "build" }</code>.</li>
 </ol>
 
-<p>ثم كتبنا <code dir="ltr">state = State::Done</code>. هذا إسناد عادي إلى متغيّر <code dir="ltr">mut</code>، فصارت الحالة منتهية.</p>
-<p>الدالة <code dir="ltr">is_done</code> تأخذ <code dir="ltr">&amp;self</code> لأنها تقرأ فقط. وفي داخلها <code dir="ltr">matches!</code>: اختصار يعيد <code dir="ltr">true</code> إن وافقت القيمة الشكل المذكور، و <code dir="ltr">false</code> إن لم توافق. لذلك طُبع <code dir="ltr">done? true</code>.</p>
+<p>ثم كتبنا <code>state = State::Done</code>. هذا إسناد عادي إلى متغيّر <code>mut</code>، فصارت الحالة منتهية.</p>
+<p>الدالة <code>is_done</code> تأخذ <code>&amp;self</code> لأنها تقرأ فقط. وفي داخلها <code>matches!</code>: اختصار يعيد <code>true</code> إن وافقت القيمة الشكل المذكور، و <code>false</code> إن لم توافق. لذلك طُبع <code>done? true</code>.</p>
 
 <div class="note">
   <span class="note__label">من درس سابق</span>
-  <p>من <a href="structs.html">الفصل السابق</a>: <code dir="ltr">&amp;self</code> للقراءة، و <code dir="ltr">&amp;mut self</code> للتعديل. القاعدة نفسها هنا. والذي يقرّر هو هل تتغيّر الحالة أم تُقرأ فقط.</p>
+  <p>من <a href="structs.html">الفصل السابق</a>: <code>&amp;self</code> للقراءة، و <code>&amp;mut self</code> للتعديل. القاعدة نفسها هنا. والذي يقرّر هو هل تتغيّر الحالة أم تُقرأ فقط.</p>
 </div>
 
 <h2 id="exercises">القسم 6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
@@ -546,62 +546,62 @@ done? true</div>
 
 <p>حاول أولًا دون أن تفتح الحلول.</p>
 
-<p>التمرين الأول يفترض نوعًا اسمه <code dir="ltr">Light</code> فيه ثلاثة أشكال: <code dir="ltr">Red</code>، <code dir="ltr">Yellow</code>، <code dir="ltr">Green</code>. والكود:</p>
+<p>التمرين الأول يفترض نوعًا اسمه <code>Light</code> فيه ثلاثة أشكال: <code>Red</code>، <code>Yellow</code>، <code>Green</code>. والكود:</p>
 <pre class="snippet"><code>match light {
     Light::Red =&gt; 1,
     Light::Green =&gt; 2,
 }</code></pre>
 
-<p>التمرين الثالث، بشيفرته التي ينبّه عليها المترجم. النوع <code dir="ltr">State</code> هو نوع درس السلوك:</p>
+<p>التمرين الثالث، بشيفرته التي ينبّه عليها المترجم. النوع <code>State</code> هو نوع درس السلوك:</p>
 <pre class="snippet"><code>match state {
     State::Idle =&gt; 0,
     State::Running { .. } =&gt; 1,
     State::Done =&gt; 2,
     _ =&gt; 3,
 }</code></pre>
-<p>النقطتان <code dir="ltr">..</code> هنا تعنيان: لا يهمّني ما داخل <code dir="ltr">Running</code>. والتحذير يقول إن <code dir="ltr">_</code> لا تصل إليها قيمة.</p>
+<p>النقطتان <code>..</code> هنا تعنيان: لا يهمّني ما داخل <code>Running</code>. والتحذير يقول إن <code>_</code> لا تصل إليها قيمة.</p>
 
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يعمل كود التمرين الأول؟ إن رفضه المترجم، فما الشكل المنسي؟</span></li>
-  <li><b>اشرح</b><span>لماذا يجعل إضافة <code dir="ltr">variant</code> جديد إلى <code dir="ltr">enum</code> قديم أخطاء تظهر في ملفات لم تفتحها اليوم؟ أجب بجملة من عندك.</span></li>
+  <li><b>اشرح</b><span>لماذا يجعل إضافة <code>variant</code> جديد إلى <code>enum</code> قديم أخطاء تظهر في ملفات لم تفتحها اليوم؟ أجب بجملة من عندك.</span></li>
   <li><b>أصلح</b><span>أصلح كود التمرين الثالث حتى يختفي التحذير، ويبقى الجواب 0 أو 1 أو 2 فقط.</span></li>
-  <li><b>عدّل</b><span>أضف إلى <code dir="ltr">Light</code> دالة <code dir="ltr">is_stop</code> تأخذ <code dir="ltr">&amp;self</code> وتعيد <code dir="ltr">true</code> إن كانت الإشارة <code dir="ltr">Red</code>. استخدم <code dir="ltr">matches!</code>، واطبع النتيجة لإشارة حمراء.</span></li>
-  <li><b>ابنِ</b><span>ابنِ <code dir="ltr">enum</code> اسمه <code dir="ltr">Light</code> بثلاثة أشكال: أحمر، وأصفر، وأخضر. أضف دالة تعيد الإشارة التالية، ودالة تعيد ثواني الانتظار. ابدأ بالأحمر، واطبع ثلاث مرات اسم الإشارة ومدّتها، ثم انتقل إلى التالية.</span></li>
-  <li><b>انقل</b><span>اكتب دالة تجد أول مهمّة غير منتهية في قائمة، وتعيد <code dir="ltr">Option</code> تشير إلى تلك المهمّة دون نسخها. اطبع عنوانها إن وُجدت، ثم اطبع عدد المهمّات غير المنتهية.</span></li>
+  <li><b>عدّل</b><span>أضف إلى <code>Light</code> دالة <code>is_stop</code> تأخذ <code>&amp;self</code> وتعيد <code>true</code> إن كانت الإشارة <code>Red</code>. استخدم <code>matches!</code>، واطبع النتيجة لإشارة حمراء.</span></li>
+  <li><b>ابنِ</b><span>ابنِ <code>enum</code> اسمه <code>Light</code> بثلاثة أشكال: أحمر، وأصفر، وأخضر. أضف دالة تعيد الإشارة التالية، ودالة تعيد ثواني الانتظار. ابدأ بالأحمر، واطبع ثلاث مرات اسم الإشارة ومدّتها، ثم انتقل إلى التالية.</span></li>
+  <li><b>انقل</b><span>اكتب دالة تجد أول مهمّة غير منتهية في قائمة، وتعيد <code>Option</code> تشير إلى تلك المهمّة دون نسخها. اطبع عنوانها إن وُجدت، ثم اطبع عدد المهمّات غير المنتهية.</span></li>
 </ol>
 
 <details class="hint">
   <summary>تلميح أول للتمرين الأول</summary>
-  <p>عدّ أشكال <code dir="ltr">Light</code>. هل لكل شكل ذراع في الكود؟</p>
+  <p>عدّ أشكال <code>Light</code>. هل لكل شكل ذراع في الكود؟</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ للتمرين الأول</summary>
-  <p>الذراعان تذكران <code dir="ltr">Red</code>، <code dir="ltr">Green</code>. الشكل <code dir="ltr">Yellow</code> بلا جواب. هذا <a href="../errors/e0004.html"><code dir="ltr">E0004</code></a>.</p>
+  <p>الذراعان تذكران <code>Red</code>، <code>Green</code>. الشكل <code>Yellow</code> بلا جواب. هذا <a href="../errors/e0004.html"><code>E0004</code></a>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول</summary>
-  <p>يرفض المترجم البرنامج. الشكل المنسي <code dir="ltr">Light::Yellow</code>. أضف ذراعًا له، أو <code dir="ltr">_</code> إن كان الباقي لا يهمّك. والأوضح هنا ذكر <code dir="ltr">Yellow</code> بالاسم.</p>
+  <p>يرفض المترجم البرنامج. الشكل المنسي <code>Light::Yellow</code>. أضف ذراعًا له، أو <code>_</code> إن كان الباقي لا يهمّك. والأوضح هنا ذكر <code>Yellow</code> بالاسم.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
-  <p>لأن <code dir="ltr">match</code> يجب أن تغطّي كل شكل. الشكل الجديد يجعل التغطية القديمة ناقصة، فيرفض المترجم كل موضع لم يذكره.</p>
+  <p>لأن <code>match</code> يجب أن تغطّي كل شكل. الشكل الجديد يجعل التغطية القديمة ناقصة، فيرفض المترجم كل موضع لم يذكره.</p>
 </details>
 <details class="hint">
   <summary>تلميح أول للتمرين الثالث</summary>
-  <p>بعد الأشكال الثلاثة، هل بقي شيء يمكن أن تكونه <code dir="ltr">state</code>؟</p>
+  <p>بعد الأشكال الثلاثة، هل بقي شيء يمكن أن تكونه <code>state</code>؟</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>احذف السطر <code dir="ltr">_ =&gt; 3</code>. الأشكال الثلاثة مذكورة، والشرطة السفلية لا تجد قيمة تصل إليها. التحذير يزول، ويبقى الجواب 0 أو 1 أو 2.</p>
+  <p>احذف السطر <code>_ =&gt; 3</code>. الأشكال الثلاثة مذكورة، والشرطة السفلية لا تجد قيمة تصل إليها. التحذير يزول، ويبقى الجواب 0 أو 1 أو 2.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p>داخل <code dir="ltr">impl Light</code> اكتب <code dir="ltr">fn is_stop(&amp;self) -&gt; bool</code>، وفيها <code dir="ltr">matches!(self, Light::Red)</code>.</p>
-  <p>ثم <code dir="ltr">let light = Light::Red;</code> واطبع <code dir="ltr">light.is_stop()</code>. يجب أن يظهر <code dir="ltr">true</code>.</p>
+  <p>داخل <code>impl Light</code> اكتب <code>fn is_stop(&amp;self) -&gt; bool</code>، وفيها <code>matches!(self, Light::Red)</code>.</p>
+  <p>ثم <code>let light = Light::Red;</code> واطبع <code>light.is_stop()</code>. يجب أن يظهر <code>true</code>.</p>
 </details>
 
 <details>
-  <summary>حل التمرين الخامس: <code dir="ltr">Light</code></summary>
+  <summary>حل التمرين الخامس: <code>Light</code></summary>
   <figure class="code" id="block-ex7-traffic">
   <div class="code__bar"><span class="code__name">code/exercises/ex7-traffic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, PartialEq)]
@@ -641,17 +641,17 @@ Green for 25s
 Yellow for 3s</div>
 </figure>
   <ol>
-    <li>بدأت الإشارة <code dir="ltr">Red</code>، ومدّتها 30، فطُبع <code dir="ltr">Red for 30s</code>.</li>
-    <li><code dir="ltr">next</code> حوّلت الأحمر إلى أخضر. المدّة 25، فطُبع <code dir="ltr">Green for 25s</code>.</li>
-    <li>ثم صار أخضر أصفر، والمدّة 3، فطُبع <code dir="ltr">Yellow for 3s</code>.</li>
-    <li>الحلقة <code dir="ltr">for _ in 0..3</code> تكرّر ثلاث مرات. الاسم <code dir="ltr">_</code> يعني أن رقم الدورة نفسه غير مستخدم.</li>
+    <li>بدأت الإشارة <code>Red</code>، ومدّتها 30، فطُبع <code>Red for 30s</code>.</li>
+    <li><code>next</code> حوّلت الأحمر إلى أخضر. المدّة 25، فطُبع <code>Green for 25s</code>.</li>
+    <li>ثم صار أخضر أصفر، والمدّة 3، فطُبع <code>Yellow for 3s</code>.</li>
+    <li>الحلقة <code>for _ in 0..3</code> تكرّر ثلاث مرات. الاسم <code>_</code> يعني أن رقم الدورة نفسه غير مستخدم.</li>
   </ol>
-  <p><code dir="ltr">PartialEq</code> طُلب مع <code dir="ltr">Debug</code>، والطباعة هنا تحتاج <code dir="ltr">Debug</code> فقط.</p>
+  <p><code>PartialEq</code> طُلب مع <code>Debug</code>، والطباعة هنا تحتاج <code>Debug</code> فقط.</p>
 </details>
 
 <details data-fwd="Vec, vec!, a closure, an iterator chain">
   <summary>حل التمرين السادس: أول مهمّة مفتوحة</summary>
-  <p>في هذا الحل أدوات من فصول لاحقة: القائمة <code dir="ltr">Vec</code>، <code dir="ltr">iter</code> في <a href="collections.html">فصل المجموعات</a>، والدالة القصيرة <code dir="ltr">|task|</code> في <a href="iterators.html">فصل لاحق</a>. المطلوب الآن أن ترى <code dir="ltr">Option</code>، <code dir="ltr">match</code>.</p>
+  <p>في هذا الحل أدوات من فصول لاحقة: القائمة <code>Vec</code>، <code>iter</code> في <a href="collections.html">فصل المجموعات</a>، والدالة القصيرة <code>|task|</code> في <a href="iterators.html">فصل لاحق</a>. المطلوب الآن أن ترى <code>Option</code>، <code>match</code>.</p>
   <figure class="code" id="block-ex8-find">
   <div class="code__bar"><span class="code__name">code/exercises/ex8-find.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
@@ -690,32 +690,32 @@ fn main() {
 open tasks: 1</div>
 </figure>
   <ol>
-    <li>المهمّة <code dir="ltr">read</code> منتهية، و <code dir="ltr">write</code> غير منتهية.</li>
-    <li>الدالة أعادت <code dir="ltr">Some</code> ومعها إشارة إلى <code dir="ltr">write</code>. لذلك طُبع <code dir="ltr">next: write</code>.</li>
+    <li>المهمّة <code>read</code> منتهية، و <code>write</code> غير منتهية.</li>
+    <li>الدالة أعادت <code>Some</code> ومعها إشارة إلى <code>write</code>. لذلك طُبع <code>next: write</code>.</li>
     <li>عدد المهمّات غير المنتهية 1، وهذا ما طُبع في السطر الثاني.</li>
-    <li>الإعادة <code dir="ltr">Option&lt;&amp;Task&gt;</code> تعني <code dir="ltr">borrow</code>: القراءة دون أخذ المهمّة من القائمة. لذلك بقيت القائمة صالحة بعد البحث.</li>
+    <li>الإعادة <code>Option&lt;&amp;Task&gt;</code> تعني <code>borrow</code>: القراءة دون أخذ المهمّة من القائمة. لذلك بقيت القائمة صالحة بعد البحث.</li>
   </ol>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>ابنِ <code dir="ltr">enum</code> اسمه <code dir="ltr">Command</code> فيه أربعة أشكال: خروج، وإضافة نص، وحذف نص، وطباعة. اكتب دالة تنفّذ الأمر، و <code dir="ltr">match</code> تذكر الأشكال الأربعة بلا <code dir="ltr">_</code>.</p>
-  <p>حفظ النصوص في قائمة يحتاج <code dir="ltr">Vec</code> من <a href="collections.html">فصل المجموعات</a>. وإن نسيت لماذا لا تضع <code dir="ltr">_</code> هنا، فارجع إلى الدرس <a href="#match">الثاني</a>.</p>
+  <p>ابنِ <code>enum</code> اسمه <code>Command</code> فيه أربعة أشكال: خروج، وإضافة نص، وحذف نص، وطباعة. اكتب دالة تنفّذ الأمر، و <code>match</code> تذكر الأشكال الأربعة بلا <code>_</code>.</p>
+  <p>حفظ النصوص في قائمة يحتاج <code>Vec</code> من <a href="collections.html">فصل المجموعات</a>. وإن نسيت لماذا لا تضع <code>_</code> هنا، فارجع إلى القسم <a href="#match">الثاني</a>.</p>
 </div>
 
 <h2 id="summary">القسم 7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> متى تختار <code dir="ltr">struct</code> ومتى تختار <code dir="ltr">enum</code>، وماذا يأتي بعد ذلك.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> متى تختار <code>struct</code> ومتى تختار <code>enum</code>، وماذا يأتي بعد ذلك.</p>
 
 <div class="two">
-  <div><b><code dir="ltr">struct</code></b><span>كل الأجزاء حاضرة معًا في كل قيمة. مثل مستخدم أو مستطيل.</span></div>
-  <div><b><code dir="ltr">enum</code></b><span>شكل واحد من عدة أشكال. مثل رسالة أو <code dir="ltr">Option</code>.</span></div>
+  <div><b><code>struct</code></b><span>كل الأجزاء حاضرة معًا في كل قيمة. مثل مستخدم أو مستطيل.</span></div>
+  <div><b><code>enum</code></b><span>شكل واحد من عدة أشكال. مثل رسالة أو <code>Option</code>.</span></div>
 </div>
 
 <ol class="rules">
-  <li><b><code dir="ltr">enum</code> قيمة من شكل واحد.</b><span>كل شكل <code dir="ltr">variant</code>، وقد يحمل بيانات أو لا يحمل.</span></li>
-  <li><b><code dir="ltr">match</code> تطلب جوابًا لكل احتمال.</b><span>النقص خطأ <code dir="ltr">E0004</code>، والرسالة تسمّي المنسي.</span></li>
-  <li><b><code dir="ltr">Option</code> يجعل الغياب ظاهرًا.</b><span><code dir="ltr">Some</code> يحمل قيمة، و <code dir="ltr">None</code> يعني لا قيمة.</span></li>
-  <li><b>الحارس يُكتب قبل الشكل العام.</b><span>لأن <code dir="ltr">match</code> تقف عند أول ذراع توافق.</span></li>
+  <li><b><code>enum</code> قيمة من شكل واحد.</b><span>كل شكل <code>variant</code>، وقد يحمل بيانات أو لا يحمل.</span></li>
+  <li><b><code>match</code> تطلب جوابًا لكل احتمال.</b><span>النقص خطأ <code>E0004</code>، والرسالة تسمّي المنسي.</span></li>
+  <li><b><code>Option</code> يجعل الغياب ظاهرًا.</b><span><code>Some</code> يحمل قيمة، و <code>None</code> يعني لا قيمة.</span></li>
+  <li><b>الحارس يُكتب قبل الشكل العام.</b><span>لأن <code>match</code> تقف عند أول ذراع توافق.</span></li>
 </ol>
 
 <p>في الفصل القادم تقسّم البرنامج حين يكبر: أسماء للوحدات، وحدود لما يراه الخارج. <a href="modules.html">الفصل التالي</a>.</p>

@@ -70,8 +70,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج <code dir="ltr">Option</code> ثم <code dir="ltr">match</code> من <a href="enums.html">فصل enum</a>. وتحتاج <code dir="ltr">expect</code> كما ظهرت في <a href="guessing-game.html">لعبة التخمين</a>.</p>
-  <p>وتحتاج تمرير <code dir="ltr">&amp;mut</code> إلى دالة، كما في <a href="ownership.html">فصل ownership</a>.</p>
+  <p>تحتاج <code>Option</code> ثم <code>match</code> من <a href="enums.html">فصل enum</a>. وتحتاج <code>expect</code> كما ظهرت في <a href="guessing-game.html">لعبة التخمين</a>.</p>
+  <p>وتحتاج تمرير <code>&amp;mut</code> إلى دالة، كما في <a href="ownership.html">فصل ownership</a>.</p>
 </div>
 
 <h2 id="two">القسم 1. نوعان من الخطأ<a class="anchor" href="#two" aria-hidden="true">#</a></h2>
@@ -81,15 +81,15 @@
 <p>وهناك غلطة أخرى في الكود نفسه: طلب العنصر رقم 9 من قائمة فيها ثلاثة عناصر.</p>
 
 <p>لذلك في Rust نوعان من الخطأ، ولكل نوع جواب مختلف.</p>
-<p><b>النوع الأول اسمه <code dir="ltr">panic</code> (الانهيار): يعلن البرنامج أنه لا يستطيع الإكمال، ثم يتوقف.</b></p>
-<p><b>والنوع الثاني قيمة تعود من الدالة: نجاح أو فشل.</b> اسم هذه القيمة <code dir="ltr">Result</code>، وشرحها في الدرس التالي.</p>
+<p><b>النوع الأول اسمه <code>panic</code> (الانهيار): يعلن البرنامج أنه لا يستطيع الإكمال، ثم يتوقف.</b></p>
+<p><b>والنوع الثاني قيمة تعود من الدالة: نجاح أو فشل.</b> اسم هذه القيمة <code>Result</code>، وشرحها في الدرس التالي.</p>
 
-<p>في <a href="guessing-game.html">لعبة التخمين</a> استخدمنا <code dir="ltr">expect</code>. إن فشل تحويل النص إلى عدد، توقف البرنامج بعد رسالة.</p>
-<p>كان ذلك مؤقتًا. <code dir="ltr">expect</code> تعلن التوقف، ولا تترك لمن نادى الدالة فرصة ليصلح الأمر.</p>
+<p>في <a href="guessing-game.html">لعبة التخمين</a> استخدمنا <code>expect</code>. إن فشل تحويل النص إلى عدد، توقف البرنامج بعد رسالة.</p>
+<p>كان ذلك مؤقتًا. <code>expect</code> تعلن التوقف، ولا تترك لمن نادى الدالة فرصة ليصلح الأمر.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>إن كان الفشل احتمالًا من الخارج، فأعد <code dir="ltr">Result</code>. وإن كانت الحالة لا يصحّ أن تحدث، فالتوقف أوضح.</p>
+  <p>إن كان الفشل احتمالًا من الخارج، فأعد <code>Result</code>. وإن كانت الحالة لا يصحّ أن تحدث، فالتوقف أوضح.</p>
 </div>
 
 <div class="predict" data-kind="concept">
@@ -112,11 +112,11 @@
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب دالة قد تفشل، وكيف يقرأ من ناداها نتيجتها.</p>
 
 <p>دالة تحوّل نصًا إلى عدد قد تنجح، وقد تفشل. لو أعادت العدد وحده، لما بقي مكان تقول فيه إن التحويل فشل.</p>
-<p><b><code dir="ltr">Result</code> قيمة لها حالتان: نجحت العملية، أو فشلت ومعها سبب الفشل.</b></p>
+<p><b><code>Result</code> قيمة لها حالتان: نجحت العملية، أو فشلت ومعها سبب الفشل.</b></p>
 <p>تخيّلها ظرفًا مغلقًا. تجد فيه الجواب، أو ورقة تقول لماذا غاب الجواب.</p>
 
-<p><code dir="ltr">Result</code> نوع من أنواع <code dir="ltr">enum</code> في <a href="enums.html">فصل enum</a>. لذلك تعمل عليها <code dir="ltr">match</code> كما عملت على <code dir="ltr">Option</code>.</p>
-<p><code dir="ltr">Option</code> تقول إن القيمة وُجدت أو لم توجد. أما <code dir="ltr">Result</code> فتقول إن العمل نجح، أو فشل ولهذا السبب.</p>
+<p><code>Result</code> نوع من أنواع <code>enum</code> في <a href="enums.html">فصل enum</a>. لذلك تعمل عليها <code>match</code> كما عملت على <code>Option</code>.</p>
+<p><code>Option</code> تقول إن القيمة وُجدت أو لم توجد. أما <code>Result</code> فتقول إن العمل نجح، أو فشل ولهذا السبب.</p>
 
 <pre class="snippet"><code>fn half(n: i32) -&gt; Result&lt;i32, String&gt; {
     if n % 2 == 0 {
@@ -134,22 +134,22 @@
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code dir="ltr">Result&lt;i32, String&gt;</code></td><td>النتيجة إمّا عدد، وإمّا نص يشرح الخطأ.</td></tr>
-    <tr><td><code dir="ltr">&lt;</code> ثم <code dir="ltr">&gt;</code></td><td>بينهما النوعان اللذان تحملهما <code dir="ltr">Result</code>.</td></tr>
-    <tr><td><code dir="ltr">i32</code></td><td>نوع القيمة عند النجاح. موضعه الأول.</td></tr>
-    <tr><td><code dir="ltr">String</code></td><td>نوع سبب الفشل. موضعه الثاني.</td></tr>
-    <tr><td><code dir="ltr">Ok(n / 2)</code></td><td>أعلن النجاح، وضع العدد داخل <code dir="ltr">Ok</code>.</td></tr>
-    <tr><td><code dir="ltr">Err(...)</code></td><td>أعلن الفشل، وضع السبب داخل <code dir="ltr">Err</code>.</td></tr>
+    <tr><td><code>Result&lt;i32, String&gt;</code></td><td>النتيجة إمّا عدد، وإمّا نص يشرح الخطأ.</td></tr>
+    <tr><td><code>&lt;</code> ثم <code>&gt;</code></td><td>بينهما النوعان اللذان تحملهما <code>Result</code>.</td></tr>
+    <tr><td><code>i32</code></td><td>نوع القيمة عند النجاح. موضعه الأول.</td></tr>
+    <tr><td><code>String</code></td><td>نوع سبب الفشل. موضعه الثاني.</td></tr>
+    <tr><td><code>Ok(n / 2)</code></td><td>أعلن النجاح، وضع العدد داخل <code>Ok</code>.</td></tr>
+    <tr><td><code>Err(...)</code></td><td>أعلن الفشل، وضع السبب داخل <code>Err</code>.</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>علامة <code dir="ltr">%</code> باقي القسمة. إن كان الباقي صفرًا فالعدد زوجي، فنعيد <code dir="ltr">Ok</code>. وإلا نعيد <code dir="ltr">Err</code>.</p>
-<p>لو ناديت <code dir="ltr">half(8)</code> لعادت <code dir="ltr">Ok(4)</code>. ولو ناديت <code dir="ltr">half(7)</code> لعادت <code dir="ltr">Err</code> وفيها النص <code dir="ltr">odd</code>.</p>
+<p>علامة <code>%</code> باقي القسمة. إن كان الباقي صفرًا فالعدد زوجي، فنعيد <code>Ok</code>. وإلا نعيد <code>Err</code>.</p>
+<p>لو ناديت <code>half(8)</code> لعادت <code>Ok(4)</code>. ولو ناديت <code>half(7)</code> لعادت <code>Err</code> وفيها النص <code>odd</code>.</p>
 
 <div class="ask"><strong>سؤال:</strong> لماذا لا تطبع الدالة الخطأ بنفسها، وتعيد العدد فقط؟</div>
 <p>لأن الدالة لا تعرف حاجة من ناداها. قد يريد إعادة المحاولة، أو التوقف، أو استخدام صفر.</p>
-<p>إعادة <code dir="ltr">Result</code> تترك القرار لمن طلب العمل.</p>
+<p>إعادة <code>Result</code> تترك القرار لمن طلب العمل.</p>
 
 <p>هذا برنامج كامل يقرأ نصًا من الطرفية (terminal). اقرأه الآن، ثم نمشي على أسطره.</p>
 
@@ -181,43 +181,43 @@ fn main() {
 final name = Omar</div>
 </figure>
 
-<p>المخرجات ظهرت لأن البرنامج استقبل <code dir="ltr">Omar</code> ثم انتهى الإدخال. على كثير من الأجهزة تنهي الإدخال بـ Ctrl مع D.</p>
+<p>المخرجات ظهرت لأن البرنامج استقبل <code>Omar</code> ثم انتهى الإدخال. على كثير من الأجهزة تنهي الإدخال بـ Ctrl مع D.</p>
 
-<pre class="snippet"><code dir="ltr">use std::io::{self, Read};</code></pre>
+<pre class="snippet"><code>use std::io::{self, Read};</code></pre>
 <ol>
-  <li><code dir="ltr">std</code> هي المكتبة القياسية (standard library): أدوات جاهزة مع Rust.</li>
-  <li><code dir="ltr">io</code> جزء منها للإدخال والإخراج (input and output).</li>
-  <li><code dir="ltr">use</code> تجلب أسماء إلى ملفك، كما في <a href="modules.html">فصل الوحدات</a>.</li>
-  <li>القوسان بعد <code dir="ltr">::</code> يجلبان أكثر من اسم من المكان نفسه.</li>
-  <li><code dir="ltr">self</code> هنا تجلب الوحدة <code dir="ltr">io</code>، حتى نكتب <code dir="ltr">io::stdin</code>.</li>
-  <li><code dir="ltr">Read</code> اسم قائمة أعمال. بدون جلبها لا يعرف المترجم <code dir="ltr">read_to_string</code>.</li>
+  <li><code>std</code> هي المكتبة القياسية (standard library): أدوات جاهزة مع Rust.</li>
+  <li><code>io</code> جزء منها للإدخال والإخراج (input and output).</li>
+  <li><code>use</code> تجلب أسماء إلى ملفك، كما في <a href="modules.html">فصل الوحدات</a>.</li>
+  <li>القوسان بعد <code>::</code> يجلبان أكثر من اسم من المكان نفسه.</li>
+  <li><code>self</code> هنا تجلب الوحدة <code>io</code>، حتى نكتب <code>io::stdin</code>.</li>
+  <li><code>Read</code> اسم قائمة أعمال. بدون جلبها لا يعرف المترجم <code>read_to_string</code>.</li>
 </ol>
-<p>كلمة <code dir="ltr">trait</code> (السمة) تُشرح في <a href="traits.html">فصل trait</a>. هنا يكفي أن <code dir="ltr">Read</code> يجب أن تُجلب.</p>
+<p>كلمة <code>trait</code> (السمة) تُشرح في <a href="traits.html">فصل trait</a>. هنا يكفي أن <code>Read</code> يجب أن تُجلب.</p>
 
-<p>ثم الدالة <code dir="ltr">read_name</code>:</p>
+<p>ثم الدالة <code>read_name</code>:</p>
 <ol>
-  <li>التوقيع يعد بـ <code dir="ltr">Result&lt;String, io::Error&gt;</code>. النجاح نص، والفشل خطأ إدخال.</li>
-  <li><code dir="ltr">String::new()</code> تنشئ نصًا فارغًا في <code dir="ltr">buffer</code>. الكلمة <code dir="ltr">mut</code> لازمة لأن القراءة تملأ النص.</li>
-  <li><code dir="ltr">io::stdin()</code> تفتح مصدر القراءة من الطرفية.</li>
-  <li><code dir="ltr">read_to_string</code> تقرأ كل ما يصل حتى ينتهي الإدخال، وتضعه في <code dir="ltr">buffer</code>.</li>
-  <li>علامة <code dir="ltr">?</code> موضوع الدرس التالي. إن فشلت القراءة، يُعاد الخطأ وتخرج الدالة.</li>
-  <li><code dir="ltr">trim</code> تحذف الفراغ من الطرفين. ثم <code dir="ltr">to_string</code> تصنع نصًا جديدًا.</li>
-  <li><code dir="ltr">Ok(...)</code> تعلن النجاح، والقيمة داخلها هي الاسم بعد التنظيف.</li>
+  <li>التوقيع يعد بـ <code>Result&lt;String, io::Error&gt;</code>. النجاح نص، والفشل خطأ إدخال.</li>
+  <li><code>String::new()</code> تنشئ نصًا فارغًا في <code>buffer</code>. الكلمة <code>mut</code> لازمة لأن القراءة تملأ النص.</li>
+  <li><code>io::stdin()</code> تفتح مصدر القراءة من الطرفية.</li>
+  <li><code>read_to_string</code> تقرأ كل ما يصل حتى ينتهي الإدخال، وتضعه في <code>buffer</code>.</li>
+  <li>علامة <code>?</code> موضوع الدرس التالي. إن فشلت القراءة، يُعاد الخطأ وتخرج الدالة.</li>
+  <li><code>trim</code> تحذف الفراغ من الطرفين. ثم <code>to_string</code> تصنع نصًا جديدًا.</li>
+  <li><code>Ok(...)</code> تعلن النجاح، والقيمة داخلها هي الاسم بعد التنظيف.</li>
 </ol>
 
-<p>في <code dir="ltr">main</code> نحفظ ما أعادته الدالة في <code dir="ltr">result</code>، ثم نفتحه مرتين بـ <code dir="ltr">match</code>.</p>
+<p>في <code>main</code> نحفظ ما أعادته الدالة في <code>result</code>، ثم نفتحه مرتين بـ <code>match</code>.</p>
 <ol>
-  <li><code dir="ltr">match &amp;result</code> تقرأ النتيجة ولا تأخذها. لذلك تبقى <code dir="ltr">result</code> صالحة بعدها.</li>
-  <li>إن كانت <code dir="ltr">Ok</code>، فالاسم داخلها، وطُبع <code dir="ltr">name = Omar</code>.</li>
-  <li>إن كانت <code dir="ltr">Err</code>، يُطبع سبب الفشل كما أعطاه النظام.</li>
-  <li>فتح النتيجة مرة ثانية يأخذ <code dir="ltr">result</code> نفسها. عند النجاح ينتقل الاسم إلى <code dir="ltr">name</code>.</li>
-  <li>عند الفشل نتجاهل السبب بـ <code dir="ltr">_</code>، ونضع النص <code dir="ltr">unknown</code>.</li>
-  <li>في هذا التشغيل نجح الإدخال، لذلك طُبع <code dir="ltr">final name = Omar</code>.</li>
+  <li><code>match &amp;result</code> تقرأ النتيجة ولا تأخذها. لذلك تبقى <code>result</code> صالحة بعدها.</li>
+  <li>إن كانت <code>Ok</code>، فالاسم داخلها، وطُبع <code>name = Omar</code>.</li>
+  <li>إن كانت <code>Err</code>، يُطبع سبب الفشل كما أعطاه النظام.</li>
+  <li>فتح النتيجة مرة ثانية يأخذ <code>result</code> نفسها. عند النجاح ينتقل الاسم إلى <code>name</code>.</li>
+  <li>عند الفشل نتجاهل السبب بـ <code>_</code>، ونضع النص <code>unknown</code>.</li>
+  <li>في هذا التشغيل نجح الإدخال، لذلك طُبع <code>final name = Omar</code>.</li>
 </ol>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>لو فتحت <code dir="ltr">result</code> أول مرة بلا <code dir="ltr">&amp;</code>، لانتقلت القيمة في تلك المرة. بعدها لا تفتح <code dir="ltr">result</code> مرة ثانية.</p>
+  <p>لو فتحت <code>result</code> أول مرة بلا <code>&amp;</code>، لانتقلت القيمة في تلك المرة. بعدها لا تفتح <code>result</code> مرة ثانية.</p>
 </div>
 
 <div class="predict">
@@ -228,61 +228,61 @@ match value {
     Err(_) =&gt; println!("err"),
 }</code></pre>
   <details>
-    <summary>يطبع <code dir="ltr">Ok(5)</code>.</summary>
-    <p>لا. <code dir="ltr">match</code> تفتح <code dir="ltr">Ok</code> وتخرج العدد. الاسم <code dir="ltr">v</code> يصير 5، فيُطبع 5.</p>
+    <summary>يطبع <code>Ok(5)</code>.</summary>
+    <p>لا. <code>match</code> تفتح <code>Ok</code> وتخرج العدد. الاسم <code>v</code> يصير 5، فيُطبع 5.</p>
   </details>
   <details>
     <summary>يطبع 5.</summary>
-    <p>نعم. القيمة <code dir="ltr">Ok(5)</code> توافق الفرع الأول، والعدد الذي خرج هو 5.</p>
+    <p>نعم. القيمة <code>Ok(5)</code> توافق الفرع الأول، والعدد الذي خرج هو 5.</p>
   </details>
   <details>
-    <summary>يطبع <code dir="ltr">err</code>.</summary>
-    <p>لا. فرع <code dir="ltr">Err</code> يعمل حين تكون النتيجة فشلًا. هنا النتيجة نجاح.</p>
+    <summary>يطبع <code>err</code>.</summary>
+    <p>لا. فرع <code>Err</code> يعمل حين تكون النتيجة فشلًا. هنا النتيجة نجاح.</p>
   </details>
 </div>
 
 <h2 id="question">القسم 3. علامة الاستفهام<a class="anchor" href="#question" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تمرّر الفشل إلى من ناداك، بسطر واحد.</p>
 
-<p>دالة تقرأ ملفًا ثم تحوّل النص قد تفشل في كل خطوة. لو فتحت كل نتيجة بـ <code dir="ltr">match</code>، لطال الكود.</p>
-<p><b>علامة <code dir="ltr">?</code> بعد عملية قد تفشل تعني: إن نجحت فخذ القيمة وأكمل، وإن فشلت فأعد الخطأ واخرج الآن.</b></p>
+<p>دالة تقرأ ملفًا ثم تحوّل النص قد تفشل في كل خطوة. لو فتحت كل نتيجة بـ <code>match</code>، لطال الكود.</p>
+<p><b>علامة <code>?</code> بعد عملية قد تفشل تعني: إن نجحت فخذ القيمة وأكمل، وإن فشلت فأعد الخطأ واخرج الآن.</b></p>
 
-<pre class="snippet"><code dir="ltr">let text = fs::read_to_string(path)?;</code></pre>
+<pre class="snippet"><code>let text = fs::read_to_string(path)?;</code></pre>
 <ol>
-  <li><code dir="ltr">fs::read_to_string(path)</code> تحاول قراءة الملف. نتيجتها <code dir="ltr">Result</code>، وليست النص نفسه.</li>
-  <li>إن كانت النتيجة <code dir="ltr">Ok</code>، تخرج <code dir="ltr">?</code> النص، ويُحفظ في <code dir="ltr">text</code>.</li>
-  <li>إن كانت <code dir="ltr">Err</code>، تعيد الدالة هذا الخطأ فورًا، ولا تنفّذ ما بعده.</li>
+  <li><code>fs::read_to_string(path)</code> تحاول قراءة الملف. نتيجتها <code>Result</code>، وليست النص نفسه.</li>
+  <li>إن كانت النتيجة <code>Ok</code>، تخرج <code>?</code> النص، ويُحفظ في <code>text</code>.</li>
+  <li>إن كانت <code>Err</code>، تعيد الدالة هذا الخطأ فورًا، ولا تنفّذ ما بعده.</li>
 </ol>
 
-<p>في <code dir="ltr">read_name</code> يحمي سطر <code dir="ltr">?</code> بقية الدالة. لو فشلت القراءة، لما وصل التنفيذ إلى <code dir="ltr">trim</code>.</p>
+<p>في <code>read_name</code> يحمي سطر <code>?</code> بقية الدالة. لو فشلت القراءة، لما وصل التنفيذ إلى <code>trim</code>.</p>
 
 <div class="two">
   <div><b>?</b><span>إن نجح العمل فخذ القيمة. وإن فشل فأعد الخطأ واخرج من الدالة.</span></div>
   <div><b>match</b><span>أطول، وتكتب فيها بنفسك جواب كل حالة.</span></div>
 </div>
 
-<div class="ask"><strong>سؤال:</strong> هل تعمل <code dir="ltr">?</code> داخل <code dir="ltr">main</code> كما في أول برامجك؟</div>
-<p>لا، ما دامت <code dir="ltr">main</code> لا تعيد <code dir="ltr">Result</code>. علامة <code dir="ltr">?</code> تخرج من الدالة، فيجب أن يحمل نوع الخروج الخطأ.</p>
-<p>لذلك وضعنا <code dir="ltr">?</code> داخل <code dir="ltr">read_name</code>. ثم فتحت <code dir="ltr">main</code> النتيجة بـ <code dir="ltr">match</code>.</p>
+<div class="ask"><strong>سؤال:</strong> هل تعمل <code>?</code> داخل <code>main</code> كما في أول برامجك؟</div>
+<p>لا، ما دامت <code>main</code> لا تعيد <code>Result</code>. علامة <code>?</code> تخرج من الدالة، فيجب أن يحمل نوع الخروج الخطأ.</p>
+<p>لذلك وضعنا <code>?</code> داخل <code>read_name</code>. ثم فتحت <code>main</code> النتيجة بـ <code>match</code>.</p>
 
-<p>أحيانًا يختلف نوع الخطأ العائد عن نوع الخطأ في التوقيع. هنا تحاول <code dir="ltr">?</code> أن تحوّل الخطأ.</p>
+<p>أحيانًا يختلف نوع الخطأ العائد عن نوع الخطأ في التوقيع. هنا تحاول <code>?</code> أن تحوّل الخطأ.</p>
 <p>التحويل ينجح إن وُجدت قاعدة جاهزة بين النوعين. وإن لم توجد، يرفض المترجم (compiler) الكود.</p>
 <p>سترى في الدرس التالي دالة وعدت بخطأ نصّي، بينما القراءة تعيد نوعًا آخر.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>لا تضع <code dir="ltr">?</code> في دالة تعيد عددًا فقط. المترجم يرفض ذلك، لأن العدد لا يحمل خطأً.</p>
+  <p>لا تضع <code>?</code> في دالة تعيد عددًا فقط. المترجم يرفض ذلك، لأن العدد لا يحمل خطأً.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: دالة تعيد <code dir="ltr">Result&lt;String, String&gt;</code>، وفيها <code dir="ltr">?</code> على قراءة خطؤها <code dir="ltr">io::Error</code>. ماذا يحدث؟</p>
+  <p class="q">توقّع: دالة تعيد <code>Result&lt;String, String&gt;</code>، وفيها <code>?</code> على قراءة خطؤها <code>io::Error</code>. ماذا يحدث؟</p>
   <details>
-    <summary>يعمل البرنامج، لأن <code dir="ltr">?</code> تحوّل أي خطأ إلى أي نوع.</summary>
-    <p>لا. التحويل يحتاج قاعدة بين النوعين. ومن <code dir="ltr">io::Error</code> إلى <code dir="ltr">String</code> لا توجد هذه القاعدة.</p>
+    <summary>يعمل البرنامج، لأن <code>?</code> تحوّل أي خطأ إلى أي نوع.</summary>
+    <p>لا. التحويل يحتاج قاعدة بين النوعين. ومن <code>io::Error</code> إلى <code>String</code> لا توجد هذه القاعدة.</p>
   </details>
   <details>
     <summary>يرفض المترجم الكود، لأنه لا يعرف كيف يحوّل نوع الخطأ.</summary>
-    <p>نعم. الدالة وعدت بخطأ نصّي، والقراءة أعادت نوعًا آخر، فلم تجد <code dir="ltr">?</code> طريقًا بينهما.</p>
+    <p>نعم. الدالة وعدت بخطأ نصّي، والقراءة أعادت نوعًا آخر، فلم تجد <code>?</code> طريقًا بينهما.</p>
   </details>
   <details>
     <summary>يُطبع الخطأ، ثم يتابع البرنامج.</summary>
@@ -291,10 +291,10 @@ match value {
 </div>
 
 <h2 id="error">القسم 4. رسالة الخطأ: نوع الخطأ لا يتحوّل<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> أين الخلل حين تعجز <code dir="ltr">?</code> عن تحويل الخطأ، وكيف تقرأ الرسالة.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> أين الخلل حين تعجز <code>?</code> عن تحويل الخطأ، وكيف تقرأ الرسالة.</p>
 
 <p>الكود المرفوض يقرأ ملفًا. الدالة وعدت بنص عند النجاح، وبنص آخر عند الفشل.</p>
-<p>قراءة الملف لا تعيد نصًا عند الفشل. تعيد خطأ نظام، و <code dir="ltr">?</code> لا تعرف كيف تجعله <code dir="ltr">String</code>.</p>
+<p>قراءة الملف لا تعيد نصًا عند الفشل. تعيد خطأ نظام، و <code>?</code> لا تعرف كيف تجعله <code>String</code>.</p>
 
 <div class="errbox">
   <div class="head">error[E0277]: `?` couldn't convert the error to `<bdi>String</bdi>`</div>
@@ -324,37 +324,37 @@ For more information about this error, try `rustc --explain E0277`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى الرسالة</dt>
-      <dd>couldn't convert معناها «لم يستطع أن يحوّل». حاولت <code dir="ltr">?</code> جعل الخطأ من نوع <code dir="ltr">String</code> فلم تستطع.</dd>
+      <dd>couldn't convert معناها «لم يستطع أن يحوّل». حاولت <code>?</code> جعل الخطأ من نوع <code>String</code> فلم تستطع.</dd>
       <dt>أين الخطأ؟</dt>
-      <dd>في السطر 4، عند علامة <code dir="ltr">?</code>. الدالة في السطر 3 وعدت بخطأ من نوع <code dir="ltr">String</code>.</dd>
+      <dd>في السطر 4، عند علامة <code>?</code>. الدالة في السطر 3 وعدت بخطأ من نوع <code>String</code>.</dd>
       <dt>ماذا كان ينتظر؟</dt>
-      <dd>كلمة expected تعني «توقّع». كان ينتظر خطأً يمكن وضعه في <code dir="ltr">String</code>.</dd>
+      <dd>كلمة expected تعني «توقّع». كان ينتظر خطأً يمكن وضعه في <code>String</code>.</dd>
       <dt>ماذا وجد؟</dt>
-      <dd>كلمة found تعني «وجد». وجد خطأ القراءة <code dir="ltr">std::io::Error</code>. أما not implemented فمعناها أن قاعدة التحويل غير موجودة.</dd>
+      <dd>كلمة found تعني «وجد». وجد خطأ القراءة <code>std::io::Error</code>. أما not implemented فمعناها أن قاعدة التحويل غير موجودة.</dd>
       <dt>كيف تصلحه؟</dt>
       <dd>غيّر نوع الخطأ في التوقيع ليوافق خطأ القراءة، أو حوّل الخطأ إلى نص قبل خروجه.</dd>
     </dl>
   </div>
 </div>
 
-<p>في الرسالة اسم <code dir="ltr">From</code>، وهو قاعدة التحويل. وتظهر كلمة <code dir="ltr">trait</code>، وستفهمها في فصلها.</p>
-<p>سطر help يعرض أنواعًا تتحوّل إلى <code dir="ltr">String</code>، مثل <code dir="ltr">&amp;str</code>. خطأ القراءة ليس منها.</p>
+<p>في الرسالة اسم <code>From</code>، وهو قاعدة التحويل. وتظهر كلمة <code>trait</code>، وستفهمها في فصلها.</p>
+<p>سطر help يعرض أنواعًا تتحوّل إلى <code>String</code>، مثل <code>&amp;str</code>. خطأ القراءة ليس منها.</p>
 
-<p>أحد الإصلاحات يبقي التوقيع، ويحوّل الخطأ قبل <code dir="ltr">?</code>:</p>
+<p>أحد الإصلاحات يبقي التوقيع، ويحوّل الخطأ قبل <code>?</code>:</p>
 <pre class="snippet"><code>fs::read_to_string(path)
     .map_err(|e| e.to_string())?;</code></pre>
 <ol>
-  <li><code dir="ltr">map_err</code> تعمل إن كانت النتيجة <code dir="ltr">Err</code>. عند النجاح تترك القيمة كما هي.</li>
-  <li>الجزء <code dir="ltr">|e|</code> يستقبل الخطأ. هذا شكل دالة بلا اسم، ويُشرح في <a href="iterators.html">فصل iterator</a>.</li>
-  <li><code dir="ltr">to_string</code> تصنع نصًا من رسالة الخطأ، فيصير نوع الخطأ <code dir="ltr">String</code>.</li>
-  <li>بعدها تجد <code dir="ltr">?</code> النوع الذي وعد به التوقيع، فتقبله.</li>
+  <li><code>map_err</code> تعمل إن كانت النتيجة <code>Err</code>. عند النجاح تترك القيمة كما هي.</li>
+  <li>الجزء <code>|e|</code> يستقبل الخطأ. هذا شكل دالة بلا اسم، ويُشرح في <a href="iterators.html">فصل iterator</a>.</li>
+  <li><code>to_string</code> تصنع نصًا من رسالة الخطأ، فيصير نوع الخطأ <code>String</code>.</li>
+  <li>بعدها تجد <code>?</code> النوع الذي وعد به التوقيع، فتقبله.</li>
 </ol>
-<p>والإصلاح الآخر أن تعيد الدالة نوع خطأ القراءة نفسه. عندها لا تحتاج <code dir="ltr">?</code> إلى تحويل.</p>
+<p>والإصلاح الآخر أن تعيد الدالة نوع خطأ القراءة نفسه. عندها لا تحتاج <code>?</code> إلى تحويل.</p>
 
 <h2 id="when">القسم 5. متى تتوقف ومتى تعيد النتيجة<a class="anchor" href="#when" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> سؤالًا واحدًا يفرّق بين التوقف المعلن وبين إعادة الخطأ.</p>
 
-<p>بعد أن عرفت <code dir="ltr">panic</code> ثم <code dir="ltr">Result</code>، يبقى سؤال عملي: أيّهما تكتب في هذه الدالة؟</p>
+<p>بعد أن عرفت <code>panic</code> ثم <code>Result</code>، يبقى سؤال عملي: أيّهما تكتب في هذه الدالة؟</p>
 <p>اسأل: هل يستطيع من نادى الدالة أن يفعل شيئًا مفيدًا لو عرف بالفشل؟</p>
 
 <div class="two">
@@ -362,24 +362,24 @@ For more information about this error, try `rustc --explain E0277`.</div>
   <div><b>panic</b><span>الحالة لا يصحّ أن تحدث: فهرس خارج القائمة، أو ثابت في الكود ثبت خطؤه.</span></div>
 </div>
 
-<p>قراءة ملف قد يغيب: أعد <code dir="ltr">Result</code>، فقد يُكتب اسم آخر. أما فهرس خارج القائمة، والفهرس مكتوب في الكود، فالتوقف يكشف الغلطة.</p>
-<p>ويمكن قراءة الفهرس بلا توقف بـ <code dir="ltr">get</code> من <a href="collections.html">فصل المجموعات</a>، لأنها تعيد <code dir="ltr">Option</code>.</p>
+<p>قراءة ملف قد يغيب: أعد <code>Result</code>، فقد يُكتب اسم آخر. أما فهرس خارج القائمة، والفهرس مكتوب في الكود، فالتوقف يكشف الغلطة.</p>
+<p>ويمكن قراءة الفهرس بلا توقف بـ <code>get</code> من <a href="collections.html">فصل المجموعات</a>، لأنها تعيد <code>Option</code>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
   <p>أعد الخطأ حين يكون لمن ناداك قرار. وأعلن التوقف حين يكون الاستمرار نفسه غير صحيح.</p>
 </div>
 
-<p>في لعبة التخمين كان <code dir="ltr">expect</code> مقبولًا لأن الفصل يعلّم القراءة فقط. إن استعمل اللعبة شخص آخر، فأعد السؤال بدل إيقافها.</p>
+<p>في لعبة التخمين كان <code>expect</code> مقبولًا لأن الفصل يعلّم القراءة فقط. إن استعمل اللعبة شخص آخر، فأعد السؤال بدل إيقافها.</p>
 
 <div class="predict" data-kind="concept">
   <p class="q">توقّع: دالة تحوّل نص المستخدم إلى عدد. قد يكتب حروفًا. ماذا تعيد الدالة؟</p>
   <details>
-    <summary>تعيد العدد، وتستدعي <code dir="ltr">expect</code> إن فشل التحويل.</summary>
-    <p>لا. <code dir="ltr">expect</code> توقف البرنامج. ومن أخطأ الكتابة يحتاج رسالة، ثم فرصة جديدة.</p>
+    <summary>تعيد العدد، وتستدعي <code>expect</code> إن فشل التحويل.</summary>
+    <p>لا. <code>expect</code> توقف البرنامج. ومن أخطأ الكتابة يحتاج رسالة، ثم فرصة جديدة.</p>
   </details>
   <details>
-    <summary>تعيد <code dir="ltr">Result</code>، فيقرّر من ناداها ماذا يفعل بالفشل.</summary>
+    <summary>تعيد <code>Result</code>، فيقرّر من ناداها ماذا يفعل بالفشل.</summary>
     <p>نعم. التحويل قد يفشل من إدخال عادي، والفشل هنا جزء من الاستعمال.</p>
   </details>
   <details>
@@ -395,29 +395,29 @@ For more information about this error, try `rustc --explain E0277`.</div>
 
 <ol class="ladder">
   <li><b>توقّع</b><span>عندك نجاح يحمل العدد 5. تفتحه بفرعين للنجاح وللفشل. ماذا تكون قيمة الاسم في فرع النجاح، وأي فرع يعمل؟</span></li>
-  <li><b>اشرح</b><span>لماذا لا يكفي <code dir="ltr">expect</code> في برنامج يستعمله شخص غيرك كل يوم؟ أجب بجملتين.</span></li>
-  <li><b>أصلح</b><span>دالة الدرس <a href="#error">الرابع</a> تعيد خطأً نصّيًا، وتستخدم <code dir="ltr">?</code> على قراءة ملف. اجعلها تُترجم، وأبق نوع الخطأ نصًا.</span></li>
-  <li><b>ابنِ</b><span>اكتب دالة تأخذ نصًا. إن كان عددًا صحيحًا غير سالب فأعده داخل نجاح. وإلا فأعد فشلًا فيه «هذا ليس عددًا». اطبع نتيجة <code dir="ltr">42</code> ونتيجة <code>سبعة</code>.</span></li>
+  <li><b>اشرح</b><span>لماذا لا يكفي <code>expect</code> في برنامج يستعمله شخص غيرك كل يوم؟ أجب بجملتين.</span></li>
+  <li><b>أصلح</b><span>دالة القسم <a href="#error">الرابع</a> تعيد خطأً نصّيًا، وتستخدم <code>?</code> على قراءة ملف. اجعلها تُترجم، وأبق نوع الخطأ نصًا.</span></li>
+  <li><b>ابنِ</b><span>اكتب دالة تأخذ نصًا. إن كان عددًا صحيحًا غير سالب فأعده داخل نجاح. وإلا فأعد فشلًا فيه «هذا ليس عددًا». اطبع نتيجة <code>42</code> ونتيجة <code>سبعة</code>.</span></li>
   <li><b>انقل</b><span>اكتب دالة تعيد طول أول كلمة، أو تعلن الغياب. ثم حوّل الغياب إلى فشل فيه سبب مفهوم. اطبع النتيجة حين يكون النص فراغات فقط.</span></li>
-  <li><b>انقل</b><span>عرّف نوعًا لأخطاء المنفذ: البادئة ناقصة، أو العدد غير صالح. اقرأ نصًا مثل <code dir="ltr">port=8080</code>، ثم افتح كل حالة واطبعها.</span></li>
+  <li><b>انقل</b><span>عرّف نوعًا لأخطاء المنفذ: البادئة ناقصة، أو العدد غير صالح. اقرأ نصًا مثل <code>port=8080</code>، ثم افتح كل حالة واطبعها.</span></li>
 </ol>
 
 <details class="hint">
   <summary>تلميح أول: من أين أبدأ في التمرين الثالث؟</summary>
-  <p>انظر إلى نوع الخطأ في التوقيع، ثم إلى نوع خطأ قراءة الملف. <code dir="ltr">?</code> تحتاج اتفاق النوعين، أو تحويل الخطأ قبل الخروج.</p>
+  <p>انظر إلى نوع الخطأ في التوقيع، ثم إلى نوع خطأ قراءة الملف. <code>?</code> تحتاج اتفاق النوعين، أو تحويل الخطأ قبل الخروج.</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: أين التحويل؟</summary>
-  <p>أبق التوقيع، ومرّر الخطأ عبر <code dir="ltr">map_err</code> حتى يصير نصًا، ثم ضع <code dir="ltr">?</code>.</p>
+  <p>أبق التوقيع، ومرّر الخطأ عبر <code>map_err</code> حتى يصير نصًا، ثم ضع <code>?</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول والثاني</summary>
   <p>الأول: يعمل فرع النجاح، والاسم داخله يساوي 5. فرع الفشل لا يعمل، لأن النتيجة نجاح.</p>
-  <p>الثاني: <code dir="ltr">expect</code> توقف البرنامج عند أول فشل. والمستخدم يحتاج أن يقرأ ما حدث، وأن يعيد المحاولة.</p>
+  <p>الثاني: <code>expect</code> توقف البرنامج عند أول فشل. والمستخدم يحتاج أن يقرأ ما حدث، وأن يعيد المحاولة.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>بعد قراءة الملف اكتب التحويل إلى نص، ثم <code dir="ltr">?</code>. عند ملف غير موجود تُطبع رسالة النظام داخل فشل، ويقبل المترجم الكود.</p>
+  <p>بعد قراءة الملف اكتب التحويل إلى نص، ثم <code>?</code>. عند ملف غير موجود تُطبع رسالة النظام داخل فشل، ويقبل المترجم الكود.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
@@ -427,16 +427,16 @@ For more information about this error, try `rustc --explain E0277`.</div>
         Err(_) =&gt; Err(String::from("هذا ليس عددًا")),
     }
 }</code></pre>
-  <p><code dir="ltr">parse::&lt;u32&gt;</code> تطلب من التحويل أن يعيد عددًا من نوع <code dir="ltr">u32</code>. الزاويتان هنا تحدّدان نوع الناتج.</p>
-  <p><code dir="ltr">parse</code> تعيد <code dir="ltr">Result</code> أصلًا. عند نجاح التحويل نعيد العدد. وعند فشله نعيد رسالتنا، لا رسالة المكتبة.</p>
+  <p><code>parse::&lt;u32&gt;</code> تطلب من التحويل أن يعيد عددًا من نوع <code>u32</code>. الزاويتان هنا تحدّدان نوع الناتج.</p>
+  <p><code>parse</code> تعيد <code>Result</code> أصلًا. عند نجاح التحويل نعيد العدد. وعند فشله نعيد رسالتنا، لا رسالة المكتبة.</p>
   <pre class="snippet"><code>println!("{:?}", parse_num("42"));
 println!("{:?}", parse_num("سبعة"));</code></pre>
-  <p>الطباعة بـ <code dir="ltr">{:?}</code> تظهر <code dir="ltr">Ok(42)</code> ثم <code dir="ltr">Err</code> فيه النص العربي.</p>
+  <p>الطباعة بـ <code>{:?}</code> تظهر <code>Ok(42)</code> ثم <code>Err</code> فيه النص العربي.</p>
 </details>
 
 <details>
   <summary>حل التمرين الخامس: من Option إلى Result</summary>
-  <p>في الحل دوال بشكل <code dir="ltr">||</code>. إن لم تفهم الشكل، فانظر إلى ما تطبعه الدالة.</p>
+  <p>في الحل دوال بشكل <code>||</code>. إن لم تفهم الشكل، فانظر إلى ما تطبعه الدالة.</p>
   <figure class="code" id="block-ex29-options">
   <div class="code__bar"><span class="code__name">code/exercises/ex29-options.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first_word(text: &amp;str) -&gt; Option&lt;&amp;str&gt; {
@@ -478,17 +478,17 @@ after: None
 result: Err("no word")</div>
 </figure>
   <ol>
-    <li><code dir="ltr">first_word</code> تعيد أول كلمة، أو تعلن الغياب إن لم تجد كلمة.</li>
-    <li><code dir="ltr">map</code> تحسب الطول فقط إن وُجدت الكلمة. لذلك طبعت الفراغات غيابًا.</li>
-    <li><code dir="ltr">unwrap_or(0)</code> تعطي صفرًا عند الغياب. هذا بديل، وليس شرحًا للسبب.</li>
-    <li><code dir="ltr">ok_or_else</code> تحوّل الغياب إلى فشل فيه <code dir="ltr">no word</code>.</li>
+    <li><code>first_word</code> تعيد أول كلمة، أو تعلن الغياب إن لم تجد كلمة.</li>
+    <li><code>map</code> تحسب الطول فقط إن وُجدت الكلمة. لذلك طبعت الفراغات غيابًا.</li>
+    <li><code>unwrap_or(0)</code> تعطي صفرًا عند الغياب. هذا بديل، وليس شرحًا للسبب.</li>
+    <li><code>ok_or_else</code> تحوّل الغياب إلى فشل فيه <code>no word</code>.</li>
   </ol>
-  <p><code dir="ltr">flatten</code> تفتح طبقة زائدة. أما <code dir="ltr">take</code> فتسحب القيمة وتترك الغياب مكانها.</p>
+  <p><code>flatten</code> تفتح طبقة زائدة. أما <code>take</code> فتسحب القيمة وتترك الغياب مكانها.</p>
 </details>
 
 <details>
   <summary>حل التمرين السادس: نوع خطأ من عندك</summary>
-  <p>هنا تعمل <code dir="ltr">?</code> لأن الدالة تعيد <code dir="ltr">Result</code>، ونوع الخطأ بعد التحويل يوافق النوع الذي عرّفته.</p>
+  <p>هنا تعمل <code>?</code> لأن الدالة تعيد <code>Result</code>، ونوع الخطأ بعد التحويل يوافق النوع الذي عرّفته.</p>
   <figure class="code" id="block-ex38-errors">
   <div class="code__bar"><span class="code__name">code/exercises/ex38-errors.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::num::ParseIntError;
@@ -525,14 +525,14 @@ true
 bad number: number too large to fit in target type</div>
 </figure>
   <ol>
-    <li><code dir="ltr">strip_prefix</code> تحذف <code dir="ltr">port=</code> من أول النص. إن لم تجدها أعلنت الغياب.</li>
-    <li><code dir="ltr">ok_or</code> تحوّل ذلك الغياب إلى حالة البادئة الناقصة.</li>
-    <li><code dir="ltr">parse</code> تحوّل الباقي إلى عدد. ثم تضع <code dir="ltr">map_err</code> خطأ التحويل في الحالة الثانية.</li>
-    <li>النص <code dir="ltr">port=8080</code> نجح فطُبع <code dir="ltr">Ok(8080)</code>. والنص <code dir="ltr">host=local</code> بلا بادئة.</li>
-    <li>النص <code dir="ltr">port=abc</code> فشل عدده، فطبعت <code dir="ltr">is_err</code> القيمة <code dir="ltr">true</code>.</li>
-    <li>النص <code dir="ltr">port=99999</code> أكبر من حدّ <code dir="ltr">u16</code>، فطُبعت رسالة التحويل.</li>
+    <li><code>strip_prefix</code> تحذف <code>port=</code> من أول النص. إن لم تجدها أعلنت الغياب.</li>
+    <li><code>ok_or</code> تحوّل ذلك الغياب إلى حالة البادئة الناقصة.</li>
+    <li><code>parse</code> تحوّل الباقي إلى عدد. ثم تضع <code>map_err</code> خطأ التحويل في الحالة الثانية.</li>
+    <li>النص <code>port=8080</code> نجح فطُبع <code>Ok(8080)</code>. والنص <code>host=local</code> بلا بادئة.</li>
+    <li>النص <code>port=abc</code> فشل عدده، فطبعت <code>is_err</code> القيمة <code>true</code>.</li>
+    <li>النص <code>port=99999</code> أكبر من حدّ <code>u16</code>، فطُبعت رسالة التحويل.</li>
   </ol>
-  <p><code dir="ltr">#[derive(Debug)]</code> تسمح بالطباعة بـ <code dir="ltr">{:?}</code>، كما في <a href="structs.html">فصل struct</a>.</p>
+  <p><code>#[derive(Debug)]</code> تسمح بالطباعة بـ <code>{:?}</code>، كما في <a href="structs.html">فصل struct</a>.</p>
 </details>
 
 <div class="mastery">
@@ -545,10 +545,10 @@ bad number: number too large to fit in target type</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> جمل قصيرة تحمل الفصل كله.</p>
 
 <ol class="rules">
-  <li><b>الفشل المتوقع يعود قيمة.</b><span>من طلب العمل يقرأ <code dir="ltr">Result</code> ويقرّر.</span></li>
-  <li><b><code dir="ltr">Ok</code> تحمل جواب النجاح.</b><span>أما <code dir="ltr">Err</code> فتححمل سبب الفشل.</span></li>
-  <li><b><code dir="ltr">match</code> تفتح الحالتين.</b><span>وكل حالة تحتاج فرعًا، كما في أي <code dir="ltr">enum</code>.</span></li>
-  <li><b><code dir="ltr">?</code> تختصر تمرير الفشل.</b><span>تأخذ القيمة عند النجاح، أو تخرج من الدالة عند الفشل.</span></li>
+  <li><b>الفشل المتوقع يعود قيمة.</b><span>من طلب العمل يقرأ <code>Result</code> ويقرّر.</span></li>
+  <li><b><code>Ok</code> تحمل جواب النجاح.</b><span>أما <code>Err</code> فتححمل سبب الفشل.</span></li>
+  <li><b><code>match</code> تفتح الحالتين.</b><span>وكل حالة تحتاج فرعًا، كما في أي <code>enum</code>.</span></li>
+  <li><b><code>?</code> تختصر تمرير الفشل.</b><span>تأخذ القيمة عند النجاح، أو تخرج من الدالة عند الفشل.</span></li>
   <li><b>نوع الخطأ يوافق التوقيع.</b><span>وإلا حوّلته قبل الخروج، أو غيّرت التوقيع.</span></li>
 </ol>
 

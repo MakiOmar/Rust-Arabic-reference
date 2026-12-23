@@ -62,17 +62,17 @@
   </div>
   <p class="lede">لأن المتغيّر في Rust ثابت افتراضيًا. الإسناد الثاني ليس سطرًا ناقصًا، بل قرارًا لم تُعلنه.</p>
   <div class="meta">
-    <span>الرسالة: <code dir="ltr">cannot assign twice to immutable variable `x`</code></span>
+    <span>الرسالة: <code>cannot assign twice to immutable variable `x`</code></span>
     <span>القسم: <a href="../chapters/ownership.html#clone-copy">ownership · clone، Copy</a></span>
   </div>
-  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code dir="ltr">mut</code> (إذن التغيير)، <code dir="ltr">shadowing</code> (تسمية جديدة تحمل الاسم نفسه)</p>
-  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يُقبل إسناد ثانٍ إلى متغيّر غير معلَن بـ <code dir="ltr">mut</code>.</p>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>mut</code> (إذن التغيير)، <code>shadowing</code> (تسمية جديدة تحمل الاسم نفسه)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يُقبل إسناد ثانٍ إلى متغيّر غير معلَن بـ <code>mut</code>.</p>
 </header>
 
 <ol class="steps">
   <li>
     <h3>المشكلة</h3>
-    Rust تبدأ من الثبات لا من التغيير: لا متغيّر يُعدَّل إلا إذا كتبت <code dir="ltr">mut</code>. هذا الخطأ هو المترجم يطلب منك أن تقرّر: قيمة تتغيّر، أم متغيّر جديد؟
+    Rust تبدأ من الثبات لا من التغيير: لا متغيّر يُعدَّل إلا إذا كتبت <code>mut</code>. هذا الخطأ هو المترجم يطلب منك أن تقرّر: قيمة تتغيّر، أم متغيّر جديد؟
   </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
@@ -88,12 +88,12 @@
   <li>
     <h3>لماذا رُفض</h3>
     <p>
-  الرسالة تشير إلى السطر الأول: <code dir="ltr">x</code> عُرِّف هنا، وهذا تعريفه. ثم تشير إلى السطر الذي حاول
-  الإسناد. وفي آخرها اقتراح مباشر: أضف <code dir="ltr">mut</code> إلى التعريف.
+  الرسالة تشير إلى السطر الأول: <code>x</code> عُرِّف هنا، وهذا تعريفه. ثم تشير إلى السطر الذي حاول
+  الإسناد. وفي آخرها اقتراح مباشر: أضف <code>mut</code> إلى التعريف.
 </p>
 <p>
-  الخطأ لا علاقة له بالـ <bdi>ownership</bdi>، لكنه يظهر في هذا الفصل لأنه يفسّر لماذا تحتاج <code dir="ltr">mut</code> في
-  الـ <code dir="ltr">&amp;mut</code> أيضًا: المترجم يريد أن يعرف من التوقيع وحده أي قيمة يمكن أن تتغيّر.
+  الخطأ لا علاقة له بالـ <bdi>ownership</bdi>، لكنه يظهر في هذا الفصل لأنه يفسّر لماذا تحتاج <code>mut</code> في
+  الـ <code>&amp;mut</code> أيضًا: المترجم يريد أن يعرف من التوقيع وحده أي قيمة يمكن أن تتغيّر.
 </p>
   </li>
   <li>
@@ -111,25 +111,25 @@
 x = 6</div>
 </figure>
     <p>
-  إضافة <code dir="ltr">mut</code> تجعل المتغيّر نفسه قابلًا للتغيير، وهذا ما تريده إن كانت القيمة تتطوّر داخل
-  الدالة. وهناك بديل مختلف تمامًا: <code dir="ltr">let x = 6;</code> مرة أخرى بلا <code dir="ltr">mut</code>، وهذا يسمّى
-  <code dir="ltr">shadowing</code>. في الحالة الثانية تُنشأ قيمة جديدة تحمل الاسم نفسه، ولا تُعدَّل القديمة.
+  إضافة <code>mut</code> تجعل المتغيّر نفسه قابلًا للتغيير، وهذا ما تريده إن كانت القيمة تتطوّر داخل
+  الدالة. وهناك بديل مختلف تمامًا: <code>let x = 6;</code> مرة أخرى بلا <code>mut</code>، وهذا يسمّى
+  <code>shadowing</code>. في الحالة الثانية تُنشأ قيمة جديدة تحمل الاسم نفسه، ولا تُعدَّل القديمة.
 </p>
 <p>
-  الفرق يظهر عند الأنواع: <code dir="ltr">let x = "5"; let x = 5;</code> مشروع مع <code dir="ltr">shadowing</code> لأنه نوع
-  جديد، وغير مشروع مع <code dir="ltr">mut</code> لأنه نفس المتغيّر بنوع واحد. اختر حسب ما تعنيه فعلًا.
+  الفرق يظهر عند الأنواع: <code>let x = "5"; let x = 5;</code> مشروع مع <code>shadowing</code> لأنه نوع
+  جديد، وغير مشروع مع <code>mut</code> لأنه نفس المتغيّر بنوع واحد. اختر حسب ما تعنيه فعلًا.
 </p>
   </li>
   <li>
     <h3>القاعدة</h3>
     <div class="note note--rule">
-  <p>اسأل أولًا: قيمة تتغيّر أم اسم جديد؟ <code dir="ltr">mut</code> للأولى، و <code dir="ltr">let</code> ثانية للثاني.</p>
+  <p>اسأل أولًا: قيمة تتغيّر أم اسم جديد؟ <code>mut</code> للأولى، و <code>let</code> ثانية للثاني.</p>
 </div>
   </li>
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code dir="ltr">rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0384]</span>: cannot assign twice to immutable variable `x`
@@ -165,8 +165,8 @@ For more information about this error, try `rustc --explain E0384`.</pre>
 
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
-  <a href="e0382.html"><small>الخطأ السابق</small><strong>E0382 · لماذا لا تعمل <code dir="ltr">s</code> بعد <code dir="ltr">let t = s</code>؟</strong></a>
-  <a href="e0499.html"><small>الخطأ التالي</small><strong>E0499 · لماذا لا يسمح المترجم بـ <code dir="ltr">&amp;mut</code> مرتين؟</strong></a>
+  <a href="e0382.html"><small>الخطأ السابق</small><strong>E0382 · لماذا لا تعمل <code>s</code> بعد <code>let t = s</code>؟</strong></a>
+  <a href="e0499.html"><small>الخطأ التالي</small><strong>E0499 · لماذا لا يسمح المترجم بـ <code>&amp;mut</code> مرتين؟</strong></a>
 </nav>
 
 </main>
