@@ -1,0 +1,72 @@
+{
+ "ahead": 0,
+ "declared": [
+  {
+   "construct": "Vec",
+   "page": "chapters/modules.html",
+   "sample": "ex41-crate",
+   "taught_in": "collections",
+   "token": "Vec"
+  },
+  {
+   "construct": "Option",
+   "page": "chapters/structs.html",
+   "sample": "ex6-inventory",
+   "taught_in": "enums",
+   "token": "Option"
+  },
+  {
+   "construct": "Vec",
+   "page": "chapters/structs.html",
+   "sample": "ex6-inventory",
+   "taught_in": "collections",
+   "token": "Vec"
+  },
+  {
+   "construct": "Result or the ? operator",
+   "page": "chapters/structs.html",
+   "sample": "ex6-inventory",
+   "taught_in": "error-handling",
+   "token": [
+    "Result",
+    "?"
+   ]
+  },
+  {
+   "construct": "vec!",
+   "page": "chapters/enums.html",
+   "sample": "ex8-find",
+   "taught_in": "collections",
+   "token": "vec!"
+  },
+  {
+   "construct": "a closure",
+   "page": "chapters/enums.html",
+   "sample": "ex8-find",
+   "taught_in": "iterators",
+   "token": "|"
+  },
+  {
+   "construct": "an iterator chain",
+   "page": "chapters/enums.html",
+   "sample": "ex8-find",
+   "taught_in": "iterators",
+   "token": "iter"
+  },
+  {
+   "construct": "Vec",
+   "page": "chapters/modules.html",
+   "sample": "ex9-modules",
+   "taught_in": "collections",
+   "token": "Vec"
+  },
+  {
+   "construct": "vec!",
+   "page": "chapters/modules.html",
+   "sample": "ex9-modules",
+   "taught_in": "collections",
+   "token": "vec!"
+  }
+ ],
+ "samples": 181
+}

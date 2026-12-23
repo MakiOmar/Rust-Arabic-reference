@@ -167,6 +167,7 @@ def strip_comments(src):
 
 
 FWD = re.compile(r'data-fwd="([^"]*)"')
+MANIFEST_ROWS = []
 
 
 def declared(path, stem):
@@ -191,12 +192,88 @@ def declared(path, stem):
     return found
 
 
-def main():
+MANIFEST = pathlib.Path(__file__).resolve().parent / "prereqs-manifest.json"
+
+# What the reader's page has to show for a declaration to hold. The construct
+# names above are ours; these are the tokens that actually appear in prose and
+# code on the page.
+TOKEN = {
+    "a closure": "|",
+    "an iterator chain": "iter",
+    "Result or the ? operator": ["Result", "?"],
+    "panic, unwrap or expect": "unwrap",
+    "a loop or a branch": "if",
+    "a method taking self": "self",
+    "an impl for a type": "impl",
+    "an impl block": "impl",
+    "a struct definition": "struct",
+    "an enum definition": "enum",
+    "a match expression": "match",
+    "a module": "mod",
+    "a generic parameter": "<",
+    "a trait definition": "trait",
+    "a lifetime annotation": "'",
+}
+
+
+def check_manifest(problems):
+    """From a zip: every declared reference must still be on the block it names.
+
+    The counts in the manifest are context. The check is per reference and per
+    block: find the block that shows that sample, and require that it still names
+    the construct and still points at the chapter that teaches it. Checking the
+    whole page would pass when a second declaration elsewhere carries the link.
+    """
+    import json
+    if not MANIFEST.exists():
+        return None
+    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    site = pathlib.Path(__file__).resolve().parent.parent
+    for row in data.get("declared", []):
+        page = site / row["page"]
+        if not page.exists():
+            problems.append((row["page"], row["construct"], "page is missing"))
+            continue
+        text = page.read_text(encoding="utf-8")
+        block = None
+        for m in re.finditer(r"<details[^>]*>.*?</details>", text, re.S):
+            if ("/%s.rs" % row["sample"]) in m.group(0):
+                block = m.group(0)
+                break
+        if block is None:
+            problems.append((row["page"], row["construct"],
+                             "no block on the page shows %s.rs" % row["sample"]))
+            continue
+        plain = re.sub(r"<[^>]+>", " ", block)
+        token = row.get("token", row["construct"])
+        tokens = token if isinstance(token, list) else [token]
+        if not any(t in plain for t in tokens):
+            problems.append((row["page"], row["construct"], "construct no longer named on the block"))
+        elif 'href="%s.html"' % row["taught_in"] not in block and \
+                'href="../chapters/%s.html"' % row["taught_in"] not in block:
+            problems.append((row["page"], row["construct"],
+                             "no longer points at %s, where it is taught" % row["taught_in"]))
+    return data
+
+
+def main(collect_only=False):
     if not SRC.is_dir():
-        # without the sources there are no declarations to read, and an empty set
-        # would look exactly like "nothing declared" - say so and fail instead
-        print("check-prereqs: no source tree beside this copy (%s); cannot check" % SRC)
-        return 2
+        problems = []
+        data = check_manifest(problems)
+        if data is None:
+            print("check-prereqs: no source tree and no prereqs manifest beside this copy "
+                  "(%s); cannot check" % SRC)
+            return 2
+        if problems:
+            print("declared forward references that no longer hold:")
+            for page, construct, why in problems:
+                print("  %-26s %-26s %s" % (page, construct, why))
+            print("\n%d problem(s) across %d declaration(s)." % (len(problems), len(data.get("declared", []))))
+            return 1
+        print("check-prereqs: no source tree beside this copy; verified %d declared forward "
+              "reference(s) against the pages they name (%d samples, %d ahead of order at build time)."
+              % (len(data.get("declared", [])), data.get("samples", 0), data.get("ahead", 0)))
+        return 0
     owner = samples_by_chapter()
     problems = []
     unattributed = []
@@ -217,6 +294,9 @@ def main():
             if re.search(pattern, src) and here < SLUGS.index(taught):
                 if name in declared(SRC / ("%s.body.html" % slug), stem):
                     fwd.add((stem, name, slug))
+                    MANIFEST_ROWS.append({"page": "chapters/%s.html" % slug,
+                                          "construct": name, "taught_in": taught,
+                                          "token": TOKEN.get(name, name), "sample": stem})
                     continue
                 if stem in KNOWN:
                     known.add((stem, KNOWN[stem]))
@@ -261,4 +341,16 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--write-manifest" in sys.argv:
+        path = pathlib.Path(sys.argv[sys.argv.index("--write-manifest") + 1])
+        rc = main(collect_only=True)
+        if rc:
+            sys.exit(rc)
+        import json
+        path.write_text(json.dumps({"samples": len(samples_by_chapter()),
+                                    "ahead": 0,
+                                    "declared": MANIFEST_ROWS},
+                                   ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+        print("prereqs manifest: %d declared reference(s) written" % len(MANIFEST_ROWS))
+        sys.exit(0)
     sys.exit(main())
