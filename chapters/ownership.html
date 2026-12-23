@@ -246,8 +246,32 @@ fn main() {
 i32      = 4 bytes</div>
 </figure>
 
-<p>الأحجام في المثال على معمارية <code>64-bit</code>. <code>String</code> ثلاثة أجزاء، كل جزء ثمانية بايتات: <code>pointer</code> (مؤشر) إلى البيانات على الـ <bdi>heap</bdi>، والطول المستخدم، والسعة المحجوزة.</p>
-<p>ستة عشر بايتًا لـ <code>&amp;str</code> لأنها <bdi>pointer</bdi> وطول بلا سعة. ثمانية لـ <code>&amp;String</code> لأنه <bdi>address</bdi> واحد إلى بنية <code>String</code> كاملة.</p>
+<p>الأحجام هنا على معمارية <code>64-bit</code>، وفيها كل كلمة ثمانية بايتات. والـ <code>String</code> ثلاث كلمات، كل واحدة تجيب سؤالًا مختلفًا عن النص.</p>
+
+<p>الكلمة الأولى <code>pointer</code> (مؤشر): <code>address</code> أول حرف على الـ <bdi>heap</bdi>. والثانية الطول: كم بايتًا تستخدم فعلًا. والثالثة السعة: كم بايتًا حُجز لها مكان.</p>
+
+<p>ولماذا توجد السعة أصلًا والطول موجود؟ الطول هو ما تقرأه، والسعة هي ما دُفع ثمنه مقدمًا. حين تضيف حرفًا والطول أقل من السعة، يزيد الطول واحدًا ولا يسأل البرنامج الـ <bdi>allocator</bdi> شيئًا. والطلب لا يحدث إلا حين يبلغ الطول السعة.</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>النوع</th><th>الحجم على <code>64-bit</code></th><th>مما يتكوّن</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>String</code></td><td>24 بايتًا</td><td><code>pointer</code> إلى الحروف، والطول، والسعة</td></tr>
+    <tr><td><code>&amp;str</code></td><td>16 بايتًا</td><td><code>pointer</code> إلى أول حرف، والطول</td></tr>
+    <tr><td><code>&amp;String</code></td><td>8 بايتات</td><td><code>address</code> واحد إلى بنية <code>String</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>الـ <code>&amp;str</code> كلمتان لا ثلاث: أين يبدأ النص، وكم بايتًا منه تقرأ. ولا سعة له لأنه لا ينمو: هو نافذة على نص موجود، لا نص يملك حروفه.</p>
+
+<p>والـ <code>&amp;String</code> كلمة واحدة، لأن الـ <code>reference</code> ليس إلا <code>address</code> واحدًا. وهذا الـ <code>address</code> يشير إلى الكلمات الثلاث كلها، لا إلى الحروف.</p>
+
+<p>انتبه إلى الفرق: الـ <code>pointer</code> داخل الـ <code>String</code> يشير إلى الحروف على الـ <bdi>heap</bdi>، والـ <bdi>reference</bdi> الذي هو <code>&amp;String</code> يشير إلى الـ <code>String</code> نفسه على الـ <bdi>stack</bdi>. الاثنان ليسا شيئًا واحدًا، ولا يشيران إلى شيء واحد.</p>
+
+<p>وفي العمل لا يكلّفك شيء: تمرير <code>&amp;String</code> أو <code>&amp;str</code> إلى دالة ينقل عنوانًا أو عنوانين، ولا ينسخ حرفًا واحدًا من النص.</p>
 
 <h2 id="string">6. أين تسكن حروف <bdi>String</bdi>؟<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يحتاج <code>String</code> المكانين معًا، وأين توجد أجزاؤه الثلاثة.</p>
