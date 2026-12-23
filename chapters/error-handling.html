@@ -153,8 +153,8 @@
 
 <p>هذا برنامج كامل يقرأ نصًا من الطرفية (terminal). اقرأه الآن، ثم نمشي على أسطره.</p>
 
-<figure class="code" id="block-08-result">
-  <div class="code__bar"><span class="code__name">code/chapters/08-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-08-result" data-sample="chapters/08-result.rs">
+  <div class="code__bar"><span class="code__name">08-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::io::{self, Read};
 
 fn read_name() -&gt; Result&lt;String, io::Error&gt; {
@@ -337,7 +337,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
   </div>
 </div>
 
-<p>في الرسالة اسم <code>From</code>، وهو قاعدة التحويل. وتظهر كلمة <code>trait</code>، وستفهمها في فصلها.</p>
+<p>في الرسالة اسم <code>From</code>، وهو قاعدة التحويل. وتظهر كلمة <code>trait</code>، وستفهمها في <a href="traits.html">الفصل الرابع عشر: trait</a>.</p>
 <p>سطر help يعرض أنواعًا تتحوّل إلى <code>String</code>، مثل <code>&amp;str</code>. خطأ القراءة ليس منها.</p>
 
 <p>أحد الإصلاحات يبقي التوقيع، ويحوّل الخطأ قبل <code>?</code>:</p>
@@ -437,8 +437,8 @@ println!("{:?}", parse_num("سبعة"));</code></pre>
 <details>
   <summary>حل التمرين الخامس: من Option إلى Result</summary>
   <p>في الحل دوال بشكل <code>||</code>. إن لم تفهم الشكل، فانظر إلى ما تطبعه الدالة.</p>
-  <figure class="code" id="block-ex29-options">
-  <div class="code__bar"><span class="code__name">code/exercises/ex29-options.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex29-options" data-sample="exercises/ex29-options.rs">
+  <div class="code__bar"><span class="code__name">ex29-options.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first_word(text: &amp;str) -&gt; Option&lt;&amp;str&gt; {
     text.split_whitespace().next()
 }
@@ -489,8 +489,8 @@ result: Err("no word")</div>
 <details>
   <summary>حل التمرين السادس: نوع خطأ من عندك</summary>
   <p>هنا تعمل <code>?</code> لأن الدالة تعيد <code>Result</code>، ونوع الخطأ بعد التحويل يوافق النوع الذي عرّفته.</p>
-  <figure class="code" id="block-ex38-errors">
-  <div class="code__bar"><span class="code__name">code/exercises/ex38-errors.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex38-errors" data-sample="exercises/ex38-errors.rs">
+  <div class="code__bar"><span class="code__name">ex38-errors.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::num::ParseIntError;
 
 #[derive(Debug)]

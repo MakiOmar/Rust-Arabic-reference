@@ -132,9 +132,10 @@
 <p class="learn"><b>ماذا ستتعلّم:</b> معنى كل كلمة ورمز في أول برنامج، ولماذا كُتب بهذا الشكل.</p>
 
 <p>هذا هو البرنامج الذي سنقرؤه. احفظه في <code>src/main.rs</code> إن أردت أن تشغّله، ثم اكتب <code>cargo run</code>.</p>
+<p>اسم الملف فوق كل كتلة شيفرة هو اسم الملف الذي تُرجم منه المثال، لا مسار داخل مشروعك، والرقم في أوله هو رقم المثال في هذه الدروس لا رقم الفصل. فلا تبحث عن الملف عندك.</p>
 
-<figure class="code" id="block-01-hello">
-  <div class="code__bar"><span class="code__name">code/chapters/01-hello.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-01-hello" data-sample="chapters/01-hello.rs">
+  <div class="code__bar"><span class="code__name">01-hello.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     println!("hello");
     println!("this is my first program");
@@ -193,7 +194,7 @@ println!("this is my first program");</code></pre>
 </div>
 
 <p>علامة <code>!</code> بعد الاسم تعني أن <code>println!</code> ليست دالة عادية. هي شكل أقوى قليلًا اسمه الماكرو (macro). <b>والماكرو هنا يكتب لك، وقت البناء، كودًا يطبع النص.</b></p>
-<p>لا تحتاج أن تكتب الماكرو بنفسك الآن. يكفي أن تنسخ الشكل: الاسم، ثم <code>!</code>، ثم القوسان، ثم النص، ثم الفاصلة المنقوطة. وسيأتي فصل كامل عن الماكرو لاحقًا.</p>
+<p>لا تحتاج أن تكتب الماكرو بنفسك الآن. يكفي أن تنسخ الشكل: الاسم، ثم <code>!</code>، ثم القوسان، ثم النص، ثم الفاصلة المنقوطة. وسيأتي الماكرو كاملًا في <a href="macros.html">الفصل الرابع والعشرين: macros</a>.</p>
 
 <p>النص بين علامتي التنصيص اسمه السلسلة النصية (string). <b>هي حروف متتابعة، تُطبع كما كتبتها، ولا يحسبها البرنامج عددًا.</b></p>
 <p>علامتا التنصيص جزء من الكتابة، وليستا جزءًا من النص المطبوع. لذلك ظهرت كلمة <code>hello</code> بلا علامات.</p>
@@ -208,7 +209,7 @@ println!("this is my first program");</code></pre>
   <p>كل تعليمة طباعة في هذا الشكل تنتهي بفاصلة منقوطة، إلا إن كانت آخر شيء في الدالة. والأوضح أن تكتب الفاصلة دائمًا، حتى لا تسأل نفسك كل مرة.</p>
 </div>
 
-<p>لماذا الاستثناء؟ لأن آخر سطر في الدالة يجوز أحيانًا أن يُكتب بلا فاصلة، ويبقى البرنامج عاملًا. هذا موضوع الفصل الثالث (الدوال والكتل).</p>
+<p>لماذا الاستثناء؟ لأن آخر سطر في الدالة يجوز أحيانًا أن يُكتب بلا فاصلة، ويبقى البرنامج عاملًا. هذا موضوع <a href="functions.html">الفصل الثالث: الدوال والكتل</a>.</p>
 <p>أما إن حذفت الفاصلة من سطر ليس آخر سطر، وبقي بعده سطر آخر، فالمترجم يتوقف. وهذا ما تراه في قسم <a href="#error">3</a> (أول خطأ مقصود) من هذا الفصل.</p>
 
 <div class="predict" data-kind="concept">
@@ -237,6 +238,8 @@ println!("this is my first program");</code></pre>
 <p>الخطأ هنا مقصود، حتى ترى الرسالة وأنت تعرف سببها. لن يضرّ هذا جهازك.</p>
 <p>الرسالة التالية ليست من برنامج الصفحة نفسه. هي من ملف قريب منه: فيه <code>println!("hello")</code> بلا فاصلة، ثم <code>println!("world");</code>.</p>
 <p>إن كان في ملفك سطر طباعة واحد فقط، فأضف سطر طباعة ثانيًا أولًا. ثم احذف الفاصلة من السطر الأول، واترك الثاني، ثم اكتب <code>cargo run</code>. سترى الرسالة نفسها في شكلها، وقد يختلف النص المطبوع.</p>
+
+<p>فوق كل رسالة سطر تعريف صغير، يبدأ باسم المترجم <code>rustc</code> ورقم نسخته، ثم تاريخ بناء تلك النسخة، ثم سنة الإصدار (edition) التي تُرجم بها الملف، ثم الخيارات التي شُغّل بها. لا يلزمك أن تقرأه في كل مرة: النسخة أولًا، وما بعدها يصف لغة الكود لا خطأك.</p>
 
 <div class="errbox">
   <div class="head">error: expected `;`, found `println`</div>
@@ -286,8 +289,8 @@ error: aborting due to 1 previous error</div>
 <p>بعد أسبوع قد تفتح ملفك ولا تتذكّر لماذا كتبت سطرًا. التعليق ملاحظة داخل الملف، موجّهة إلى من يقرأ الكود.</p>
 <p>التعليق (comment) نص يبدأ بعلامتين <code>//</code>. <b>المترجم يتجاهل هذا النص، من العلامة حتى آخر السطر.</b></p>
 
-<figure class="code" id="block-01-comments">
-  <div class="code__bar"><span class="code__name">code/chapters/01-comments.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-01-comments" data-sample="chapters/01-comments.rs">
+  <div class="code__bar"><span class="code__name">01-comments.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>// A comment is for the person reading the code, not for the compiler.
 fn main() {
     // This line prints one line of text.

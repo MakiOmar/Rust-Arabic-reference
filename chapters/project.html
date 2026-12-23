@@ -136,8 +136,8 @@
 <p><code>BufRead</code> اسم تحتاجه <code>lines()</code>. تجلبه في أعلى الملف مع <code>io</code>. لا تحفظ تفاصيله الآن.</p>
 <p>والكلمة <code>self</code> داخل <code>use std::io::{self, BufRead}</code> تعني وحدة <code>io</code> نفسها، حتى تكتب <code>io::stdin()</code>.</p>
 
-<figure class="code" id="block-80-read-lines">
-  <div class="code__bar"><span class="code__name">code/chapters/80-read-lines.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-80-read-lines" data-sample="chapters/80-read-lines.rs">
+  <div class="code__bar"><span class="code__name">80-read-lines.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::io::{self, BufRead};
 
 fn main() {
@@ -205,8 +205,8 @@ fn main() {
 <p>العلامة <code>'a</code> على المدخل وعلى المخرج تقول للمترجم: هذه الـ <code>reference</code> من العائلة نفسها. النتيجة لا تعيش بعد الأسطر.</p>
 <p>أما <code>query</code> فلا تحتاج <code>'a</code> هنا، لأننا لا نعيد <code>reference</code> إليها. نعيد <code>reference</code> إلى الأسطر.</p>
 
-<figure class="code" id="block-81-search-fn">
-  <div class="code__bar"><span class="code__name">code/chapters/81-search-fn.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-81-search-fn" data-sample="chapters/81-search-fn.rs">
+  <div class="code__bar"><span class="code__name">81-search-fn.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn search&lt;'a&gt;(query: &amp;str, lines: &amp;'a [&amp;'a str]) -&gt; Vec&lt;&amp;'a str&gt; {
     let mut found = Vec::new();
     for line in lines {
@@ -258,8 +258,8 @@ fn main() {
 <p>القطعتان تعملان كل على حدة. الآن نضعهما في ملف واحد، ونضيف ما تبقّى من المواصفة.</p>
 <p>الترتيب في <code>main</code>: اقرأ الأسطر، ثم افحص العدد، ثم خذ كلمة البحث، ثم ابحث، ثم اطبع.</p>
 
-<figure class="code" id="block-82-project">
-  <div class="code__bar"><span class="code__name">code/chapters/82-project.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-82-project" data-sample="chapters/82-project.rs">
+  <div class="code__bar"><span class="code__name">82-project.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::io::{self, BufRead};
 
 fn search&lt;'a&gt;(query: &amp;str, lines: &amp;'a [String]) -&gt; Vec&lt;&amp;'a str&gt; {

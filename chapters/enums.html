@@ -109,8 +109,8 @@
 <p>كل شكل داخل <code>enum</code> اسمه <code>variant</code> (الصيغة). <b>الـ <code>variant</code> احتمال واحد من احتمالات النوع.</b></p>
 <p>هذا برنامج كامل. فيه أربعة أشكال مختلفة، ثم حلقة تمرّ عليها وتصف كل رسالة.</p>
 
-<figure class="code" id="block-30-enum-basic">
-  <div class="code__bar"><span class="code__name">code/chapters/30-enum-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-30-enum-basic" data-sample="chapters/30-enum-basic.rs">
+  <div class="code__bar"><span class="code__name">30-enum-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>enum Message {
     Quit,
     Move { x: i32, y: i32 },
@@ -154,7 +154,7 @@ color 120,40,19</div>
 </ol>
 
 <p>الحلقة <code>for msg in &amp;inbox</code> تمرّ على الرسائل. علامة <code>&amp;</code> تعني <code>borrow</code>: نقرأ كل رسالة دون أن نأخذ الـ <code>array</code>.</p>
-<p>الدالة <code>describe</code> تأخذ <code>&amp;Message</code>، أي قراءة فقط. وفي داخلها <code>match</code> سنشرحها في الدرس التالي. الآن راقب الخرج:</p>
+<p>الدالة <code>describe</code> تأخذ <code>&amp;Message</code>، أي قراءة فقط. وفي داخلها <code>match</code>، وسنشرحها في القسم <a href="#match">2</a> (match: لكل حالة جواب). الآن راقب الخرج:</p>
 <ol>
   <li>الرسالة الأولى خروج، فطُبع <code>quit</code>.</li>
   <li>الثانية حركة إلى 3 و 4، فطُبع <code>move to 3,4</code>.</li>
@@ -190,8 +190,8 @@ color 120,40,19</div>
 
 <p>قبل الرسائل، انظر إلى <code>match</code> على أعداد. الأشكال هنا أرقام، والفكرة واحدة.</p>
 
-<figure class="code" id="block-31-match-basic">
-  <div class="code__bar"><span class="code__name">code/chapters/31-match-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-31-match-basic" data-sample="chapters/31-match-basic.rs">
+  <div class="code__bar"><span class="code__name">31-match-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     for n in [0, 1, 2, 7, 42] {
         println!("{} -&gt; {}", n, label(n));
@@ -213,7 +213,7 @@ fn label(n: i32) -&gt; &amp;'static str {
 42 -&gt; large</div>
 </figure>
 
-<p>الدالة <code>label</code> تأخذ عددًا وتعيد نصًا. النوع <code>&amp;'static str</code> نص يعيش طوال البرنامج. علامة <code>'static</code> تُشرح في فصل لاحق. هنا اقرأها: نص ثابت مكتوب في الكود.</p>
+<p>الدالة <code>label</code> تأخذ عددًا وتعيد نصًا. النوع <code>&amp;'static str</code> نص يعيش طوال البرنامج. علامة <code>'static</code> تُشرح في <a href="lifetimes.html">الفصل الخامس عشر: lifetime</a>. هنا اقرأها: نص ثابت مكتوب في الكود.</p>
 
 <pre class="snippet"><code>match n {
     0 =&gt; "zero",
@@ -315,8 +315,8 @@ For more information about this error, try `rustc --explain E0004`.</div>
 <p>تجعل Rust الغياب جزءًا من النوع. اسم النوع <code>Option</code>: <b>قيمة إمّا أن تحمل شيئًا، وإمّا أن تقول إن الشيء غير موجود.</b></p>
 <p><code>Option</code> نفسه <code>enum</code> له شكلان. <code>Some</code> يحمل قيمة، و <code>None</code> يعني لا قيمة. والكتابة <code>Option&lt;T&gt;</code> تعني: الغياب أو الحضور يخص نوعًا سنسمّيه لاحقًا. القوسان <code>&lt;T&gt;</code> من فصل قادم. هنا اقرأ <code>Option&lt;&amp;str&gt;</code>: إمّا نص، وإمّا لا شيء.</p>
 
-<figure class="code" id="block-32-option">
-  <div class="code__bar"><span class="code__name">code/chapters/32-option.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-32-option" data-sample="chapters/32-option.rs">
+  <div class="code__bar"><span class="code__name">32-option.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     match first_word("hello world") {
         Some(word) =&gt; println!("first word: {word}"),
@@ -346,7 +346,7 @@ len = 5</div>
 
 <p>الدالة <code>first_word</code> تأخذ <code>&amp;str</code> وتعيد <code>Option&lt;&amp;str&gt;</code>.</p>
 <ol>
-  <li><code>split_whitespace</code> تقسم النص عند الفراغات. هذه أداة من المكتبة، وتفصيلها في فصل المجموعات.</li>
+  <li><code>split_whitespace</code> تقسم النص عند الفراغات. هذه أداة من المكتبة، وتفصيلها في <a href="collections.html">الفصل الحادي عشر: المجموعات</a>.</li>
   <li><code>next</code> تأخذ أول قطعة. إن وُجدت أعادت <code>Some</code>، وإن لم توجد أعادت <code>None</code>.</li>
 </ol>
 
@@ -385,7 +385,7 @@ len = 5</div>
   </details>
   <details>
     <summary>يرفض المترجم البرنامج بالخطأ <code>E0004</code>.</summary>
-    <p>نعم. <code>Option</code> له شكلان. نسيان <code>None</code> مثل نسيان <code>East</code> في الدرس السابق.</p>
+    <p>نعم. <code>Option</code> له شكلان. نسيان <code>None</code> مثل نسيان <code>East</code> في القسم <a href="#why">1</a> (قيمة واحدة من عدة احتمالات).</p>
   </details>
   <details>
     <summary>تُعامل <code>None</code> كأنها نص فارغ تلقائيًا.</summary>
@@ -399,8 +399,8 @@ len = 5</div>
 <p>عندك أشكال: دائرة، ومربع، ومستطيل. تريد مساحة كل شكل. لكن دائرة نصف قطرها صفر أو سالب ليست دائرة صالحة، وتريد لها مساحة صفر.</p>
 <p>الشكل وحده لا يكفي. تحتاج أن تلتقط نصف القطر، ثم تسأل سؤالًا ثانيًا عنه.</p>
 
-<figure class="code" id="block-33-match-guards">
-  <div class="code__bar"><span class="code__name">code/chapters/33-match-guards.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-33-match-guards" data-sample="chapters/33-match-guards.rs">
+  <div class="code__bar"><span class="code__name">33-match-guards.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>enum Shape {
     Circle(f64),
     Square(f64),
@@ -489,8 +489,8 @@ Shape::Circle(r) =&gt; std::f64::consts::PI * r * r,</code></pre>
 <p>حالة مهمة في برنامج قد تكون: خاملة، أو تعمل على مهمّة، أو انتهت. تريد أن تبدأ المهمّة، وأن تسأل هل انتهت.</p>
 <p>يمكنك كتابة <code>match</code> في كل مكان تستعمل فيه الحالة. والأوضح أن تضع السؤال داخل النوع نفسه.</p>
 
-<figure class="code" id="block-34-enum-methods">
-  <div class="code__bar"><span class="code__name">code/chapters/34-enum-methods.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-34-enum-methods" data-sample="chapters/34-enum-methods.rs">
+  <div class="code__bar"><span class="code__name">34-enum-methods.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, Clone, PartialEq)]
 enum State {
     Idle,
@@ -564,7 +564,7 @@ done? true</div>
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يعمل كود التمرين الأول؟ إن رفضه المترجم، فما الشكل المنسي؟</span></li>
   <li><b>اشرح</b><span>لماذا يجعل إضافة <code>variant</code> جديد إلى <code>enum</code> قديم أخطاء تظهر في ملفات لم تفتحها اليوم؟ أجب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>أصلح كود التمرين الثالث حتى يختفي التحذير، ويبقى الجواب 0 أو 1 أو 2 فقط.</span></li>
+  <li><b>أصلح</b><span>كود التمرين الثالث حتى يختفي التحذير، ويبقى الجواب 0 أو 1 أو 2 فقط.</span></li>
   <li><b>عدّل</b><span>أضف إلى <code>Light</code> دالة <code>is_stop</code> تأخذ <code>&amp;self</code> وتعيد <code>true</code> إن كانت الإشارة <code>Red</code>. استخدم <code>matches!</code>، واطبع النتيجة لإشارة حمراء.</span></li>
   <li><b>ابنِ</b><span>ابنِ <code>enum</code> اسمه <code>Light</code> بثلاثة أشكال: أحمر، وأصفر، وأخضر. أضف دالة تعيد الإشارة التالية، ودالة تعيد ثواني الانتظار. ابدأ بالأحمر، واطبع ثلاث مرات اسم الإشارة ومدّتها، ثم انتقل إلى التالية.</span></li>
   <li><b>انقل</b><span>اكتب دالة تجد أول مهمّة غير منتهية في قائمة، وتعيد <code>Option</code> تشير إلى تلك المهمّة دون نسخها. اطبع عنوانها إن وُجدت، ثم اطبع عدد المهمّات غير المنتهية.</span></li>
@@ -602,8 +602,8 @@ done? true</div>
 
 <details>
   <summary>حل التمرين الخامس: <code>Light</code></summary>
-  <figure class="code" id="block-ex7-traffic">
-  <div class="code__bar"><span class="code__name">code/exercises/ex7-traffic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex7-traffic" data-sample="exercises/ex7-traffic.rs">
+  <div class="code__bar"><span class="code__name">ex7-traffic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, PartialEq)]
 enum Light {
     Red,
@@ -651,9 +651,9 @@ Yellow for 3s</div>
 
 <details data-fwd="Vec, vec!, a closure, an iterator chain">
   <summary>حل التمرين السادس: أول مهمّة مفتوحة</summary>
-  <p>في هذا الحل أدوات من فصول لاحقة: القائمة <code>Vec</code>، <code>iter</code> في <a href="collections.html">فصل المجموعات</a>، والدالة القصيرة <code>|task|</code> في <a href="iterators.html">فصل لاحق</a>. المطلوب الآن أن ترى <code>Option</code>، <code>match</code>.</p>
-  <figure class="code" id="block-ex8-find">
-  <div class="code__bar"><span class="code__name">code/exercises/ex8-find.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <p>في هذا الحل أدوات من فصول لاحقة: القائمة <code>Vec</code>، <code>iter</code> في <a href="collections.html">الفصل الحادي عشر: المجموعات</a>، والدالة القصيرة <code>|task|</code> في <a href="iterators.html">الفصل الثامن عشر: iterators، closures</a>. المطلوب الآن أن ترى <code>Option</code>، <code>match</code>.</p>
+  <figure class="code" id="block-ex8-find" data-sample="exercises/ex8-find.rs">
+  <div class="code__bar"><span class="code__name">ex8-find.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
 struct Task {
     title: String,

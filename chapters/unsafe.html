@@ -165,8 +165,8 @@ let pointer: *const i32 = &amp;value;</code></pre>
 
 <p>هذا برنامج كامل. فيه قراءة، ثم كتابة في مكان عدد آخر.</p>
 
-<figure class="code" id="block-170-unsafe-raw">
-  <div class="code__bar"><span class="code__name">code/chapters/170-unsafe-raw.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-170-unsafe-raw" data-sample="chapters/170-unsafe-raw.rs">
+  <div class="code__bar"><span class="code__name">170-unsafe-raw.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let value = 41;
     let pointer: *const i32 = &amp;value;
@@ -240,8 +240,8 @@ number: 2</div>
 <p>المعامل <code>f</code> نوعه دالة. والسطر <code>f(n)</code> يستدعي الدالة التي وصلت، على العدد <code>n</code>.</p>
 <p>إن مرّرت دالة تضاعف، ومرّرت 5، صار الناتج 10.</p>
 
-<figure class="code" id="block-171-fn-pointer">
-  <div class="code__bar"><span class="code__name">code/chapters/171-fn-pointer.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-171-fn-pointer" data-sample="chapters/171-fn-pointer.rs">
+  <div class="code__bar"><span class="code__name">171-fn-pointer.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn double(n: i32) -&gt; i32 {
     n * 2
 }
@@ -325,8 +325,8 @@ op 1: 9</div>
 <p>الطريق الآخر <code>impl Fn(...)</code>: أعد نوعًا يحقّق هذا الشرط، بلا أن تكتب اسمه الخاص.</p>
 <p><code>Box</code> هنا يضع القيمة في مكان ثابت الحجم، لأن حجم الـ <code>closure</code> الخاصة غير معروف للدالة التي تستقبلها.</p>
 
-<figure class="code" id="block-172-closure-trait">
-  <div class="code__bar"><span class="code__name">code/chapters/172-closure-trait.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-172-closure-trait" data-sample="chapters/172-closure-trait.rs">
+  <div class="code__bar"><span class="code__name">172-closure-trait.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn apply_twice&lt;F&gt;(f: F, n: i32) -&gt; i32
 where
     F: Fn(i32) -&gt; i32,
@@ -461,8 +461,8 @@ fn main() {
   <summary>حل التمرين الخامس: قسمة آمنة في ظاهرها</summary>
   <p>الدالة تحسب الوسط، ثم تبني نصفين من رقم المكان. التعليق يقول لماذا لا يتداخل النصفان.</p>
   <p>بعد التعديل صارت القائمة <code>[10, 2, 40, 4, 5]</code>.</p>
-  <figure class="code" id="block-ex24-unsafe">
-  <div class="code__bar"><span class="code__name">code/exercises/ex24-unsafe.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex24-unsafe" data-sample="exercises/ex24-unsafe.rs">
+  <div class="code__bar"><span class="code__name">ex24-unsafe.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn split_two(slice: &amp;mut [i32]) -&gt; (&amp;mut [i32], &amp;mut [i32]) {
     let len = slice.len();
     let mid = len / 2;
@@ -494,8 +494,8 @@ fn main() {
 <details>
   <summary>حل التمرين السادس: عدّاد يخرج من دالته</summary>
   <p><code>move</code> تنقل <code>current</code> إلى داخل العدّاد. كل استدعاء يزيده واحدًا ثم يعيده.</p>
-  <figure class="code" id="block-ex25-closures">
-  <div class="code__bar"><span class="code__name">code/exercises/ex25-closures.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex25-closures" data-sample="exercises/ex25-closures.rs">
+  <div class="code__bar"><span class="code__name">ex25-closures.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn make_counter(start: i32) -&gt; impl FnMut() -&gt; i32 {
     let mut current = start;
     move || {

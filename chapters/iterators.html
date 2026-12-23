@@ -125,8 +125,8 @@ for n in numbers {
 </table>
 </div>
 
-<figure class="code" id="block-90-closures">
-  <div class="code__bar"><span class="code__name">code/chapters/90-closures.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-90-closures" data-sample="chapters/90-closures.rs">
+  <div class="code__bar"><span class="code__name">90-closures.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let add = |a: i32, b: i32| a + b;
     println!("{}", add(2, 3));
@@ -220,8 +220,8 @@ for n in numbers {
 
 <p>كانت <code>total</code> صفرًا. بعد 1 صارت 1، ثم 3، ثم 6، حتى 21. والأداة الجاهزة <code>sum</code> تفعل هذا الجمع.</p>
 
-<figure class="code" id="block-91-iterators">
-  <div class="code__bar"><span class="code__name">code/chapters/91-iterators.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-91-iterators" data-sample="chapters/91-iterators.rs">
+  <div class="code__bar"><span class="code__name">91-iterators.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let numbers = [1, 2, 3, 4, 5, 6];
 
@@ -279,8 +279,8 @@ for line in lines {
   <li><code>collect</code> تجمع الأزواج في <code>Vec</code>. هذا مكان <code>push</code>.</li>
 </ol>
 
-<figure class="code" id="block-92-iterator-chain">
-  <div class="code__bar"><span class="code__name">code/chapters/92-iterator-chain.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-92-iterator-chain" data-sample="chapters/92-iterator-chain.rs">
+  <div class="code__bar"><span class="code__name">92-iterator-chain.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let lines = [
         "الـ ownership قلب اللغة",
@@ -336,8 +336,8 @@ for line in lines {
 <p>في الدرس السابق حدّدنا عملًا ولم نجمعه. هذا مقصود. السلسلة كسولة: لا تعمل حتى يطلب أحد نتيجتها.</p>
 <p>الطلب قد يكون <code>collect</code>، أو <code>sum</code>، أو حلقة <code>for</code> على السلسلة.</p>
 
-<figure class="code" id="block-93-lazy">
-  <div class="code__bar"><span class="code__name">code/chapters/93-lazy.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-93-lazy" data-sample="chapters/93-lazy.rs">
+  <div class="code__bar"><span class="code__name">93-lazy.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let numbers = [1, 2, 3];
 
@@ -431,8 +431,8 @@ for line in lines {
 <details>
   <summary>حل التمرين السادس: ترتيب القائمة ونوافذها</summary>
   <p><code>sort_unstable</code> ترتّب. ثم <code>dedup</code> تحذف المتجاور المتساوي بعد الترتيب. ثم <code>retain</code> تبقي ما يحقّق الشرط. ثم <code>windows(2)</code> تعطيك كل زوج متجاور.</p>
-  <figure class="code" id="block-ex34-vec">
-  <div class="code__bar"><span class="code__name">code/exercises/ex34-vec.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex34-vec" data-sample="exercises/ex34-vec.rs">
+  <div class="code__bar"><span class="code__name">ex34-vec.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut numbers = vec![3, 1, 2, 2, 5];
     numbers.sort_unstable();
@@ -470,8 +470,8 @@ contains 9: true</div>
 <details>
   <summary>حل التمرين السابع: العدّ في HashMap</summary>
   <p><code>fold</code> تبدأ بقيمة، وتمر على العناصر، وتحدّث القيمة. هنا القيمة خريطة فارغة. أما <code>entry</code> فتفتح مكان الكلمة: إن غابت تبدأ من 0، ثم نزيد 1.</p>
-  <figure class="code" id="block-ex37-map2">
-  <div class="code__bar"><span class="code__name">code/exercises/ex37-map2.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex37-map2" data-sample="exercises/ex37-map2.rs">
+  <div class="code__bar"><span class="code__name">ex37-map2.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
 
 fn main() {

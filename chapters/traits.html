@@ -129,8 +129,8 @@
 
 <p>بعد القائمة يأتي نوعان، ثم تنفيذ لكل نوع. التنفيذ هنا يعني كتابة الجسم.</p>
 
-<figure class="code" id="block-50-trait-basic">
-  <div class="code__bar"><span class="code__name">code/chapters/50-trait-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-50-trait-basic" data-sample="chapters/50-trait-basic.rs">
+  <div class="code__bar"><span class="code__name">50-trait-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Summary {
     fn summarize(&amp;self) -&gt; String;
 }
@@ -204,8 +204,8 @@ omar: أول <bdi>trait</bdi></div>
 <p>أحيانًا يكون لمعظم الأنواع الجواب نفسه. تكرار هذا الجواب في كل تنفيذ متعب.</p>
 <p><b>يمكن أن تحمل القائمة جسمًا جاهزًا. النوع الذي لا يكتبه يأخذ الجاهز. والنوع الذي يريد جوابًا آخر يكتب الجسم عنده.</b></p>
 
-<figure class="code" id="block-51-trait-default">
-  <div class="code__bar"><span class="code__name">code/chapters/51-trait-default.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-51-trait-default" data-sample="chapters/51-trait-default.rs">
+  <div class="code__bar"><span class="code__name">51-trait-default.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Summary {
     fn headline(&amp;self) -&gt; String;
 
@@ -307,8 +307,8 @@ fn shout(item: impl Summary)</code></pre>
 </table>
 </div>
 
-<figure class="code" id="block-52-trait-bound">
-  <div class="code__bar"><span class="code__name">code/chapters/52-trait-bound.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-52-trait-bound" data-sample="chapters/52-trait-bound.rs">
+  <div class="code__bar"><span class="code__name">52-trait-bound.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Summary {
     fn summarize(&amp;self) -&gt; String;
 }
@@ -376,8 +376,8 @@ fn main() {
 
 <p>والآن عُد إلى دالة الأكبر التي رفضها المترجم في الفصل السابق. الشرط صار سطرًا مفهومًا.</p>
 
-<figure class="code" id="block-53-trait-bound-largest">
-  <div class="code__bar"><span class="code__name">code/chapters/53-trait-bound-largest.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-53-trait-bound-largest" data-sample="chapters/53-trait-bound-largest.rs">
+  <div class="code__bar"><span class="code__name">53-trait-bound-largest.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn largest&lt;T: PartialOrd&gt;(list: &amp;[T]) -&gt; &amp;T {
     let mut largest = &amp;list[0];
     for item in list {
@@ -510,7 +510,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
 <ol class="ladder">
   <li><b>توقّع</b><span>ماذا تطبع الملاحظة في مثال الجسم الجاهز، ولماذا اختلف سطرها عن سطر المقال؟</span></li>
   <li><b>اشرح</b><span>ما الفرق بين قائمة الأعمال وبين <code>struct</code>؟ أجب بجملة واحدة من عندك.</span></li>
-  <li><b>أصلح</b><span>أصلح مثال الرسالة السابقة: اكتب تنفيذ <code>Summary</code> للنوع <code>Note</code> حتى يقبل المترجم الاستدعاء.</span></li>
+  <li><b>أصلح</b><span>مثال الرسالة السابقة: اكتب تنفيذ <code>Summary</code> للنوع <code>Note</code> حتى يقبل المترجم الاستدعاء.</span></li>
   <li><b>عدّل</b><span>أضف إلى <code>Summary</code> عملًا جاهزًا اسمه <code>is_long</code>. يعيد <code>true</code> إن زاد طول الملخّص على 50 بايت، وإلا يعيد <code>false</code>. جرّبه على ملخّص قصير واطبع الجواب.</span></li>
   <li><b>ابنِ</b><span>اكتب قائمة اسمها <code>Shape</code> فيها عمل المساحة. نفّذها لمربع طول ضلعه 3، ولدائرة نصف قطرها 2. ثم اكتب دالة تقبل أي شكل دخل القائمة، وتطبع مساحته. للمساحة استعمل <code>3.14</code> للدائرة.</span></li>
 </ol>

@@ -118,8 +118,8 @@
 
 <p>هذا برنامج كامل. يفكّ نقطة، ثم <code>tuple</code>، ثم يأخذ <code>x</code> وحده.</p>
 
-<figure class="code" id="block-120-destructure">
-  <div class="code__bar"><span class="code__name">code/chapters/120-destructure.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-120-destructure" data-sample="chapters/120-destructure.rs">
+  <div class="code__bar"><span class="code__name">120-destructure.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Point {
     x: i32,
     y: i32,
@@ -197,8 +197,8 @@ let Some(n) = maybe; // rejected</code></pre>
 
 <p>هذا برنامج كامل. يحسب مساحة شكل، ويطبع نصف القطر إن كان الشكل دائرة، ثم يضاعف عددًا داخل <code>Some</code>.</p>
 
-<figure class="code" id="block-121-if-let">
-  <div class="code__bar"><span class="code__name">code/chapters/121-if-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-121-if-let" data-sample="chapters/121-if-let.rs">
+  <div class="code__bar"><span class="code__name">121-if-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>enum Shape {
     Circle(f64),
     Square(f64),
@@ -257,8 +257,8 @@ value: 14</div>
 <p><code>pop</code> تعيد <code>Some</code> ما دام في القائمة عنصر، وتعيد <code>None</code> حين تفرغ. رأيت <code>Vec</code> في فصل collections.</p>
 <p><b><code>while let</code> تكرّر الجسم ما دام القالب يوافق، وتتوقف عند أول فشل.</b></p>
 
-<figure class="code" id="block-122-while-let">
-  <div class="code__bar"><span class="code__name">code/chapters/122-while-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-122-while-let" data-sample="chapters/122-while-let.rs">
+  <div class="code__bar"><span class="code__name">122-while-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut stack = vec![1, 2, 3];
 
@@ -312,8 +312,8 @@ left: 0</div>
 <p>المدى <code>1..=9</code> يوافق كل عدد من 1 إلى 9، والطرفان داخل المدى. رأيته في فصل control flow.</p>
 <p><b>العلامة <code>@</code> تربط القيمة باسم، وفي الوقت نفسه تفحص شكلها أو مداها.</b></p>
 
-<figure class="code" id="block-123-at-binding">
-  <div class="code__bar"><span class="code__name">code/chapters/123-at-binding.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-123-at-binding" data-sample="chapters/123-at-binding.rs">
+  <div class="code__bar"><span class="code__name">123-at-binding.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn describe(n: i32) -&gt; String {
     match n {
         0 =&gt; String::from("zero"),
@@ -356,8 +356,8 @@ big: 1000</div>
 <p><b>العلامة <code>|</code> داخل القالب تعني: هذا الشكل، أو ذاك الشكل.</b></p>
 <p>لا تخلطها بخطّي الـ <code>closure</code>. هناك <code>|</code> تفتح قائمة معاملات. هنا <code>|</code> واحدة بين قيمتين.</p>
 
-<figure class="code" id="block-124-or-pattern">
-  <div class="code__bar"><span class="code__name">code/chapters/124-or-pattern.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-124-or-pattern" data-sample="chapters/124-or-pattern.rs">
+  <div class="code__bar"><span class="code__name">124-or-pattern.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     for code in [200, 301, 404, 500] {
         let kind = match code {
@@ -440,8 +440,8 @@ println!("{n}");</code></pre>
 <details>
   <summary>حل التمرين الخامس: تفكيك مكان مركّب</summary>
   <p>الذراع الأولى تفحص نقطة الأصل داخل البيت. والذراع الأخيرة تفتح الطابق والنقطة معًا.</p>
-  <figure class="code" id="block-ex14-patterns">
-  <div class="code__bar"><span class="code__name">code/exercises/ex14-patterns.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex14-patterns" data-sample="exercises/ex14-patterns.rs">
+  <div class="code__bar"><span class="code__name">ex14-patterns.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Point {
     x: i32,
     y: i32,
@@ -488,8 +488,8 @@ work on floor 3 at 1,1</div>
 <details>
   <summary>حل التمرين السادس: تفريغ طابور</summary>
   <p><code>VecDeque</code> طابور من المكتبة، ولم يُشرح قبل هذا التمرين. <code>pop_front</code> تسحب من أوله. الحلقة تجمع 1 ثم 2 ثم 3 ثم 4، فيصير المجموع 10.</p>
-  <figure class="code" id="block-ex15-while-let">
-  <div class="code__bar"><span class="code__name">code/exercises/ex15-while-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex15-while-let" data-sample="exercises/ex15-while-let.rs">
+  <div class="code__bar"><span class="code__name">ex15-while-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::VecDeque;
 
 fn main() {

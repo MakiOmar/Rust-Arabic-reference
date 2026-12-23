@@ -76,8 +76,8 @@
   </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
-    <figure class="code" id="block-e0507-bad">
-  <div class="code__bar"><span class="code__name">code/errors/e0507-bad.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+    <figure class="code" id="block-e0507-bad" data-sample="errors/e0507-bad.rs">
+  <div class="code__bar"><span class="code__name">e0507-bad.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let words = vec![String::from("a"), String::from("b")];
     let first = words[0];
@@ -100,8 +100,8 @@
   </li>
   <li>
     <h3>الإصلاح، وماذا يطبع</h3>
-    <figure class="code" id="block-e0507-good">
-  <div class="code__bar"><span class="code__name">code/errors/e0507-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+    <figure class="code" id="block-e0507-good" data-sample="errors/e0507-good.rs">
+  <div class="code__bar"><span class="code__name">e0507-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>// The `Vec` stays: the error is about taking an element out of it, not about
 // the container. Only the borrow is added, so the fix changes nothing else.
 // clippy would prefer an array here, and the array would hide that point.

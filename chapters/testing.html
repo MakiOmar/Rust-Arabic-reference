@@ -117,8 +117,8 @@ fn adds_two_numbers() {
 <p>الماكرو (macro) عرفته في <a href="first-program.html">الفصل الأول</a> مع <code>println!</code>: أمر ينتهي بعلامة <code>!</code>.</p>
 <p>هذا ملف كامل. فيه دالة الجمع، ثم اختباران لها. اقرأه الآن، ثم سنمشي عليه سطرًا سطرًا.</p>
 
-<figure class="code" id="block-70-test-basic">
-  <div class="code__bar"><span class="code__name">code/tests/70-test-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-70-test-basic" data-sample="tests/70-test-basic.rs">
+  <div class="code__bar"><span class="code__name">70-test-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn add(a: i32, b: i32) -&gt; i32 {
     a + b
 }
@@ -252,8 +252,8 @@ fn panics_on_zero() {
 <p><code>expected</code> معناها: المتوقّع. هنا نطلب أن تحتوي رسالة الـ <code>panic</code> هذا النص.</p>
 <p>إن حدث <code>panic</code> برسالة أخرى، يفشل الاختبار. هذا يمنع نجاحًا كاذبًا: توقف لسبب غير الذي تقصده.</p>
 
-<figure class="code" id="block-71-test-should-panic">
-  <div class="code__bar"><span class="code__name">code/tests/71-test-should-panic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-71-test-should-panic" data-sample="tests/71-test-should-panic.rs">
+  <div class="code__bar"><span class="code__name">71-test-should-panic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn divide(a: i32, b: i32) -&gt; i32 {
     if b == 0 {
         panic!("لا قسمة على صفر");
@@ -399,7 +399,7 @@ mod tests {
   <pre class="snippet"><code>fn first_word(text: &amp;str) -&gt; Option&lt;&amp;str&gt; {
     text.split_whitespace().next()
 }</code></pre>
-  <p><code>next</code> هنا تأخذ أول كلمة. سنشرح المرور على العناصر واحدًا واحدًا في فصل لاحق.</p>
+  <p><code>next</code> هنا تأخذ أول كلمة. سنشرح المرور على العناصر واحدًا واحدًا في <a href="iterators.html">الفصل الثامن عشر: iterators، closures</a>.</p>
   <p>ثم ثلاثة اختبارات بهذه الأسطر:</p>
   <pre class="snippet"><code>assert_eq!(first_word("hello rust"), Some("hello"));
 assert_eq!(first_word("hello"), Some("hello"));

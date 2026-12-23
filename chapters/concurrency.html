@@ -119,8 +119,8 @@
 
 <p>هذا برنامج كامل. الـ thread ينتظر 20 جزءًا من الألف من الثانية، ثم يعيد 42.</p>
 
-<figure class="code" id="block-110-thread">
-  <div class="code__bar"><span class="code__name">code/chapters/110-thread.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-110-thread" data-sample="chapters/110-thread.rs">
+  <div class="code__bar"><span class="code__name">110-thread.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::thread;
 use std::time::Duration;
 
@@ -239,8 +239,8 @@ thread::spawn(move || println!("{name}"));</code></pre>
 
 <p>هذا برنامج كامل. thread يرسل 1 ثم 2 ثم 3، و <code>main</code> يجمعها.</p>
 
-<figure class="code" id="block-111-channel">
-  <div class="code__bar"><span class="code__name">code/chapters/111-channel.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-111-channel" data-sample="chapters/111-channel.rs">
+  <div class="code__bar"><span class="code__name">111-channel.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::sync::mpsc;
 use std::thread;
 
@@ -300,8 +300,8 @@ thread::spawn(move || println!("{copy}")); // rejected</code></pre>
 
 <p>هذا برنامج كامل. أربعة مسارات، كل واحد يزيد العدّاد. الناتج 4.</p>
 
-<figure class="code" id="block-112-mutex">
-  <div class="code__bar"><span class="code__name">code/chapters/112-mutex.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-112-mutex" data-sample="chapters/112-mutex.rs">
+  <div class="code__bar"><span class="code__name">112-mutex.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::sync::{Arc, Mutex};
 use std::thread;
 
@@ -373,8 +373,8 @@ fn main() {
 
 <p>هذا برنامج كامل. يجمع 1 و 2 و 3 و 4، ثم يطبع القائمة كما هي.</p>
 
-<figure class="code" id="block-113-scoped">
-  <div class="code__bar"><span class="code__name">code/chapters/113-scoped.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-113-scoped" data-sample="chapters/113-scoped.rs">
+  <div class="code__bar"><span class="code__name">113-scoped.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::thread;
 
 fn main() {
@@ -527,8 +527,8 @@ for value in rx {
 <details>
   <summary>حل التمرين الخامس: نصفان في مسارين</summary>
   <p><code>split_at(3)</code> يقسم الـ <code>array</code> (المصفوفة) بعد ثلاثة عناصر. <code>array</code> هنا مجموعة ثابتة الطول. كل نصف يُجمع في thread داخل الـ <bdi>scope</bdi>. المجموع 21.</p>
-  <figure class="code" id="block-ex12-scope">
-  <div class="code__bar"><span class="code__name">code/exercises/ex12-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex12-scope" data-sample="exercises/ex12-scope.rs">
+  <div class="code__bar"><span class="code__name">ex12-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::thread;
 
 fn main() {
@@ -556,8 +556,8 @@ total: 21</div>
 <details>
   <summary>حل التمرين السادس: جمع النتائج ثم ترتيبها</summary>
   <p>كل thread يضيف <code>n * 10</code>. الترتيب بعد الانتظار يطبع <code>[10, 20, 30]</code>، لأن ترتيب الوصول قد يختلف.</p>
-  <figure class="code" id="block-ex13-mutex">
-  <div class="code__bar"><span class="code__name">code/exercises/ex13-mutex.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex13-mutex" data-sample="exercises/ex13-mutex.rs">
+  <div class="code__bar"><span class="code__name">ex13-mutex.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::sync::{Arc, Mutex};
 use std::thread;
 
@@ -587,8 +587,8 @@ fn main() {
 <details>
   <summary>حل التمرين السابع: المدة والوقت المنقضي</summary>
   <p><code>Duration</code> مدة، و <code>Instant</code> لحظة. المجموع 1250، والمقارنة الأخيرة تطبع <code>true</code>.</p>
-  <figure class="code" id="block-ex44-duration">
-  <div class="code__bar"><span class="code__name">code/exercises/ex44-duration.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex44-duration" data-sample="exercises/ex44-duration.rs">
+  <div class="code__bar"><span class="code__name">ex44-duration.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::thread;
 use std::time::{Duration, Instant};
 

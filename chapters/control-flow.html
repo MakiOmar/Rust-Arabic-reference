@@ -104,8 +104,8 @@
 
 <p>هذا برنامج يسأل عن عدد، ثم يطبع كلمة:</p>
 
-<figure class="code" id="block-04-if">
-  <div class="code__bar"><span class="code__name">code/chapters/04-if.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-04-if" data-sample="chapters/04-if.rs">
+  <div class="code__bar"><span class="code__name">04-if.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let number = 7;
 
@@ -122,7 +122,7 @@
 label = big</div>
 </figure>
 
-<p>النتيجة سطران: <code>odd</code> ثم <code>label = big</code>. سطر <code>label = big</code> يأتي من شرط يحفظ قيمة، وسنشرحه في <a href="#if-expr">2</a> (if تعبير يعطي قيمة). هنا نقرأ الشرط الأول فقط.</p>
+<p>النتيجة سطران: <code>odd</code> ثم <code>label = big</code>. سطر <code>label = big</code> يأتي من شرط يحفظ قيمة، وسنشرحه في القسم <a href="#if-expr">2</a> (if تعبير يعطي قيمة). هنا نقرأ الشرط الأول فقط.</p>
 
 <p>العدد المحفوظ هو 7. والسؤال هو <code>number % 2 == 0</code>.</p>
 <ol>
@@ -199,7 +199,7 @@ if guess == 7 {
 <h2 id="if-expr">القسم 2. if تعبير يعطي قيمة<a class="anchor" href="#if-expr" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تأخذ قيمة من فرعين، ولماذا يجب أن يتفق الفرعان في النوع.</p>
 
-<p>في <a href="#if">1</a> (الشرط: إن وإلا) طبع كل فرع كلمة. وأحيانًا لا تريد الطباعة فورًا. تريد أن تحفظ كلمة في اسم، ثم تطبعها لاحقًا.</p>
+<p>في القسم <a href="#if">1</a> (الشرط: إن وإلا) طبع كل فرع كلمة. وأحيانًا لا تريد الطباعة فورًا. تريد أن تحفظ كلمة في اسم، ثم تطبعها لاحقًا.</p>
 <p>في فصل الدوال عرفت أن الكتلة تعبير، وأن آخر سطر فيها يعطي قيمة. كذلك <code>if</code> تعبير. <b>تستطيع أن تحفظ نتيجة <code>if</code> في متغيّر، إن أعطى الفرعان قيمة.</b></p>
 
 <p>هذا السطر من البرنامج السابق:</p>
@@ -259,8 +259,8 @@ For more information about this error, try `rustc --explain E0308`.</div>
 <p>الحلقة (loop) تكرار لكتلة. <b>تكتب الكتلة مرة، ويعيدها البرنامج حتى تقول له أن يتوقف.</b></p>
 <p>في Rust ثلاث طرق للتكرار. والبرنامج التالي يستخدمها كلها، فسترى كل طريقة وهي تعمل.</p>
 
-<figure class="code" id="block-04-loops">
-  <div class="code__bar"><span class="code__name">code/chapters/04-loops.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-04-loops" data-sample="chapters/04-loops.rs">
+  <div class="code__bar"><span class="code__name">04-loops.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut count = 0;
     loop {
@@ -331,7 +331,7 @@ total = 7</div>
 <p>أما <code>1..3</code> بنقطتين فقط، فتنتهي قبل 3. وستجرّب هذا الفرق في التمارين.</p>
 <p>كلمة <code>in</code> معناها «داخل». والسطر <code>for i in 1..=3</code> معناه: لكل قيمة من هذا المدى، سمّها <code>i</code>، ثم نفّذ الكتلة.</p>
 
-<p>الحلقة الأخيرة تمرّ على قائمة أعداد بين قوسين مربعين: <code>[1, 2, 3, 4]</code>. اسم هذه القائمة <code>array</code> (المصفوفة)، وسيأتي شرحها في الفصل الحادي عشر (المجموعات). يكفيك هنا أن <code>for</code> تأخذ كل عدد منها بالترتيب.</p>
+<p>الحلقة الأخيرة تمرّ على قائمة أعداد بين قوسين مربعين: <code>[1, 2, 3, 4]</code>. اسم هذه القائمة <code>array</code> (المصفوفة)، وسيأتي شرحها في <a href="collections.html">الفصل الحادي عشر: المجموعات</a>. يكفيك هنا أن <code>for</code> تأخذ كل عدد منها بالترتيب.</p>
 <p>حين يكون العدد 3، تعمل <code>continue</code>. ومعناها: اترك بقية هذه الدورة، وانتقل إلى العدد التالي. لذلك لم يُجمع 3.</p>
 <p>جُمع 1 ثم 2 ثم 4. والمجموع 7، وهذا ما طُبع في <code>total = 7</code>. ولو جُمعت الأعداد الأربعة لصار المجموع 10.</p>
 
@@ -339,6 +339,11 @@ total = 7</div>
   <div><b><code>loop</code></b><span>تكرّر بلا شرط في رأسها، وتخرج بـ <code>break</code>.</span></div>
   <div><b><code>while</code></b><span>تكرّر ما دام الشرط <code>true</code>، وتفحصه قبل كل دورة.</span></div>
 </div>
+
+<h3>الخروج من حلقتين معًا: اسم للحلقة</h3>
+<p>في حلقة داخل حلقة، <code>break</code> تخرج من الحلقة الداخلية وحدها، وتبقى الخارجية تعمل. أحيانًا تريد الخروج من الاثنتين.</p>
+<p>الحل أن تعطي الحلقة الخارجية اسمًا: علامة <code>'</code> ثم اسم، قبل <code>loop</code> أو <code>while</code> أو <code>for</code>، ثم نقطتان. الشكل: <code>'outer: loop { ... }</code>.</p>
+<p>وبعد الاسم، <code>break 'outer;</code> يخرج من الحلقة المسماة، حتى لو كنت في الحلقة الداخلية. الاسم يُكتب كما هو مع علامته، بلا تغيير.</p>
 
 <p>اختر <code>for</code> حين تعرف المجموعة أو عدد الدورات. واختر <code>while</code> حين يتوقف التكرار بشرط. واختر <code>loop</code> حين تريد التكرار حتى تصل إلى <code>break</code> من داخل الكتلة.</p>
 
@@ -406,8 +411,8 @@ total = 7</div>
 <details>
   <summary>حل التمرين السادس: قيمة من loop، وخروج باسم</summary>
   <p>في هذا الحل أشياء لم تُشرح كلها بعد، مثل <code>None</code>، <code>Some</code>، وستأتي في مواضعها. والمطلوب منك هنا رؤية <code>break</code> وهي تعيد قيمة، ورؤية الخروج من حلقتين معًا.</p>
-  <figure class="code" id="block-ex32-flow">
-  <div class="code__bar"><span class="code__name">code/exercises/ex32-flow.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex32-flow" data-sample="exercises/ex32-flow.rs">
+  <div class="code__bar"><span class="code__name">ex32-flow.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut counter = 0;
     let value = loop {
@@ -475,7 +480,7 @@ odd: 5</div>
   <li><b><code>continue</code> تترك بقية الدورة.</b><span>والحلقة تكمل من الدورة التالية.</span></li>
 </ol>
 
-<p>في الفصل الخامس (لعبة التخمين) تجمع ما تعلمته في برنامج واحد: يقرأ تخمينك، ويقارنه بعدد، ويعيد السؤال حتى تصيب.</p>
+<p>في <a href="guessing-game.html">الفصل الخامس: لعبة التخمين</a> تجمع ما تعلمته في برنامج واحد: يقرأ تخمينك، ويقارنه بعدد، ويعيد السؤال حتى تصيب.</p>
 <p>بعد هذا الفصل تستطيع أن تجعل البرنامج يقرّر، وأن تكرّر عملًا حتى شرط، وأن تخرج من حلقة باختيارك.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">

@@ -33,6 +33,14 @@ for page in sorted(pages):
         tail = m.group(2)
         if DOUBLE.search(tail):
             bad.append((page.name, m.group(0)[:80]))
+            continue
+        # A bare number with a title in brackets reads «في 2 (...)", which is not
+        # a sentence. The word that names a section has to be in front of it.
+        before = text[max(0, m.start() - 14):m.start()]
+        # Only a reference that carries a title needs the word in front of it.
+        # A bare number link in a table cell is a pointer, not a sentence.
+        if tail.lstrip().startswith("(") and "قسم" not in before:
+            bad.append((page.name, "no «قسم» before: ...%s%s" % (before, m.group(0)[:40])))
 
 print("check-sec-titles: %d section references, %d repeated" % (checked, len(bad)))
 for name, sample in bad[:10]:

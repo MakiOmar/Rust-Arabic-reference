@@ -1,0 +1,45 @@
+{
+  "note": "One entry per promise: key is the page that makes it and the chapter it links to; must_contain lists words that prove the target chapter answers it. A promise with no entry fails the build.",
+  "promises": {
+    "control-flow->collections": {
+      "must_contain": [
+        "array"
+      ]
+    },
+    "error-handling->traits": {
+      "must_contain": [
+        "trait"
+      ]
+    },
+    "error-handling->iterators": {
+      "must_contain": [
+        "iterator"
+      ]
+    },
+    "functions->control-flow": {
+      "must_contain": [
+        "if"
+      ]
+    },
+    "guessing-game->error-handling": {
+      "must_contain": [
+        "expect"
+      ]
+    },
+    "structs->enums": {
+      "must_contain": [
+        "Option"
+      ]
+    },
+    "enums->lifetimes": {
+      "must_contain": [
+        "static"
+      ]
+    },
+    "variables->ownership": {
+      "must_contain": [
+        "String::from"
+      ]
+    }
+  }
+}

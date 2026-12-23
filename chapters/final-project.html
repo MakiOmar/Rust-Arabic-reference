@@ -147,8 +147,8 @@
 <p><code>'static</code> هي <code>lifetime</code> (مدة الصلاحية): إلى متى تبقى القيمة صالحة للاستعمال. هنا نشترط ألا تحمل العمل إشارة إلى قيمة محلّية قصيرة العمر.</p>
 <p>السبب أن العامل قد ينفّذ العمل بعد انتهاء الدالة التي أرسلته. فما داخل العمل يجب أن يعيش مع العامل.</p>
 
-<figure class="code" id="block-180-thread-pool">
-  <div class="code__bar"><span class="code__name">code/chapters/180-thread-pool.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-180-thread-pool" data-sample="chapters/180-thread-pool.rs">
+  <div class="code__bar"><span class="code__name">180-thread-pool.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::sync::mpsc;
 use std::sync::{Arc, Mutex};
 use std::thread;
@@ -299,8 +299,8 @@ hello</code></pre>
 <p>الدالة التي تقرأ الطلب قد تستقبل نصًا ناقصًا. المتصفح برنامج آخر، وقد يصل نص مشوّه.</p>
 <p>لذلك تعيد الدالة <code>Option</code>: إمّا طلب مفهوم، وإمّا لا شيء. الرفض جزء من العمل.</p>
 
-<figure class="code" id="block-181-request">
-  <div class="code__bar"><span class="code__name">code/chapters/181-request.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-181-request" data-sample="chapters/181-request.rs">
+  <div class="code__bar"><span class="code__name">181-request.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Request {
     method: String,
     path: String,
@@ -416,8 +416,8 @@ let method = line.split_whitespace().next().unwrap();</code></pre>
 <p>المثال لا يحتاج متصفحًا حقيقيًا. هو يشغّل عميلًا داخل البرنامج نفسه، على عامل آخر.</p>
 <p>العميل يتصل بالـ <code>address</code> نفسه، ويرسل طلب <code>/hello</code>، ثم يقرأ الرد حتى يغلق الخادم المحادثة.</p>
 
-<figure class="code" id="block-182-server">
-  <div class="code__bar"><span class="code__name">code/chapters/182-server.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-182-server" data-sample="chapters/182-server.rs">
+  <div class="code__bar"><span class="code__name">182-server.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::thread;
@@ -597,8 +597,8 @@ body: hello</div>
 <details>
   <summary>حل التمرين الخامس: عاملان يجمعان أربعة أعداد</summary>
   <p>كل عامل يجمع ما وصله. وبعد إغلاق الإرسال ينتظر البرنامج العاملين، ثم يجمع ناتجيهما. المجموع 10.</p>
-  <figure class="code" id="block-ex26-pool">
-  <div class="code__bar"><span class="code__name">code/exercises/ex26-pool.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex26-pool" data-sample="exercises/ex26-pool.rs">
+  <div class="code__bar"><span class="code__name">ex26-pool.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::sync::mpsc;
 use std::thread;
 
@@ -637,8 +637,8 @@ fn main() {
 <details>
   <summary>حل التمرين السادس: قراءة الطلب برسالة خطأ</summary>
   <p>الطلب الكامل يطبع <code>GET /hello</code>. وكل نص ناقص يطبع سبب الرفض، والبرنامج لا يتوقف.</p>
-  <figure class="code" id="block-ex27-request">
-  <div class="code__bar"><span class="code__name">code/exercises/ex27-request.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex27-request" data-sample="exercises/ex27-request.rs">
+  <div class="code__bar"><span class="code__name">ex27-request.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Request {
     method: String,
     path: String,

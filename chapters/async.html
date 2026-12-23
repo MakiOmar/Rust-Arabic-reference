@@ -155,8 +155,8 @@
 <p>هذا برنامج كامل. فيه دوال كثيرة فوق <code>main</code>. لا تقرأها كلها الآن.</p>
 <p>انظر إلى <code>main</code> وإلى المخرجات. سنشرح الدوال التي تسأل العمل في القسم <a href="#executor">الثالث</a>.</p>
 
-<figure class="code" id="block-160-async-first">
-  <div class="code__bar"><span class="code__name">code/chapters/160-async-first.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-160-async-first" data-sample="chapters/160-async-first.rs">
+  <div class="code__bar"><span class="code__name">160-async-first.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::future::Future;
 use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
 
@@ -290,8 +290,8 @@ value: 42</div>
 <p>المثال التالي يستعمل المشغّل نفسه، مع دوال تنتظر بعضها. علامة <code>.await</code> ستُشرح في القسم <a href="#await">الرابع</a>.</p>
 <p>هنا معناها فقط: اسأل هذا العمل حتى يكتمل، ثم خذ قيمته.</p>
 
-<figure class="code" id="block-161-async-await">
-  <div class="code__bar"><span class="code__name">code/chapters/161-async-await.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-161-async-await" data-sample="chapters/161-async-await.rs">
+  <div class="code__bar"><span class="code__name">161-async-await.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::future::Future;
 use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
 
@@ -441,8 +441,8 @@ fn main() {
 <p>المشغّل لا يفرّق بين نجاح وخطأ. هو يسأل حتى يكتمل العمل، ثم يعيد ما اكتمل.</p>
 <p>إن اكتمل العمل بخطأ، وصلك الخطأ. والبرنامج يتابع، ما لم تطلب أنت غير ذلك.</p>
 
-<figure class="code" id="block-ex23-async-result">
-  <div class="code__bar"><span class="code__name">code/exercises/ex23-async-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-ex23-async-result" data-sample="exercises/ex23-async-result.rs">
+  <div class="code__bar"><span class="code__name">ex23-async-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::future::Future;
 use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
 
@@ -591,8 +591,8 @@ fn main() {
 <details>
   <summary>حل التمرين الخامس: جمع قائمة</summary>
   <p>الدالة تجمع عناصر القائمة. والمشغّل يسألها حتى تكتمل، فتُطبع 12.</p>
-  <figure class="code" id="block-ex22-async">
-  <div class="code__bar"><span class="code__name">code/exercises/ex22-async.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex22-async" data-sample="exercises/ex22-async.rs">
+  <div class="code__bar"><span class="code__name">ex22-async.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::future::Future;
 use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
 

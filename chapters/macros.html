@@ -150,8 +150,8 @@ println!("{x}"); // macro: the ! marks it</code></pre>
 
 <p>هذا هو البرنامج كاملًا. بعده جدول يضع كل نداء بجانب الشيفرة التي تحلّ محله.</p>
 
-<figure class="code" id="block-140-macro-rule">
-  <div class="code__bar"><span class="code__name">code/chapters/140-macro-rule.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-140-macro-rule" data-sample="chapters/140-macro-rule.rs">
+  <div class="code__bar"><span class="code__name">140-macro-rule.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>macro_rules! square_all {
     ($($n:expr),*) =&gt; {
         vec![$( $n * $n ),*]
@@ -229,8 +229,8 @@ fn main() {
 <p>قاعدة واحدة لا تصف الشكلين معًا بوضوح. فتكتب قاعدتين، ولكل قاعدة يسار خاص.</p>
 <p><b>الماكرو يجرّب القواعد من أعلى إلى أسفل، ويأخذ أول قاعدة يطابقها النداء.</b></p>
 
-<figure class="code" id="block-141-macro-multi">
-  <div class="code__bar"><span class="code__name">code/chapters/141-macro-multi.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-141-macro-multi" data-sample="chapters/141-macro-multi.rs">
+  <div class="code__bar"><span class="code__name">141-macro-multi.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>macro_rules! describe {
     (number $n:expr) =&gt; {
         format!("number {}", $n)
@@ -323,8 +323,8 @@ text hi</div>
 
 <p>القطعة الجديدة هنا <code>$name:ident</code>. معناها: اسم واحد، لا تعبير. العدد <code>3</code> تعبير وليس اسم نوع. والكلمة <code>Counter</code> اسم.</p>
 
-<figure class="code" id="block-142-macro-scope">
-  <div class="code__bar"><span class="code__name">code/chapters/142-macro-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-142-macro-scope" data-sample="chapters/142-macro-scope.rs">
+  <div class="code__bar"><span class="code__name">142-macro-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>macro_rules! make_counter {
     ($name:ident) =&gt; {
         struct $name {
@@ -458,8 +458,8 @@ impl Counter {
 
 <details>
   <summary>حل التمرين الخامس: <code>HashMap</code> من أزواج</summary>
-  <figure class="code" id="block-ex18-macro">
-  <div class="code__bar"><span class="code__name">code/exercises/ex18-macro.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex18-macro" data-sample="exercises/ex18-macro.rs">
+  <div class="code__bar"><span class="code__name">ex18-macro.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
 
 macro_rules! map_of {
@@ -485,8 +485,8 @@ entries: 2</div>
 
 <details>
   <summary>حل التمرين السادس: جمع بأي عدد</summary>
-  <figure class="code" id="block-ex19-macro">
-  <div class="code__bar"><span class="code__name">code/exercises/ex19-macro.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex19-macro" data-sample="exercises/ex19-macro.rs">
+  <div class="code__bar"><span class="code__name">ex19-macro.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>macro_rules! total {
     ($($n:expr),+ $(,)?) =&gt; {
         0 $(+ $n)+

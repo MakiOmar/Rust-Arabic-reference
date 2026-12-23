@@ -126,8 +126,8 @@
 <p>في Rust، داخل الوحدة، يبقى الشيء خاصًا ما لم تكتب <code>pub</code>. هذا من فصل الوحدات. والجديد هنا أن الإخفاء يصل إلى أجزاء الـ <bdi>struct</bdi> أيضًا.</p>
 <p>جزء الـ <bdi>struct</bdi> اسمه <code>field</code> (الحقل). إن كان الـ <bdi>struct</bdi> عامًا والـ <code>field</code> بلا <code>pub</code>، يرى الخارج النوع، ولا يرى الـ <code>field</code>.</p>
 
-<figure class="code" id="block-151-encapsulation">
-  <div class="code__bar"><span class="code__name">code/chapters/151-encapsulation.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-151-encapsulation" data-sample="chapters/151-encapsulation.rs">
+  <div class="code__bar"><span class="code__name">151-encapsulation.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod bank {
     pub struct Account {
         owner: String,
@@ -214,8 +214,8 @@ fn main() {
 <p>لكن <code>dyn Shape</code> وحده لا يدخل <code>Vec</code>. القائمة تحتاج أن تعرف حجم كل عنصر قبل التشغيل. والدائرة والمربع قد لا يتساويان في الحجم، والنوع الحقيقي مخفي، فالحجم مجهول.</p>
 <p>الحل <code>Box&lt;dyn Shape&gt;</code>: القيمة في مكانها، وفي القائمة <code>address</code> (العنوان) بحجم ثابت يشير إليها. <code>Box</code> من فصل سابق، وهنا يعطي الحجم المعروف الذي تطلبه القائمة.</p>
 
-<figure class="code" id="block-150-trait-object">
-  <div class="code__bar"><span class="code__name">code/chapters/150-trait-object.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-150-trait-object" data-sample="chapters/150-trait-object.rs">
+  <div class="code__bar"><span class="code__name">150-trait-object.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Shape {
     fn area(&amp;self) -&gt; f64;
     fn name(&amp;self) -&gt; &amp;'static str;
@@ -370,8 +370,8 @@ fn show_later(shape: &amp;dyn Shape) { /* ... */ }</code></pre>
 
 <p><b>الحالة الحالية تُحفظ كـ <code>Box&lt;dyn State&gt;</code>، لأن النوع الحقيقي يتبدل والبرنامج يعمل.</b> القسم <a href="#dyn">الثالث</a> هو سبب استعمال <code>Box</code> مع <code>dyn</code>.</p>
 
-<figure class="code" id="block-152-state-pattern">
-  <div class="code__bar"><span class="code__name">code/chapters/152-state-pattern.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-152-state-pattern" data-sample="chapters/152-state-pattern.rs">
+  <div class="code__bar"><span class="code__name">152-state-pattern.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait State {
     fn next(&amp;self) -&gt; Box&lt;dyn State&gt;;
     fn name(&amp;self) -&gt; &amp;'static str;
@@ -582,8 +582,8 @@ fn main() {
 
 <details>
   <summary>حل التمرين الخامس: قائمة من نوعين</summary>
-  <figure class="code" id="block-ex20-trait-object">
-  <div class="code__bar"><span class="code__name">code/exercises/ex20-trait-object.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex20-trait-object" data-sample="exercises/ex20-trait-object.rs">
+  <div class="code__bar"><span class="code__name">ex20-trait-object.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Summary {
     fn title(&amp;self) -&gt; &amp;'static str;
     fn lines(&amp;self) -&gt; usize;
@@ -644,8 +644,8 @@ total lines: 4</div>
 
 <details>
   <summary>حل التمرين السادس: ثلاث حالات</summary>
-  <figure class="code" id="block-ex21-state">
-  <div class="code__bar"><span class="code__name">code/exercises/ex21-state.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex21-state" data-sample="exercises/ex21-state.rs">
+  <div class="code__bar"><span class="code__name">ex21-state.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Phase {
     fn next(&amp;self) -&gt; Box&lt;dyn Phase&gt;;
     fn name(&amp;self) -&gt; &amp;'static str;

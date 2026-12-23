@@ -86,8 +86,8 @@
 
 <p>هذا البرنامج يطبع حجم أربعة أنواع، بالبايت. الحجم هنا هو ما يشغله النوع على الـ <code>stack</code>، لا طول النص.</p>
 
-<figure class="code" id="block-03-memory-layout">
-  <div class="code__bar"><span class="code__name">code/chapters/03-memory-layout.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-03-memory-layout" data-sample="chapters/03-memory-layout.rs">
+  <div class="code__bar"><span class="code__name">03-memory-layout.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::mem::size_of;
 
 fn main() {
@@ -203,7 +203,7 @@ i32      = 4 bytes</div>
 <h2 id="string">القسم 2. لماذا حروف <bdi>String</bdi> في مكانين؟<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا توضع حروف <code>String</code> كلها على الـ <bdi>stack</bdi>، وماذا يحدث حين يطول النص.</p>
 
-<p>الدرس السابق قال إن <code>String</code> يستخدم المكانين معًا. هذا الرسم يجمع الفكرة:</p>
+<p><a href="ownership.html">الفصل السادس: ownership</a> قال إن <code>String</code> يستخدم المكانين معًا. هذا الرسم يجمع الفكرة:</p>
 
 <figure class="diagram">
   <div class="fig">
@@ -232,8 +232,8 @@ i32      = 4 bytes</div>
 <p>لماذا هذا الفصل؟ لأن <code>String</code> يمكن أن تطول.</p>
 <p>لو كانت الحروف داخل القيمة نفسها، لتغيّر حجم القيمة كلما أضفت حرفًا. والـ <code>stack</code> يحتاج حجمًا ثابتًا. لذلك تبقى الأرقام الثلاثة ثابتة الحجم، والحروف تكبر في المكان الآخر.</p>
 
-<figure class="code" id="block-04-string-heap">
-  <div class="code__bar"><span class="code__name">code/chapters/04-string-heap.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-04-string-heap" data-sample="chapters/04-string-heap.rs">
+  <div class="code__bar"><span class="code__name">04-string-heap.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut s = String::from("ownership");
     println!("start: len = {}, capacity = {}", s.len(), s.capacity());
@@ -294,8 +294,8 @@ after push: len = 17, capacity = 18</div>
 
 <p>هذا البرنامج يفعل ذلك عمدًا. شغّله لترى الرسالة:</p>
 
-<figure class="code" id="block-slice-boundary">
-  <div class="code__bar"><span class="code__name">code/panics/slice-boundary.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-slice-boundary" data-sample="panics/slice-boundary.rs">
+  <div class="code__bar"><span class="code__name">slice-boundary.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let text = String::from("سلام");
     println!("{}", &amp;text[..1]);
@@ -322,8 +322,8 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</d
 
 <p>المثال التالي يعيد أول كلمة من النص. لاحظ أنه يبحث عن المسافة، ولا يقطع عند رقم ثابت:</p>
 
-<figure class="code" id="block-12-first-word">
-  <div class="code__bar"><span class="code__name">code/chapters/12-first-word.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-12-first-word" data-sample="chapters/12-first-word.rs">
+  <div class="code__bar"><span class="code__name">12-first-word.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let s = String::from("hello world");
     let word = first_word(&amp;s);
@@ -349,7 +349,7 @@ fn first_word(s: &amp;str) -&gt; &amp;str {
 <p>اقرأ الدالة من الداخل:</p>
 <ol>
   <li><code>s.as_bytes()</code> تعطيك بايتات النص، حتى تستطيع مقارنة كل بايت بالمسافة.</li>
-  <li><code>bytes.iter().enumerate()</code> تمرّ على البايتات واحدًا واحدًا، ومع كل بايت رقم موضعه. حلقة <code>for</code> تعلّمتها في <a href="control-flow.html">فصل التحكّم</a>. التفصيل الكامل للمرور على العناصر في <a href="iterators.html">فصل التكرار</a>.</li>
+  <li><code>bytes.iter().enumerate()</code> تمرّ على البايتات واحدًا واحدًا، ومع كل بايت رقم موضعه. حلقة <code>for</code> تعلّمتها في <a href="control-flow.html">الفصل الرابع: التحكّم في المسار</a>. التفصيل الكامل للمرور على العناصر في <a href="iterators.html">الفصل الثامن عشر: iterators، closures</a>.</li>
   <li><code>b' '</code> هو بايت المسافة. حين تجده، تعيد <code>&amp;s[..i]</code>، أي النص من البداية حتى موضع المسافة.</li>
   <li>إن لم تجد مسافة، تعيد <code>s</code> كله. لذلك النص الذي بلا مسافة تكون كلمته الأولى هي النص كله.</li>
 </ol>
@@ -362,8 +362,8 @@ fn first_word(s: &amp;str) -&gt; &amp;str {
   <p>في القسم <a href="#string">الثاني</a> رأيت أن حروف <code>String</code> على الـ <code>heap</code>. الـ <code>slice</code> لا ينسخ تلك الحروف. هو <code>address</code> وطول ينظران إلى الحروف نفسها.</p>
 </div>
 
-<figure class="code" id="block-13-string-slice">
-  <div class="code__bar"><span class="code__name">code/chapters/13-string-slice.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-13-string-slice" data-sample="chapters/13-string-slice.rs">
+  <div class="code__bar"><span class="code__name">13-string-slice.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let s = String::from("  rust in arabic  ");
     let trimmed = s.trim();
@@ -380,8 +380,8 @@ ascii only: true</div>
 <p><code>trim</code> يعيد <code>slice</code> بلا المسافات في الطرفين، لذلك طُبع النص بين قوسين مربعين بلا المسافات. ثم <code>&amp;trimmed[..4]</code> أخذ أول أربعة بايتات. النص إنجليزي، فكل حرف بايت، وظهرت <code>rust</code>.</p>
 <p><code>is_ascii</code> تسأل: هل كل الحروف من المجموعة الإنجليزية الأساسية؟ الجواب <code>true</code> هنا.</p>
 
-<figure class="code" id="block-14-array-slice">
-  <div class="code__bar"><span class="code__name">code/chapters/14-array-slice.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-14-array-slice" data-sample="chapters/14-array-slice.rs">
+  <div class="code__bar"><span class="code__name">14-array-slice.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let numbers = [10, 20, 30, 40, 50];
 
@@ -400,6 +400,44 @@ whole  = 150</div>
 <p><code>&amp;numbers[1..4]</code> <code>slice</code> من العنصر ذي الرقم 1 حتى ما قبل الرقم 4، أي 20 و 30 و 40. مجموعها 90. والـ <code>slice</code> الثاني هو الـ <code>array</code> كلها، ومجموعها 150.</p>
 <p>نوع المعامل <code>&amp;[i32]</code> يعني <code>slice</code> من أعداد <code>i32</code>. المترجم يقبل تمرير الـ <code>array</code> إليه. لذلك الدالة لا تحتاج أن تعرف طول الـ <code>array</code> مسبقًا.</p>
 
+<h2 id="exercises">القسم 4. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين، من التوقّع إلى دالة تقرأ نصًا بلا نسخ.</p>
+
+<p>حاول كل تمرين قبل أن تفتح الحل.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>كم بايتًا يشغل المتغيّر <code>let s = &amp;s1;</code> حين يكون <code>s1</code> من نوع <code>String</code>؟ وكم بايتًا تشغل الحروف نفسها؟</span></li>
+  <li><b>اشرح</b><span>لماذا حجم <code>String</code> أربعة وعشرون بايتًا، مع أن النص فيه خمسة حروف فقط؟</span></li>
+  <li><b>أصلح</b><span>البرنامج التالي يطبع طول النص، ثم يحاول أن يأخذ أول حرف عربي منه. اجعله يطبع الطول وحده، واكتب في تعليق لماذا لا يجوز أخذ بايت واحد من حرف عربي.</span>
+    <pre class="snippet"><code>let s = String::from("سلام");
+println!("len = {}", s.len());
+println!("first = {}", &amp;s[..1]);</code></pre>
+  </li>
+  <li><b>اكتب</b><span>دالة <code>first_word</code> تأخذ <code>&amp;str</code> وتعيد أول كلمة منه كـ <code>&amp;str</code>، بلا نسخ، وتعمل مع العربية والإنجليزية. المطلوب أن تقف عند أول مسافة، لا عند عدد حروف ثابت.</span></li>
+</ol>
+
+<details class="hint">
+  <summary>تلميح أول للتمرين الأول: ما الذي يحمله المتغيّر؟</summary>
+  <p><code>&amp;s1</code> يشير إلى الأرقام الثلاثة، لا إلى الحروف. الحروف تقع مرة واحدة في الذاكرة، سواء أشار إليها اسم أو عشرة.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الأول والثاني</summary>
+  <p><code>&amp;s1</code> يأخذ ثمانية بايتات: <code>address</code> واحد. الحروف الخمسة في مكان آخر، وطولها خمسة بايتات.</p>
+  <p>أما <code>String</code> فأربعة وعشرون بايتًا لأنها ثلاثة أرقام: <code>address</code> وطول وسعة، كل واحد ثمانية بايتات على جهاز 64 بت. الحروف ليست داخل هذه البايتات.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الثالث</summary>
+  <p>احذف السطر الأخير. حرف السين في «سلام» بايتان، فـ <code>&amp;s[..1]</code> يقع في منتصف حرف، والبرنامج يتوقف عند التشغيل بدل أن يعطيك نصف حرف.</p>
+  <p>إن أردت أول حرف فعلًا، فـ <code>s.chars().next()</code> يعطيك الحرف كاملًا، لا بايتًا منه. وهذا تفصيل يخصّ الحروف، لا المقاطع.</p>
+</details>
+
+<details>
+  <summary>حل التمرين الرابع: first_word</summary>
+  <p>الحل يمرّ على البايتات ويقف عند أول مسافة. المسافة بايت واحد حتى في النص العربي، لذلك موضعها حدّ صالح للقطع. القطع عند رقم حرف عربي كان سيقع في منتصف الحرف.</p>
+  <p>وإعادة <code>&amp;s[..i]</code> تربط الناتج بالنص الأصلي، فلا نسخ، ويبقى المترجم قادرًا على منع تعديل النص ما دام الـ <code>slice</code> مستخدمًا.</p>
+</details>
 
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
@@ -408,6 +446,7 @@ whole  = 150</div>
     <li><a href="#sizes"><span class="rail__n">1.</span><span class="rail__t">كم بايتًا تأخذ القيمة؟</span></a></li>
     <li><a href="#string"><span class="rail__n">2.</span><span class="rail__t">لماذا حروف String في مكانين؟</span></a></li>
     <li><a href="#slices"><span class="rail__n">3.</span><span class="rail__t">كيف تقرأ جزءًا من نص دون نسخه</span></a></li>
+    <li><a href="#exercises"><span class="rail__n">4.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
   </ol>
 </nav>
 </div>

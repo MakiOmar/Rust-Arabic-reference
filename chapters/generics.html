@@ -131,8 +131,8 @@ fn first_str(list: &amp;[&amp;str]) -&gt; Option&lt;&amp;&amp;str&gt; { /* same 
 <p>بعد الإعلان تستخدم <code>T</code> كما تستخدم أي نوع: في المعامل، وفي القيمة المعادة، وداخل الجسم.</p>
 <p>هذا البرنامج يستدعي الدالة ثلاث مرات: أعداد، ثم نصوص، ثم قائمة فارغة.</p>
 
-<figure class="code" id="block-40-generic-first">
-  <div class="code__bar"><span class="code__name">code/chapters/40-generic-first.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-40-generic-first" data-sample="chapters/40-generic-first.rs">
+  <div class="code__bar"><span class="code__name">40-generic-first.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first&lt;T&gt;(list: &amp;[T]) -&gt; Option&lt;&amp;T&gt; {
     if list.is_empty() {
         None
@@ -189,8 +189,8 @@ None</div>
 
 <p><code>x</code> ثم <code>y</code> من النوع نفسه <code>T</code>. إن كانت <code>x</code> عددًا صحيحًا، وجب أن تكون <code>y</code> عددًا صحيحًا أيضًا.</p>
 
-<figure class="code" id="block-41-generic-struct">
-  <div class="code__bar"><span class="code__name">code/chapters/41-generic-struct.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-41-generic-struct" data-sample="chapters/41-generic-struct.rs">
+  <div class="code__bar"><span class="code__name">41-generic-struct.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Point&lt;T&gt; {
     x: T,
     y: T,
@@ -249,8 +249,8 @@ fn main() {
 <p>في فصل <bdi>enum</bdi> رأيت <code>Option&lt;T&gt;</code> دون أن نشرح الزاوية. الآن تستطيع أن تكتب شكلها بنفسك.</p>
 <p><b>الـ <code>enum</code> يقبل اسم نوع مفتوحًا، وتحمل إحدى حالاته قيمة من ذلك النوع.</b></p>
 
-<figure class="code" id="block-42-generic-enum">
-  <div class="code__bar"><span class="code__name">code/chapters/42-generic-enum.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-42-generic-enum" data-sample="chapters/42-generic-enum.rs">
+  <div class="code__bar"><span class="code__name">42-generic-enum.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>enum Maybe&lt;T&gt; {
     Nothing,
     Just(T),

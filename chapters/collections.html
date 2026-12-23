@@ -89,8 +89,8 @@ numbers.push(40);</code></pre>
 <p>السطر الثاني ينادي <code>push</code>: أضف 40 في آخر القائمة. كانت ثلاثة عناصر، فصارت أربعة.</p>
 <p>ويمكن إنشاء قائمة فارغة بـ <code>Vec::new()</code>، ثم الإضافة بعد ذلك. النوع يُستنتج من أول قيمة تضيفها، أو تكتبه أنت.</p>
 
-<figure class="code" id="block-07-vec">
-  <div class="code__bar"><span class="code__name">code/chapters/07-vec.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-07-vec" data-sample="chapters/07-vec.rs">
+  <div class="code__bar"><span class="code__name">07-vec.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut numbers = vec![10, 20, 30];
     numbers.push(40);
@@ -165,8 +165,8 @@ no ninth item</div>
 <p>في فصل المتغيّرات رأيت نوعين للنص. <code>&amp;str</code> نص تقرؤه، وغالبًا لا تغيّر طوله. أما <code>String</code> فنص تملكه، ويستطيع أن يطول.</p>
 <p>تخيّل أنك تكتب رسالة على مراحل: تضيف كلمة، ثم علامة. تحتاج نصًّا يقبل الإضافة. <code>String</code> هو هذا النص.</p>
 
-<figure class="code" id="block-07-string">
-  <div class="code__bar"><span class="code__name">code/chapters/07-string.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-07-string" data-sample="chapters/07-string.rs">
+  <div class="code__bar"><span class="code__name">07-string.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut text = String::from("hello");
     text.push_str(" world");
@@ -237,8 +237,8 @@ word = world!</div>
 
 <p><code>std</code> هي المكتبة القياسية. ثم <code>collections</code> جزء منها فيه المجموعات. ثم <code>HashMap</code> هو الجدول.</p>
 
-<figure class="code" id="block-07-hashmap">
-  <div class="code__bar"><span class="code__name">code/chapters/07-hashmap.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-07-hashmap" data-sample="chapters/07-hashmap.rs">
+  <div class="code__bar"><span class="code__name">07-hashmap.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
 
 fn main() {
@@ -368,7 +368,7 @@ For more information about this error, try `rustc --explain E0502`.</div>
 <ol class="ladder">
   <li><b>توقّع</b><span>ماذا يطبع هذا السطر؟ <code>let v = vec![1, 2];</code> ثم <code>println!("{:?}", v.get(2));</code></span></li>
   <li><b>اشرح</b><span>لماذا تعيد <code>get</code> قيمة من نوع <code>Option</code>، بينما <code>v[0]</code> تعطي العدد مباشرة؟ أجب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>أصلح كود رسالة الخطأ في القسم <a href="#error">الرابع</a> بأقل تغيير، حتى يُطبع العدد الأول ثم تُضاف القيمة 4. لا تحذف الطباعة.</span></li>
+  <li><b>أصلح</b><span>كود رسالة الخطأ في القسم <a href="#error">الرابع</a> بأقل تغيير، حتى يُطبع العدد الأول ثم تُضاف القيمة 4. لا تحذف الطباعة.</span></li>
   <li><b>ابنِ</b><span>ابدأ من النص <code>a b a c a</code>. احفظ في <code>HashMap</code> عدد مرات كل كلمة. زد العدد بـ <code>entry</code>. ثم رتّب الأزواج واطبعها. بعد ذلك خذ النص <code>  alpha beta  </code>. اطبعه بعد حذف فراغ الطرفين. ثم اطبع أجزاءه، وحروفه الكبيرة. واطبع هل يحتوي <code>beta</code>. ثم اطبعه بعد تبديل <code>beta</code> بـ <code>gamma</code>.</span></li>
   <li><b>انقل</b><span>ابدأ من <code>String</code> فيها <code>alpha</code>. أضف <code> beta</code> ثم <code>!</code>. اطبع النص، وعدد حروفه، وعدد بايتاته، وأول حرف. ثم اقسمه عند الفراغ، واطبع الأجزاء، والنص بحروف كبيرة، والعدد 42 بعد تحويله وزيادة 1، والأجزاء موصولة بشرطة.</span></li>
   <li><b>انقل</b><span>أعد تمرين العدّ: لكل كلمة في جملة قصيرة، زد عدّادها في <code>HashMap</code> بـ <code>entry</code>. اطبع النتيجة بعد الترتيب حتى لا يعتمد الخرج على ترتيب الجدول.</span></li>
@@ -402,8 +402,8 @@ numbers.push(4);</code></pre>
 <details>
   <summary>حل التمرين الرابع: عدّ الكلمات وبعض عمليات النص</summary>
   <p>في هذا الحل <code>into_iter</code>، <code>collect</code>. معناهما هنا: حوّل الجدول إلى قائمة أزواج حتى يمكن ترتيبها. التفصيل في فصل لاحق.</p>
-  <figure class="code" id="block-ex30-map">
-  <div class="code__bar"><span class="code__name">code/exercises/ex30-map.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex30-map" data-sample="exercises/ex30-map.rs">
+  <div class="code__bar"><span class="code__name">ex30-map.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
 
 fn main() {
@@ -445,8 +445,8 @@ replaced: alpha gamma</div>
 
 <details>
   <summary>حل التمرين الخامس: عمليات <code>String</code></summary>
-  <figure class="code" id="block-ex33-strings">
-  <div class="code__bar"><span class="code__name">code/exercises/ex33-strings.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex33-strings" data-sample="exercises/ex33-strings.rs">
+  <div class="code__bar"><span class="code__name">ex33-strings.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut text = String::from("alpha");
     text.push_str(" beta");

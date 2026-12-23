@@ -112,8 +112,8 @@
 <p>كل خانة اسمها <code>field</code> (الحقل). <b>الـ <code>field</code> اسم داخل النوع، وله نوع خاص به.</b></p>
 <p>هذا برنامج كامل. يعرّف <code>User</code>، ثم ينشئ قيمة منه، ثم يطبعها ويغيّر عمرها.</p>
 
-<figure class="code" id="block-20-struct-basic">
-  <div class="code__bar"><span class="code__name">code/chapters/20-struct-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-20-struct-basic" data-sample="chapters/20-struct-basic.rs">
+  <div class="code__bar"><span class="code__name">20-struct-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct User {
     name: String,
     age: u32,
@@ -197,7 +197,7 @@ Sara is 33</div>
   </details>
   <details>
     <summary>يُقبل، ويصبح الـ <code>field</code> <code>None</code>.</summary>
-    <p>لا. <code>None</code> من نوع آخر اسمه <code>Option</code>، وستراه في الفصل القادم. هنا الغياب خطأ في الكتابة، لا قيمة محفوظة.</p>
+    <p>لا. <code>None</code> من نوع آخر اسمه <code>Option</code>، وستراه في <a href="enums.html">الفصل التاسع: enum، match</a>. هنا الغياب خطأ في الكتابة، لا قيمة محفوظة.</p>
   </details>
 </div>
 
@@ -209,8 +209,8 @@ Sara is 33</div>
 
 <p>في هذا البرنامج سطر جديد فوق التعريف، واختصار داخل الإنشاء الثاني.</p>
 
-<figure class="code" id="block-24-struct-update">
-  <div class="code__bar"><span class="code__name">code/chapters/24-struct-update.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-24-struct-update" data-sample="chapters/24-struct-update.rs">
+  <div class="code__bar"><span class="code__name">24-struct-update.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, Clone)]
 struct Settings {
     theme: String,
@@ -298,8 +298,8 @@ bigger: dark / 18 / true</div>
 <p>أحيانًا تكون القيم قليلة، وترتيبها واضح. نقطة على الشاشة مثلًا: رقم للمكان الأفقي، ورقم للمكان الرأسي.</p>
 <p>يمكنك أن تكتب <code>struct</code> بأسماء. ويمكنك شكلًا أقصر، بلا أسماء للأجزاء.</p>
 
-<figure class="code" id="block-22-struct-tuple">
-  <div class="code__bar"><span class="code__name">code/chapters/22-struct-tuple.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-22-struct-tuple" data-sample="chapters/22-struct-tuple.rs">
+  <div class="code__bar"><span class="code__name">22-struct-tuple.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Point(f64, f64);
 
 struct Always;
@@ -330,7 +330,7 @@ point = (3, 4)</div>
 
 <p>السطر <code>struct Always;</code> يعرّف شكلًا اسمه <code>unit struct</code>. <b>هذا الشكل نوع بلا بيانات، ووجود قيمته هو معناه.</b></p>
 <p>أنشأنا منه قيمة بكتابة الاسم وحده: <code>let _unit = Always;</code>. الشرطة السفلية في أول الاسم تقول للمترجم: أعرف أنني لا أستخدم هذه القيمة.</p>
-<p>متى تحتاجه؟ حين تريد أن تميّز حالة أو علامة، ولا تحتاج أن تحمل معها رقمًا أو نصًا. سترى أفكارًا قريبة في الفصل القادم.</p>
+<p>متى تحتاجه؟ حين تريد أن تميّز حالة أو علامة، ولا تحتاج أن تحمل معها رقمًا أو نصًا. سترى أفكارًا قريبة في <a href="enums.html">الفصل التاسع: enum، match</a>.</p>
 
 <div class="predict">
   <p class="q">توقّع: لماذا لا نستخدم <code>(f64, f64)</code> مباشرة بدل <code>Point</code>؟ <a class="ref-block" href="#block-22-struct-tuple">(انظر الكتلة <code>code/chapters/22-struct-tuple.rs</code>&#8288;)</a></p>
@@ -356,8 +356,8 @@ point = (3, 4)</div>
 
 <p>هذا هو البرنامج. سنمشي على كل دالة بعد أن تقرأه.</p>
 
-<figure class="code" id="block-21-struct-methods">
-  <div class="code__bar"><span class="code__name">code/chapters/21-struct-methods.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-21-struct-methods" data-sample="chapters/21-struct-methods.rs">
+  <div class="code__bar"><span class="code__name">21-struct-methods.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Rectangle {
     width: u32,
     height: u32,
@@ -487,8 +487,8 @@ square = 8x8</div>
 <p>تخيّل مقالًا: له <code>title</code>، وله عدد كلمات. الـ <code>title</code> نص يملكه المقال. إن انتهى المقال، انتهى الـ <code>title</code> معه.</p>
 <p>هذا البرنامج يبني مقالًا، ثم يقرأ <code>title</code>، ثم يغيّره، ثم يأخذ <code>title</code> ويترك المقال.</p>
 
-<figure class="code" id="block-23-struct-ownership">
-  <div class="code__bar"><span class="code__name">code/chapters/23-struct-ownership.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-23-struct-ownership" data-sample="chapters/23-struct-ownership.rs">
+  <div class="code__bar"><span class="code__name">23-struct-ownership.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Article {
     title: String,
     words: usize,
@@ -647,11 +647,11 @@ println!("{}", a.name);</code></pre>
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يعمل كود التمرين الأول؟ إن رفضه المترجم، فما السبب؟</span></li>
   <li><b>اشرح</b><span>لماذا بقي <code>base</code> صالحًا في برنامج القسم <a href="#update">الثاني</a> بعد إنشاء <code>bigger</code>؟ أجب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>الدالة في المقتطف بعد السلّم لا تستطيع التعديل. أصلحها بأقل تغيير، واجعل المتغيّر عند الاستدعاء يقبل التعديل.</span></li>
-  <li><b>عدّل</b><span>أضف إلى <code>Rectangle</code> <code>associated function</code> اسمها <code>square</code>. تأخذ ضلعًا واحدًا من نوع <code>u32</code>، وتعيد مستطيلًا عرضه يساوي ارتفاعه. اطبع عرض الناتج وارتفاعه حين يكون الضلع 5.</span></li>
-  <li><b>ابنِ</b><span>ابنِ نوعًا اسمه <code>Inventory</code>. أضف إليه <code>add</code> لإضافة اسم، و <code>remove</code> لحذف اسم، و <code>count</code> لعدّ العناصر. اطبع العدد قبل الحذف وبعده، واطبع نتيجة حذف اسم موجود واسم غير موجود.</span></li>
-  <li><b>انقل</b><span>اكتب <code>can_hold</code> تأخذ مستطيلًا آخر بـ <code>borrow</code>، وتعيد هل الأول يتسع للثاني في العرض والارتفاع معًا. لا تنسخ أي مستطيل. اطبع النتيجة لمستطيل كبير وصغير، ثم العكس.</span></li>
-  <li><b>انقل</b><span>عرّف <code>Settings</code> ثم اطلب <code>derive</code> للقدرات <code>Default</code>، <code>Clone</code>، <code>PartialEq</code>. ابنِ قيمة بـ <code>Default::default()</code>، ثم قيمة ثانية تغيّر جزءين وتأخذ الباقي بـ <code>..</code>. اطبع القيمتين، ثم قارن نسخة من <code>clone</code> بالأصل.</span></li>
+  <li><b>أصلح</b><span>الدالة في المقتطف التالي لا تستطيع التعديل. أصلحها بأقل تغيير، واجعل المتغيّر عند الاستدعاء يقبل التعديل.</span></li>
+  <li><b>عدّل</b><span>إلى <code>Rectangle</code> <code>associated function</code> اسمها <code>square</code>، تأخذ ضلعًا واحدًا من نوع <code>u32</code>، وتعيد مستطيلًا عرضه يساوي ارتفاعه. اطبع عرض الناتج وارتفاعه حين يكون الضلع 5.</span></li>
+  <li><b>ابنِ</b><span>نوعًا اسمه <code>Inventory</code>. أضف إليه <code>add</code> لإضافة اسم، و <code>remove</code> لحذف اسم، و <code>count</code> لعدّ العناصر. اطبع العدد قبل الحذف وبعده، واطبع نتيجة حذف اسم موجود واسم غير موجود.</span></li>
+  <li><b>اكتب</b><span><code>can_hold</code> تأخذ مستطيلًا آخر بـ <code>borrow</code>، وتعيد هل الأول يتسع للثاني في العرض والارتفاع معًا. لا تنسخ أي مستطيل. اطبع النتيجة لمستطيل كبير وصغير، ثم العكس.</span></li>
+  <li><b>اكتب</b><span><code>Settings</code>، ثم اطلب <code>derive</code> للقدرات <code>Default</code>، <code>Clone</code>، <code>PartialEq</code>. ابنِ قيمة بـ <code>Default::default()</code>، ثم قيمة ثانية تغيّر جزءين وتأخذ الباقي بـ <code>..</code>. اطبع القيمتين، ثم قارن نسخة من <code>clone</code> بالأصل.</span></li>
 </ol>
 
 <p>التمرين الثالث، بشيفرته التي لا تعدّل:</p>
@@ -704,9 +704,9 @@ println!("{}", a.name);</code></pre>
 
 <details data-fwd="Vec, Option, Result or the ? operator">
   <summary>حل التمرين الخامس: <code>Inventory</code></summary>
-  <p>في هذا الحل أشياء من فصول لاحقة: <code>Vec</code> في <a href="collections.html">فصل المجموعات</a>، و <code>Option</code> في <a href="enums.html">الفصل القادم</a>، وعلامة <code>?</code> في <a href="error-handling.html">فصل معالجة الأخطاء</a>. المطلوب الآن أن ترى شكل النوع ودواله، لا أن تحفظ كل سطر.</p>
-  <figure class="code" id="block-ex6-inventory">
-  <div class="code__bar"><span class="code__name">code/exercises/ex6-inventory.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <p>في هذا الحل أشياء من فصول لاحقة: <code>Vec</code> في <a href="collections.html">فصل المجموعات</a>، و <code>Option</code> في <a href="enums.html">الفصل التاسع: enum، match</a>، وعلامة <code>?</code> في <a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a>. المطلوب الآن أن ترى شكل النوع ودواله، لا أن تحفظ كل سطر.</p>
+  <figure class="code" id="block-ex6-inventory" data-sample="exercises/ex6-inventory.rs">
+  <div class="code__bar"><span class="code__name">ex6-inventory.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Inventory {
     items: Vec&lt;String&gt;,
 }
@@ -756,8 +756,8 @@ count = 1</div>
 
 <details>
   <summary>حل التمرين السادس: <code>can_hold</code></summary>
-  <figure class="code" id="block-ex5-rectangle">
-  <div class="code__bar"><span class="code__name">code/exercises/ex5-rectangle.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex5-rectangle" data-sample="exercises/ex5-rectangle.rs">
+  <div class="code__bar"><span class="code__name">ex5-rectangle.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
 struct Rectangle {
     width: u32,
@@ -803,8 +803,8 @@ small holds big: false</div>
 <details>
   <summary>حل التمرين السابع: <code>derive</code> والبناء المختصر</summary>
   <p>القدرات <code>Default</code>، <code>PartialEq</code> تأتي من فصل الـ <code>trait</code> لاحقًا. هنا راقب النتيجة: قيمة فارغة جاهزة، وقيمة مخصّصة، ومقارنة بعد <code>clone</code>.</p>
-  <figure class="code" id="block-ex36-derive">
-  <div class="code__bar"><span class="code__name">code/exercises/ex36-derive.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex36-derive" data-sample="exercises/ex36-derive.rs">
+  <div class="code__bar"><span class="code__name">ex36-derive.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, Clone, PartialEq, Default)]
 struct Settings {
     name: String,
@@ -868,7 +868,7 @@ Marker { note: "kept" }</div>
   <li><b>القيمة تملك أجزاءها.</b><span>قواعد <code>ownership</code> تسري على كل جزء كما تسري على المتغيّر.</span></li>
 </ol>
 
-<p>في الفصل القادم تصف قيمة لها شكل واحد من عدة أشكال. هذا هو <code>enum</code>، ومعه <code>match</code> التي تطلب جوابًا لكل شكل. <a href="enums.html">الفصل التالي</a>.</p>
+<p>في <a href="enums.html">الفصل التاسع: enum، match</a> تصف قيمة لها شكل واحد من عدة أشكال. هذا هو <code>enum</code>، ومعه <code>match</code> التي تطلب جوابًا لكل شكل.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="ownership.html"><small>السابق</small><strong>ownership: من يملك البيانات</strong></a>

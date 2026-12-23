@@ -114,8 +114,8 @@
 <p>تخيّل واجهة المطعم. فيها مكتب انتظار. الزبون لا يدخل المطبخ. يطلب من المكتب أن يضيف اسمه إلى قائمة الانتظار.</p>
 <p>سنكتب هذا الحدّ في الكود: وحدة للواجهة، وداخلها وحدة للانتظار، ودالة واحدة يراها الخارج.</p>
 
-<figure class="code" id="block-06-modules">
-  <div class="code__bar"><span class="code__name">code/chapters/06-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-06-modules" data-sample="chapters/06-modules.rs">
+  <div class="code__bar"><span class="code__name">06-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod front_of_house {
     pub mod hosting {
         pub fn add_to_waitlist() {
@@ -187,8 +187,8 @@ fn main() {
 <p>حين تتداخل الوحدات، تحتاج طريقًا مكتوبًا. مثل طريق البيت: المدينة، ثم الحي، ثم رقم الباب. في Rust هذا الطريق اسمه المسار.</p>
 <p>المسار يبدأ من أصل الـ <code>crate</code>، ثم ينزل درجة درجة. وبين الدرجات العلامتان <code>::</code>، كما رأيتهما في <code>String::from</code>.</p>
 
-<figure class="code" id="block-06-paths">
-  <div class="code__bar"><span class="code__name">code/chapters/06-paths.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-06-paths" data-sample="chapters/06-paths.rs">
+  <div class="code__bar"><span class="code__name">06-paths.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod kitchen {
     pub fn cook() {
         println!("cooking");
@@ -338,7 +338,7 @@ fn main() {
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يعمل كود التمرين الأول؟ إن رفضه المترجم، فما الاسم المغلق؟</span></li>
   <li><b>اشرح</b><span>لماذا توجد الخصوصية؟ ما الذي تمنعه لو صار كل اسم ظاهرًا للجميع؟ أجب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>أصلح كود التمرين الثالث بأقل تغيير. لا تغيّر اسم الدالة، ولا مكان النداء.</span></li>
+  <li><b>أصلح</b><span>كود التمرين الثالث بأقل تغيير. لا تغيّر اسم الدالة، ولا مكان النداء.</span></li>
   <li><b>ابنِ</b><span>ابنِ وحدة <code>store</code>. داخلها وحدة <code>items</code> فيها دالة <code>names</code> تعيد اسمين: <code>pen</code>، <code>book</code>. وفي <code>store</code> دالة <code>count</code> تعيد عدد تلك الأسماء. من <code>main</code> اطبع الأسماء، ثم اطبع العدد.</span></li>
   <li><b>انقل</b><span>ابنِ وحدة <code>outer</code> داخلها <code>inner</code>. في <code>inner</code> دالة <code>value</code> تعيد 7، ودالة <code>doubled</code> تستدعي دالة خاصّة في الأب بـ <code>super</code> وتعيد ضعفها. أعد تصدير <code>value</code> بـ <code>pub use</code>. اطبع <code>value</code> من المسار القصير، واطبع <code>doubled</code>، ثم اطبع <code>value</code> مرة ثالثة بعد <code>use</code> للوحدة الداخلية.</span></li>
   <li><b>انقل</b><span>قسّم برنامجًا صغيرًا إلى وحدتين داخل <code>app</code>: وحدة <code>storage</code> فيها نوع <code>Store</code>، ووحدة <code>logic</code> فيها <code>add</code>، <code>count</code>. استورد ما تحتاجه في <code>main</code> بـ <code>use</code>. أضف اسمين، ثم اطبع العدد والأسماء.</span></li>
@@ -368,8 +368,8 @@ fn main() {
 <details data-fwd="Vec, vec!">
   <summary>حل التمرين الرابع: <code>store</code></summary>
   <p>نوع القائمة هنا <code>Vec</code>. تفصيله في <a href="collections.html">الفصل التالي</a>. المطلوب الآن أن ترى <code>pub</code> والمسار.</p>
-  <figure class="code" id="block-ex9-modules">
-  <div class="code__bar"><span class="code__name">code/exercises/ex9-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex9-modules" data-sample="exercises/ex9-modules.rs">
+  <div class="code__bar"><span class="code__name">ex9-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod store {
     pub mod items {
         pub fn names() -&gt; Vec&lt;String&gt; {
@@ -398,8 +398,8 @@ count = 2</div>
 
 <details>
   <summary>حل التمرين الخامس: <code>super</code>، <code>pub use</code></summary>
-  <figure class="code" id="block-ex40-modules">
-  <div class="code__bar"><span class="code__name">code/exercises/ex40-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex40-modules" data-sample="exercises/ex40-modules.rs">
+  <div class="code__bar"><span class="code__name">ex40-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod outer {
     pub mod inner {
         pub fn value() -&gt; i32 {
@@ -442,8 +442,8 @@ direct: 7</div>
 <details data-fwd="Vec">
   <summary>حل التمرين السادس: <code>storage</code>، <code>logic</code></summary>
   <p>هنا أيضًا <code>Vec</code>، تفصيله في <a href="collections.html">فصل المجموعات</a>، و <code>borrow</code> (الاستعارة) حين تأخذ الدالة <code>&amp;Store</code> أو <code>&amp;mut Store</code>. تذكّر: <code>borrow</code> تقرأ أو تعدّل دون أن تأخذ المخزن.</p>
-  <figure class="code" id="block-ex41-crate">
-  <div class="code__bar"><span class="code__name">code/exercises/ex41-crate.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex41-crate" data-sample="exercises/ex41-crate.rs">
+  <div class="code__bar"><span class="code__name">ex41-crate.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod app {
     pub mod storage {
         pub struct Store {

@@ -165,8 +165,8 @@ println!("{chosen}");</code></pre>
 
 <p>المعنى العملي: النتيجة إشارة إلى أحد المعاملين. تبقى صالحة فقط في الأسطر التي يبقى فيها المعاملان صالحين معًا.</p>
 
-<figure class="code" id="block-60-lifetime-longest">
-  <div class="code__bar"><span class="code__name">code/chapters/60-lifetime-longest.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-60-lifetime-longest" data-sample="chapters/60-lifetime-longest.rs">
+  <div class="code__bar"><span class="code__name">60-lifetime-longest.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
     if x.len() &gt; y.len() {
         x
@@ -232,8 +232,8 @@ fn main() {
 <p>تريد أن تحفظ جزءًا من نص، بلا نسخ الحروف. الجزء إشارة إلى النص الأصلي.</p>
 <p><b>النوع الذي يحفظ إشارة يكتب <code>'a</code> في تعريفه. النسخة لا تُستعمل بعد انتهاء النص الذي تشير إليه.</b></p>
 
-<figure class="code" id="block-61-lifetime-struct">
-  <div class="code__bar"><span class="code__name">code/chapters/61-lifetime-struct.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-61-lifetime-struct" data-sample="chapters/61-lifetime-struct.rs">
+  <div class="code__bar"><span class="code__name">61-lifetime-struct.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Excerpt&lt;'a&gt; {
     part: &amp;'a str,
 }
@@ -407,8 +407,8 @@ For more information about this error, try `rustc --explain E0597`.</div>
 <p><code>'static</code> اسم جاهز لرباط خاص: القيمة المشار إليها تبقى مدة البرنامج كله. النص المكتوب داخل الكود من هذا النوع، مثل <code>"قصير"</code>.</p>
 <p>لا تعط <code>'static</code> لقيمة أنشأتها داخل دالة. تلك القيمة تنتهي مع نهاية الدالة، والاسم الطويل لا يغيّر ذلك.</p>
 
-<figure class="code" id="block-190-elision">
-  <div class="code__bar"><span class="code__name">code/chapters/190-elision.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-190-elision" data-sample="chapters/190-elision.rs">
+  <div class="code__bar"><span class="code__name">190-elision.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first_word(text: &amp;str) -&gt; &amp;str {
     match text.find(' ') {
         Some(index) =&gt; &amp;text[..index],
@@ -474,8 +474,8 @@ longest: longer</div>
 <p>هذا الشكل دالة صغيرة بلا اسم. <code>|text|</code> هو المعامل، وما بعده هو الجواب. الشرح الكامل في <a href="iterators.html">فصل iterator</a>، حيث اسمها <code>closure</code> (الدالة المُغلَقة).</p>
 <p>هذه الكتابة تأخذ أول بايت من النص. على <code>alpha beta</code> هذا البايت هو الحرف <code>a</code>. وعلى كلمة عربية قد يتوقف البرنامج، لأن الحرف العربي أطول من بايت.</p>
 
-<figure class="code" id="block-191-hrtb">
-  <div class="code__bar"><span class="code__name">code/chapters/191-hrtb.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-191-hrtb" data-sample="chapters/191-hrtb.rs">
+  <div class="code__bar"><span class="code__name">191-hrtb.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn apply&lt;F&gt;(text: &amp;str, f: F) -&gt; String
 where
     F: for&lt;'a&gt; Fn(&amp;'a str) -&gt; &amp;'a str,
@@ -531,7 +531,7 @@ where
 <ol class="ladder">
   <li><b>توقّع</b><span>هل تبقى نتيجة الاستدعاء على <code>first</code> ثم <code>second</code> صالحة بعد انتهاء <code>first</code>؟</span></li>
   <li><b>اشرح</b><span>لماذا لا يكتب المترجم الرباط وحده في دالة تأخذ نصّين وتعيد أحدهما؟</span></li>
-  <li><b>أصلح</b><span>أصلح مثال القيمة التي لا تبقى بما يكفي: انقل النص إلى الاسم الخارجي بدل حفظ إشارة. يجب أن تطبع الطباعة كلمة «سطر».</span></li>
+  <li><b>أصلح</b><span>مثال القيمة التي لا تبقى بما يكفي: انقل النص إلى الاسم الخارجي بدل حفظ إشارة. يجب أن تطبع الطباعة كلمة «سطر».</span></li>
   <li><b>عدّل</b><span>اجعل دالة تعيد أطول نص تقبل ثلاثة نصوص، برباط واحد لها كلها. جرّبها على <code>aa</code> ثم <code>bbbb</code> ثم <code>c</code>، واطبع النتيجة.</span></li>
   <li><b>ابنِ</b><span>اكتب نوعًا يحفظ إشارة إلى جملة. أضف عملًا يعيد عدد الكلمات. جرّبه على جملة فيها ثلاث كلمات، واطبع العدد.</span></li>
   <li><b>انقل</b><span>اكتب دالة تأخذ عملًا بشرط <code>for&lt;'a&gt;</code>، وتمرّر إليه أي نص، ثم تعيد أول كلمة من ذلك النص.</span></li>

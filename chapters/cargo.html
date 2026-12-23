@@ -93,8 +93,8 @@
 <p>داخله ملف <code>Cargo.toml</code>، ومجلد <code>src</code>، وفي المجلد ملف <code>src/main.rs</code>. هذا برنامجك.</p>
 <p>في <a href="modules.html">فصل الوحدات</a> عرفت اسمين: الحزمة، والـ <code>crate</code>. <code>cargo</code> تسمّي المشروع package، وتسمّي ما يُبنى منه <code>crate</code>.</p>
 
-<figure class="code" id="block-Cargo">
-  <div class="code__bar"><span class="code__name">code/cargo/Cargo.toml</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-Cargo" data-sample="cargo/Cargo.toml">
+  <div class="code__bar"><span class="code__name">Cargo.toml</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>[package]
 name = "search-tool"
 version = "0.1.0"
@@ -170,8 +170,8 @@ rand = "0.8"</code></pre>
 <p><code>nth(1)</code> تطلب العنصر رقم 1، والعدّ يبدأ من 0. العنصر 0 هو اسم البرنامج، والعنصر 1 هو أول ما كتبته بعده.</p>
 <p>إن لم تكتب مسارًا، يعيد <code>nth</code> غيابًا. عندها نستخدم مسارًا افتراضيًا.</p>
 
-<figure class="code" id="block-94-read-file">
-  <div class="code__bar"><span class="code__name">code/chapters/94-read-file.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-94-read-file" data-sample="chapters/94-read-file.rs">
+  <div class="code__bar"><span class="code__name">94-read-file.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::env;
 use std::fs;
 
@@ -293,8 +293,8 @@ fn main() {
 <details>
   <summary>حل التمرين السادس: قراءة أرقام من المدخل</summary>
   <p><code>trim</code> تزيل الفراغ من طرفي السطر. ثم <code>parse</code> تحاول تحويل النص إلى عدد. الفشل يطبع <code>skipped</code> مع السطر.</p>
-  <figure class="code" id="block-ex31-stdin">
-  <div class="code__bar"><span class="code__name">code/exercises/ex31-stdin.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex31-stdin" data-sample="exercises/ex31-stdin.rs">
+  <div class="code__bar"><span class="code__name">ex31-stdin.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::io::{self, BufRead};
 
 fn main() {
@@ -327,8 +327,8 @@ total: 12</div>
 <details>
   <summary>حل التمرين السابع: ملف على القرص</summary>
   <p><code>temp_dir</code> تعطي مجلدًا مؤقتًا. ثم <code>write</code> تكتب النص. ثم <code>metadata</code> تعطي الحجم. وبعد <code>remove_file</code> يصير الوجود <code>false</code>.</p>
-  <figure class="code" id="block-ex35-fs">
-  <div class="code__bar"><span class="code__name">code/exercises/ex35-fs.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex35-fs" data-sample="exercises/ex35-fs.rs">
+  <div class="code__bar"><span class="code__name">ex35-fs.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::fs;
 use std::path::PathBuf;
 
@@ -356,8 +356,8 @@ removed: true</div>
 <details>
   <summary>حل التمرين الثامن: عملية خارجية</summary>
   <p><code>Command</code> تشغّل برنامجًا آخر. ثم <code>output</code> تنتظره وتعيد حالته ومخرجاته. والأمر <code>false</code> ينتهي بحالة غير ناجحة.</p>
-  <figure class="code" id="block-ex39-process">
-  <div class="code__bar"><span class="code__name">code/exercises/ex39-process.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex39-process" data-sample="exercises/ex39-process.rs">
+  <div class="code__bar"><span class="code__name">ex39-process.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::process::Command;
 
 fn main() {
@@ -388,8 +388,8 @@ false status: false</div>
   <summary>حل التمرين التاسع: متغيّرات البيئة</summary>
   <p><code>set_var</code> تضع قيمة. ثم <code>var</code> تقرأها داخل <code>Result</code>. وبعد <code>remove_var</code> تصير القراءة خطأ، ثم <code>var_os</code> تعيد غيابًا.</p>
   <p>في إصدار اللغة 2024 صار تغيير البيئة يحتاج كتلة خاصة. هذا المثال على إصدار 2021، كما في تعليقه.</p>
-  <figure class="code" id="block-ex42-env">
-  <div class="code__bar"><span class="code__name">code/exercises/ex42-env.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex42-env" data-sample="exercises/ex42-env.rs">
+  <div class="code__bar"><span class="code__name">ex42-env.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::env;
 
 // In edition 2024, set_var and remove_var are unsafe: they can race with
@@ -419,8 +419,8 @@ temp is absolute: true</div>
 <details>
   <summary>حل التمرين العاشر: المسارات</summary>
   <p><code>PathBuf</code> مسار يمكن أن ينمو. ثم <code>push</code> تضيف جزءًا. ثم <code>file_name</code>، <code>extension</code>، <code>parent</code> تعيد أجزاء قد تغيب، لذلك تظهر داخل <code>Some</code>.</p>
-  <figure class="code" id="block-ex43-paths">
-  <div class="code__bar"><span class="code__name">code/exercises/ex43-paths.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex43-paths" data-sample="exercises/ex43-paths.rs">
+  <div class="code__bar"><span class="code__name">ex43-paths.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::path::{Path, PathBuf};
 
 fn main() {

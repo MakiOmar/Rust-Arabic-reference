@@ -5,10 +5,6 @@ fn main() {
     println!("the length of '{s1}' is {len}");
 }
 
-// `&String` is on purpose, to show the exact type borrowed.
-// clippy's advice to take `&str` is the better signature, and the
-// chapter explains why: `&str` accepts `String` and literals too.
-#[allow(clippy::ptr_arg)]
-fn calculate_length(s: &String) -> usize {
+fn calculate_length(s: &str) -> usize {
     s.len()
 }

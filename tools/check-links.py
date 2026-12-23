@@ -69,7 +69,9 @@ def main():
 
     ex_page = (ROOT / "exercises.html").read_text(encoding="utf-8")
     m = re.search(r"العدد: ([0-9]+) تمرينًا", ex_page)
-    on_page = len(re.findall(r'class="code__name">code/exercises/', ex_page))
+    # Count by the sample's own path, not by the header text: the header shows
+    # the file name alone now, so a reader is not handed a repository path.
+    on_page = len(re.findall(r'data-sample="exercises/', ex_page))
     if not m or int(m.group(1)) != on_page:
         problems.append(("exercises.html", "count", "says %s exercises, page shows %d" % (m.group(1) if m else "?", on_page)))
 

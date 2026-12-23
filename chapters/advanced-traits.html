@@ -105,8 +105,8 @@
 
 <p>هذا برنامج كامل. المخزن <code>Names</code>، وعنصره نص. اقرأه، ثم نمرّ على أجزائه.</p>
 
-<figure class="code" id="block-130-assoc-type">
-  <div class="code__bar"><span class="code__name">code/chapters/130-assoc-type.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-130-assoc-type" data-sample="chapters/130-assoc-type.rs">
+  <div class="code__bar"><span class="code__name">130-assoc-type.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Store {
     type Item;
 
@@ -198,8 +198,8 @@ fn main() {
 
 <pre class="snippet"><code>use std::ops::Add;</code></pre>
 
-<figure class="code" id="block-131-operator">
-  <div class="code__bar"><span class="code__name">code/chapters/131-operator.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-131-operator" data-sample="chapters/131-operator.rs">
+  <div class="code__bar"><span class="code__name">131-operator.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::ops::Add;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -305,8 +305,8 @@ println!("{:?}", a); // needs Copy, or a is gone</code></pre>
 
 <p>النقطتان هنا ليستا نوع متغيّر. معناهما: <code>Named</code> تطلب <code>Display</code> معها. الوحدة <code>fmt</code> هي وحدة المكتبة التي فيها <code>Display</code>.</p>
 
-<figure class="code" id="block-133-supertrait">
-  <div class="code__bar"><span class="code__name">code/chapters/133-supertrait.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-133-supertrait" data-sample="chapters/133-supertrait.rs">
+  <div class="code__bar"><span class="code__name">133-supertrait.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::fmt;
 
 trait Named: fmt::Display {
@@ -405,8 +405,8 @@ fn main() {
 
 <p>هذا <code>tuple struct</code> (الهيكل الصفّي) من <a href="structs.html">فصل الـ struct</a>. تصل إلى الداخل بـ <code>self.0</code>، لأن الموضع مرقّم.</p>
 
-<figure class="code" id="block-132-newtype">
-  <div class="code__bar"><span class="code__name">code/chapters/132-newtype.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-132-newtype" data-sample="chapters/132-newtype.rs">
+  <div class="code__bar"><span class="code__name">132-newtype.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::fmt;
 
 struct Meters(f64);
@@ -531,8 +531,8 @@ impl Store for Scores {
 <details>
   <summary>حل التمرين الخامس: <code>Area</code></summary>
   <p>مساحتا المستطيلين 6 و 5، فالمجموع 11. ومساحتا المربعين 4 و 9، فالمجموع 13.</p>
-  <figure class="code" id="block-ex16-assoc">
-  <div class="code__bar"><span class="code__name">code/exercises/ex16-assoc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex16-assoc" data-sample="exercises/ex16-assoc.rs">
+  <div class="code__bar"><span class="code__name">ex16-assoc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Area {
     type Unit;
 
@@ -592,8 +592,8 @@ squares: 13</div>
 
 <details>
   <summary>حل التمرين السادس: قائمة في أسطر</summary>
-  <figure class="code" id="block-ex17-newtype">
-  <div class="code__bar"><span class="code__name">code/exercises/ex17-newtype.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex17-newtype" data-sample="exercises/ex17-newtype.rs">
+  <div class="code__bar"><span class="code__name">ex17-newtype.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::fmt;
 
 struct Log(Vec&lt;String&gt;);

@@ -106,8 +106,8 @@
 
 <p>هذا برنامج كامل. فيه ثلاثة أشياء: متغيّر ثابت، ومتغيّر يتغيّر، ومتغيّر يُنشأ من جديد. اقرأه الآن، وسنشرح كل جزء في قسمه.</p>
 
-<figure class="code" id="block-02-variables">
-  <div class="code__bar"><span class="code__name">code/chapters/02-variables.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-02-variables" data-sample="chapters/02-variables.rs">
+  <div class="code__bar"><span class="code__name">02-variables.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let name = "Omar";
     println!("{name}");
@@ -170,7 +170,7 @@ count = 1; // accepted</code></pre>
 
 <p>لاحظ أن <code>mut</code> تُكتب مرة واحدة فقط، عند إنشاء المتغيّر. ولاحظ أن السطر الثاني بلا <code>let</code>، لأننا نغيّر متغيّرًا موجودًا ولا ننشئ جديدًا.</p>
 
-<p>عُد الآن إلى هذا الجزء من برنامج <a href="#variable">1</a> (المتغيّر: اسم لقيمة):</p>
+<p>عُد الآن إلى هذا الجزء من برنامج القسم <a href="#variable">1</a> (المتغيّر: اسم لقيمة):</p>
 
 <pre class="snippet"><code>let mut count = 0;
 count += 1;
@@ -216,8 +216,8 @@ println!("count = {count}");</code></pre>
 
 <p>اقرأها هكذا: «أنشئ متغيّرًا اسمه <code>age</code>، نوعه <code>u8</code>، وقيمته 40».</p>
 
-<figure class="code" id="block-02-types">
-  <div class="code__bar"><span class="code__name">code/chapters/02-types.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-02-types" data-sample="chapters/02-types.rs">
+  <div class="code__bar"><span class="code__name">02-types.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let age: u8 = 40;
     let price: f64 = 19.99;
@@ -252,7 +252,7 @@ age as a float = 40</div>
   </thead>
   <tbody>
     <tr><td><code>u8</code></td><td>عدد صحيح صغير من 0 إلى 255، بلا سالب</td><td><code>40</code></td></tr>
-    <tr><td><code>f64</code></td><td>عدد عشري (float)، أي عدد فيه فاصلة</td><td><code>19.99</code></td></tr>
+    <tr><td><code>f64</code></td><td>عدد عشري (float)، أي عدد يكتب بفاصلة عشرية</td><td><code>19.99</code></td></tr>
     <tr><td><code>bool</code></td><td>قيمة منطقية (boolean): نعم أو لا فقط</td><td><code>true</code></td></tr>
     <tr><td><code>char</code></td><td>حرف واحد، بين علامتين مفردتين</td><td><code>'R'</code></td></tr>
     <tr><td><code>&amp;str</code></td><td>نص كتبته أنت داخل الكود</td><td><code>"hello"</code></td></tr>
@@ -261,6 +261,7 @@ age as a float = 40</div>
 </table>
 </div>
 
+<p>العدد العشري يبقى عشريًا حتى لو كانت قيمته صحيحة: العدد <code>40.0</code> من النوع <code>f64</code>، ويطبعه <code>{}</code> على هيئة <code>40</code> بلا فاصلة، لأن الطباعة لا تُظهر الكسر إذا كان صفرًا. النوع لم يتغيّر، والشكل فقط اختصر.</p>
 <p>العدد الصحيح (integer) هو عدد بلا فاصلة، وله في Rust عدة أنواع. أكثرها استخدامًا <code>i32</code>، وهو يقبل الموجب والسالب.</p>
 
 <p>الحرف في الاسم يدلّ على الإشارة: <code>u</code> بلا سالب، و <code>i</code> يقبل السالب. والرقم يدلّ على الحجم، وكلما كبر الرقم اتسع النوع لأعداد أكبر.</p>
@@ -276,7 +277,7 @@ age as a float = 40</div>
 <h2 id="shadowing">القسم 4. shadowing: اسم جديد فوق الاسم<a class="anchor" href="#shadowing" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تُعيد استخدام اسم بقيمة جديدة، وكيف يختلف ذلك عن mut.</p>
 
-<p>بقي في برنامج <a href="#variable">1</a> (المتغيّر: اسم لقيمة) سطر غريب:</p>
+<p>بقي في برنامج القسم <a href="#variable">1</a> (المتغيّر: اسم لقيمة) سطر غريب:</p>
 
 <pre class="snippet"><code>let count = count * 10;</code></pre>
 
@@ -374,7 +375,7 @@ For more information about this error, try `rustc --explain E0308`.</div>
   <li><b>اشرح</b><span>لماذا يطلب منك المترجم أن تكتب <code>mut</code>، ولا يسمح بالتغيير دائمًا؟ أجب بجملة من عندك.</span></li>
   <li><b>أصلح</b><span>الكود في التمرين الأول. تكفيك كلمة واحدة.</span></li>
   <li><b>عدّل</b><span>إلى برنامج الأنواع متغيّرًا اسمه <code>is_student</code>، قيمته <code>true</code> أو <code>false</code>، ثم اطبعه.</span></li>
-  <li><b>اكتب</b><span>تمرين أصعب: حوّل النص <code>"42"</code> إلى عدد. ثم اكتشف ماذا يحدث حين تزيد واحدًا على أكبر عدد يتسع له <code>i32</code>.</span></li>
+  <li><b>اكتب</b><span>برنامجًا فيه <code>let x = 5;</code> ثم <code>let x = x + 1;</code> ثم <code>let x = x * 2;</code>، واطبع <code>x</code> بعد كل سطر. اكتب في تعليق: هل استخدمت <code>mut</code> أم <code>shadowing</code>، ولماذا يختلفان هنا؟</span></li>
 </ol>
 
 <details class="hint">
@@ -397,36 +398,10 @@ For more information about this error, try `rustc --explain E0308`.</div>
 </details>
 
 <details>
-  <summary>حل التمرين الخامس: التحويل والحدود</summary>
-  <p>هذا التمرين كلّه عن الأنواع العددية: التحويل بينها، وما يحدث عند حدّها الأعلى.</p>
-  <figure class="code" id="block-ex28-primitives">
-  <div class="code__bar"><span class="code__name">code/exercises/ex28-primitives.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>fn main() {
-    let big: i64 = 300;
-    let small: i32 = big as i32;
-    println!("cast: {small}");
-
-    let top = i32::MAX;
-    println!("overflow safe: {:?}", top.checked_add(1));
-    println!("wrapping: {}", top.wrapping_add(1));
-
-    let float = 2.7_f64;
-    println!("trunc: {}", float as i32);
-    println!("rounded: {}", float.round());
-}</code></pre>
-  <div class="code__out">cast: 300
-overflow safe: None
-wrapping: -2147483648
-trunc: 2
-rounded: 3</div>
-</figure>
-  <p>أهم أربعة أسطر فيه:</p>
-  <ol>
-    <li><code>as</code> تحوّل بين الأنواع العددية. هنا صار <code>i64</code> من قيمته 300 عددًا من نوع <code>i32</code>، والقيمة صغيرة فلم يضع منها شيء.</li>
-    <li><code>checked_add</code> تجمع بأمان. وتعيد <code>None</code>، أي «لا نتيجة»، حين يكبر الناتج عن حدّ النوع.</li>
-    <li><code>wrapping_add</code> تجمع بلا فحص. حين يتجاوز الناتج حدّ <code>i32</code>، يعود العدد من الطرف السالب، فيُطبع <code>-2147483648</code>.</li>
-    <li><code>as</code> مع <code>f64</code> تقصّ الكسر، فتصير 2.7 اثنين. أما <code>round</code> فتقرّب إلى 3.</li>
-  </ol>
+  <summary>حل التمرين الخامس: اسم جديد فوق الاسم</summary>
+  <p>البرنامج يطبع 5، ثم 6، ثم 12. لا <code>mut</code> فيه: كل سطر <code>let</code> يُنشئ متغيّرًا جديدًا يحمل الاسم نفسه، ويحجب الذي قبله.</p>
+  <p>الفرق بينه وبين <code>mut</code> يظهر لو غيّرت النوع في المنتصف: <code>let x = "5";</code> ثم <code>let x: i32 = 5;</code> يعمل، لأن الثاني اسم جديد. أما <code>mut</code> فتبقى على نوع واحد.</p>
+  <p>اختر <code>mut</code> حين تتغيّر القيمة والمعنى واحد، و <code>shadowing</code> حين يتغيّر الشكل أو النوع.</p>
 </details>
 
 <div class="mastery">
@@ -445,7 +420,7 @@ rounded: 3</div>
   <li><b><code>let</code> مرة ثانية تُنشئ متغيّرًا جديدًا.</b><span>يخفي القديم، وقد يختلف عنه في النوع.</span></li>
 </ol>
 
-<p>في الفصل الثالث (الدوال والكتل) تجمع عدة أسطر تحت اسم واحد، وتستدعيها متى شئت. هذه هي الدوال.</p>
+<p>في <a href="functions.html">الفصل الثالث: الدوال والكتل</a> تجمع عدة أسطر تحت اسم واحد، وتستدعيها متى شئت. هذه هي الدوال.</p>
 <p>بعد هذا الفصل تستطيع أن تخزّن قيمة في اسم، وأن تختار نوعها، وأن تقرأ رسالة نوع لا يطابق.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">

@@ -143,8 +143,8 @@
 
 <p>هذا برنامج كامل. يبني قائمة من رقمين، ويجمعها، ثم يضع عددًا داخل <code>Box</code>.</p>
 
-<figure class="code" id="block-100-box">
-  <div class="code__bar"><span class="code__name">code/chapters/100-box.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-100-box" data-sample="chapters/100-box.rs">
+  <div class="code__bar"><span class="code__name">100-box.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
 enum List {
     Item(i32, Box&lt;List&gt;),
@@ -222,8 +222,8 @@ total: 3
 
 <p>هذا برنامج كامل. فيه <code>Box</code> جاهز، ونوع تصنعه أنت اسمه <code>Wrapper</code>.</p>
 
-<figure class="code" id="block-101-deref">
-  <div class="code__bar"><span class="code__name">code/chapters/101-deref.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-101-deref" data-sample="chapters/101-deref.rs">
+  <div class="code__bar"><span class="code__name">101-deref.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::ops::Deref;
 
 struct Wrapper(String);
@@ -318,8 +318,8 @@ let owned: String = borrowed; // rejected</code></pre>
 
 <p>هذا برنامج يطبع رسالة حين تُحرَّر القيمة. راقب ترتيب الرسائل.</p>
 
-<figure class="code" id="block-102-drop">
-  <div class="code__bar"><span class="code__name">code/chapters/102-drop.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-102-drop" data-sample="chapters/102-drop.rs">
+  <div class="code__bar"><span class="code__name">102-drop.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Noisy(&amp;'static str);
 
 impl Drop for Noisy {
@@ -352,8 +352,8 @@ dropping outer</div>
 
 <p>البرنامج التالي يضع قيمتين في الـ <code>scope</code> نفسه، ليظهر الترتيب بلا كتلة داخلية.</p>
 
-<figure class="code" id="block-103-drop-order">
-  <div class="code__bar"><span class="code__name">code/chapters/103-drop-order.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-103-drop-order" data-sample="chapters/103-drop-order.rs">
+  <div class="code__bar"><span class="code__name">103-drop-order.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Noisy(&amp;'static str);
 
 impl Drop for Noisy {
@@ -448,8 +448,8 @@ let b = shared; // rejected</code></pre>
 
 <p>هذا برنامج الدرس. يطبع العدد في موضعين فقط. لذلك سنتتبّع العدد بعد كل سطر، ثم نطابق ما طُبع.</p>
 
-<figure class="code" id="block-104-rc">
-  <div class="code__bar"><span class="code__name">code/chapters/104-rc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-104-rc" data-sample="chapters/104-rc.rs">
+  <div class="code__bar"><span class="code__name">104-rc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::rc::Rc;
 
 fn main() {
@@ -541,8 +541,8 @@ println!("{view}");</code></pre>
 
 <p>هذا برنامج كامل. يعدّل مرة، ثم يحاول تعديلًا ثانيًا والقيمة ما زالت محجوزة.</p>
 
-<figure class="code" id="block-105-refcell">
-  <div class="code__bar"><span class="code__name">code/chapters/105-refcell.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-105-refcell" data-sample="chapters/105-refcell.rs">
+  <div class="code__bar"><span class="code__name">105-refcell.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::cell::RefCell;
 
 fn main() {
@@ -602,8 +602,8 @@ println!("{first} {second}");</code></pre>
 
 <p>هذا برنامج كامل. الاسم <code>writer</code> يضيف سطرين، ثم تُطبع الأسطر، ويُطبع عدد قيم <code>owner</code>.</p>
 
-<figure class="code" id="block-106-rc-refcell">
-  <div class="code__bar"><span class="code__name">code/chapters/106-rc-refcell.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-106-rc-refcell" data-sample="chapters/106-rc-refcell.rs">
+  <div class="code__bar"><span class="code__name">106-rc-refcell.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -650,8 +650,8 @@ line: second</div>
 
 <p>هذا برنامج كامل. كل طرف يحمل رابطًا إلى الآخر، والرابطان من نوع <code>Weak</code>.</p>
 
-<figure class="code" id="block-107-weak">
-  <div class="code__bar"><span class="code__name">code/chapters/107-weak.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+<figure class="code" id="block-107-weak" data-sample="chapters/107-weak.rs">
+  <div class="code__bar"><span class="code__name">107-weak.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::cell::RefCell;
 use std::rc::{Rc, Weak};
 
@@ -809,8 +809,8 @@ let taken = std::mem::take(&amp;mut holder.value);</code></pre>
 <details>
   <summary>حل التمرين الخامس: شجرة الحساب</summary>
   <p>كل فرع في <code>Box</code>. الناتج 14، لأن 3 × 4 = 12 ثم 2 + 12 = 14.</p>
-  <figure class="code" id="block-ex10-box">
-  <div class="code__bar"><span class="code__name">code/exercises/ex10-box.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex10-box" data-sample="exercises/ex10-box.rs">
+  <div class="code__bar"><span class="code__name">ex10-box.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
 enum Expr {
     Number(i32),
@@ -845,8 +845,8 @@ value: 14</div>
 <details>
   <summary>حل التمرين السادس: Config مشترك</summary>
   <p>العدد 2 قبل الكتلة، و3 داخلها، ثم 2 بعد تحرير <code>second</code>.</p>
-  <figure class="code" id="block-ex11-rc">
-  <div class="code__bar"><span class="code__name">code/exercises/ex11-rc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <figure class="code" id="block-ex11-rc" data-sample="exercises/ex11-rc.rs">
+  <div class="code__bar"><span class="code__name">ex11-rc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::rc::Rc;
 
 #[derive(Debug)]
