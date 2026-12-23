@@ -40,6 +40,26 @@
       "must_contain": [
         "String::from"
       ]
+    },
+    "variables->enums": {
+      "must_contain": [
+        "Option"
+      ]
+    },
+    "testing->cargo": {
+      "must_contain": [
+        "cargo"
+      ]
+    },
+    "traits->advanced-traits": {
+      "must_contain": [
+        "advanced"
+      ]
+    },
+    "structs->traits": {
+      "must_contain": [
+        "trait"
+      ]
     }
   }
 }

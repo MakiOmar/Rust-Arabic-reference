@@ -274,7 +274,48 @@ age as a float = 40</div>
 <p>لأن المترجم يستنتج النوع من القيمة. يرى <code>"Omar"</code> فيعرف أنه نص. ويرى <code>0</code> فيعرف أنه عدد صحيح، ويختار له <code>i32</code>.</p>
 <p>اكتب النوع بنفسك حين تريد نوعًا محددًا، أو حين يطلبه المترجم منك.</p>
 
-<h2 id="shadowing">القسم 4. shadowing: اسم جديد فوق الاسم<a class="anchor" href="#shadowing" aria-hidden="true">#</a></h2>
+<h2 id="limits">القسم 4. حدود الأنواع والتحويل بينها<a class="anchor" href="#limits" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تحوّل بين الأنواع العددية، وما يحدث عند حدّ النوع.</p>
+
+<p>لكل نوع عددي حدّ أعلى. <code>i32</code> يقف عند 2147483647، ولا يتسع لما بعده. والسؤال الذي يهمّك: ماذا يحدث حين تصل إلى ذلك الحدّ؟</p>
+<p>التحويل بين الأنواع يكتب بكلمة <code>as</code>: النوع الجديد يأتي بعدها.</p>
+<pre class="snippet"><code>let big: i64 = 300;
+let small = big as i32;</code></pre>
+<p>هنا القيمة صغيرة، فلم يضع منها شيء. لكن <code>as</code> لا تسألك: إن كانت القيمة أكبر من النوع الجديد، قصّتها بصمت. لذلك استخدمها حين تعرف أن القيمة تتسع.</p>
+
+<p>هذا البرنامج يطبع الحدّ الأعلى، ثم يزيد عليه واحدًا بطريقتين:</p>
+<figure class="code" id="block-ex28-primitives" data-sample="exercises/ex28-primitives.rs">
+  <div class="code__bar"><span class="code__name">ex28-primitives.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let big: i64 = 300;
+    let small = big as i32;
+    println!("300 as i32 = {small}");
+
+    println!("i32::MAX = {}", i32::MAX);
+    println!("wrapping_add = {}", i32::MAX.wrapping_add(1));
+    println!("checked_add works = {}", i32::MAX.checked_add(1).is_some());
+
+    let f = 2.7_f64;
+    println!("2.7 as i32 = {}", f as i32);
+    println!("2.7 rounded = {}", f.round() as i32);
+}</code></pre>
+  <div class="code__out">cast: 300
+overflow safe: None
+wrapping: -2147483648
+trunc: 2
+rounded: 3</div>
+</figure>
+<p>سطرًا سطرًا:</p>
+<ol>
+  <li><code>300 as i32</code> صار 300، لأن العدد يتسع للنوع الأصغر.</li>
+  <li><code>i32::MAX</code> هو الحدّ الأعلى: 2147483647.</li>
+  <li><code>wrapping_add(1)</code> يزيد بلا فحص. حين يتجاوز الناتج الحدّ، يعود العدد من الطرف السالب، فيُطبع <code>-2147483648</code>.</li>
+  <li><code>checked_add(1)</code> يزيد بفحص. حين لا يتسع الناتج، يقول «لا نتيجة» بدل أن يعطيك عددًا خاطئًا. أما <code>is_some()</code> فتسأل: هل هناك نتيجة؟ الجواب هنا <code>false</code>. نوع هذه النتيجة اسمه <code>Option</code>، ويأتي في <a href="enums.html">الفصل التاسع: enum، match</a>.</li>
+  <li><code>2.7 as i32</code> يقصّ الكسر، فيصير 2. أما <code>round()</code> فيقرّب، فيصير 3.</li>
+</ol>
+<p>القاعدة: <code>checked_add</code> حين يمكن أن يبلغ الناتج الحدّ، و <code>wrapping_add</code> حين تريد السلوك الحسابي المعروف بالالتفاف، و <code>as</code> حين تعرف أن القيمة تتسع.</p>
+
+<h2 id="shadowing">القسم 5. shadowing: اسم جديد فوق الاسم<a class="anchor" href="#shadowing" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تُعيد استخدام اسم بقيمة جديدة، وكيف يختلف ذلك عن mut.</p>
 
 <p>بقي في برنامج القسم <a href="#variable">1</a> (المتغيّر: اسم لقيمة) سطر غريب:</p>
@@ -319,7 +360,7 @@ let age = 40;   // number</code></pre>
   </details>
 </div>
 
-<h2 id="error">القسم 5. حين تختلف الأنواع<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+<h2 id="error">القسم 6. حين تختلف الأنواع<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أشهر رسالة خطأ في أول أسبوع، وكيف تقرأها بلا خوف.</p>
 
 <p>ماذا لو قلت إن العمر عدد، ثم وضعت فيه نصًا؟</p>
@@ -365,8 +406,8 @@ For more information about this error, try `rustc --explain E0308`.</div>
 
 <p>احفظ هاتين الكلمتين: expected معناها «توقّعت»، و found معناها «وجدت». ستراهما في عشرات الرسائل.</p>
 
-<h2 id="exercises">القسم 6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، تبدأ بالتوقّع وتنتهي بالكتابة.</p>
+<h2 id="exercises">القسم 7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، تبدأ بالتوقّع وتنتهي بالكتابة.</p>
 
 <p>حاول أولًا دون أن تفتح التلميحات. الخطأ هنا جزء من التعلّم، ولن يضرّ جهازك.</p>
 
@@ -375,6 +416,7 @@ For more information about this error, try `rustc --explain E0308`.</div>
   <li><b>اشرح</b><span>لماذا يطلب منك المترجم أن تكتب <code>mut</code>، ولا يسمح بالتغيير دائمًا؟ أجب بجملة من عندك.</span></li>
   <li><b>أصلح</b><span>الكود في التمرين الأول. تكفيك كلمة واحدة.</span></li>
   <li><b>عدّل</b><span>إلى برنامج الأنواع متغيّرًا اسمه <code>is_student</code>، قيمته <code>true</code> أو <code>false</code>، ثم اطبعه.</span></li>
+  <li><b>اشرح</b><span>لماذا يعطي <code>wrapping_add</code> عددًا سالبًا عند الحدّ، بينما <code>checked_add</code> يقول «لا نتيجة»؟ أجب من القسم <a href="#limits">الرابع</a>.</span></li>
   <li><b>اكتب</b><span>برنامجًا فيه <code>let x = 5;</code> ثم <code>let x = x + 1;</code> ثم <code>let x = x * 2;</code>، واطبع <code>x</code> بعد كل سطر. اكتب في تعليق: هل استخدمت <code>mut</code> أم <code>shadowing</code>، ولماذا يختلفان هنا؟</span></li>
 </ol>
 
@@ -410,7 +452,7 @@ For more information about this error, try `rustc --explain E0308`.</div>
   <p>إن نسيت اسم نوع، فارجع إلى الجدول في القسم <a href="#types">الثالث</a>. الرجوع إلى الجدول ليس غشًّا، فالمبرمجون يفعلون ذلك كل يوم.</p>
 </div>
 
-<h2 id="summary">القسم 7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<h2 id="summary">القسم 8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أربع جمل تحمل الفصل كله.</p>
 
 <ol class="rules">
@@ -435,10 +477,11 @@ For more information about this error, try `rustc --explain E0308`.</div>
     <li><a href="#variable"><span class="rail__n">1.</span><span class="rail__t">المتغيّر: اسم لقيمة</span></a></li>
     <li><a href="#mut"><span class="rail__n">2.</span><span class="rail__t">mut: لماذا يجب أن تطلب التغيير؟</span></a></li>
     <li><a href="#types"><span class="rail__n">3.</span><span class="rail__t">الأنواع</span></a></li>
-    <li><a href="#shadowing"><span class="rail__n">4.</span><span class="rail__t">shadowing: اسم جديد فوق الاسم</span></a></li>
-    <li><a href="#error"><span class="rail__n">5.</span><span class="rail__t">حين تختلف الأنواع</span></a></li>
-    <li><a href="#exercises"><span class="rail__n">6.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
-    <li><a href="#summary"><span class="rail__n">7.</span><span class="rail__t">خلاصة الفصل</span></a></li>
+    <li><a href="#limits"><span class="rail__n">4.</span><span class="rail__t">حدود الأنواع والتحويل بينها</span></a></li>
+    <li><a href="#shadowing"><span class="rail__n">5.</span><span class="rail__t">shadowing: اسم جديد فوق الاسم</span></a></li>
+    <li><a href="#error"><span class="rail__n">6.</span><span class="rail__t">حين تختلف الأنواع</span></a></li>
+    <li><a href="#exercises"><span class="rail__n">7.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
+    <li><a href="#summary"><span class="rail__n">8.</span><span class="rail__t">خلاصة الفصل</span></a></li>
   </ol>
 </nav>
 </div>
