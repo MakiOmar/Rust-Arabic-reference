@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>traits متقدّمة: النوع المرتبط والعمليات والـ newtype | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل الثاني والعشرون: الـ associated type، وتحميل العمليات، والـ supertrait، وقاعدة الـ orphan والـ newtype، بمخرجات تشغيل حقيقية.">
+<meta name="description" content="الفصل الثالث والعشرون: الـ associated type، وتحميل العمليات، والـ supertrait، وقاعدة الـ orphan والـ newtype، بمخرجات تشغيل حقيقية.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="traits متقدّمة: النوع المرتبط والعمليات والـ newtype | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل الثاني والعشرون: الـ associated type، وتحميل العمليات، والـ supertrait، وقاعدة الـ orphan والـ newtype، بمخرجات تشغيل حقيقية.">
+<meta property="og:description" content="الفصل الثالث والعشرون: الـ associated type، وتحميل العمليات، والـ supertrait، وقاعدة الـ orphan والـ newtype، بمخرجات تشغيل حقيقية.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/advanced-traits.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="traits متقدّمة: النوع المرتبط والعمليات والـ newtype | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل الثاني والعشرون: الـ associated type، وتحميل العمليات، والـ supertrait، وقاعدة الـ orphan والـ newtype، بمخرجات تشغيل حقيقية.">
+<meta name="twitter:description" content="الفصل الثالث والعشرون: الـ associated type، وتحميل العمليات، والـ supertrait، وقاعدة الـ orphan والـ newtype، بمخرجات تشغيل حقيقية.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "traits متقدّمة: النوع المرتبط والعمليات والـ newtype", "description": "الفصل الثاني والعشرون: الـ associated type، وتحميل العمليات، والـ supertrait، وقاعدة الـ orphan والـ newtype، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/advanced-traits.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "traits متقدّمة: النوع المرتبط والعمليات والـ newtype", "description": "الفصل الثالث والعشرون: الـ associated type، وتحميل العمليات، والـ supertrait، وقاعدة الـ orphan والـ newtype، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/advanced-traits.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 22 · من الكتاب الرسمي (فصل 19 في الكتاب)</p>
+  <p class="eyebrow">الفصل 23 · من الكتاب الرسمي (فصل 19 في الكتاب)</p>
   <h1>ما بقي من أدوات الـ <bdi>trait</bdi></h1>
   <p class="lede">
     كتبت <code>trait</code> ودوالها في فصل سابق. هنا أربع حاجات لا تكفيها الدوال وحدها:
@@ -496,7 +496,7 @@ impl Add for Point {
 
 <details class="hint">
   <summary>تلميح أول للتمرين الثالث</summary>
-  <p>ارجع إلى الدرس الثاني. ماذا كُتب فوق <code>fn add</code> في المثال؟</p>
+  <p>ارجع إلى الدرس <a href="#operator">الثاني</a>. ماذا كُتب فوق <code>fn add</code> في المثال؟</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ للتمرين الثالث</summary>
@@ -627,7 +627,7 @@ fn main() {
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>عرّف <code>trait Report</code> بخانة مرتبطة، وشرط يطلب <code>Display</code>، ودالة افتراضية تبني تقريرًا.</p>
   <p>نفّذها على نوعك. ثم لفّ <code>Vec&lt;i32&gt;</code>، ونفّذ على الغلاف <code>Display</code> ثم <code>Report</code>.</p>
-  <p>إن احتجت شكل العرض، فارجع إلى الدرس الرابع ثم عُد.</p>
+  <p>إن احتجت شكل العرض، فارجع إلى الدرس <a href="#newtype">الرابع</a> ثم عُد.</p>
 </div>
 
 <h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -659,7 +659,7 @@ fn main() {
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

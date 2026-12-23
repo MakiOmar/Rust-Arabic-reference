@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>smart pointers: قيمة معها سلوك | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل التاسع عشر: الـ Box، والـ Deref، والـ Drop، والـ Rc، والـ RefCell، والجمع بينهما، بمخرجات تشغيل حقيقية.">
+<meta name="description" content="الفصل العشرون: الـ Box، والـ Deref، والـ Drop، والـ Rc، والـ RefCell، والجمع بينهما، بمخرجات تشغيل حقيقية.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="smart pointers: قيمة معها سلوك | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل التاسع عشر: الـ Box، والـ Deref، والـ Drop، والـ Rc، والـ RefCell، والجمع بينهما، بمخرجات تشغيل حقيقية.">
+<meta property="og:description" content="الفصل العشرون: الـ Box، والـ Deref، والـ Drop، والـ Rc، والـ RefCell، والجمع بينهما، بمخرجات تشغيل حقيقية.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/smart-pointers.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="smart pointers: قيمة معها سلوك | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل التاسع عشر: الـ Box، والـ Deref، والـ Drop، والـ Rc، والـ RefCell، والجمع بينهما، بمخرجات تشغيل حقيقية.">
+<meta name="twitter:description" content="الفصل العشرون: الـ Box، والـ Deref، والـ Drop، والـ Rc، والـ RefCell، والجمع بينهما، بمخرجات تشغيل حقيقية.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "smart pointers: قيمة معها سلوك", "description": "الفصل التاسع عشر: الـ Box، والـ Deref، والـ Drop، والـ Rc، والـ RefCell، والجمع بينهما، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/smart-pointers.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "smart pointers: قيمة معها سلوك", "description": "الفصل العشرون: الـ Box، والـ Deref، والـ Drop، والـ Rc، والـ RefCell، والجمع بينهما، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/smart-pointers.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 19 · من الكتاب الرسمي (فصل 15 في الكتاب)</p>
+  <p class="eyebrow">الفصل 20 · من الكتاب الرسمي (فصل 15 في الكتاب)</p>
   <h1>smart pointers: قيمة معها سلوك</h1>
   <p class="lede">
     قواعد <code>ownership</code> (الملكية) تمنع بعض البرامج المفيدة. <code>ownership</code> تعني أن لكل قيمة مسؤولًا واحدًا يحرّرها. تريد نوعًا يشير إلى نفسه، أو أكثر من <code>owner</code> (المالك) لقيمة واحدة.
@@ -182,7 +182,7 @@ total: 3
   <li><code>total</code> تأخذ <code>reference</code> إلى القائمة. إن رأت <code>Item</code> جمعت الرقم مع مجموع البقية. وإن رأت <code>End</code> أعادت 0.</li>
 </ol>
 
-<p>في <code>total(rest)</code> تكون <code>rest</code> من نوع فيه <code>Box</code>. والدالة تطلب <code>&amp;List</code>. هذا يعمل، وسببه في الدرس الثالث.</p>
+<p>في <code>total(rest)</code> تكون <code>rest</code> من نوع فيه <code>Box</code>. والدالة تطلب <code>&amp;List</code>. هذا يعمل، وسببه في الدرس <a href="#deref">الثالث</a>.</p>
 
 <p>الآن <code>main</code>، بالقيم التي كُتبت:</p>
 <ol>
@@ -191,7 +191,7 @@ total: 3
   <li><code>*boxed + 1</code> يعطي 43، وهذا ما طُبع أخيرًا.</li>
 </ol>
 
-<p>علامة <code>*</code> هنا تفتح الصندوق وتصل إلى القيمة. ستراها مرة أخرى في الدرس الثالث، مع نوع تصنعه أنت.</p>
+<p>علامة <code>*</code> هنا تفتح الصندوق وتصل إلى القيمة. ستراها مرة أخرى في الدرس <a href="#deref">الثالث</a>، مع نوع تصنعه أنت.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
@@ -646,7 +646,7 @@ line: second</div>
 <p>هذه دورة إحالات. لو كُتبت بـ <code>Rc</code> في الاتجاهين، لصار عدّاد كل طرف 2، وبقيت الذاكرة محجوزة بعد <code>main</code>.</p>
 
 <p><code>Weak&lt;T&gt;</code> يحلّ هذا. <b><code>Weak</code> يشير إلى القيمة، ولا يُحسب <code>owner</code>، ولا يزيد عدّاد قيم <code>owner</code>.</b></p>
-<p>هو يشبه ورقة الـ <code>address</code> في الدرس الأول: تدلّ على القيمة، ولا تبقيها حيّة وحدها. والفرق عن <code>reference</code> العادي أن <code>Weak</code> يعرف إن كانت القيمة قد حُرّرت.</p>
+<p>هو يشبه ورقة الـ <code>address</code> في الدرس <a href="#idea">الأول</a>: تدلّ على القيمة، ولا تبقيها حيّة وحدها. والفرق عن <code>reference</code> العادي أن <code>Weak</code> يعرف إن كانت القيمة قد حُرّرت.</p>
 
 <p>هذا برنامج كامل. كل طرف يحمل رابطًا إلى الآخر، والرابطان من نوع <code>Weak</code>.</p>
 
@@ -878,7 +878,7 @@ after: 2</div>
 
 <details>
   <summary>حل التمرين السابع: إشارة راجعة بـ Weak</summary>
-  <p>برنامج الدرس الثامن يجعل الرابطين <code>Weak</code>، فيبقى العدّاد 1 في الطرفين. في هذا التمرين اتجاه واحد <code>Rc</code>. لذلك يصير عدّاد الطرف المملوك 2، ويبقى عدّاد الطرف الآخر 1.</p>
+  <p>برنامج الدرس <a href="#weak">الثامن</a> يجعل الرابطين <code>Weak</code>، فيبقى العدّاد 1 في الطرفين. في هذا التمرين اتجاه واحد <code>Rc</code>. لذلك يصير عدّاد الطرف المملوك 2، ويبقى عدّاد الطرف الآخر 1.</p>
 </details>
 
 <div class="mastery">
@@ -922,7 +922,7 @@ after: 2</div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

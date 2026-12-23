@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OOP في Rust: التغليف والـ dyn وما سقط من الوراثة | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل الرابع والعشرون: التغليف، والـ trait object، والإرسال الديناميكي، ونمط الحالات، ولماذا لا وراثة، بمخرجات تشغيل حقيقية.">
+<meta name="description" content="الفصل الخامس والعشرون: التغليف، والـ trait object، والإرسال الديناميكي، ونمط الحالات، ولماذا لا وراثة، بمخرجات تشغيل حقيقية.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="OOP في Rust: التغليف والـ dyn وما سقط من الوراثة | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل الرابع والعشرون: التغليف، والـ trait object، والإرسال الديناميكي، ونمط الحالات، ولماذا لا وراثة، بمخرجات تشغيل حقيقية.">
+<meta property="og:description" content="الفصل الخامس والعشرون: التغليف، والـ trait object، والإرسال الديناميكي، ونمط الحالات، ولماذا لا وراثة، بمخرجات تشغيل حقيقية.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/oop.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OOP في Rust: التغليف والـ dyn وما سقط من الوراثة | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل الرابع والعشرون: التغليف، والـ trait object، والإرسال الديناميكي، ونمط الحالات، ولماذا لا وراثة، بمخرجات تشغيل حقيقية.">
+<meta name="twitter:description" content="الفصل الخامس والعشرون: التغليف، والـ trait object، والإرسال الديناميكي، ونمط الحالات، ولماذا لا وراثة، بمخرجات تشغيل حقيقية.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "OOP في Rust: التغليف والـ dyn وما سقط من الوراثة", "description": "الفصل الرابع والعشرون: التغليف، والـ trait object، والإرسال الديناميكي، ونمط الحالات، ولماذا لا وراثة، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/oop.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "OOP في Rust: التغليف والـ dyn وما سقط من الوراثة", "description": "الفصل الخامس والعشرون: التغليف، والـ trait object، والإرسال الديناميكي، ونمط الحالات، ولماذا لا وراثة، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/oop.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 24 · من الكتاب الرسمي (فصل 17 في الكتاب)</p>
+  <p class="eyebrow">الفصل 25 · من الكتاب الرسمي (فصل 17 في الكتاب)</p>
   <h1>الكائن والتغليف، وما تأخذه Rust منهما</h1>
   <p class="lede">
     قبل أي كلمة عن Rust، نبدأ من ثلاث كلمات تسمعها في لغات أخرى: الكائن، والتغليف، والوراثة.
@@ -368,7 +368,7 @@ fn show_later(shape: &amp;dyn Shape) { /* ... */ }</code></pre>
 <p>تستطيع أن تحفظ كلمة الحالة، وتكتب <code>if</code> عند كل انتقال. يكبر الشرط كلما زادت الحالات، ويصعب أن ترى ماذا تفعل كل حالة.</p>
 <p>طريقة أخرى: كل حالة نوع مستقل، وكل نوع يعرف الحالة التالية. هذا ترتيب شائع حين تكثر الحالات. نشرحه هنا بأدوات Rust فقط.</p>
 
-<p><b>الحالة الحالية تُحفظ كـ <code>Box&lt;dyn State&gt;</code>، لأن النوع الحقيقي يتبدل والبرنامج يعمل.</b> الدرس الثالث هو سبب استعمال <code>Box</code> مع <code>dyn</code>.</p>
+<p><b>الحالة الحالية تُحفظ كـ <code>Box&lt;dyn State&gt;</code>، لأن النوع الحقيقي يتبدل والبرنامج يعمل.</b> الدرس <a href="#dyn">الثالث</a> هو سبب استعمال <code>Box</code> مع <code>dyn</code>.</p>
 
 <figure class="code" id="block-152-state-pattern">
   <div class="code__bar"><span class="code__name">code/chapters/152-state-pattern.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -710,7 +710,7 @@ steps: 2</div>
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>اكتب <bdi>trait</bdi> فيها دالتان. نفّذها على نوعين. ضع قيمًا من النوعين في قائمة <code>Box</code> مع <code>dyn</code>، واطبع نتيجة كل عنصر.</p>
   <p>ثم أضف حالة إلى حل التمرين السادس، من غير أن تغيّر شرط الحلقة إن بقي اسم النهاية كما هو.</p>
-  <p>إن نسيت لماذا يحتاج <code>dyn</code> إلى <code>Box</code>، فارجع إلى الدرس الثالث ثم عُد.</p>
+  <p>إن نسيت لماذا يحتاج <code>dyn</code> إلى <code>Box</code>، فارجع إلى الدرس <a href="#dyn">الثالث</a> ثم عُد.</p>
 </div>
 
 <h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -744,7 +744,7 @@ steps: 2</div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

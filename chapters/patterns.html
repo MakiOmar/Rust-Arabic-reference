@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>patterns: تفكيك القيمة وقراءة شكلها | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل الحادي والعشرون: تفكيك الـ struct والـ tuple، والـ pattern القابل للرفض، والـ while let، والـ @ والمدى، وعلامة |، بمخرجات تشغيل حقيقية.">
+<meta name="description" content="الفصل الثاني والعشرون: تفكيك الـ struct والـ tuple، والـ pattern القابل للرفض، والـ while let، والـ @ والمدى، وعلامة |، بمخرجات تشغيل حقيقية.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="patterns: تفكيك القيمة وقراءة شكلها | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل الحادي والعشرون: تفكيك الـ struct والـ tuple، والـ pattern القابل للرفض، والـ while let، والـ @ والمدى، وعلامة |، بمخرجات تشغيل حقيقية.">
+<meta property="og:description" content="الفصل الثاني والعشرون: تفكيك الـ struct والـ tuple، والـ pattern القابل للرفض، والـ while let، والـ @ والمدى، وعلامة |، بمخرجات تشغيل حقيقية.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/patterns.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="patterns: تفكيك القيمة وقراءة شكلها | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل الحادي والعشرون: تفكيك الـ struct والـ tuple، والـ pattern القابل للرفض، والـ while let، والـ @ والمدى، وعلامة |، بمخرجات تشغيل حقيقية.">
+<meta name="twitter:description" content="الفصل الثاني والعشرون: تفكيك الـ struct والـ tuple، والـ pattern القابل للرفض، والـ while let، والـ @ والمدى، وعلامة |، بمخرجات تشغيل حقيقية.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "patterns: تفكيك القيمة وقراءة شكلها", "description": "الفصل الحادي والعشرون: تفكيك الـ struct والـ tuple، والـ pattern القابل للرفض، والـ while let، والـ @ والمدى، وعلامة |، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/patterns.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "patterns: تفكيك القيمة وقراءة شكلها", "description": "الفصل الثاني والعشرون: تفكيك الـ struct والـ tuple، والـ pattern القابل للرفض، والـ while let، والـ @ والمدى، وعلامة |، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/patterns.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 21 · من الكتاب الرسمي (فصل 18 في الكتاب)</p>
+  <p class="eyebrow">الفصل 22 · من الكتاب الرسمي (فصل 18 في الكتاب)</p>
   <h1>patterns: قراءة شكل القيمة</h1>
   <p class="lede">
     كتبت <code>let</code> وكتبت <code>match</code> من قبل. في الحالتين كنت تسأل عن شكل القيمة، وتسمّي أجزاءها.
@@ -102,7 +102,7 @@
   </details>
   <details>
     <summary>يطابق الاسم <code>x</code> القيمة 5، لأن هذا الاسم يقبل أي شكل.</summary>
-    <p>نعم. الاسم وحده قالب لا يفشل. سترى قوالب تفشل في الدرس الثالث.</p>
+    <p>نعم. الاسم وحده قالب لا يفشل. سترى قوالب تفشل في الدرس <a href="#refutable">الثالث</a>.</p>
   </details>
   <details>
     <summary>يقارن <code>x</code> بالعدد 5 كما في شرط.</summary>
@@ -545,7 +545,7 @@ left: 0</div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

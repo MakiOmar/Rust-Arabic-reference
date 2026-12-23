@@ -117,12 +117,30 @@ def plain(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
+def manifest():
+    """The shipped copy's record of every captured output: stem -> normalised text.
+
+    _build does not ship, so without this the guard could only ever say "built
+    pages only" from a zip - which is a skip, not a check.
+    """
+    path = ROOT / "tools" / "errtext-manifest.json"
+    if not path.exists():
+        return None
+    import json
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def captures():
-    """Every captured output, as the reader would see it, path already normalised."""
-    out = set()
+    """Every captured output as the reader sees it, keyed by sample stem."""
+    man = manifest()
+    if man is not None and not BUILD.is_dir():
+        return man
+    out = {}
     for path in BUILD.glob("*.txt"):
         txt = re.sub(r"\S*code/[^\s:]+\.rs", "src/main.rs", path.read_text(encoding="utf-8"))
-        out.add(re.sub(r"\s+", " ", txt).strip())
+        out[path.stem] = re.sub(r"\s+", " ", txt).strip()
+    if not out and man is not None:
+        return man
     return out
 
 
@@ -130,6 +148,11 @@ def check_built(problems):
     """The rendered pages are what the reader sees, so check them too."""
     pages = list((ROOT / "chapters").glob("*.html")) + list((ROOT / "errors").glob("*.html"))
     known = captures()
+    by_text = {}
+    for stem, text in known.items():
+        # two captures can carry the same text; prefer the stem that has a sample
+        if text not in by_text or source_for(stem) is not None:
+            by_text[text] = stem
     n = 0
     for page in pages:
         text = page.read_text(encoding="utf-8")
@@ -140,10 +163,19 @@ def check_built(problems):
                 continue
             if not BUILT_STAMP.search(block):
                 problems.append((page.name, "-", "built box has no stamp line"))
-            shown = plain(BUILT_OUT.split(block, 1)[1].split("</div>", 1)[0]) if BUILT_OUT.search(block) else ""
             m = re.search(r'<div class="out rust">(.*?)</div>', block, re.S)
-            if m and plain(m.group(1)) not in known:
+            if not m:
+                continue
+            shown = plain(m.group(1))
+            stem = by_text.get(shown)
+            if stem is None:
                 problems.append((page.name, "-", "built box shows text no captured sample produces"))
+                continue
+            head = HEAD.search(block)
+            if head:
+                # a built heading carries <bdi> around Latin terms; the names are
+                # what the reader sees, not the markup
+                check_block(page.name, re.sub(r"<[^>]+>", "", head.group(1)), stem, problems, set())
     return n
 
 
@@ -172,10 +204,7 @@ def main():
                 check_block(path.name, h1.group(1), keys[0], problems, exempt)
 
     built = check_built(problems)
-    if not SRC.is_dir():
-        print("check-errbox: no source tree beside this copy, so the built pages only "
-              "were checked (%d boxes); headings were not checked" % built)
-        return 2 if problems else 0
+    from_zip = not SRC.is_dir()
 
     if problems:
         print("error boxes that do not hold up:")
@@ -183,9 +212,14 @@ def main():
             print("  %-26s %-28s %s" % (label, stem, why))
         print("\n%d problem(s) in %d demo block(s)." % (len(problems), blocks))
         return 1
-    print("check-errbox: %d demo blocks in source, %d in the built pages, "
-          "headings match their code, wrapper and stamp on every box, %d exempt."
-          % (blocks, built, len(exempt)))
+    if from_zip:
+        print("check-errbox: no source tree beside this copy; checked the %d built "
+              "boxes against the shipped manifest, headings match their code, "
+              "wrapper and stamp on every box." % built)
+    else:
+        print("check-errbox: %d demo blocks in source, %d in the built pages, "
+              "headings match their code, wrapper and stamp on every box, %d exempt."
+              % (blocks, built, len(exempt)))
     return 0
 
 

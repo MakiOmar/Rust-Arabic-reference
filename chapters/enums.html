@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 08 · من الكتاب الرسمي (فصل 6 في الكتاب)</p>
+  <p class="eyebrow">الفصل 09 · من الكتاب الرسمي (فصل 6 في الكتاب)</p>
   <h1><bdi>enum</bdi>، match: قيمة من عدة احتمالات</h1>
   <p class="lede">
     في الفصل السابق جمعت قيمًا تكون حاضرة كلها معًا: الاسم والعمر والحالة.
@@ -246,7 +246,7 @@ fn label(n: i32) -&gt; &amp;'static str {
 </ol>
 
 <p>كل سطر داخل <code>match</code> يُقارن بما تسمّيه <code>pattern</code> (النمط). <b>الـ <code>pattern</code> شكل تتوقعه، وقد يلتقط قيمة ويعطيها اسمًا.</b></p>
-<p>في دالة <code>describe</code> من الدرس الأول، كل ذراع تلتقط بيانات الشكل. مثلًا <code>Message::Move { x, y }</code> تضع 3 في <code>x</code> و 4 في <code>y</code>، فيُطبع <code>move to 3,4</code>.</p>
+<p>في دالة <code>describe</code> من الدرس <a href="#why">الأول</a>، كل ذراع تلتقط بيانات الشكل. مثلًا <code>Message::Move { x, y }</code> تضع 3 في <code>x</code> و 4 في <code>y</code>، فيُطبع <code>move to 3,4</code>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
@@ -700,7 +700,7 @@ open tasks: 1</div>
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>ابنِ <code>enum</code> اسمه <code>Command</code> فيه أربعة أشكال: خروج، وإضافة نص، وحذف نص، وطباعة. اكتب دالة تنفّذ الأمر، و <code>match</code> تذكر الأشكال الأربعة بلا <code>_</code>.</p>
-  <p>حفظ النصوص في قائمة يحتاج <code>Vec</code> من <a href="collections.html">فصل المجموعات</a>. وإن نسيت لماذا لا تضع <code>_</code> هنا، فارجع إلى الدرس الثاني.</p>
+  <p>حفظ النصوص في قائمة يحتاج <code>Vec</code> من <a href="collections.html">فصل المجموعات</a>. وإن نسيت لماذا لا تضع <code>_</code> هنا، فارجع إلى الدرس <a href="#match">الثاني</a>.</p>
 </div>
 
 <h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -742,7 +742,7 @@ open tasks: 1</div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

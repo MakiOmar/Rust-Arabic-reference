@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الذاكرة والـ slices: أين تسكن القيمة | مرجع Rust بالعربية</title>
+<meta name="description" content="الفصل السابع: أحجام الأنواع على الـ stack، ولماذا لـ String ثلاثة أرقام، والـ &str والـ &String، والـ slices.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="الذاكرة والـ slices: أين تسكن القيمة | مرجع Rust بالعربية">
+<meta property="og:description" content="الفصل السابع: أحجام الأنواع على الـ stack، ولماذا لـ String ثلاثة أرقام، والـ &str والـ &String، والـ slices.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<link rel="canonical" href="https://rust.itqandev.com/chapters/memory.html">
+<meta property="og:url" content="https://rust.itqandev.com/chapters/memory.html">
+<meta property="og:site_name" content="مرجع Rust بالعربية">
+<meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الذاكرة والـ slices: أين تسكن القيمة | مرجع Rust بالعربية">
+<meta name="twitter:description" content="الفصل السابع: أحجام الأنواع على الـ stack، ولماذا لـ String ثلاثة أرقام، والـ &amp;str والـ &amp;String، والـ slices.">
+<meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "الذاكرة والـ slices: أين تسكن القيمة", "description": "الفصل السابع: أحجام الأنواع على الـ stack، ولماذا لـ String ثلاثة أرقام، والـ &str والـ &String، والـ slices.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/memory.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function(){try{var t=localStorage.getItem("rust-ar-theme");if(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.setAttribute("data-theme",t||"light");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="../index.html">
+      <span class="brand__mark" aria-hidden="true">R</span>
+      <span class="brand__name">مرجع Rust بالعربية<small>مبني على الكتاب الرسمي</small></span>
+    </a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="../index.html" >الفصول</a>
+      <a href="../errors/index.html" >أخطاء المترجم</a>
+      <a href="../exercises.html" >التمارين</a>
+      <a href="../glossary.html" >المصطلحات</a>
+      <a href="../about.html" >عن المرجع</a>
+    </nav>
+    <div class="site-actions">
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="ابحث في الموقع">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع">◐</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<main id="main">
+<header class="chapter-head">
+  <p class="eyebrow">الفصل 07 · من الكتاب الرسمي (فصل 4 في الكتاب)</p>
+  <h1>الذاكرة والـ slices: أين تسكن القيمة، وكم تأخذ</h1>
+  <p class="lede">
+    القيمة التي تعمل عليها ليست شيئًا واحدًا في الذاكرة. بعضها يُحفظ كاملًا في مكان مرتّب،
+    وبعضها رقم صغير يدلّ على حروف موضوعة في مكان آخر. هذا الفصل يفتح ذلك المكان: كم بايتًا
+    تأخذ الأنواع التي تستعملها، ولماذا لـ <code>String</code> ثلاثة أرقام لا واحد، وكيف تقرأ
+    جزءًا من نص دون أن تنسخه.
+  </p>
+  <div class="meta">
+    <span>المصدر: <a href="https://doc.rust-lang.org/stable/book/ch04-00-understanding-ownership.html">The Rust Programming Language — chapter 4</a></span>
+    <span>التمارين: <a href="https://doc.rust-lang.org/stable/rust-by-example/scope.html">Rust by Example — Scoping rules</a></span>
+    <span>مستوى: أساسي</span>
+    <span>قراءة: 20 دقيقة</span>
+  </div>
+</header>
+
+<div class="note">
+  <span class="note__label">قبل أن تبدأ</span>
+  <p>هذا الفصل يكمل <a href="ownership.html">الفصل السادس</a>، ولا يسبقه:</p>
+  <ul>
+    <li>الـ <code>move</code> والـ <code>borrow</code>، من <a href="ownership.html">فصل <code>ownership</code></a>.</li>
+    <li><code>String</code>، <code>Vec</code>، من <a href="variables.html">فصل المتغيّرات</a> و <a href="collections.html">فصل المجموعات</a>.</li>
+    <li>الدالة ومعاملاتها، من <a href="functions.html">فصل الدوال</a>.</li>
+  </ul>
+</div>
+
+<h2 id="sizes">1. كم بايتًا تأخذ القيمة؟<a class="anchor" href="#sizes" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> حجم كل نوع على الـ <bdi>stack</bdi>، ولماذا حجم <code>String</code> ثابت مهما طال نصها.</p>
+
+<p>هذا البرنامج يطبع حجم أربعة أنواع، بالبايت. الحجم هنا هو ما يشغله النوع على الـ <code>stack</code>، لا طول النص.</p>
+
+<figure class="code" id="block-03-memory-layout">
+  <div class="code__bar"><span class="code__name">code/chapters/03-memory-layout.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>use std::mem::size_of;
+
+fn main() {
+    println!("String   = {} bytes", size_of::&lt;String&gt;());
+    println!("&amp;str     = {} bytes", size_of::&lt;&amp;str&gt;());
+    println!("&amp;String  = {} bytes", size_of::&lt;&amp;String&gt;());
+    println!("i32      = {} bytes", size_of::&lt;i32&gt;());
+}</code></pre>
+  <div class="code__out"><bdi>String</bdi>   = 24 bytes
+&amp;str     = 16 bytes
+&amp;<bdi>String</bdi>  = 8 bytes
+i32      = 4 bytes</div>
+</figure>
+
+<p>الأرقام على جهاز 64 بت، حيث الـ <code>address</code> الواحد ثمانية بايتات. لذلك:</p>
+
+<figure class="diagram">
+  <div class="fig fig--narrow">
+    <svg viewBox="0 0 340 160" role="img" aria-label="String: three cells on the stack, one arrow to the characters on the heap">
+      <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent)"/></marker></defs>
+      <text x="78" y="32" text-anchor="middle" class="lbl">heap</text>
+      <rect x="8" y="44" width="140" height="60" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="78" y="80" text-anchor="middle" class="lbl">h e l l o</text>
+      <text x="256" y="24" text-anchor="middle" class="lbl">stack</text>
+      <rect x="180" y="34" width="152" height="80" rx="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <line x1="230" y1="34" x2="230" y2="114" stroke="var(--line)"/>
+      <line x1="281" y1="34" x2="281" y2="114" stroke="var(--line)"/>
+      <text x="205" y="62" text-anchor="middle" class="lbl">ptr</text>
+      <text x="205" y="86" text-anchor="middle" class="sm">address</text>
+      <text x="255" y="62" text-anchor="middle" class="lbl">len</text>
+      <text x="255" y="86" text-anchor="middle" class="sm">5</text>
+      <text x="306" y="62" text-anchor="middle" class="lbl">cap</text>
+      <text x="306" y="86" text-anchor="middle" class="sm">5</text>
+      <path d="M180 74 H154" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#ar2)"/>
+    </svg>
+  </div>
+  <figcaption>String على الـ stack: ثلاثة أرقام. واحد منها هو address الحروف المحفوظة على الـ heap.</figcaption>
+</figure>
+
+<p><code>String</code> حجمه 24 بايتًا، أي ثلاثة أرقام: الـ <code>address</code>، والطول، والسعة. الحروف نفسها ليست داخل هذه البايتات الأربعة والعشرين.</p>
+
+<figure class="diagram">
+  <div class="fig fig--narrow">
+    <svg viewBox="0 0 340 170" role="img" aria-label="&amp;str: two cells pointing into part of the same characters">
+      <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent)"/></marker></defs>
+      <text x="98" y="28" text-anchor="middle" class="lbl">heap</text>
+      <rect x="8" y="40" width="180" height="64" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="98" y="74" text-anchor="middle" class="lbl">h e l l o</text>
+      <line x1="100" y1="90" x2="133" y2="90" stroke="var(--accent)" stroke-width="2"/>
+      <text x="116" y="118" text-anchor="middle" class="sm">what it covers</text>
+      <text x="264" y="28" text-anchor="middle" class="lbl">stack</text>
+      <rect x="196" y="40" width="136" height="64" rx="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <line x1="264" y1="40" x2="264" y2="104" stroke="var(--line)"/>
+      <text x="230" y="66" text-anchor="middle" class="lbl">ptr</text>
+      <text x="230" y="88" text-anchor="middle" class="sm">address</text>
+      <text x="298" y="66" text-anchor="middle" class="lbl">len</text>
+      <text x="298" y="88" text-anchor="middle" class="sm">3</text>
+      <path d="M196 72 H172" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#ar3)"/>
+    </svg>
+  </div>
+  <figcaption>‏<code>&amp;str</code> رقمان: address البداية، والطول. هنا الطول 3، فهو ينظر إلى جزء من النص.</figcaption>
+</figure>
+
+<p><code>&amp;str</code> حجمه 16 بايتًا: الـ <code>address</code> والطول. لا سعة له، لأنه لا يضيف حروفًا. هو ينظر إلى نص موجود، وقد ينظر إلى جزء منه فقط. سنستخدمه كثيرًا في الدرس <a href="#slices">الثالث</a>.</p>
+
+<figure class="diagram">
+  <div class="fig fig--narrow">
+    <svg viewBox="0 0 360 160" role="img" aria-label="&amp;String: one address to the String, and the String points to the heap">
+      <defs><marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent)"/></marker></defs>
+      <text x="50" y="34" text-anchor="middle" class="lbl">heap</text>
+      <rect x="4" y="46" width="92" height="56" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="50" y="80" text-anchor="middle" class="lbl">h e l l o</text>
+      <text x="183" y="22" text-anchor="middle" class="lbl">String</text>
+      <rect x="108" y="30" width="150" height="78" rx="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <line x1="158" y1="30" x2="158" y2="108" stroke="var(--line)"/>
+      <line x1="208" y1="30" x2="208" y2="108" stroke="var(--line)"/>
+      <text x="133" y="56" text-anchor="middle" class="lbl">ptr</text>
+      <text x="133" y="80" text-anchor="middle" class="sm">address</text>
+      <text x="183" y="56" text-anchor="middle" class="lbl">len</text>
+      <text x="183" y="80" text-anchor="middle" class="sm">5</text>
+      <text x="233" y="56" text-anchor="middle" class="lbl">cap</text>
+      <text x="233" y="80" text-anchor="middle" class="sm">5</text>
+      <text x="312" y="50" text-anchor="middle" class="lbl">&amp;String</text>
+      <rect x="272" y="58" width="80" height="40" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="312" y="84" text-anchor="middle" class="sm">address</text>
+      <path d="M108 70 H100" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#ar4)"/>
+      <path d="M272 78 H262" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#ar4)"/>
+    </svg>
+  </div>
+  <figcaption>‏<code>&amp;String</code> هو <code>address</code> واحد، يدلّ على الـ String نفسه، لا على الحروف مباشرة.</figcaption>
+</figure>
+
+<p><code>&amp;String</code> حجمه 8 بايتات: <code>address</code> واحد. هذا الـ <code>address</code> يدلّ على الأرقام الثلاثة، لا على الحروف. لذلك السهم في الرسم لا يصل إلى hello مباشرة.</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>النوع</th><th>الحجم على جهاز 64 بت</th><th>ماذا يحمل</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>String</code></td><td>24 بايتًا</td><td><code>address</code> الحروف، والطول، والسعة</td></tr>
+    <tr><td><code>&amp;str</code></td><td>16 بايتًا</td><td><code>address</code> أول حرف تنظر إليه، والطول</td></tr>
+    <tr><td><code>&amp;String</code></td><td>8 بايتات</td><td><code>address</code> الـ <code>String</code> نفسه</td></tr>
+    <tr><td><code>i32</code></td><td>4 بايتات</td><td>العدد نفسه</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>الرمز <code>&amp;</code> قبل اسم النوع يعني: هذا ليس القيمة نفسها، بل طريقة للوصول إليها. شرحنا هذا الرمز في الفصل السادس (<bdi>ownership</bdi>). الآن اقرأه على أنه «يشير إلى».</p>
+<p>حين تمرّر <code>&amp;str</code> أو <code>&amp;String</code> إلى دالة، ينتقل رقم أو رقمان. الحروف لا تُنسخ.</p>
+
+
+<h2 id="string">2. لماذا حروف <bdi>String</bdi> في مكانين؟<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا توضع حروف <code>String</code> كلها على الـ <bdi>stack</bdi>، وماذا يحدث حين يطول النص.</p>
+
+<p>الدرس السابق قال إن <code>String</code> يستخدم المكانين معًا. هذا الرسم يجمع الفكرة:</p>
+
+<figure class="diagram">
+  <div class="fig">
+    <svg viewBox="0 -6 540 172" role="img" aria-label="String: three parts on the stack point to the characters on the heap">
+      <defs><marker id="ar1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent)"/></marker></defs>
+      <text x="8" y="18" class="lbl">stack</text>
+      <rect x="8" y="26" width="190" height="86" rx="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <line x1="71" y1="26" x2="71" y2="112" stroke="var(--line)"/>
+      <line x1="135" y1="26" x2="135" y2="112" stroke="var(--line)"/>
+      <text x="39" y="62" text-anchor="middle" class="lbl">ptr</text>
+      <text x="39" y="84" text-anchor="middle" class="sm">address</text>
+      <text x="103" y="62" text-anchor="middle" class="lbl">len</text>
+      <text x="103" y="84" text-anchor="middle" class="sm">5</text>
+      <text x="167" y="62" text-anchor="middle" class="lbl">cap</text>
+      <text x="167" y="84" text-anchor="middle" class="sm">5</text>
+      <path d="M198 68 H300" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#ar1)"/>
+      <text x="306" y="18" class="lbl">heap</text>
+      <rect x="306" y="26" width="150" height="86" rx="10" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="381" y="76" text-anchor="middle" class="lbl">h e l l o</text>
+      <text x="381" y="146" text-anchor="middle" class="sm">the characters live here</text>
+    </svg>
+  </div>
+  <figcaption>الأرقام الثلاثة على الـ stack. الحروف وحدها على الـ heap.</figcaption>
+</figure>
+
+<p>لماذا هذا الفصل؟ لأن <code>String</code> يمكن أن تطول.</p>
+<p>لو كانت الحروف داخل القيمة نفسها، لتغيّر حجم القيمة كلما أضفت حرفًا. والـ <code>stack</code> يحتاج حجمًا ثابتًا. لذلك تبقى الأرقام الثلاثة ثابتة الحجم، والحروف تكبر في المكان الآخر.</p>
+
+<figure class="code" id="block-04-string-heap">
+  <div class="code__bar"><span class="code__name">code/chapters/04-string-heap.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let mut s = String::from("ownership");
+    println!("start: len = {}, capacity = {}", s.len(), s.capacity());
+
+    s.push_str(" in rust");
+    println!(
+        "after push: len = {}, capacity = {}",
+        s.len(),
+        s.capacity()
+    );
+}</code></pre>
+  <div class="code__out">start: len = 9, capacity = 9
+after push: len = 17, capacity = 18</div>
+</figure>
+
+<p>اقرأ المخرجات:</p>
+<ol>
+  <li>قبل الإضافة، الطول 9 والسعة 9. النص <code>"ownership"</code> طوله 9 بايتات، وكل المحجوز مستخدم.</li>
+  <li>أضفنا <code>" in rust"</code>، وطوله 8 بايتات. صار الطول 17.</li>
+  <li>السعة صارت 18، لا 17. الـ <code>allocator</code> حجز مساحة أكبر قليلًا، حتى لا يطلب مساحة جديدة مع كل حرف تالٍ.</li>
+</ol>
+<p>الطول هو ما تستخدمه الآن. والسعة هي ما حُجز. ما دام الطول أصغر من السعة، فإضافة حرف لا تطلب ذاكرة جديدة.</p>
+
+
+<h2 id="slices">3. كيف تقرأ جزءًا من نص دون نسخه<a class="anchor" href="#slices" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ما الـ <bdi>slice</bdi>، وكيف تأخذ جزءًا من نص أو من <code>array</code> دون نسخ العناصر.</p>
+
+<p>أحيانًا لا تحتاج النص كله، بل كلمة منه. نسخ الكلمة ينشئ نصًا جديدًا. والأرخص أن تنظر إلى جزء من النص الموجود.</p>
+<p>هذا النظر اسمه <code>slice</code> (المقطع): <bdi>reference</bdi> إلى عناصر متتالية، ومعه عددها. نوع الـ <code>slice</code> للنص هو <code>&amp;str</code> الذي رأيته في الدرس <a href="#sizes">الأول</a>.</p>
+
+<figure class="diagram">
+  <div class="fig">
+    <svg viewBox="0 -8 540 152" role="img" aria-label="A slice is a window on the same heap data">
+      <defs><marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--accent)"/></marker><marker id="ar4g" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="var(--line-strong)"/></marker></defs>
+      <rect x="8" y="26" width="86" height="40" rx="8" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <text x="51" y="51" text-anchor="middle" class="lbl">s</text>
+      <path d="M94 46 H196" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#ar4)"/>
+      <rect x="202" y="26" width="300" height="40" rx="8" fill="var(--surface-2)" stroke="var(--line)"/>
+      <text x="352" y="51" text-anchor="middle" class="lbl">h e l l o _ w o r l d</text>
+      <rect x="202" y="26" width="150" height="40" rx="8" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+      <text x="277" y="16" text-anchor="middle" class="sm">&amp;s[..5]</text>
+      <rect x="8" y="100" width="86" height="34" rx="8" fill="none" stroke="var(--line-strong)" stroke-width="2"/>
+      <text x="51" y="122" text-anchor="middle" class="lbl">&amp;str</text>
+      <path d="M94 117 H150 V100 H277 V70" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#ar4g)"/>
+      <text x="292" y="104" class="sm">address + len 5 · nothing copied</text>
+    </svg>
+  </div>
+  <figcaption>الـ <code>slice</code> ينظر إلى أول خمسة أحرف من النص نفسه. لا شيء يُنسخ.</figcaption>
+</figure>
+
+<p>العدّ يبدأ من الصفر. الكتابة <code>&amp;s[..5]</code> تأخذ البايتات 0 إلى 4، وتقف قبل البايت رقم 5. لا تُنسخ الحروف. يُنشأ <code>address</code> البداية مع الطول.</p>
+
+<div class="note note--warn">
+  <span class="note__label">غلطة شائعة</span>
+  <p>أرقام الـ <code>slice</code> تعدّ البايتات، لا الحروف التي تراها. الحرف الإنجليزي بايت واحد. وحروف مثل س و ل و ا و م، كل حرف منها بايتان.</p>
+  <p>لذلك <code>&amp;s[..1]</code> على نص يبدأ بحرف عربي يقع في منتصف الحرف. والبرنامج يتوقف عند التشغيل بدل أن يعطيك نصف حرف.</p>
+</div>
+
+<p>هذا البرنامج يفعل ذلك عمدًا. شغّله لترى الرسالة:</p>
+
+<figure class="code" id="block-slice-boundary">
+  <div class="code__bar"><span class="code__name">code/panics/slice-boundary.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let text = String::from("سلام");
+    println!("{}", &amp;text[..1]);
+}</code></pre>
+</figure>
+
+<div class="errbox">
+  <div class="head">thread 'main' panicked: end byte index is not a char boundary</div>
+  <div class="body">
+    <div class="out rust">thread 'main' panicked at src/main.rs:3:25:
+end byte index 1 is not a char boundary; it is inside 'س' (bytes 0..2 of string)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>معنى الرسالة</dt>
+      <dd>end byte index is not a char boundary: نهاية الـ <code>slice</code> ليست عند حدّ حرف. والرسالة تقول إن البايت 1 داخل الحرف س، الذي يشغل البايتين 0 و 1.</dd>
+      <dt>متى يحدث</dt>
+      <dd>حين تقطع نصًا فيه حروف غير إنجليزية برقم حسبته على أنه عدد حروف.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>لا تقطع النص برقم تخمّنه. استخدم حدًّا تعرفه الدالة، مثل موضع المسافة في المثال التالي، أو دالة تعرف حدود الحروف.</dd>
+    </dl>
+  </div>
+</div>
+
+<p>المثال التالي يعيد أول كلمة من النص. لاحظ أنه يبحث عن المسافة، ولا يقطع عند رقم ثابت:</p>
+
+<figure class="code" id="block-12-first-word">
+  <div class="code__bar"><span class="code__name">code/chapters/12-first-word.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let s = String::from("hello world");
+    let word = first_word(&amp;s);
+
+    println!("the first word is: {word}");
+    // s.clear(); // E0502 while `word` is still in use
+}
+
+fn first_word(s: &amp;str) -&gt; &amp;str {
+    let bytes = s.as_bytes();
+
+    for (i, &amp;item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return &amp;s[..i];
+        }
+    }
+
+    s
+}</code></pre>
+  <div class="code__out">the first word is: hello</div>
+</figure>
+
+<p>اقرأ الدالة من الداخل:</p>
+<ol>
+  <li><code>s.as_bytes()</code> تعطيك بايتات النص، حتى تستطيع مقارنة كل بايت بالمسافة.</li>
+  <li><code>bytes.iter().enumerate()</code> تمرّ على البايتات واحدًا واحدًا، ومع كل بايت رقم موضعه. حلقة <code>for</code> تعلّمتها في <a href="control-flow.html">فصل التحكّم</a>. التفصيل الكامل للمرور على العناصر في <a href="iterators.html">فصل التكرار</a>.</li>
+  <li><code>b' '</code> هو بايت المسافة. حين تجده، تعيد <code>&amp;s[..i]</code>، أي النص من البداية حتى موضع المسافة.</li>
+  <li>إن لم تجد مسافة، تعيد <code>s</code> كله. لذلك النص الذي بلا مسافة تكون كلمته الأولى هي النص كله.</li>
+</ol>
+<p>المخرجات <code>the first word is: hello</code>، لأن أول مسافة في <code>hello world</code> بعد الكلمة hello.</p>
+<p>السطر المعلّق يحاول <code>s.clear()</code>، أي تفريغ النص، بينما <code>word</code> ما زال يُستخدم. لو أظهرته لرفضه المترجم بالخطأ E0502: لا يمكن تعديل النص بينما <code>slice</code> منه ما زال مقروءًا.</p>
+<p>لو أعادت الدالة رقم الموضع فقط، لبقي الرقم صحيحًا حتى لو تغيّر النص، ولما عرف المترجم أن الرقم مرتبط بهذا النص. إعادة الـ <code>slice</code> تجعل الارتباط ظاهرًا، فيمنع المترجم التعديل ما دام الـ <code>slice</code> مستخدمًا.</p>
+
+<div class="note">
+  <span class="note__label">من درس سابق</span>
+  <p>في الدرس <a href="#string">الثاني</a> رأيت أن حروف <code>String</code> على الـ <code>heap</code>. الـ <code>slice</code> لا ينسخ تلك الحروف. هو <code>address</code> وطول ينظران إلى الحروف نفسها.</p>
+</div>
+
+<figure class="code" id="block-13-string-slice">
+  <div class="code__bar"><span class="code__name">code/chapters/13-string-slice.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let s = String::from("  rust in arabic  ");
+    let trimmed = s.trim();
+
+    println!("[{trimmed}]");
+    println!("first four bytes: {}", &amp;trimmed[..4]);
+    println!("ascii only: {}", trimmed.is_ascii());
+}</code></pre>
+  <div class="code__out">[rust in arabic]
+first four bytes: rust
+ascii only: true</div>
+</figure>
+
+<p><code>trim</code> يعيد <code>slice</code> بلا المسافات في الطرفين، لذلك طُبع النص بين قوسين مربعين بلا المسافات. ثم <code>&amp;trimmed[..4]</code> أخذ أول أربعة بايتات. النص إنجليزي، فكل حرف بايت، وظهرت <code>rust</code>.</p>
+<p><code>is_ascii</code> تسأل: هل كل الحروف من المجموعة الإنجليزية الأساسية؟ الجواب <code>true</code> هنا.</p>
+
+<figure class="code" id="block-14-array-slice">
+  <div class="code__bar"><span class="code__name">code/chapters/14-array-slice.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let numbers = [10, 20, 30, 40, 50];
+
+    println!("middle = {}", sum(&amp;numbers[1..4]));
+    println!("whole  = {}", sum(&amp;numbers));
+}
+
+fn sum(values: &amp;[i32]) -&gt; i32 {
+    values.iter().sum()
+}</code></pre>
+  <div class="code__out">middle = 90
+whole  = 150</div>
+</figure>
+
+<p><code>[10, 20, 30, 40, 50]</code> نوعه <code>array</code> (المصفوفة): عدد ثابت من القيم، هنا خمسة أعداد. النوع يُكتب <code>[i32; 5]</code>.</p>
+<p><code>&amp;numbers[1..4]</code> <code>slice</code> من العنصر ذي الرقم 1 حتى ما قبل الرقم 4، أي 20 و 30 و 40. مجموعها 90. والـ <code>slice</code> الثاني هو الـ <code>array</code> كلها، ومجموعها 150.</p>
+<p>نوع المعامل <code>&amp;[i32]</code> يعني <code>slice</code> من أعداد <code>i32</code>. المترجم يقبل تمرير الـ <code>array</code> إليه. لذلك الدالة لا تحتاج أن تعرف طول الـ <code>array</code> مسبقًا.</p>
+
+
+</main>
+<nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
+  <p class="rail__title">محتويات الفصل</p>
+  <ol>
+    <li><a href="#sizes"><span class="rail__n">1.</span><span class="rail__t">كم بايتًا تأخذ القيمة؟</span></a></li>
+    <li><a href="#string"><span class="rail__n">2.</span><span class="rail__t">لماذا حروف String في مكانين؟</span></a></li>
+    <li><a href="#slices"><span class="rail__n">3.</span><span class="rail__t">كيف تقرأ جزءًا من نص دون نسخه</span></a></li>
+  </ol>
+</nav>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
+    <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
+    <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
+  </div>
+</footer>
+
+<div class="search" data-search data-base="../" aria-hidden="true" role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search__panel">
+    <div class="search__field">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" placeholder="ابحث في الفصول وأخطاء المترجم…" aria-label="كلمة البحث" autocomplete="off">
+    </div>
+    <ul class="search__results"></ul>
+    <div class="search__empty">اكتب كلمة للبحث في الفصول وأخطاء المترجم.</div>
+    <div class="search__foot"><span>Enter للفتح</span><span>Esc للإغلاق</span><span>↑ ↓ للتنقل</span></div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

@@ -15,8 +15,9 @@ import pathlib
 import re
 import sys
 
-SRC = pathlib.Path(__file__).resolve().parent.parent.parent / "_src"
-RUN = pathlib.Path(__file__).resolve().parent.parent.parent / "_build" / "run"
+SITE = pathlib.Path(__file__).resolve().parent.parent
+SRC = SITE.parent / "_src"
+RUN = SITE.parent / "_build" / "run"
 
 WORDS = {
     "صفر": 0, "واحد": 1, "واحدة": 1, "اثنان": 2, "اثنين": 2, "اثنتين": 2,
@@ -41,6 +42,32 @@ def numbers_in(text):
     return [v for _, v in sorted(found)]
 
 
+def shipped_run():
+    """From a zip: stem -> recorded output, shipped as tools/run-manifest.json."""
+    import json
+    path = SITE / "tools" / "run-manifest.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def built_outputs(page_text, run):
+    """(position, stem, printed numbers) for each built code figure.
+
+    The built figure names its own file in .code__name, so the shipped run
+    manifest ties the figure to the output it really produced.
+    """
+    out = []
+    for m in re.finditer(r'<figure class="code"[^>]*>\s*<div class="code__bar">'
+                         r'<span class="code__name">([^<]+)</span>', page_text):
+        stem = pathlib.Path(m.group(1).strip()).stem
+        if stem not in run:
+            continue
+        text = run[stem]
+        out.append((m.start(), stem, set(numbers_in(text)), text))
+    return out
+
+
 def outputs_for(fragment):
     """Every {{CODE:...|out}} in the fragment, in order, with its printed numbers."""
     out = []
@@ -53,14 +80,27 @@ def outputs_for(fragment):
 
 
 def main():
-    if not SRC.is_dir():
-        print("check-predict: no source tree beside this copy (%s); cannot check" % SRC)
-        return 2
+    zip_mode = False
+    pages = sorted(SRC.glob("*.body.html"))
+    if not pages:
+        # From a zip: the built chapters carry the same predict blocks, because the
+        # block and the sample beside it are both rendered into the page.
+        site = pathlib.Path(__file__).resolve().parent.parent
+        built = sorted((site / "chapters").glob("*.html"))
+        if not built:
+            print("check-predict: no sources and no built chapters beside this copy; cannot check")
+            return 2
+        pages = built
+        zip_mode = True
+        run = shipped_run()
+        if not run:
+            print("check-predict: no run manifest beside this copy; cannot check")
+            return 2
     problems = []
     checked = skipped = 0
-    for page in sorted(SRC.glob("*.body.html")):
+    for page in pages:
         text = page.read_text(encoding="utf-8")
-        codes = outputs_for(text)
+        codes = outputs_for(text) if not zip_mode else built_outputs(text, run)
         for block in PREDICT.finditer(text):
             attrs, body = block.group(1), block.group(2)
             q = QUESTION.search(body)
@@ -72,6 +112,9 @@ def main():
             question = re.sub(r"«[^»]*»", " ", question)
             # a pointer at a block names a sample, not a number the sample prints
             question = re.sub(r"\{\{BLOCK:[^}]*\}\}", " ", question)
+            # the built form of that pointer is a link whose text names the block
+            question = re.sub(r'<a class="ref-block".*?</a>', " ", question, flags=re.S)
+            question = question.replace("&#8288;", " ").replace("\u2060", " ")
             question = re.sub(r"<[^>]+>", " ", question)
             before = [c for c in codes if c[0] < block.start()]
             if not before:

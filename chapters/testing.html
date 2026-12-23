@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الاختبارات: أن تُثبت أن البرنامج يعمل | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل الخامس عشر: أول اختبار، و assert_eq!، و should_panic، وأين تُكتب الاختبارات، وماذا تُختبر.">
+<meta name="description" content="الفصل السادس عشر: أول اختبار، و assert_eq!، و should_panic، وأين تُكتب الاختبارات، وماذا تُختبر.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="الاختبارات: أن تُثبت أن البرنامج يعمل | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل الخامس عشر: أول اختبار، و assert_eq!، و should_panic، وأين تُكتب الاختبارات، وماذا تُختبر.">
+<meta property="og:description" content="الفصل السادس عشر: أول اختبار، و assert_eq!، و should_panic، وأين تُكتب الاختبارات، وماذا تُختبر.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/testing.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="الاختبارات: أن تُثبت أن البرنامج يعمل | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل الخامس عشر: أول اختبار، و assert_eq!، و should_panic، وأين تُكتب الاختبارات، وماذا تُختبر.">
+<meta name="twitter:description" content="الفصل السادس عشر: أول اختبار، و assert_eq!، و should_panic، وأين تُكتب الاختبارات، وماذا تُختبر.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "الاختبارات: أن تُثبت أن البرنامج يعمل", "description": "الفصل الخامس عشر: أول اختبار، و assert_eq!، و should_panic، وأين تُكتب الاختبارات، وماذا تُختبر.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/testing.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "الاختبارات: أن تُثبت أن البرنامج يعمل", "description": "الفصل السادس عشر: أول اختبار، و assert_eq!، و should_panic، وأين تُكتب الاختبارات، وماذا تُختبر.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/testing.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 15 · من الكتاب الرسمي (فصل 11 في الكتاب)</p>
+  <p class="eyebrow">الفصل 16 · من الكتاب الرسمي (فصل 11 في الكتاب)</p>
   <h1>الاختبارات: أن تُثبت أن البرنامج يعمل</h1>
   <p class="lede">
     شغّلت البرنامج مرة، فطبع ما توقّعته. بعد أسبوع تغيّر سطر، وقد ينكسر شيء دون أن تنتبه.
@@ -147,7 +147,7 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 <ol>
   <li>الدالة <code>add</code> تجمع عددين وتعيد الناتج. هذا ما نريد أن نتأكد منه.</li>
-  <li>السطران <code>#[cfg(test)]</code> ثم <code>mod tests</code> يجمعان الاختبارات في مكان واحد. شرحهما في الدرس الخامس.</li>
+  <li>السطران <code>#[cfg(test)]</code> ثم <code>mod tests</code> يجمعان الاختبارات في مكان واحد. شرحهما في الدرس <a href="#place">الخامس</a>.</li>
   <li>السطر <code>use super::*;</code> يجلب أسماء الملف الأب، فتستطيع الاختبارات أن تنادي <code>add</code>.</li>
   <li>الاختبار الأول ينادي <code>add(2, 3)</code>. الناتج 5، والمتوقّع 5، فينجح.</li>
   <li>الاختبار الثاني ينادي <code>add(-2, -3)</code>. الناتج سالب 5، والمتوقّع سالب 5، فينجح أيضًا.</li>
@@ -410,7 +410,7 @@ assert_eq!(first_word(""), None);</code></pre>
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>اكتب دالة تبحث عن كلمة في نص، أو انتظر دالة البحث في الفصل القادم. اكتب لها ثلاثة اختبارات: كلمة موجودة، وكلمة غير موجودة، ونص فارغ.</p>
   <p>ثم اكتب دالة تنادي <code>panic</code> على مدخل خاطئ، واختبارًا عليه <code>#[should_panic]</code> مع جزء من رسالة الـ <code>panic</code>.</p>
-  <p>إن نسيت مكان <code>mod tests</code>، فارجع إلى الدرس الخامس ثم أكمل. الرجوع إلى الدرس ليس غشًّا.</p>
+  <p>إن نسيت مكان <code>mod tests</code>، فارجع إلى الدرس <a href="#place">الخامس</a> ثم أكمل. الرجوع إلى الدرس ليس غشًّا.</p>
 </div>
 
 <h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -449,7 +449,7 @@ assert_eq!(first_word(""), None);</code></pre>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

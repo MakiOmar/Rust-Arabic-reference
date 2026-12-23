@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 07 · من الكتاب الرسمي (فصل 5 في الكتاب)</p>
+  <p class="eyebrow">الفصل 08 · من الكتاب الرسمي (فصل 5 في الكتاب)</p>
   <h1><bdi>struct</bdi>: بيانات لها اسم واحد</h1>
   <p class="lede">
     حتى الآن كانت كل قيمة تعيش في اسم وحدها: الاسم هنا، والعمر هناك، والحالة في مكان ثالث.
@@ -182,7 +182,7 @@ Sara is 33</div>
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
   <p>نسيان <code>field</code> واحد عند الإنشاء. المترجم يرفض البرنامج، ويسمّي الـ <code>field</code> الناقص. رقم هذا الخطأ <code>E0063</code>.</p>
-  <p>وكتابة اسم غير موجود خطأ آخر. لو كتبت <code>years</code> بدل <code>age</code>، فالرقم <code>E0560</code>. سنقرأ رسالته في الدرس السادس.</p>
+  <p>وكتابة اسم غير موجود خطأ آخر. لو كتبت <code>years</code> بدل <code>age</code>، فالرقم <code>E0560</code>. سنقرأ رسالته في الدرس <a href="#errors">السادس</a>.</p>
 </div>
 
 <div class="predict" data-value="none">
@@ -246,7 +246,7 @@ bigger: dark / 18 / true</div>
 <p>السطر <code>#[derive(Debug, Clone)]</code> اسمه <code>derive</code> (الاشتقاق). <b>الـ <code>derive</code> يطلب من المترجم أن يكتب لك قدرات جاهزة على هذا النوع.</b></p>
 <p>هنا طلبنا قدرتين. <code>Debug</code> تسمح بطباعة القيمة للمبرمج. أما <code>Clone</code> فتسمح بعمل نسخة ثانية من القيمة. تفصيل القدرات نفسها يأتي في فصل لاحق. يكفيك الآن أن تعرف لماذا كُتب هذا السطر.</p>
 
-<p>ثم أنشأنا <code>base</code> بالطريقة التي تعلّمتها في الدرس الأول: قيمة <code>theme</code> هي <code>dark</code>، وحجم الخط 14، والحفظ التلقائي <code>true</code>.</p>
+<p>ثم أنشأنا <code>base</code> بالطريقة التي تعلّمتها في الدرس <a href="#why">الأول</a>: قيمة <code>theme</code> هي <code>dark</code>، وحجم الخط 14، والحفظ التلقائي <code>true</code>.</p>
 
 <p>الإنشاء الثاني هو الاختصار:</p>
 
@@ -646,7 +646,7 @@ println!("{}", a.name);</code></pre>
 
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يعمل كود التمرين الأول؟ إن رفضه المترجم، فما السبب؟</span></li>
-  <li><b>اشرح</b><span>لماذا بقي <code>base</code> صالحًا في برنامج الدرس الثاني بعد إنشاء <code>bigger</code>؟ أجب بجملة من عندك.</span></li>
+  <li><b>اشرح</b><span>لماذا بقي <code>base</code> صالحًا في برنامج الدرس <a href="#update">الثاني</a> بعد إنشاء <code>bigger</code>؟ أجب بجملة من عندك.</span></li>
   <li><b>أصلح</b><span>الدالة في المقتطف بعد السلّم لا تستطيع التعديل. أصلحها بأقل تغيير، واجعل المتغيّر عند الاستدعاء يقبل التعديل.</span></li>
   <li><b>عدّل</b><span>أضف إلى <code>Rectangle</code> <code>associated function</code> اسمها <code>square</code>. تأخذ ضلعًا واحدًا من نوع <code>u32</code>، وتعيد مستطيلًا عرضه يساوي ارتفاعه. اطبع عرض الناتج وارتفاعه حين يكون الضلع 5.</span></li>
   <li><b>ابنِ</b><span>ابنِ نوعًا اسمه <code>Inventory</code>. أضف إليه <code>add</code> لإضافة اسم، و <code>remove</code> لحذف اسم، و <code>count</code> لعدّ العناصر. اطبع العدد قبل الحذف وبعده، واطبع نتيجة حذف اسم موجود واسم غير موجود.</span></li>
@@ -854,7 +854,7 @@ Marker { note: "kept" }</div>
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>ابنِ نوعًا اسمه <code>Library</code> يحمل قائمة كتب. وكل كتاب نوع فيه <code>title</code> واسم مؤلف. أضف دالة تضيف كتابًا، ودالة تجمع <code>reference</code> إلى كتب مؤلف معيّن، ودالة تأخذ كتابًا من المكتبة وتعطيه للمستدعي.</p>
-  <p>القائمة نفسها نوعها <code>Vec</code>، وستتعلّمه في <a href="collections.html">فصل المجموعات</a>. إن وصلت إلى اختيار <code>self</code> فارجع إلى الدرس الرابع ثم عُد.</p>
+  <p>القائمة نفسها نوعها <code>Vec</code>، وستتعلّمه في <a href="collections.html">فصل المجموعات</a>. إن وصلت إلى اختيار <code>self</code> فارجع إلى الدرس <a href="#methods">الرابع</a> ثم عُد.</p>
 </div>
 
 <h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -893,7 +893,7 @@ Marker { note: "kept" }</div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

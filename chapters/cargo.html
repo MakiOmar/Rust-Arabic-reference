@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cargo: من ملف إلى مشروع | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل الثامن عشر: Cargo.toml، وأوامر البناء والتشغيل والاختبار، والمكتبات، والملفات ومعاملات سطر الأوامر.">
+<meta name="description" content="الفصل التاسع عشر: Cargo.toml، وأوامر البناء والتشغيل والاختبار، والمكتبات، والملفات ومعاملات سطر الأوامر.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="cargo: من ملف إلى مشروع | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل الثامن عشر: Cargo.toml، وأوامر البناء والتشغيل والاختبار، والمكتبات، والملفات ومعاملات سطر الأوامر.">
+<meta property="og:description" content="الفصل التاسع عشر: Cargo.toml، وأوامر البناء والتشغيل والاختبار، والمكتبات، والملفات ومعاملات سطر الأوامر.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/cargo.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="cargo: من ملف إلى مشروع | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل الثامن عشر: Cargo.toml، وأوامر البناء والتشغيل والاختبار، والمكتبات، والملفات ومعاملات سطر الأوامر.">
+<meta name="twitter:description" content="الفصل التاسع عشر: Cargo.toml، وأوامر البناء والتشغيل والاختبار، والمكتبات، والملفات ومعاملات سطر الأوامر.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "cargo: من ملف إلى مشروع", "description": "الفصل الثامن عشر: Cargo.toml، وأوامر البناء والتشغيل والاختبار، والمكتبات، والملفات ومعاملات سطر الأوامر.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/cargo.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "cargo: من ملف إلى مشروع", "description": "الفصل التاسع عشر: Cargo.toml، وأوامر البناء والتشغيل والاختبار، والمكتبات، والملفات ومعاملات سطر الأوامر.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/cargo.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 18 · من الكتاب الرسمي (فصل 14 في الكتاب)</p>
+  <p class="eyebrow">الفصل 19 · من الكتاب الرسمي (فصل 14 في الكتاب)</p>
   <h1>cargo: من ملف إلى مشروع</h1>
   <p class="lede">
     حتى الآن كان برنامجك ملفًا تشغّله بأمر. المشروع الحقيقي فيه اسم، وإصدار، واختبارات، وقد يحتاج مكتبة كتبها غيرك.
@@ -108,7 +108,7 @@ edition = "2021"
   <li><code>name</code> اسم الحزمة: <code>search-tool</code>.</li>
   <li><code>version</code> رقم الإصدار. <code>0.1.0</code> يعني نسخة أولى ما زالت في أول الطريق.</li>
   <li><code>edition</code> إصدار لغة Rust الذي يُبنى به المشروع. هنا <code>2021</code>.</li>
-  <li><code>[dependencies]</code> قسم المكتبات. هو فارغ الآن، وسنملؤه في الدرس الرابع.</li>
+  <li><code>[dependencies]</code> قسم المكتبات. هو فارغ الآن، وسنملؤه في الدرس <a href="#deps">الرابع</a>.</li>
 </ol>
 
 <p>علامة <code>[ ]</code> هنا ليست قائمة كما في الكود. في هذا الملف هي اسم قسم.</p>
@@ -454,7 +454,7 @@ ends with: true</div>
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>أنشئ مشروعًا بـ <code>cargo new</code>. ضع منطق البحث في <code>src/lib.rs</code>، والقراءة في <code>src/main.rs</code>، واكتب اختبارين للمنطق.</p>
   <p>ثم ابنِ نسخة التسليم وشغّلها. اكتب في تعليق ماذا لاحظت في زمن البناء بين النسختين.</p>
-  <p>إن نسيت مكان كل ملف، فارجع إلى الدرس السادس ثم أكمل.</p>
+  <p>إن نسيت مكان كل ملف، فارجع إلى الدرس <a href="#layout">السادس</a> ثم أكمل.</p>
 </div>
 
 <h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -492,7 +492,7 @@ ends with: true</div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

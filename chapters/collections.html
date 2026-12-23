@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المجموعات: Vec، String، HashMap | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل العاشر: Vec، String، HashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
+<meta name="description" content="الفصل الحادي عشر: Vec، String، HashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="المجموعات: Vec، String، HashMap | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل العاشر: Vec، String، HashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
+<meta property="og:description" content="الفصل الحادي عشر: Vec، String، HashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/collections.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="المجموعات: Vec، String، HashMap | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل العاشر: Vec، String، HashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
+<meta name="twitter:description" content="الفصل الحادي عشر: Vec، String، HashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "المجموعات: Vec، String، HashMap", "description": "الفصل العاشر: Vec، String، HashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/collections.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "المجموعات: Vec، String، HashMap", "description": "الفصل الحادي عشر: Vec، String، HashMap، والقراءة الآمنة بـ Option، ورسالة التعديل أثناء القراءة.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/collections.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 10 · من الكتاب الرسمي (فصل 8 في الكتاب)</p>
+  <p class="eyebrow">الفصل 11 · من الكتاب الرسمي (فصل 8 في الكتاب)</p>
   <h1>المجموعات: <bdi>Vec</bdi>، <bdi>String</bdi>، HashMap</h1>
   <p class="lede">
     حتى الآن كان لكل اسم قيمة واحدة: عدد، أو نص، أو <code>struct</code>.
@@ -368,7 +368,7 @@ For more information about this error, try `rustc --explain E0502`.</div>
 <ol class="ladder">
   <li><b>توقّع</b><span>ماذا يطبع هذا السطر؟ <code>let v = vec![1, 2];</code> ثم <code>println!("{:?}", v.get(2));</code></span></li>
   <li><b>اشرح</b><span>لماذا تعيد <code>get</code> قيمة من نوع <code>Option</code>، بينما <code>v[0]</code> تعطي العدد مباشرة؟ أجب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>أصلح كود رسالة الخطأ في الدرس الرابع بأقل تغيير، حتى يُطبع العدد الأول ثم تُضاف القيمة 4. لا تحذف الطباعة.</span></li>
+  <li><b>أصلح</b><span>أصلح كود رسالة الخطأ في الدرس <a href="#error">الرابع</a> بأقل تغيير، حتى يُطبع العدد الأول ثم تُضاف القيمة 4. لا تحذف الطباعة.</span></li>
   <li><b>ابنِ</b><span>ابدأ من النص <code>a b a c a</code>. احفظ في <code>HashMap</code> عدد مرات كل كلمة. زد العدد بـ <code>entry</code>. ثم رتّب الأزواج واطبعها. بعد ذلك خذ النص <code>  alpha beta  </code>. اطبعه بعد حذف فراغ الطرفين. ثم اطبع أجزاءه، وحروفه الكبيرة. واطبع هل يحتوي <code>beta</code>. ثم اطبعه بعد تبديل <code>beta</code> بـ <code>gamma</code>.</span></li>
   <li><b>انقل</b><span>ابدأ من <code>String</code> فيها <code>alpha</code>. أضف <code> beta</code> ثم <code>!</code>. اطبع النص، وعدد حروفه، وعدد بايتاته، وأول حرف. ثم اقسمه عند الفراغ، واطبع الأجزاء، والنص بحروف كبيرة، والعدد 42 بعد تحويله وزيادة 1، والأجزاء موصولة بشرطة.</span></li>
   <li><b>انقل</b><span>أعد تمرين العدّ: لكل كلمة في جملة قصيرة، زد عدّادها في <code>HashMap</code> بـ <code>entry</code>. اطبع النتيجة بعد الترتيب حتى لا يعتمد الخرج على ترتيب الجدول.</span></li>
@@ -494,7 +494,7 @@ joined: alpha-beta!</div>
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>اكتب برنامجًا يقرأ أسماء من الطرفية حتى تكتب <code>stop</code>. احفظ الأسماء في <code>Vec</code>. ثم اطبع كل اسم مع عدد مرات ظهوره، بعد ترتيب الأسماء.</p>
-  <p>قراءة الطرفية تعلّمتها في <a href="guessing-game.html">لعبة التخمين</a>. وعدّ التكرار بـ <code>entry</code> في الدرس الثالث. إن احتجت أحدهما فارجع إليه ثم عُد.</p>
+  <p>قراءة الطرفية تعلّمتها في <a href="guessing-game.html">لعبة التخمين</a>. وعدّ التكرار بـ <code>entry</code> في الدرس <a href="#hashmap">الثالث</a>. إن احتجت أحدهما فارجع إليه ثم عُد.</p>
 </div>
 
 <h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -535,7 +535,7 @@ joined: alpha-beta!</div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

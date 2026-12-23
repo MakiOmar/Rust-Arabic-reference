@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>معالجة الأخطاء | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل الحادي عشر: Result، و?، و panic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.">
+<meta name="description" content="الفصل الثاني عشر: Result، و?، و panic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="معالجة الأخطاء | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل الحادي عشر: Result، و?، و panic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.">
+<meta property="og:description" content="الفصل الثاني عشر: Result، و?، و panic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/error-handling.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="معالجة الأخطاء | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل الحادي عشر: Result، و?، و panic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.">
+<meta name="twitter:description" content="الفصل الثاني عشر: Result، و?، و panic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "معالجة الأخطاء", "description": "الفصل الحادي عشر: Result، و?، و panic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/error-handling.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "معالجة الأخطاء", "description": "الفصل الثاني عشر: Result، و?، و panic، ومتى يُستخدم كل واحد، ورسالة تحويل نوع الخطأ.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/error-handling.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 11 · معالجة الأخطاء</p>
+  <p class="eyebrow">الفصل 12 · معالجة الأخطاء</p>
   <h1>معالجة الأخطاء: الخطأ قيمة تستطيع قراءتها</h1>
   <p class="lede">
     حتى الآن كان كثير من الأخطاء يوقف البرنامج. في هذا الفصل يصير الخطأ قيمة عادية.
@@ -396,7 +396,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
 <ol class="ladder">
   <li><b>توقّع</b><span>عندك نجاح يحمل العدد 5. تفتحه بفرعين للنجاح وللفشل. ماذا تكون قيمة الاسم في فرع النجاح، وأي فرع يعمل؟</span></li>
   <li><b>اشرح</b><span>لماذا لا يكفي <code>expect</code> في برنامج يستعمله شخص غيرك كل يوم؟ أجب بجملتين.</span></li>
-  <li><b>أصلح</b><span>دالة الدرس الرابع تعيد خطأً نصّيًا، وتستخدم <code>?</code> على قراءة ملف. اجعلها تُترجم، وأبق نوع الخطأ نصًا.</span></li>
+  <li><b>أصلح</b><span>دالة الدرس <a href="#error">الرابع</a> تعيد خطأً نصّيًا، وتستخدم <code>?</code> على قراءة ملف. اجعلها تُترجم، وأبق نوع الخطأ نصًا.</span></li>
   <li><b>ابنِ</b><span>اكتب دالة تأخذ نصًا. إن كان عددًا صحيحًا غير سالب فأعده داخل نجاح. وإلا فأعد فشلًا فيه «هذا ليس عددًا». اطبع نتيجة <code>42</code> ونتيجة <code>سبعة</code>.</span></li>
   <li><b>انقل</b><span>اكتب دالة تعيد طول أول كلمة، أو تعلن الغياب. ثم حوّل الغياب إلى فشل فيه سبب مفهوم. اطبع النتيجة حين يكون النص فراغات فقط.</span></li>
   <li><b>انقل</b><span>عرّف نوعًا لأخطاء المنفذ: البادئة ناقصة، أو العدد غير صالح. اقرأ نصًا مثل <code>port=8080</code>، ثم افتح كل حالة واطبعها.</span></li>
@@ -576,7 +576,7 @@ bad number: number too large to fit in target type</div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

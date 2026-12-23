@@ -52,8 +52,11 @@ def expected():
 
 def main():
     if not (BUILD / "stamp.txt").exists():
-        print("check-dates: no _build/stamp.txt beside this copy (%s); cannot check" % BUILD)
-        return 2
+        shipped = ROOT / "tools" / "stamp.txt"
+        if not shipped.exists():
+            print("check-dates: no stamp beside this copy (%s); cannot check" % BUILD)
+            return 2
+        globals()["BUILD"] = shipped.parent
 
     want = expected()
     problems = []

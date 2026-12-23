@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unsafe، closures متقدّمة: ما بعد القواعد | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل السادس والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.">
+<meta name="description" content="الفصل السابع والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="unsafe، closures متقدّمة: ما بعد القواعد | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل السادس والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.">
+<meta property="og:description" content="الفصل السابع والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/unsafe.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unsafe، closures متقدّمة: ما بعد القواعد | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل السادس والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.">
+<meta name="twitter:description" content="الفصل السابع والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "unsafe، closures متقدّمة: ما بعد القواعد", "description": "الفصل السادس والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/unsafe.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "unsafe، closures متقدّمة: ما بعد القواعد", "description": "الفصل السابع والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/unsafe.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 26 · من الكتاب الرسمي (فصل 20 في الكتاب)</p>
+  <p class="eyebrow">الفصل 27 · من الكتاب الرسمي (فصل 20 في الكتاب)</p>
   <h1>unsafe ودوال بلا اسم: حين تعرف أكثر مما يثبته المترجم</h1>
   <p class="lede">
     المترجم يرفض كل ما لا يستطيع إثباته. أحيانًا تعرف أنت أن العملية صحيحة، وهو لا يرى الدليل.
@@ -88,7 +88,7 @@
 
 <p>العمليات الخمس هي:</p>
 <ol>
-  <li>قراءة قيمة من <code>raw pointer</code>، أو الكتابة فيها. سنشرح هذا في الدرس الثاني.</li>
+  <li>قراءة قيمة من <code>raw pointer</code>، أو الكتابة فيها. سنشرح هذا في الدرس <a href="#raw">الثاني</a>.</li>
   <li>استدعاء دالة مكتوب أمامها <code>unsafe</code>، لأن المكتبة لا تضمنها وحدها.</li>
   <li>قراءة متغيّر عام يمكن تعديله، اسمه <code>static mut</code>، أو تعديله.</li>
   <li>تنفيذ <code>trait</code> مكتوب أمامه <code>unsafe</code>.</li>
@@ -412,7 +412,7 @@ second: 2</div>
   <li><b>توقّع</b><span>هل يقبل المترجم هذا السطرين؟ <code>let p = &amp;5 as *const i32;</code> ثم <code>let v = *p;</code></span></li>
   <li><b>اشرح</b><span>لماذا لا يكفي أن تكتب <code>unsafe</code> حتى يصير الكود الخاطئ صحيحًا؟ أجب بجملة من عندك.</span></li>
   <li><b>أصلح</b><span>الدالة تحت السلّم تعيد <code>closure</code> تقرأ <code>step</code>. أصلحها بأقل تغيير، حتى تطبع 6.</span></li>
-  <li><b>عدّل</b><span>في مثال الدرس الثالث، اجعل <code>array</code> الدوال تحمل ثلاث عمليات. أضف دالة تزيد العدد واحدًا. على العدد 3 اطبع 6 ثم 9 ثم 4.</span></li>
+  <li><b>عدّل</b><span>في مثال الدرس <a href="#fn-pointer">الثالث</a>، اجعل <code>array</code> الدوال تحمل ثلاث عمليات. أضف دالة تزيد العدد واحدًا. على العدد 3 اطبع 6 ثم 9 ثم 4.</span></li>
   <li><b>ابنِ</b><span>اكتب دالة آمنة تقسم قائمة أعداد نصفين، وتعيد نصفين قابلين للتعديل. ضع <code>unsafe</code> في الداخل فقط. على <code>1 2 3 4 5</code> غيّر أول اليسار إلى 10 وأول اليمين إلى 40، ثم اطبع القائمة.</span></li>
   <li><b>انقل</b><span>اكتب دالة تعيد <code>closure</code> تعدّ من رقم تعطيه. ابدأ من 10، واستدع العدّاد ثلاث مرات، واطبع 11 ثم 12 ثم 13.</span></li>
 </ol>
@@ -519,7 +519,7 @@ fn main() {
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>اكتب دالة آمنة تأخذ قائمة قابلة للتعديل، وتبدّل أول عنصر بآخر عنصر. استعمل <code>raw pointer</code> في الداخل، واكتب تعليق <code>SAFETY</code> يقول لماذا الفهرسان داخل القائمة، ولماذا لا تتعارض الكتابتان.</p>
-  <p>ثم اكتب دالة تعيد عدّادًا، وشغّله ثلاث مرات. إن نسيت ما الذي لا يضمنه رقم المكان، فارجع إلى الدرس الثاني ثم عُد.</p>
+  <p>ثم اكتب دالة تعيد عدّادًا، وشغّله ثلاث مرات. إن نسيت ما الذي لا يضمنه رقم المكان، فارجع إلى الدرس <a href="#raw">الثاني</a> ثم عُد.</p>
 </div>
 
 <h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -550,7 +550,7 @@ fn main() {
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

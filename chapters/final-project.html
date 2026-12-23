@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المشروع الأخير: خادم ويب متعدد الـ threads | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل السابع والعشرون: خطة الخادم، والـ thread pool، وقراءة الـ request، والـ listener، والحدود التي يجب أن تضيفها قبل التشغيل، بمخرجات تشغيل حقيقية.">
+<meta name="description" content="الفصل الثامن والعشرون: خطة الخادم، والـ thread pool، وقراءة الـ request، والـ listener، والحدود التي يجب أن تضيفها قبل التشغيل، بمخرجات تشغيل حقيقية.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="المشروع الأخير: خادم ويب متعدد الـ threads | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل السابع والعشرون: خطة الخادم، والـ thread pool، وقراءة الـ request، والـ listener، والحدود التي يجب أن تضيفها قبل التشغيل، بمخرجات تشغيل حقيقية.">
+<meta property="og:description" content="الفصل الثامن والعشرون: خطة الخادم، والـ thread pool، وقراءة الـ request، والـ listener، والحدود التي يجب أن تضيفها قبل التشغيل، بمخرجات تشغيل حقيقية.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/final-project.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="المشروع الأخير: خادم ويب متعدد الـ threads | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل السابع والعشرون: خطة الخادم، والـ thread pool، وقراءة الـ request، والـ listener، والحدود التي يجب أن تضيفها قبل التشغيل، بمخرجات تشغيل حقيقية.">
+<meta name="twitter:description" content="الفصل الثامن والعشرون: خطة الخادم، والـ thread pool، وقراءة الـ request، والـ listener، والحدود التي يجب أن تضيفها قبل التشغيل، بمخرجات تشغيل حقيقية.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "المشروع الأخير: خادم ويب متعدد الـ threads", "description": "الفصل السابع والعشرون: خطة الخادم، والـ thread pool، وقراءة الـ request، والـ listener، والحدود التي يجب أن تضيفها قبل التشغيل، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/final-project.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "المشروع الأخير: خادم ويب متعدد الـ threads", "description": "الفصل الثامن والعشرون: خطة الخادم، والـ thread pool، وقراءة الـ request، والـ listener، والحدود التي يجب أن تضيفها قبل التشغيل، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/final-project.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 27 · من الكتاب الرسمي (فصل 21 في الكتاب)</p>
+  <p class="eyebrow">الفصل 28 · من الكتاب الرسمي (فصل 21 في الكتاب)</p>
   <h1>المشروع الأخير: برنامج يرد على المتصفح</h1>
   <p class="lede">
     حين تفتح صفحة في المتصفح، يرسل جهازك طلبًا إلى برنامج آخر ينتظر على جهاز بعيد.
@@ -103,7 +103,7 @@
   <p class="q">توقّع: لماذا نختبر قطعة قراءة النص قبل أن نفتح باب الشبكة؟</p>
   <details>
     <summary>لأن النص لا يمكن قراءته إلا بعد فتح الباب.</summary>
-    <p>لا. النص يمكن كتابته في البرنامج نفسه، كما سنفعل في الدرس الثالث. الشبكة ليست شرطًا لتجربة القراءة.</p>
+    <p>لا. النص يمكن كتابته في البرنامج نفسه، كما سنفعل في الدرس <a href="#request">الثالث</a>. الشبكة ليست شرطًا لتجربة القراءة.</p>
   </details>
   <details>
     <summary>حتى إن فشلت القراءة، نعرف أن الخطأ فيها، لا في الشبكة.</summary>
@@ -471,7 +471,7 @@ body: hello</div>
 <ol>
   <li><code>bind("127.0.0.1:0")</code> يحجز <code>address</code> محلّيًا ومنفذًا يختاره النظام.</li>
   <li><code>local_addr</code> يسأل: أي <code>address</code> صار محجوزًا؟ والطباعة تكتفي برقم الجهاز، فتظهر <code>listening on 127.0.0.1</code>.</li>
-  <li>العميل يرسل <code>GET /hello HTTP/1.1</code>. هذا هو النص الذي شرحناه في الدرس الثالث.</li>
+  <li>العميل يرسل <code>GET /hello HTTP/1.1</code>. هذا هو النص الذي شرحناه في الدرس <a href="#request">الثالث</a>.</li>
   <li><code>accept</code> يعيد المحادثة. ثم تقرأ <code>handle</code> أول 256 بايت على الأكثر، وتحوّلها إلى نص.</li>
   <li>إن بدأ السطر الأول بـ <code>GET /hello </code>، صار الجسم <code>hello</code>. وإلا صار الجسم <code>home</code>.</li>
   <li>الرد يحمل سطر الحالة، ثم طول الجسم، ثم سطرًا فارغًا، ثم الجسم. لذلك قرأ العميل <code>HTTP/1.1 200 OK</code> ثم <code>hello</code>.</li>
@@ -519,7 +519,7 @@ body: hello</div>
     // hand each connection to a worker
 }</code></pre>
 
-<p>كل دورة تعطيك محادثة جديدة. وبدل أن تعالجها بنفسك فورًا، تسلّمها إلى مجموعة العمال من الدرس الثاني.</p>
+<p>كل دورة تعطيك محادثة جديدة. وبدل أن تعالجها بنفسك فورًا، تسلّمها إلى مجموعة العمال من الدرس <a href="#pool">الثاني</a>.</p>
 <p>التعليق في السطر الإنجليزي معناه: سلّم كل اتصال إلى عامل. لم نضع هذا السطر في برنامج موثّق هنا، لأنه يجمع القطع ولم يُختبر في هذا الفصل كبرنامج واحد.</p>
 
 <p>حين يبقى الخادم يعمل، تظهر ثلاثة أخطار لم تظهر في المحادثة الواحدة:</p>
@@ -549,7 +549,7 @@ body: hello</div>
   <li><b>أصلح</b><span>الدالة تحت السلّم تستعمل <code>unwrap</code> على طلب قد يكون ناقصًا. أصلحها حتى تعيد خطأ بدل أن تتوقف.</span></li>
   <li><b>عدّل</b><span>أضف إلى <code>response</code> مسارًا اسمه <code>/boom</code> يعيد سطر الحالة <code>HTTP/1.1 500 INTERNAL SERVER ERROR</code>.</span></li>
   <li><b>ابنِ</b><span>أنشئ عاملين، وأرسل إليهما الأعداد 1 و 2 و 3 و 4. اجمع ما أخذه العاملان، واطبع <code>total: 10</code>.</span></li>
-  <li><b>انقل</b><span>حوّل <code>parse</code> من الدرس الثالث إلى دالة تعيد <code>Result</code>. لكل نقص رسالة: فارغ، أو لا مسار، أو لا رقم قواعد، أو رقم غير مناسب.</span></li>
+  <li><b>انقل</b><span>حوّل <code>parse</code> من الدرس <a href="#request">الثالث</a> إلى دالة تعيد <code>Result</code>. لكل نقص رسالة: فارغ، أو لا مسار، أو لا رقم قواعد، أو رقم غير مناسب.</span></li>
 </ol>
 
 <p>التمرين الثالث، بشيفرته التي قد تتوقف:</p>
@@ -688,7 +688,7 @@ rejected: bad version: SMTP/1.1</div>
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>اكتب برنامجًا يحجز <code>127.0.0.1:0</code>، ويستقبل اتصالين. سلّم كل اتصال إلى مجموعة بعاملين.</p>
   <p>اجعل الرد على الطلب الأول يحمل <code>hello</code>، وعلى الثاني يحمل <code>home</code>. ثم اطبع الردّين بعد إغلاق المجموعة.</p>
-  <p>إن نسيت لماذا ينتظر التحرير العمال، فارجع إلى الدرس الثاني ثم عُد.</p>
+  <p>إن نسيت لماذا ينتظر التحرير العمال، فارجع إلى الدرس <a href="#pool">الثاني</a> ثم عُد.</p>
 </div>
 
 <h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -720,7 +720,7 @@ rejected: bad version: SMTP/1.1</div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

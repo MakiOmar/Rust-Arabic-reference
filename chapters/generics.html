@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>generics: دالة واحدة تعمل على أنواع كثيرة | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل الثاني عشر: معامل النوع في الدوال والـ structs والـ enums، والقيد، ولماذا لا ثمن للأداء.">
+<meta name="description" content="الفصل الثالث عشر: معامل النوع في الدوال والـ structs والـ enums، والقيد، ولماذا لا ثمن للأداء.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="generics: دالة واحدة تعمل على أنواع كثيرة | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل الثاني عشر: معامل النوع في الدوال والـ structs والـ enums، والقيد، ولماذا لا ثمن للأداء.">
+<meta property="og:description" content="الفصل الثالث عشر: معامل النوع في الدوال والـ structs والـ enums، والقيد، ولماذا لا ثمن للأداء.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/generics.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="generics: دالة واحدة تعمل على أنواع كثيرة | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل الثاني عشر: معامل النوع في الدوال والـ structs والـ enums، والقيد، ولماذا لا ثمن للأداء.">
+<meta name="twitter:description" content="الفصل الثالث عشر: معامل النوع في الدوال والـ structs والـ enums، والقيد، ولماذا لا ثمن للأداء.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "generics: دالة واحدة تعمل على أنواع كثيرة", "description": "الفصل الثاني عشر: معامل النوع في الدوال والـ structs والـ enums، والقيد، ولماذا لا ثمن للأداء.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/generics.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "generics: دالة واحدة تعمل على أنواع كثيرة", "description": "الفصل الثالث عشر: معامل النوع في الدوال والـ structs والـ enums، والقيد، ولماذا لا ثمن للأداء.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/generics.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 12 · generics</p>
+  <p class="eyebrow">الفصل 13 · generics</p>
   <h1>دالة واحدة تعمل على أنواع كثيرة</h1>
   <p class="lede">
     تريد أول عنصر من قائمة أعداد، وأول عنصر من قائمة نصوص. العمل واحد، والنوع مختلف.
@@ -174,7 +174,7 @@ None</div>
 </div>
 
 <p>ولاحظ ما لم تفعله الدالة: لم تقارن عنصرين، ولم تجمعهما، ولم تطبعهما. أخذت عنصرًا وأعادت إشارة إليه.</p>
-<p>هذا مهم. ما دام العمل لا يحتاج معرفة خاصة بالنوع، فالاسم المفتوح يكفي. وإن احتجت مقارنة، فستطلب شرطًا، وهذا موضوع الدرس الخامس.</p>
+<p>هذا مهم. ما دام العمل لا يحتاج معرفة خاصة بالنوع، فالاسم المفتوح يكفي. وإن احتجت مقارنة، فستطلب شرطًا، وهذا موضوع الدرس <a href="#bound">الخامس</a>.</p>
 
 <h2 id="struct">3. نوع مفتوح داخل <bdi>struct</bdi><a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف يصير الـ <code>field</code> (الحقل) من نوع لم يُحدَّد بعد، وكيف تضيف دالة لكل الأنواع أو لنوع واحد.</p>
@@ -403,7 +403,7 @@ For more information about this error, try `rustc --explain E0369`.</div>
   <li><b>اشرح</b><span>لماذا لا تحتاج دالة أول عنصر إلى شرط على <code>T</code>، بينما تحتاج دالة الأكبر إلى شرط؟</span></li>
   <li><b>أصلح</b><span>أضف دالة <code>last</code> تعيد آخر عنصر، أو تعلن الغياب إن كانت القائمة فارغة. لا تضع شرطًا على النوع. اطبع النتيجة لقائمة <code>10</code> ثم <code>20</code> ثم <code>30</code>، ولقائمة فارغة.</span></li>
   <li><b>عدّل</b><span>اجعل <code>Point</code> تحمل نوعين مختلفين: <code>x</code> من نوع، و <code>y</code> من نوع آخر. ابنِ نقطة فيها العدد <code>5</code> والعدد <code>1.5</code>، ثم اطبع القيمتين.</span></li>
-  <li><b>ابنِ</b><span>اكتب <code>Maybe</code> كما في الدرس الرابع، وأضف دالة تعيد القيمة إن وُجدت، أو تعيد بديلًا تعطيه أنت. جرّبها على قيمة موجودة وعلى غياب، واطبع النتيجتين.</span></li>
+  <li><b>ابنِ</b><span>اكتب <code>Maybe</code> كما في الدرس <a href="#enum">الرابع</a>، وأضف دالة تعيد القيمة إن وُجدت، أو تعيد بديلًا تعطيه أنت. جرّبها على قيمة موجودة وعلى غياب، واطبع النتيجتين.</span></li>
 </ol>
 
 <details class="hint">
@@ -493,7 +493,7 @@ For more information about this error, try `rustc --explain E0369`.</div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

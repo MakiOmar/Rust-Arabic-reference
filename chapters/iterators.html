@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>iterators، closures: حلقة مكتوبة في سطر | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل السابع عشر: الـ closure، والـ iterator، والسلسلة، والكسل المقصود، بمخرجات تشغيل حقيقية.">
+<meta name="description" content="الفصل الثامن عشر: الـ closure، والـ iterator، والسلسلة، والكسل المقصود، بمخرجات تشغيل حقيقية.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="iterators، closures: حلقة مكتوبة في سطر | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل السابع عشر: الـ closure، والـ iterator، والسلسلة، والكسل المقصود، بمخرجات تشغيل حقيقية.">
+<meta property="og:description" content="الفصل الثامن عشر: الـ closure، والـ iterator، والسلسلة، والكسل المقصود، بمخرجات تشغيل حقيقية.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/iterators.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="iterators، closures: حلقة مكتوبة في سطر | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل السابع عشر: الـ closure، والـ iterator، والسلسلة، والكسل المقصود، بمخرجات تشغيل حقيقية.">
+<meta name="twitter:description" content="الفصل الثامن عشر: الـ closure، والـ iterator، والسلسلة، والكسل المقصود، بمخرجات تشغيل حقيقية.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "iterators، closures: حلقة مكتوبة في سطر", "description": "الفصل السابع عشر: الـ closure، والـ iterator، والسلسلة، والكسل المقصود، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/iterators.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "iterators، closures: حلقة مكتوبة في سطر", "description": "الفصل الثامن عشر: الـ closure، والـ iterator، والسلسلة، والكسل المقصود، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/iterators.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 17 · من الكتاب الرسمي (فصل 13 في الكتاب)</p>
+  <p class="eyebrow">الفصل 18 · من الكتاب الرسمي (فصل 13 في الكتاب)</p>
   <h1>iterators، closures: من الحلقة إلى السطر</h1>
   <p class="lede">
     تعرف الحلقة <code>for</code>: تمر على كل عنصر، وتنفّذ عملًا. هذا الفصل لا يلغي تلك الحلقة.
@@ -514,7 +514,7 @@ alpha length: 5</div>
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>خذ دالة <code>search</code> من الفصل السابق. أعد كتابتها بسلسلة: <code>iter</code>، ثم <code>filter</code>، ثم <code>collect</code>. أبقِ التوقيع كما هو.</p>
   <p>ثم أعد الاختبارات التي تتحقق من وجود الكلمة ومن غيابها. إن بقي الناتج نفسه، فالتحويل نجح.</p>
-  <p>إن نسيت ترتيب الخطوات، فارجع إلى الدرس الرابع ثم أكمل.</p>
+  <p>إن نسيت ترتيب الخطوات، فارجع إلى الدرس <a href="#chain">الرابع</a> ثم أكمل.</p>
 </div>
 
 <h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -551,7 +551,7 @@ alpha length: 5</div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>macros: كود يكتب كودًا | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل الثالث والعشرون: لماذا الـ macro لا دالة، وقواعد macro_rules، والتكرار، وعدة قواعد، وتوليد نوع كامل، بمخرجات تشغيل حقيقية.">
+<meta name="description" content="الفصل الرابع والعشرون: لماذا الـ macro لا دالة، وقواعد macro_rules، والتكرار، وعدة قواعد، وتوليد نوع كامل، بمخرجات تشغيل حقيقية.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="macros: كود يكتب كودًا | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل الثالث والعشرون: لماذا الـ macro لا دالة، وقواعد macro_rules، والتكرار، وعدة قواعد، وتوليد نوع كامل، بمخرجات تشغيل حقيقية.">
+<meta property="og:description" content="الفصل الرابع والعشرون: لماذا الـ macro لا دالة، وقواعد macro_rules، والتكرار، وعدة قواعد، وتوليد نوع كامل، بمخرجات تشغيل حقيقية.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/macros.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="macros: كود يكتب كودًا | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل الثالث والعشرون: لماذا الـ macro لا دالة، وقواعد macro_rules، والتكرار، وعدة قواعد، وتوليد نوع كامل، بمخرجات تشغيل حقيقية.">
+<meta name="twitter:description" content="الفصل الرابع والعشرون: لماذا الـ macro لا دالة، وقواعد macro_rules، والتكرار، وعدة قواعد، وتوليد نوع كامل، بمخرجات تشغيل حقيقية.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "macros: كود يكتب كودًا", "description": "الفصل الثالث والعشرون: لماذا الـ macro لا دالة، وقواعد macro_rules، والتكرار، وعدة قواعد، وتوليد نوع كامل، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/macros.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "macros: كود يكتب كودًا", "description": "الفصل الرابع والعشرون: لماذا الـ macro لا دالة، وقواعد macro_rules، والتكرار، وعدة قواعد، وتوليد نوع كامل، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/macros.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 23 · من الكتاب الرسمي (فصل 20 في الكتاب)</p>
+  <p class="eyebrow">الفصل 24 · من الكتاب الرسمي (فصل 20 في الكتاب)</p>
   <h1>الماكرو: شيفرة تكتب شيفرة</h1>
   <p class="lede">
     كل <code>println!</code> كتبتها حتى الآن لم تكن دالة. هذا الفصل يقول لماذا احتجنا هذا الشكل،
@@ -508,7 +508,7 @@ fn main() {
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>اكتب ماكرو اسمه <code>table!</code> يقبل <code>tuple</code> (الصف) من أعداد، ويفصل بينها بفواصل. يطبع كل <code>tuple</code> بين قوسين.</p>
   <p>يجب أن يعمل مع <code>tuple</code> واحد. ويجب أن يرفض النداء الفارغ، لأن القاعدة تطلب عنصرًا واحدًا على الأقل.</p>
-  <p>إن نسيت معنى النجمة <code>*</code>، فارجع إلى الدرس الثاني. ومعنى <code>+</code> في حل التمرين السادس.</p>
+  <p>إن نسيت معنى النجمة <code>*</code>، فارجع إلى الدرس <a href="#rules">الثاني</a>. ومعنى <code>+</code> في حل التمرين السادس.</p>
 </div>
 
 <h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -540,7 +540,7 @@ fn main() {
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

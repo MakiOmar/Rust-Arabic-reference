@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>async: انتظار بلا خيط إضافي | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل الخامس والعشرون: لماذا async، والـ Future الذي لا يعمل حتى يُسأل، ومشغّل block_on مكتوب بخط اليد، والـ await، والـ Result داخله، وحدود المكتبة القياسية.">
+<meta name="description" content="الفصل السادس والعشرون: لماذا async، والـ Future الذي لا يعمل حتى يُسأل، ومشغّل block_on مكتوب بخط اليد، والـ await، والـ Result داخله، وحدود المكتبة القياسية.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="async: انتظار بلا خيط إضافي | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل الخامس والعشرون: لماذا async، والـ Future الذي لا يعمل حتى يُسأل، ومشغّل block_on مكتوب بخط اليد، والـ await، والـ Result داخله، وحدود المكتبة القياسية.">
+<meta property="og:description" content="الفصل السادس والعشرون: لماذا async، والـ Future الذي لا يعمل حتى يُسأل، ومشغّل block_on مكتوب بخط اليد، والـ await، والـ Result داخله، وحدود المكتبة القياسية.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/async.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="async: انتظار بلا خيط إضافي | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل الخامس والعشرون: لماذا async، والـ Future الذي لا يعمل حتى يُسأل، ومشغّل block_on مكتوب بخط اليد، والـ await، والـ Result داخله، وحدود المكتبة القياسية.">
+<meta name="twitter:description" content="الفصل السادس والعشرون: لماذا async، والـ Future الذي لا يعمل حتى يُسأل، ومشغّل block_on مكتوب بخط اليد، والـ await، والـ Result داخله، وحدود المكتبة القياسية.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "async: انتظار بلا خيط إضافي", "description": "الفصل الخامس والعشرون: لماذا async، والـ Future الذي لا يعمل حتى يُسأل، ومشغّل block_on مكتوب بخط اليد، والـ await، والـ Result داخله، وحدود المكتبة القياسية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/async.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "async: انتظار بلا خيط إضافي", "description": "الفصل السادس والعشرون: لماذا async، والـ Future الذي لا يعمل حتى يُسأل، ومشغّل block_on مكتوب بخط اليد، والـ await، والـ Result داخله، وحدود المكتبة القياسية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/async.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 25 · من الكتاب الرسمي (فصل 17 في الكتاب)</p>
+  <p class="eyebrow">الفصل 26 · من الكتاب الرسمي (فصل 17 في الكتاب)</p>
   <h1>async: انتظار بلا أن يقف البرنامج كله</h1>
   <p class="lede">
     برنامجك أحيانًا ينتظر الشبكة أو القرص، ولا يحسب شيئًا في تلك اللحظة.
@@ -153,7 +153,7 @@
 <p>لذلك <code>double(21)</code> لا يعيد 42. هو يعيد <code>Future</code>، وقيمة هذا العمل حين يكتمل تكون 42.</p>
 
 <p>هذا برنامج كامل. فيه دوال كثيرة فوق <code>main</code>. لا تقرأها كلها الآن.</p>
-<p>انظر إلى <code>main</code> وإلى المخرجات. سنشرح الدوال التي تسأل العمل في الدرس الثالث.</p>
+<p>انظر إلى <code>main</code> وإلى المخرجات. سنشرح الدوال التي تسأل العمل في الدرس <a href="#executor">الثالث</a>.</p>
 
 <figure class="code" id="block-160-async-first">
   <div class="code__bar"><span class="code__name">code/chapters/160-async-first.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -287,7 +287,7 @@ value: 42</div>
 <p><code>Pin</code> (تثبيت المكان) هو النوع الذي يقول: هذه القيمة لن تُنقل بعد الآن. ثم إن <code>poll</code> يطلب هذا التثبيت.</p>
 <p>الدالة العادية لا تحتاج ذلك، لأنها تعمل حتى تنتهي، ولا تتوقف في الوسط ثم تُستأنف.</p>
 
-<p>المثال التالي يستعمل المشغّل نفسه، مع دوال تنتظر بعضها. علامة <code>.await</code> ستُشرح في الدرس الرابع.</p>
+<p>المثال التالي يستعمل المشغّل نفسه، مع دوال تنتظر بعضها. علامة <code>.await</code> ستُشرح في الدرس <a href="#await">الرابع</a>.</p>
 <p>هنا معناها فقط: اسأل هذا العمل حتى يكتمل، ثم خذ قيمته.</p>
 
 <figure class="code" id="block-161-async-await">
@@ -538,7 +538,7 @@ Err("empty")</div>
 <h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة نوع إلى سلسلة انتظار.</p>
 
-<p>حاول أولًا دون أن تفتح الحلول. انسخ <code>block_on</code> من الدرس الثالث حين يطلب التمرين تشغيل عمل.</p>
+<p>حاول أولًا دون أن تفتح الحلول. انسخ <code>block_on</code> من الدرس <a href="#executor">الثالث</a> حين يطلب التمرين تشغيل عمل.</p>
 
 <ol class="ladder">
   <li><b>توقّع</b><span>ما نوع القيمة التي يعيدها <code>work()</code> إن كان التوقيع <code>async fn work() -&gt; u32</code>؟</span></li>
@@ -579,7 +579,7 @@ fn main() {
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
   <p>شغّل العمل بالمشغّل: <code>let value = block_on(work());</code>.</p>
-  <p>انسخ <code>block_on</code> ودالة المنبّه من الدرس الثالث إلى الملف. بعدها تُطبع 7.</p>
+  <p>انسخ <code>block_on</code> ودالة المنبّه من الدرس <a href="#executor">الثالث</a> إلى الملف. بعدها تُطبع 7.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
@@ -640,7 +640,7 @@ fn main() {
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>اكتب <code>async fn</code> تعيد <code>Result&lt;String, String&gt;</code>. انتظر داخلها دالتين أخريين، واستعمل <code>?</code> في واحدة منهما.</p>
   <p>شغّلها بالمشغّل، واطبع النتيجة في حال النجاح وفي حال الخطأ.</p>
-  <p>إن نسيت لماذا يُثبَّت العمل قبل السؤال، فارجع إلى الدرس الثالث ثم عُد. الرجوع ليس غشًّا.</p>
+  <p>إن نسيت لماذا يُثبَّت العمل قبل السؤال، فارجع إلى الدرس <a href="#executor">الثالث</a> ثم عُد. الرجوع ليس غشًّا.</p>
 </div>
 
 <h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -673,7 +673,7 @@ fn main() {
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

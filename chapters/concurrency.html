@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>concurrency: خطوتان في الوقت نفسه | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل العشرون: الـ thread، والـ move، والـ channel، والـ Arc والـ Mutex، والـ scope، وخاصيتا Send والـ Sync، بمخرجات تشغيل حقيقية.">
+<meta name="description" content="الفصل الحادي والعشرون: الـ thread، والـ move، والـ channel، والـ Arc والـ Mutex، والـ scope، وخاصيتا Send والـ Sync، بمخرجات تشغيل حقيقية.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="concurrency: خطوتان في الوقت نفسه | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل العشرون: الـ thread، والـ move، والـ channel، والـ Arc والـ Mutex، والـ scope، وخاصيتا Send والـ Sync، بمخرجات تشغيل حقيقية.">
+<meta property="og:description" content="الفصل الحادي والعشرون: الـ thread، والـ move، والـ channel، والـ Arc والـ Mutex، والـ scope، وخاصيتا Send والـ Sync، بمخرجات تشغيل حقيقية.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/concurrency.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="concurrency: خطوتان في الوقت نفسه | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل العشرون: الـ thread، والـ move، والـ channel، والـ Arc والـ Mutex، والـ scope، وخاصيتا Send والـ Sync، بمخرجات تشغيل حقيقية.">
+<meta name="twitter:description" content="الفصل الحادي والعشرون: الـ thread، والـ move، والـ channel، والـ Arc والـ Mutex، والـ scope، وخاصيتا Send والـ Sync، بمخرجات تشغيل حقيقية.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "concurrency: خطوتان في الوقت نفسه", "description": "الفصل العشرون: الـ thread، والـ move، والـ channel، والـ Arc والـ Mutex، والـ scope، وخاصيتا Send والـ Sync، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/concurrency.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "concurrency: خطوتان في الوقت نفسه", "description": "الفصل الحادي والعشرون: الـ thread، والـ move، والـ channel، والـ Arc والـ Mutex، والـ scope، وخاصيتا Send والـ Sync، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/concurrency.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 20 · من الكتاب الرسمي (فصل 16 في الكتاب)</p>
+  <p class="eyebrow">الفصل 21 · من الكتاب الرسمي (فصل 16 في الكتاب)</p>
   <h1>concurrency: عملان في الوقت نفسه</h1>
   <p class="lede">
     حتى الآن ينفّذ برنامجك سطرًا بعد سطر. أحيانًا تريد عملين في الوقت نفسه: انتظار، وحساب.
@@ -354,7 +354,7 @@ fn main() {
   </details>
   <details>
     <summary>يرفض المترجم الكود، لأن <code>Rc</code> لا يُرسل إلى thread آخر.</summary>
-    <p>نعم. الخاصية الناقصة اسمها <code>Send</code>، وستراها في الدرس السابع. البديل هنا <code>Arc</code>.</p>
+    <p>نعم. الخاصية الناقصة اسمها <code>Send</code>، وستراها في الدرس <a href="#send">السابع</a>. البديل هنا <code>Arc</code>.</p>
   </details>
   <details>
     <summary>يتوقف البرنامج عند أول زيادة.</summary>
@@ -655,7 +655,7 @@ waited at least 10ms: true</div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الحزم والوحدات | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل التاسع: الحزمة والـ crate والـ module، و pub، والمسارات، ورسالة الوحدة الخاصة.">
+<meta name="description" content="الفصل العاشر: الحزمة والـ crate والـ module، و pub، والمسارات، ورسالة الوحدة الخاصة.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="الحزم والوحدات | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل التاسع: الحزمة والـ crate والـ module، و pub، والمسارات، ورسالة الوحدة الخاصة.">
+<meta property="og:description" content="الفصل العاشر: الحزمة والـ crate والـ module، و pub، والمسارات، ورسالة الوحدة الخاصة.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/modules.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="الحزم والوحدات | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل التاسع: الحزمة والـ crate والـ module، و pub، والمسارات، ورسالة الوحدة الخاصة.">
+<meta name="twitter:description" content="الفصل العاشر: الحزمة والـ crate والـ module، و pub، والمسارات، ورسالة الوحدة الخاصة.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "الحزم والوحدات", "description": "الفصل التاسع: الحزمة والـ crate والـ module، و pub، والمسارات، ورسالة الوحدة الخاصة.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/modules.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "الحزم والوحدات", "description": "الفصل العاشر: الحزمة والـ crate والـ module، و pub، والمسارات، ورسالة الوحدة الخاصة.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/modules.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 09 · من الكتاب الرسمي (فصل 7 في الكتاب)</p>
+  <p class="eyebrow">الفصل 10 · من الكتاب الرسمي (فصل 7 في الكتاب)</p>
   <h1>تقسيم المشروع: الحزمة والوحدات</h1>
   <p class="lede">
     ما دام البرنامج صغيرًا، يكفي ملف واحد. حين تكثر الدوال، يصير الملف صعب القراءة، ويصير سهلًا أن تنادي شيئًا من مكان لا يخصّه.
@@ -178,7 +178,7 @@ fn main() {
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>فتح الدالة ونسيان الوحدة التي تحملها. أو فتح الوحدة ونسيان الدالة. الرسالة في الدرس الرابع تسمّي الدرجة المغلقة.</p>
+  <p>فتح الدالة ونسيان الوحدة التي تحملها. أو فتح الوحدة ونسيان الدالة. الرسالة في الدرس <a href="#error">الرابع</a> تسمّي الدرجة المغلقة.</p>
 </div>
 
 <h2 id="paths">3. المسارات<a class="anchor" href="#paths" aria-hidden="true">#</a></h2>
@@ -333,7 +333,7 @@ fn main() {
     a::f();
 }</code></pre>
 
-<p>التمرين الثالث يعيد كود رسالة الخطأ في الدرس الرابع: وحدة <code>hosting</code> خاصّة، والنداء من <code>main</code>.</p>
+<p>التمرين الثالث يعيد كود رسالة الخطأ في الدرس <a href="#error">الرابع</a>: وحدة <code>hosting</code> خاصّة، والنداء من <code>main</code>.</p>
 
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يعمل كود التمرين الأول؟ إن رفضه المترجم، فما الاسم المغلق؟</span></li>
@@ -494,7 +494,7 @@ items: ["first", "second"]</div>
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>ارجع إلى لعبة التخمين في <a href="guessing-game.html">الفصل الخامس</a>. قسّمها إلى وحدتين: وحدة تقرأ سطرًا وتحوّله إلى عدد، ووحدة تقارن التخمين بالرقم السرّي. واجعل <code>main</code> ينادي الوحدتين فقط.</p>
-  <p>إن نسيت شكل المسار، فارجع إلى الدرس الثالث ثم عُد.</p>
+  <p>إن نسيت شكل المسار، فارجع إلى الدرس <a href="#paths">الثالث</a> ثم عُد.</p>
 </div>
 
 <h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
@@ -531,7 +531,7 @@ items: ["first", "second"]</div>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lifetime: إلى متى يظل الـ reference صالحًا | مرجع Rust بالعربية</title>
-<meta name="description" content="الفصل الرابع عشر: كتابة العمر في الدوال والـ structs، ومعنى 'a، و'static، وقواعد الإغفال.">
+<meta name="description" content="الفصل الخامس عشر: كتابة العمر في الدوال والـ structs، ومعنى 'a، و'static، وقواعد الإغفال.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="lifetime: إلى متى يظل الـ reference صالحًا | مرجع Rust بالعربية">
-<meta property="og:description" content="الفصل الرابع عشر: كتابة العمر في الدوال والـ structs، ومعنى 'a، و'static، وقواعد الإغفال.">
+<meta property="og:description" content="الفصل الخامس عشر: كتابة العمر في الدوال والـ structs، ومعنى 'a، و'static، وقواعد الإغفال.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
 <link rel="canonical" href="https://rust.itqandev.com/chapters/lifetimes.html">
@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="lifetime: إلى متى يظل الـ reference صالحًا | مرجع Rust بالعربية">
-<meta name="twitter:description" content="الفصل الرابع عشر: كتابة العمر في الدوال والـ structs، ومعنى &#x27;a، و&#x27;static، وقواعد الإغفال.">
+<meta name="twitter:description" content="الفصل الخامس عشر: كتابة العمر في الدوال والـ structs، ومعنى &#x27;a، و&#x27;static، وقواعد الإغفال.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "lifetime: إلى متى يظل الـ reference صالحًا", "description": "الفصل الرابع عشر: كتابة العمر في الدوال والـ structs، ومعنى 'a، و'static، وقواعد الإغفال.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/lifetimes.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "lifetime: إلى متى يظل الـ reference صالحًا", "description": "الفصل الخامس عشر: كتابة العمر في الدوال والـ structs، ومعنى 'a، و'static، وقواعد الإغفال.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/lifetimes.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -55,7 +55,7 @@
 <div class="shell">
 <main id="main">
 <header class="chapter-head">
-  <p class="eyebrow">الفصل 14 · <bdi>lifetime</bdi></p>
+  <p class="eyebrow">الفصل 15 · <bdi>lifetime</bdi></p>
   <h1>إلى متى تبقى الإشارة صالحة؟</h1>
   <p class="lede">
     الإشارة تدلّ على قيمة يملكها اسم آخر. فإن انتهت القيمة وبقيت الإشارة، صار النظر إليها خطرًا.
@@ -402,7 +402,7 @@ For more information about this error, try `rustc --explain E0597`.</div>
   <li><b>إن وُجد <code>&amp;self</code>، أخذت النتيجة رباطه.</b><span>الدالة التي تقرأ النوع وتعيد جزءًا منه تربط النتيجة بصاحبها.</span></li>
 </ol>
 
-<p>إن بقي معاملان بلا <code>self</code>، ولم يبق رباط واحد فقط، فالمترجم لا يختار. يطلب منك أن تكتب الرباط. هذا سبب وجود الدرس الثالث.</p>
+<p>إن بقي معاملان بلا <code>self</code>، ولم يبق رباط واحد فقط، فالمترجم لا يختار. يطلب منك أن تكتب الرباط. هذا سبب وجود الدرس <a href="#syntax">الثالث</a>.</p>
 
 <p><code>'static</code> اسم جاهز لرباط خاص: القيمة المشار إليها تبقى مدة البرنامج كله. النص المكتوب داخل الكود من هذا النوع، مثل <code>"قصير"</code>.</p>
 <p>لا تعط <code>'static</code> لقيمة أنشأتها داخل دالة. تلك القيمة تنتهي مع نهاية الدالة، والاسم الطويل لا يغيّر ذلك.</p>
@@ -579,7 +579,7 @@ impl&lt;'a&gt; Sentence&lt;'a&gt; {
 
 <details>
   <summary>حل التمرين السادس: رباط لكل استدعاء</summary>
-  <p>هذا هو البرنامج نفسه الذي قرأته في الدرس الثامن. <a class="ref-block" href="#block-191-hrtb">(انظر الكتلة <code>code/chapters/191-hrtb.rs</code>&#8288;)</a></p>
+  <p>هذا هو البرنامج نفسه الذي قرأته في الدرس <a href="#hrtb">الثامن</a>. <a class="ref-block" href="#block-191-hrtb">(انظر الكتلة <code>code/chapters/191-hrtb.rs</code>&#8288;)</a></p>
   <p>الدالة تطلب العمل بشرط الرباط لكل استدعاء، ثم تمرّر النص الذي وصلها. أول كلمة من <code>alpha beta</code> هي <code>alpha</code>.</p>
 </details>
 
@@ -628,7 +628,7 @@ impl&lt;'a&gt; Sentence&lt;'a&gt; {
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <span>مرجع Rust بالعربية — نسخة مكتمل، 28 فصلًا مكتملة.</span>
+    <span>مرجع Rust بالعربية — نسخة مكتمل، 29 فصلًا مكتملة.</span>
     <span>كل مثال هنا مرّ على <code>rustc</code>، <code>clippy</code>، <code>rustfmt</code> قبل النشر. آخر تحقق: 23 ديسمبر 2026.</span>
     <span class="grow"><a href="../glossary.html">المصطلحات</a> · <a href="../about.html">كيف بُني هذا المرجع</a></span>
   </div>
