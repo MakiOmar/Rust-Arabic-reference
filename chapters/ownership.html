@@ -96,6 +96,7 @@ let s2 = s1;</code></pre>
 </div>
 
 <p>قبل أن نسمّي هذا الشيء، لاحظ ما فعله المترجم: لم ينتظر حتى يعمل البرنامج ويفشل، بل أوقفه قبل التشغيل.</p>
+<p>وفي الرسالة كلمتان من فصل لاحق: <code>Copy</code>، <code>trait</code>، وكلتاهما في الفصل الثالث عشر (<bdi>trait</bdi>). لا تحتاجهما لقراءة الرسالة: يكفي أن تعرف أن <code>String</code> لا تُنسخ تلقائيًا.</p>
 
 <div class="two">
   <div><b>في C</b><span>أنت تحرّر بيدك. حرية كاملة، وثمنها خطأ واحد يفسد كل شيء.</span></div>
@@ -177,7 +178,7 @@ For more information about this error, try `rustc --explain E0382`.</div>
     <p>لا. المترجم لا ينتظر ذلك، ولا يعرف حجم الذاكرة عندك وقت الترجمة.</p>
   </details>
   <details>
-    <summary>حين تخرج القيمة من نطاقها، أو تنتقل ملكيتها إلى متغيّر آخر.</summary>
+    <summary>حين تخرج القيمة من نطاق مالكها.</summary>
     <p>نعم. هاتان اللحظتان فقط، وكلتاهما معروفة للمترجم قبل التشغيل.</p>
   </details>
   <details>
@@ -382,16 +383,22 @@ i32      = 4 bytes</div>
   <div class="code__bar"><span class="code__name">code/chapters/04-string-heap.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut s = String::from("ownership");
-    println!("{s} (len = {}, capacity = {})", s.len(), s.capacity());
+    println!("start: len = {}, capacity = {}", s.len(), s.capacity());
 
     s.push_str(" in rust");
-    println!("{s} (len = {})", s.len());
+    println!(
+        "after push: len = {}, capacity = {}",
+        s.len(),
+        s.capacity()
+    );
 }</code></pre>
-  <div class="code__out"><bdi>ownership</bdi> (len = 9, capacity = 9)
-<bdi>ownership</bdi> in rust (len = 17)</div>
+  <div class="code__out">start: len = 9, capacity = 9
+after push: len = 17, capacity = 18</div>
 </figure>
 
-<p>المثال يطبع الطول والسعة قبل النمو وبعده. لاحظ أن السعة أكبر من الطول: الـ <code>allocator</code> حجز مساحة إضافية حتى لا يطلب من جديد عند كل حرف.</p>
+<p>المثال يطبع الطول والسعة قبل النمو وبعده. قبل النمو الطول تسعة والسعة تسعة، أي أن كل ما حُجز مستخدم.</p>
+<p>وبعد إضافة ثمانية حروف صار الطول سبعة عشر. لو بقي الحجز تسعة لاحتاج كل حرف إلى طلب جديد، فطلب الـ <code>allocator</code> ضعف السعة: ثمانية عشر.</p>
+<p>ولهذا تكون السعة بعد النمو أكبر من الطول: مساحة احتياطية تُدفع مرة واحدة، ثم يُضاف فيها بلا طلب حتى تمتلئ.</p>
 
 <h2 id="move">7. ماذا يحدث في <bdi>move</bdi>؟<a class="anchor" href="#move" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ما ينتقل عند الإسناد، وما لا ينتقل، ولماذا يمنعه المترجم.</p>
@@ -692,7 +699,7 @@ fn calculate_length(s: &amp;String) -&gt; usize {
 <p>هذه هي <code>borrow</code> (الاستعارة) بالمعنى الحرفي: تُعاد إلى صاحبها، ولا تُستهلك.</p>
 <p>والتوقيع الأفضل هو <code>&amp;str</code> لا <code>&amp;String</code>، لأن <code>&amp;str</code> تقبل <code>String</code> والنص الحرفي معًا.</p>
 
-<h2 id="mut-borrow">12. لماذا <bdi>reference</bdi> واحد فقط في كل لحظة؟<a class="anchor" href="#mut-borrow" aria-hidden="true">#</a></h2>
+<h2 id="mut-borrow">12. لماذا <code>&amp;mut</code> واحد فقط في كل لحظة؟<a class="anchor" href="#mut-borrow" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> قاعدة الـ references القابلة للتغيير، والسبب الذي جعلها بهذه الصرامة.</p>
 
 <p>القراءة وحدها لا تكفي. أحيانًا تريد أن تعدّل قيمة يملكها غيرك، فتمرّر <code>&amp;mut T</code>.</p>
@@ -872,6 +879,12 @@ fn main() {
 </figure>
 
 <p>حين تكتب <code>&amp;s[..5]</code> فأنت لا تنسخ شيئًا؛ تُنشئ زوجًا من <bdi>address</bdi> وطول يشير إلى جزء من بيانات <code>s</code> نفسها.</p>
+
+<div class="note note--rule">
+  <span class="note__label">حدّ الـ <bdi>slice</bdi></span>
+  <p>الـ <code>slice</code> يقطع بالبايت لا بالحرف. الحرف العربي بايتان في الترميز، فـ <code>&amp;s[..1]</code> على نص عربي يقع في منتصف حرف.</p>
+  <p>وحين يقع القطع في منتصف حرف، يرفض البرنامج ويطبع <code>byte index 1 is not a char boundary</code> بدل أن يعمل بخطأ صامت. هذا سلوك مقصود: نص مقطوع في منتصفه ليس نصًا.</p>
+</div>
 <p>وحين تعيد دالة جزءًا من نص، يصير هذا الزوج هو الفرق بين نتيجة تبقى صالحة ونتيجة تنفصل عن نصها.</p>
 
 <figure class="code">
@@ -965,8 +978,6 @@ whole  = 150</div>
     <tr><td><a href="../errors/e0382.html">E0382</a></td><td>استخدام قيمة بعد الـ <bdi>move</bdi></td><td>7</td></tr>
     <tr><td><a href="../errors/e0505.html">E0505</a></td><td>عمل <bdi>move</bdi> لقيمة وهي مُستعارة</td><td>7</td></tr>
     <tr><td><a href="../errors/e0507.html">E0507</a></td><td>سحب عنصر من داخل مجموعة كأنه نسخ</td><td>14</td></tr>
-    <tr><td><a href="../errors/e0384.html">E0384</a></td><td>إسناد ثانٍ إلى متغيّر غير معلَن بـ <code>mut</code></td><td>9</td></tr>
-    <tr><td><a href="../errors/e0596.html">E0596</a></td><td>تعديل قيمة غير معلنة بـ <code>mut</code></td><td>12</td></tr>
     <tr><td><a href="../errors/e0499.html">E0499</a></td><td><code>&amp;mut</code> مرتان في الوقت نفسه</td><td>12</td></tr>
     <tr><td><a href="../errors/e0502.html">E0502</a></td><td><code>&amp;mut</code> مع <code>&amp;</code> في الوقت نفسه</td><td>12</td></tr>
     <tr><td><a href="../errors/e0716.html">E0716</a></td><td><bdi>reference</bdi> إلى قيمة مؤقتة انتهت</td><td>13</td></tr>
@@ -982,10 +993,26 @@ whole  = 150</div>
   <li><b>توقّع</b><span>هذا الكود يعمل أم يرفضه المترجم؟ <code>let n = 5; let m = n; println!("{n} {m}");</code></span></li>
   <li><b>اشرح</b><span>لماذا نجح التمرين الأول بينما رفض المترجم <code>let s2 = s1;</code> في الدرس الأول؟ اكتب السبب بجملتك.</span></li>
   <li><b>أصلح</b><span>هذه الدالة ترفض النص بعد ندائها. أصلحها بأقل تغيير ممكن.</span></li>
-  <li><b>عدّل</b><span>اجعل <code>add_tag</code> ترفض الوسم المكرّر بدل أن تضيفه مرتين.</span></li>
-  <li><b>ابنِ</b><span>ابنِ <code>struct Cart</code> بوسمين: <code>add</code>، <code>count</code>، واختر لكل واحدة ما تأخذه من الكائن.</span></li>
-  <li><b>انقل</b><span>اكتب <code>longest_word</code> تعيد أطول كلمة كـ <code>&amp;str</code> مرتبط بالنص الأصلي، بلا نسخ.</span></li>
+  <li><b>عدّل</b><span>هذه الدالة تضيف الوسم نفسه مرتين. اجعلها ترفض المكرّر وتطبع سطرًا تقول فيه ذلك.</span></li>
+  <li><b>ابنِ</b><span>اكتب دالتين على <code>String</code>: واحدة تقرأ وتأخذ <code>&amp;String</code>، وواحدة تستهلك وتأخذ <code>String</code>. اطبع النص بعد كل نداء، ثم اشرح لماذا يعمل أحد السطرين ويُرفض الآخر.</span></li>
+  <li><b>انقل</b><span>اكتب <code>first_word</code> تعيد أول كلمة كـ <code>&amp;str</code> مرتبط بالنص الأصلي، بلا نسخ، وتعمل على نص عربي أيضًا.</span></li>
 </ol>
+
+<p>التمرين الرابع، بشيفرته التي تضيف المكرّر:</p>
+
+<pre class="snippet"><code>fn add_tag(tags: &amp;mut String, tag: &amp;str) {
+    if !tags.is_empty() {
+        tags.push_str(", ");
+    }
+    tags.push_str(tag);
+}
+
+fn main() {
+    let mut tags = String::from("rust");
+    add_tag(&amp;mut tags, "ownership");
+    add_tag(&amp;mut tags, "ownership");
+    println!("{tags}");
+}</code></pre>
 
 <p>التمرين الثالث، بشيفرته الخاطئة:</p>
 
@@ -1018,19 +1045,27 @@ fn greet(who: String) {
   <summary>حل التمرين الرابع: <code>add_tag</code></summary>
   <figure class="code">
   <div class="code__bar"><span class="code__name">code/exercises/ex2-append.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>fn add_tag(tags: &amp;mut Vec&lt;String&gt;, tag: &amp;str) {
-    tags.push(tag.to_string());
+  <pre><code>fn add_tag(tags: &amp;mut String, tag: &amp;str) {
+    if tags.contains(tag) {
+        println!("already there: {tag}");
+        return;
+    }
+    if !tags.is_empty() {
+        tags.push_str(", ");
+    }
+    tags.push_str(tag);
 }
 
 fn main() {
-    let mut tags = vec![String::from("rust")];
+    let mut tags = String::from("rust");
 
     add_tag(&amp;mut tags, "ownership");
-    add_tag(&amp;mut tags, "borrow");
+    add_tag(&amp;mut tags, "ownership");
 
-    println!("{tags:?}");
+    println!("{tags}");
 }</code></pre>
-  <div class="code__out">["rust", "<bdi>ownership</bdi>", "<bdi>borrow</bdi>"]</div>
+  <div class="code__out">already there: <bdi>ownership</bdi>
+rust, <bdi>ownership</bdi></div>
 </figure>
 </details>
 
@@ -1038,30 +1073,26 @@ fn main() {
   <summary>حل التمرين الخامس: <code>Cart</code></summary>
   <figure class="code">
   <div class="code__bar"><span class="code__name">code/exercises/ex4-cart.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>#[derive(Default)]
-struct Cart {
-    items: Vec&lt;String&gt;,
+  <pre><code>fn read_it(text: &amp;String) {
+    println!("read: {text}");
 }
 
-impl Cart {
-    fn add(&amp;mut self, item: &amp;str) {
-        self.items.push(item.to_string());
-    }
-
-    fn count(&amp;self) -&gt; usize {
-        self.items.len()
-    }
+fn take_it(text: String) {
+    println!("took: {text}");
 }
 
 fn main() {
-    let mut cart = Cart::default();
+    let text = String::from("ownership");
 
-    cart.add("book");
-    cart.add("pen");
+    read_it(&amp;text);
+    println!("after read_it: {text}");
 
-    println!("{} items", cart.count());
+    take_it(text);
+    // println!("after take_it: {text}"); // E0382: text was moved into take_it
 }</code></pre>
-  <div class="code__out">2 items</div>
+  <div class="code__out">read: <bdi>ownership</bdi>
+after read_it: <bdi>ownership</bdi>
+took: <bdi>ownership</bdi></div>
 </figure>
 </details>
 
@@ -1069,22 +1100,25 @@ fn main() {
   <summary>حل التمرين السادس: <code>longest_word</code></summary>
   <figure class="code">
   <div class="code__bar"><span class="code__name">code/exercises/ex3-longest-word.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>fn longest_word(text: &amp;str) -&gt; &amp;str {
-    let mut longest = "";
+  <pre><code>fn first_word(text: &amp;str) -&gt; &amp;str {
+    let mut end = text.len();
+    let mut i = 0;
 
-    for word in text.split_whitespace() {
-        if word.len() &gt; longest.len() {
-            longest = word;
+    while i &lt; text.len() {
+        if &amp;text[i..i + 1] == " " {
+            end = i;
+            break;
         }
+        i += 1;
     }
 
-    longest
+    &amp;text[..end]
 }
 
 fn main() {
     let s = String::from("ownership is the hardest part");
 
-    println!("{}", longest_word(&amp;s));
+    println!("{}", first_word(&amp;s));
 }</code></pre>
   <div class="code__out"><bdi>ownership</bdi></div>
 </figure>
@@ -1094,7 +1128,7 @@ fn main() {
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب دالة تأخذ <code>&amp;str</code> وتعيد <code>&amp;str</code> يشير إلى أول كلمة تظهر مرتين في النص، دون أن تنسخ أي حرف، ودون أن تفقد النص في <code>main</code> بعد النداء.</p>
+  <p>اكتب دالة تأخذ <code>&amp;str</code> وتعيد <code>&amp;str</code> يشير إلى أول كلمة تظهر مرتين في النص، دون أن تنسخ أي حرف، ودون أن تفقد النص في <code>main</code> بعد النداء. وإن لم تتكرر كلمة، أعِد <code>&amp;str</code> فارغة (<code>&amp;text[..0]</code>) وقل في تعليق لماذا اخترت هذا الجواب لا <code>Option</code>.</p>
   <p>إن احتجت أن تفتح الدرس لتعرف كيف، فالدرس لم يصل بعد. أعد قراءة الدرس الحادي عشر ثم عُد.</p>
 </div>
 
@@ -1155,7 +1189,7 @@ fn main() {
     <li><a href="#clone-copy"><span class="rail__n">9.</span><span class="rail__t">clone، Copy: متى تُنسخ القيمة فعلًا؟</span></a></li>
     <li><a href="#functions"><span class="rail__n">10.</span><span class="rail__t">ماذا يحدث حين تمرّر القيمة إلى دالة؟</span></a></li>
     <li><a href="#borrow"><span class="rail__n">11.</span><span class="rail__t">الـ borrow: كيف تقرأ قيمة دون أن تملكها</span></a></li>
-    <li><a href="#mut-borrow"><span class="rail__n">12.</span><span class="rail__t">لماذا reference واحد فقط في كل لحظة؟</span></a></li>
+    <li><a href="#mut-borrow"><span class="rail__n">12.</span><span class="rail__t">لماذا &amp;mut واحد فقط في كل لحظة؟</span></a></li>
     <li><a href="#dangling"><span class="rail__n">13.</span><span class="rail__t">لماذا لا تُعيد reference إلى متغيّر محلي؟</span></a></li>
     <li><a href="#slices"><span class="rail__n">14.</span><span class="rail__t">الـ slice: قراءة جزء دون نسخ</span></a></li>
     <li><a href="#struct"><span class="rail__n">15.</span><span class="rail__t">القاعدة نفسها في بقية الأنواع</span></a></li>

@@ -1,23 +1,17 @@
-#[derive(Default)]
-struct Cart {
-    items: Vec<String>,
+fn read_it(text: &String) {
+    println!("read: {text}");
 }
 
-impl Cart {
-    fn add(&mut self, item: &str) {
-        self.items.push(item.to_string());
-    }
-
-    fn count(&self) -> usize {
-        self.items.len()
-    }
+fn take_it(text: String) {
+    println!("took: {text}");
 }
 
 fn main() {
-    let mut cart = Cart::default();
+    let text = String::from("ownership");
 
-    cart.add("book");
-    cart.add("pen");
+    read_it(&text);
+    println!("after read_it: {text}");
 
-    println!("{} items", cart.count());
+    take_it(text);
+    // println!("after take_it: {text}"); // E0382: text was moved into take_it
 }

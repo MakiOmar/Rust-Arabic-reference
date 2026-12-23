@@ -1,17 +1,20 @@
-fn longest_word(text: &str) -> &str {
-    let mut longest = "";
+fn first_word(text: &str) -> &str {
+    let mut end = text.len();
+    let mut i = 0;
 
-    for word in text.split_whitespace() {
-        if word.len() > longest.len() {
-            longest = word;
+    while i < text.len() {
+        if &text[i..i + 1] == " " {
+            end = i;
+            break;
         }
+        i += 1;
     }
 
-    longest
+    &text[..end]
 }
 
 fn main() {
     let s = String::from("ownership is the hardest part");
 
-    println!("{}", longest_word(&s));
+    println!("{}", first_word(&s));
 }

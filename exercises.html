@@ -158,67 +158,74 @@ odd: 5</div>
 <h3>حل التمرين الرابع: add_tag</h3>
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/exercises/ex2-append.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>fn add_tag(tags: &amp;mut Vec&lt;String&gt;, tag: &amp;str) {
-    tags.push(tag.to_string());
+  <pre><code>fn add_tag(tags: &amp;mut String, tag: &amp;str) {
+    if tags.contains(tag) {
+        println!("already there: {tag}");
+        return;
+    }
+    if !tags.is_empty() {
+        tags.push_str(", ");
+    }
+    tags.push_str(tag);
 }
 
 fn main() {
-    let mut tags = vec![String::from("rust")];
+    let mut tags = String::from("rust");
 
     add_tag(&amp;mut tags, "ownership");
-    add_tag(&amp;mut tags, "borrow");
+    add_tag(&amp;mut tags, "ownership");
 
-    println!("{tags:?}");
+    println!("{tags}");
 }</code></pre>
-  <div class="code__out">["rust", "<bdi>ownership</bdi>", "<bdi>borrow</bdi>"]</div>
+  <div class="code__out">already there: <bdi>ownership</bdi>
+rust, <bdi>ownership</bdi></div>
 </figure>
 <h3>حل التمرين الخامس: Cart</h3>
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/exercises/ex4-cart.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>#[derive(Default)]
-struct Cart {
-    items: Vec&lt;String&gt;,
+  <pre><code>fn read_it(text: &amp;String) {
+    println!("read: {text}");
 }
 
-impl Cart {
-    fn add(&amp;mut self, item: &amp;str) {
-        self.items.push(item.to_string());
-    }
-
-    fn count(&amp;self) -&gt; usize {
-        self.items.len()
-    }
+fn take_it(text: String) {
+    println!("took: {text}");
 }
 
 fn main() {
-    let mut cart = Cart::default();
+    let text = String::from("ownership");
 
-    cart.add("book");
-    cart.add("pen");
+    read_it(&amp;text);
+    println!("after read_it: {text}");
 
-    println!("{} items", cart.count());
+    take_it(text);
+    // println!("after take_it: {text}"); // E0382: text was moved into take_it
 }</code></pre>
-  <div class="code__out">2 items</div>
+  <div class="code__out">read: <bdi>ownership</bdi>
+after read_it: <bdi>ownership</bdi>
+took: <bdi>ownership</bdi></div>
 </figure>
 <h3>حل التمرين السادس: longest_word</h3>
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/exercises/ex3-longest-word.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>fn longest_word(text: &amp;str) -&gt; &amp;str {
-    let mut longest = "";
+  <pre><code>fn first_word(text: &amp;str) -&gt; &amp;str {
+    let mut end = text.len();
+    let mut i = 0;
 
-    for word in text.split_whitespace() {
-        if word.len() &gt; longest.len() {
-            longest = word;
+    while i &lt; text.len() {
+        if &amp;text[i..i + 1] == " " {
+            end = i;
+            break;
         }
+        i += 1;
     }
 
-    longest
+    &amp;text[..end]
 }
 
 fn main() {
     let s = String::from("ownership is the hardest part");
 
-    println!("{}", longest_word(&amp;s));
+    println!("{}", first_word(&amp;s));
 }</code></pre>
   <div class="code__out"><bdi>ownership</bdi></div>
 </figure>
