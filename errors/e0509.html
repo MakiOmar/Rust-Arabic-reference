@@ -63,7 +63,7 @@
   <p class="lede">النوع الذي ينفّذ <code>Drop</code> له عمل عند الموت. وسحب <code>field</code> منه يتركه نصف ميت، فلا يجد الـ <code>Drop</code> ما يعمل عليه.</p>
   <div class="meta">
     <span>الرسالة: <code>cannot move out of type `Holder`, which implements the `Drop` trait</code></span>
-    <span>القسم: <a href="../chapters/ownership.html#move">ownership · الـ move</a></span>
+    <span>القسم: <a href="../chapters/smart-pointers.html#drop">smart-pointers · Drop</a></span>
   </div>
   <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>field</code> (الحقل)، الـ <code>Drop</code> (التنظيف عند الموت)، الـ <code>move</code> (نقل الملكية)، <code>clone</code> (استنساخ)، <code>mem::take</code> (أخذ القيمة وترك بديل)</p>
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يمنع <code>Drop</code> سحب <code>field</code> من نوعه، وكيف تأخذ القيمة بلا كسر.</p>
@@ -147,14 +147,13 @@ dropping data</div>
   <li>
     <h3>القاعدة</h3>
     <div class="note note--rule">
-  <span class="note__label">القاعدة</span>
   <p>النوع الذي ينفّذ <code>Drop</code> لا يُفكَّك: خُذ نسخة، أو خُذ القيمة واترك مكانها فارغًا.</p>
 </div>
   </li>
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0509]</span>: cannot move out of type `Holder`, which implements the `Drop` trait

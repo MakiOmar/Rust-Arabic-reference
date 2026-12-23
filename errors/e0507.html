@@ -63,7 +63,7 @@
   <p class="lede">الفهرسة تعطي موضعًا لا قيمة. وسحب قيمة من موضع لا يصح إلا إذا كان النوع قابلًا للنسخ.</p>
   <div class="meta">
     <span>الرسالة: <code>cannot move out of index of `Vec<String>`</code></span>
-    <span>القسم: <a href="../chapters/memory.html#slices">memory · الـ slice</a></span>
+    <span>القسم: <a href="../chapters/collections.html#vec">collections · Vec</a></span>
   </div>
   <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>Copy</code> (النسخ التلقائي)، الـ <code>move</code> (نقل الملكية)، <code>clone</code> (استنساخ)</p>
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يُسحب عنصر من مجموعة وهو مملوك لها.</p>
@@ -124,14 +124,13 @@
   <li>
     <h3>القاعدة</h3>
     <div class="note note--rule">
-  <span class="note__label">القاعدة</span>
   <p>الخطأ ليس في الـ <bdi>move</bdi>، بل في الـ <bdi>move</bdi> الخفي من داخل <code>reference</code>.</p>
 </div>
   </li>
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0507]</span>: cannot move out of index of `Vec&lt;String&gt;`
