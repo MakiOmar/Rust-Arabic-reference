@@ -17,6 +17,7 @@ list cannot be forgotten.
 
 Exit code 1 means at least one sample runs ahead of its chapter.
 """
+import json
 import pathlib
 import re
 import sys
@@ -25,10 +26,27 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT.parent / "_src"
 sys.path.insert(0, str(ROOT / "tools"))
 
-# The chapter order is the order of the page list, not the alphabetical order of
-# the files: the page list is what the reader follows.
-PAGES_PY = ROOT.parent / "_gen" / "pages.py"
-SLUGS = re.findall(r'"out":\s*"chapters/([a-z0-9-]+)\.html"', PAGES_PY.read_text(encoding="utf-8"))
+MAP_JSON = ROOT / "tools" / "prereqs-map.json"
+EYEBROW = re.compile(r'class="eyebrow">الفصل\s+(\d+)')
+
+
+def chapter_order():
+    """Chapter order as the built pages state it, so the guard runs from a zip.
+
+    Every chapter page prints its own number in the eyebrow, which is generated
+    from the page list at build time; sorting by it gives the reading order
+    without needing the source tree.
+    """
+    order = []
+    for page in sorted((ROOT / "chapters").glob("*.html")):
+        m = EYEBROW.search(page.read_text(encoding="utf-8"))
+        if m:
+            order.append((int(m.group(1)), page.stem))
+    order.sort()
+    return [slug for _, slug in order]
+
+
+SLUGS = chapter_order()
 
 # construct -> (regex, slug of the chapter that introduces it)
 CONSTRUCTS = [
@@ -72,7 +90,10 @@ ERRTEXT = re.compile(r"\{\{ERRTEXT:([a-z0-9-]+)\}\}")
 
 
 def samples_by_chapter():
-    """sample stem -> the earliest chapter page that shows it."""
+    """sample stem -> the chapter page that shows it."""
+    if not SRC.exists():
+        data = json.loads(MAP_JSON.read_text(encoding="utf-8"))
+        return data["samples"]
     out = {}
     for path in sorted(SRC.glob("*.body.html")):
         slug = path.name[:-len(".body.html")]

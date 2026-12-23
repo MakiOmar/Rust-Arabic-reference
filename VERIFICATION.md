@@ -36,10 +36,10 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/101-deref.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/102-drop.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/103-drop-order.rs` | rustfmt + clippy + rustc + run | pass |
-| `code/chapters/103-rc.rs` | rustfmt + clippy + rustc + run | pass |
-| `code/chapters/104-refcell.rs` | rustfmt + clippy + rustc + run | pass |
-| `code/chapters/105-rc-refcell.rs` | rustfmt + clippy + rustc + run | pass |
-| `code/chapters/106-weak.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/104-rc.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/105-refcell.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/106-rc-refcell.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/107-weak.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/11-borrow-scope.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/110-thread.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/111-channel.rs` | rustfmt + clippy + rustc + run | pass |

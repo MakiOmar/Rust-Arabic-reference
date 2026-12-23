@@ -293,7 +293,7 @@ For more information about this error, try `rustc --explain E0509`.</div>
 <p>العدّ يزيد مع كل <code>Rc::clone</code>، وينقص عند موت كل نسخة. وآخر نسخة تموت هي التي تحرّر القيمة.</p>
 
 <figure class="code">
-  <div class="code__bar"><span class="code__name">code/chapters/103-rc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <div class="code__bar"><span class="code__name">code/chapters/104-rc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::rc::Rc;
 
 fn main() {
@@ -337,7 +337,7 @@ shared text / shared text / shared text</div>
 <p><code>RefCell&lt;T&gt;</code> ينقل هذه القاعدة من وقت الترجمة إلى وقت التشغيل: يقبل الشيفرة، ويفحص عند التنفيذ.</p>
 
 <figure class="code">
-  <div class="code__bar"><span class="code__name">code/chapters/104-refcell.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <div class="code__bar"><span class="code__name">code/chapters/105-refcell.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::cell::RefCell;
 
 fn main() {
@@ -379,7 +379,7 @@ println!("{first} {second}");</code></pre>
 <p>الـ <code>Rc&lt;T&gt;</code> يعطي <code>ownership</code> مشتركة لكنه للقراءة، أما <code>RefCell&lt;T&gt;</code> فيعطي تعديلًا لكنه لـ <code>owner</code> واحد. فنجمعهما.</p>
 
 <figure class="code">
-  <div class="code__bar"><span class="code__name">code/chapters/105-rc-refcell.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <div class="code__bar"><span class="code__name">code/chapters/106-rc-refcell.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -412,7 +412,7 @@ line: second</div>
 <p>والحل <code>Weak&lt;T&gt;</code>: <code>reference</code> لا يملك، ولا يزيد عدّاد الـ <code>strong</code>. والـ <code>upgrade</code> يحوّله إلى <code>Rc</code> إن كانت القيمة حيّة.</p>
 
 <figure class="code">
-  <div class="code__bar"><span class="code__name">code/chapters/106-weak.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <div class="code__bar"><span class="code__name">code/chapters/107-weak.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::cell::RefCell;
 use std::rc::{Rc, Weak};
 
@@ -555,49 +555,7 @@ value: 14</div>
 
 <details>
   <summary>حل التمرين السابع: إشارة راجعة بـ <code>Weak</code></summary>
-  <figure class="code">
-  <div class="code__bar"><span class="code__name">code/chapters/106-weak.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>use std::cell::RefCell;
-use std::rc::{Rc, Weak};
-
-struct Parent {
-    name: String,
-    child: RefCell&lt;Option&lt;Weak&lt;Child&gt;&gt;&gt;,
-}
-
-struct Child {
-    name: String,
-    parent: RefCell&lt;Option&lt;Weak&lt;Parent&gt;&gt;&gt;,
-}
-
-fn main() {
-    let parent = Rc::new(Parent {
-        name: String::from("parent"),
-        child: RefCell::new(None),
-    });
-    let child = Rc::new(Child {
-        name: String::from("child"),
-        parent: RefCell::new(None),
-    });
-
-    *parent.child.borrow_mut() = Some(Rc::downgrade(&amp;child));
-    *child.parent.borrow_mut() = Some(Rc::downgrade(&amp;parent));
-
-    println!("parent strong: {}", Rc::strong_count(&amp;parent));
-    println!("child strong: {}", Rc::strong_count(&amp;child));
-    println!("child name: {}", child.name);
-
-    let back = child.parent.borrow().as_ref().and_then(Weak::upgrade);
-    match back {
-        Some(parent) =&gt; println!("child sees {}", parent.name),
-        None =&gt; println!("parent is gone"),
-    }
-}</code></pre>
-  <div class="code__out">parent strong: 1
-child strong: 1
-child name: child
-child sees parent</div>
-</figure>
+  <p>هو المثال الذي في الدرس الثامن نفسه، لأنه يفعل ما يطلبه التمرين بالضبط: نوعان يشير كل منهما إلى الآخر، والإشارة الراجعة <code>Weak</code>، فيبقى عدّاد الـ <code>strong</code> واحدًا في الطرفين.</p>
 </details>
 
 <details>
