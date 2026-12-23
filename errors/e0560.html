@@ -69,9 +69,11 @@
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا تُقرأ أسماء الحقول من التعريف، لا من موضع التهيئة.</p>
 </header>
 
-<p>الخطأ في الاسم، لا في النوع. كتبت years والمترجم لا يعرف إلا age. وهنا يظهر الفرق بين لغة تسمح بإضافة خصائص وقت التشغيل ولغة تقرأ تعريف النوع حرفًا حرفًا.</p>
-
 <ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    الخطأ في الاسم، لا في النوع. كتبت years والمترجم لا يعرف إلا age. وهنا يظهر الفرق بين لغة تسمح بإضافة خصائص وقت التشغيل ولغة تقرأ تعريف النوع حرفًا حرفًا.
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0560-bad">
@@ -91,25 +93,7 @@ fn main() {
 </figure>
   </li>
   <li>
-    <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
-    <figure class="compiler">
-  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
-  <pre><span class="e-code">error[E0560]</span>: struct `User` has no field named `years`
- --&gt; src/main.rs:9:9
-  |
-9 |         years: 40,
-  |         ^^^^^ `User` does not have this field
-  |
-  = note: available fields are: `age`
-
-error: aborting due to 1 previous error
-
-For more information about this error, try `rustc --explain E0560`.</pre>
-</figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
+    <h3>لماذا رُفض</h3>
     <p>
   حين تهيّئ <code>User</code>، يمرّ المترجم على كل <code>field</code> بين القوسين ويسأل: هل هذا
   الاسم في تعريف <code>User</code>؟ <code>years</code> ليس فيه، فيتوقف. الرسالة تنقل الاسم الذي
@@ -121,7 +105,7 @@ For more information about this error, try `rustc --explain E0560`.</pre>
 </p>
   </li>
   <li>
-    <h3>الإصلاح</h3>
+    <h3>الإصلاح، وماذا يطبع</h3>
     <figure class="code" id="block-e0560-good">
   <div class="code__bar"><span class="code__name">code/errors/e0560-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct User {
@@ -143,8 +127,34 @@ fn main() {
 </p>
 <p>
   وفي المشاريع الكبيرة تظهر هذه الحالة بعد إعادة تسمية <code>field</code>: يتحدّث التعريف ويبقى
-  موضع التهيئة قديمًا. المترجم يمسكها كلها، بشرط أن تكون الشيفرة في المشروع نفسه.
+  موضع التهيئة قديمًا. 
 </p>
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>المترجم يمسك كل موضع تهيئة قديم، بشرط أن تكون الشيفرة في المشروع نفسه.</p>
+</div>
+  </li>
+
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0560]</span>: struct `User` has no field named `years`
+ --&gt; src/main.rs:9:9
+  |
+9 |         years: 40,
+  |         ^^^^^ `User` does not have this field
+  |
+  = note: available fields are: `age`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0560`.</pre>
+</figure>
   </li>
 </ol>
 

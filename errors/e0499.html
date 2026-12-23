@@ -69,9 +69,11 @@
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يرفض المترجم <code>&amp;mut</code> مرتين في وقت واحد.</p>
 </header>
 
-<p>هذا الخطأ يبدو تعسفيًا في البداية، ثم تكتشف أنه يمنع فئة كاملة من الأخطاء التي تصعب جدًا في لغات أخرى. الرسالة نفسها تقول لك أين وُلد الـ <bdi>reference</bdi> الأول وأين وُلد الثاني.</p>
-
 <ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    هذا الخطأ يبدو تعسفيًا في البداية، ثم تكتشف أنه يمنع فئة كاملة من الأخطاء التي تصعب جدًا في لغات أخرى. الرسالة نفسها تقول لك أين وُلد الـ <bdi>reference</bdi> الأول وأين وُلد الثاني.
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0499-bad">
@@ -87,28 +89,7 @@
 </figure>
   </li>
   <li>
-    <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
-    <figure class="compiler">
-  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
-  <pre><span class="e-code">error[E0499]</span>: cannot borrow `s` as mutable more than once at a time
- --&gt; src/main.rs:5:14
-  |
-4 |     let r1 = &amp;mut s;
-  |              ------ first mutable borrow occurs here
-5 |     let r2 = &amp;mut s;
-  |              ^^^^^^ second mutable borrow occurs here
-6 |
-7 |     println!("{r1} {r2}");
-  |                -- first borrow later used here
-
-error: aborting due to 1 previous error
-
-For more information about this error, try `rustc --explain E0499`.</pre>
-</figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
+    <h3>لماذا رُفض</h3>
     <p>
   المترجم يعدّ الـ references الحيّة، لا المكتوبة. <code>r1</code> ما زال حيًّا لأن <code>println!</code>
   في آخر الملف يستخدمه، فحين جاء <code>r2</code> كان <code>r1</code> ما يزال قائمًا، فصار للقيمة
@@ -120,7 +101,7 @@ For more information about this error, try `rustc --explain E0499`.</pre>
 </p>
   </li>
   <li>
-    <h3>الإصلاح</h3>
+    <h3>الإصلاح، وماذا يطبع</h3>
     <figure class="code" id="block-e0499-good">
   <div class="code__bar"><span class="code__name">code/errors/e0499-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
@@ -144,9 +125,37 @@ For more information about this error, try `rustc --explain E0499`.</pre>
 </p>
 <p>
   الحل الثاني أن تستخدم <code>&amp;mut</code> واحدًا وتطبّق عليه التعديلين. والثالث أن تعيد تصميم الدالة
-  بحيث تأخذ <code>&amp;mut self</code> مرة واحدة وتفعل كل شيء داخلها. القاعدة العامة: كلما احتجت
-  اثنان من الـ <code>reference</code> في وقت واحد، فالسؤال الحقيقي هو لماذا يحتاج التعديل أن يحدث في مكانين.
+  بحيث تأخذ <code>&amp;mut self</code> مرة واحدة وتفعل كل شيء داخلها. 
 </p>
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>كلما احتجت اثنان من الـ <code>reference</code> في وقت واحد، فالسؤال الحقيقي هو لماذا يحتاج التعديل أن يحدث في مكانين.</p>
+</div>
+  </li>
+
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0499]</span>: cannot borrow `s` as mutable more than once at a time
+ --&gt; src/main.rs:5:14
+  |
+4 |     let r1 = &amp;mut s;
+  |              ------ first mutable borrow occurs here
+5 |     let r2 = &amp;mut s;
+  |              ^^^^^^ second mutable borrow occurs here
+6 |
+7 |     println!("{r1} {r2}");
+  |                -- first borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.</pre>
+</figure>
   </li>
 </ol>
 

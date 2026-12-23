@@ -69,9 +69,11 @@
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يكفي أن تكتب اسم دالة، وأين يبحث المترجم عنها.</p>
 </header>
 
-<p>كتبت increment، والمكتوب في الـ <code>impl</code> اسمه bump. هذا الخطأ لا يخص الأنواع ولا الـ <code>ownership</code>، بل الاسم: المترجم بحث في كل <code>impl</code> لهذا النوع وفي كل <code>trait</code> في الـ <code>scope</code>، فلم يجد.</p>
-
 <ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    كتبت increment، والمكتوب في الـ <code>impl</code> اسمه bump. هذا الخطأ لا يخص الأنواع ولا الـ <code>ownership</code>، بل الاسم: المترجم بحث في كل <code>impl</code> لهذا النوع وفي كل <code>trait</code> في الـ <code>scope</code>، فلم يجد.
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0599-bad">
@@ -98,26 +100,7 @@ fn main() {
 </figure>
   </li>
   <li>
-    <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
-    <figure class="compiler">
-  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
-  <pre><span class="e-code">error[E0599]</span>: no method named `increment` found for struct `Counter` in the current scope
-  --&gt; src/main.rs:17:13
-   |
- 1 | struct Counter {
-   | -------------- method `increment` not found for this struct
-...
-17 |     counter.increment();
-   |             ^^^^^^^^^ method not found in `Counter`
-
-error: aborting due to 1 previous error
-
-For more information about this error, try `rustc --explain E0599`.</pre>
-</figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
+    <h3>لماذا رُفض</h3>
     <p>
   عند الاستدعاء، يبحث المترجم عن <code>method</code> بهذا الاسم على النوع: أولًا في الـ
   <code>impl</code> المباشرة، ثم في <code>traits</code> المطبّقة على النوع والموجودة في الـ
@@ -129,7 +112,7 @@ For more information about this error, try `rustc --explain E0599`.</pre>
 </p>
   </li>
   <li>
-    <h3>الإصلاح</h3>
+    <h3>الإصلاح، وماذا يطبع</h3>
     <figure class="code" id="block-e0599-good">
   <div class="code__bar"><span class="code__name">code/errors/e0599-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Counter {
@@ -156,11 +139,34 @@ fn main() {
     <p>
   الإصلاح أعلاه استدعى <code>bump</code> كما هو مكتوب في الـ <code>impl</code>.
 </p>
-<p>
-  وإن كانت الـ <code>method</code> موجودة فعلًا في <code>trait</code>، فالسبب غالبًا أنك لم تُدخل
-  الـ <code>trait</code> إلى الـ <code>scope</code> بـ <code>use</code>: المترجم لا يبحث في
-  <code>traits</code> غير المستوردة.
-</p>
+
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>إن كانت الـ <code>method</code> موجودة فعلًا في <code>trait</code>، فالسبب غالبًا أنك لم تُدخل الـ <code>trait</code> إلى الـ <code>scope</code> بـ <code>use</code>: المترجم لا يبحث في <code>traits</code> غير المستوردة.</p>
+</div>
+  </li>
+
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0599]</span>: no method named `increment` found for struct `Counter` in the current scope
+  --&gt; src/main.rs:17:13
+   |
+ 1 | struct Counter {
+   | -------------- method `increment` not found for this struct
+...
+17 |     counter.increment();
+   |             ^^^^^^^^^ method not found in `Counter`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0599`.</pre>
+</figure>
   </li>
 </ol>
 

@@ -69,9 +69,11 @@
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يصير المتغيّر غير صالح بعد الـ <bdi>move</bdi>.</p>
 </header>
 
-<p>أول خطأ يقابل من يكتب Rust، وأكثره تكرارًا في الأسبوع الأول. لا يعني أنك أخطأت في النوع ولا في النداء، بل أنك استخدمت قيمة بعد أن أعطيتها لغيرك.</p>
-
 <ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    أول خطأ يقابل من يكتب Rust، وأكثره تكرارًا في الأسبوع الأول. لا يعني أنك أخطأت في النوع ولا في النداء، بل أنك استخدمت قيمة بعد أن أعطيتها لغيرك.
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0382-bad">
@@ -86,8 +88,52 @@
 </figure>
   </li>
   <li>
+    <h3>لماذا رُفض</h3>
+    <p>
+  الرسالة تقول ثلاثة أشياء في وقت واحد. الأول أن <code>s</code> من نوع <code>String</code>، وهذا النوع
+  لا يطبّق <code>Copy</code>، لذلك لا يُنسخ تلقائيًا عند الإسناد. الثاني أن الـ <bdi>ownership</bdi> انتقلت في السطر
+  <code>let t = s;</code>. الثالث أن <code>println!</code> حاول أن يستعير <code>s</code> بعد ذلك، فلا
+  يجد شيئًا يستعيره.
+</p>
+<p>
+  المترجم لا يقول «لا تستخدم <code>s</code> بعد الـ <bdi>move</bdi>» فقط، بل يقترح الحل أيضًا: اعمل
+  <code>clone</code>. الاقتراح صحيح حين تحتاج نسختين، وخاطئ حين تحتاج قراءة فقط. المترجم يعرف الأنواع،
+  ولا يعرف نيتك.
+</p>
+  </li>
+  <li>
+    <h3>الإصلاح، وماذا يطبع</h3>
+    <figure class="code" id="block-e0382-good">
+  <div class="code__bar"><span class="code__name">code/errors/e0382-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let s = String::from("hello");
+    let t = s.clone(); // or: let t = &amp;s;
+
+    println!("{s}");
+    println!("{t}");
+}</code></pre>
+  <div class="code__out">hello
+hello</div>
+</figure>
+    <p>
+  الإصلاح أعلاه يستخدم <code>clone</code>، وهو صحيح إن كنت تحتاج فعلًا قيمتين مستقلتين تُعدَّل كل واحدة
+  على حدة. أما إن كنت تقرأ فقط، فالأرخص أن تأخذ <code>reference</code>: <code>let t = &amp;s;</code>،
+  فيبقى <code>s</code> هو الـ <bdi>owner</bdi>، بينما <code>t</code> يشير إليه. الفرق في الثمن: <code>clone</code> تنسخ
+  البيانات على الـ <bdi>heap</bdi>، والـ <code>reference</code> لا تنسخ شيئًا.
+</p>
+
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>إن كان الهدف قراءة، فخذ <code>&amp;</code>. وإن كان الهدف نسخة تعيش بعد الأصل، فاعمل <code>clone</code> صراحة.</p>
+</div>
+  </li>
+
+  <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0382]</span>: borrow of moved value: `s`
@@ -110,45 +156,6 @@ error: aborting due to 1 previous error
 
 For more information about this error, try `rustc --explain E0382`.</pre>
 </figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
-    <p>
-  الرسالة تقول ثلاثة أشياء في وقت واحد. الأول أن <code>s</code> من نوع <code>String</code>، وهذا النوع
-  لا يطبّق <code>Copy</code>، لذلك لا يُنسخ تلقائيًا عند الإسناد. الثاني أن الـ <bdi>ownership</bdi> انتقلت في السطر
-  <code>let t = s;</code>. الثالث أن <code>println!</code> حاول أن يستعير <code>s</code> بعد ذلك، فلا
-  يجد شيئًا يستعيره.
-</p>
-<p>
-  المترجم لا يقول «لا تستخدم <code>s</code> بعد الـ <bdi>move</bdi>» فقط، بل يقترح الحل أيضًا: اعمل
-  <code>clone</code>. الاقتراح صحيح حين تحتاج نسختين، وخاطئ حين تحتاج قراءة فقط. المترجم يعرف الأنواع،
-  ولا يعرف نيتك.
-</p>
-  </li>
-  <li>
-    <h3>الإصلاح</h3>
-    <figure class="code" id="block-e0382-good">
-  <div class="code__bar"><span class="code__name">code/errors/e0382-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>fn main() {
-    let s = String::from("hello");
-    let t = s.clone(); // or: let t = &amp;s;
-
-    println!("{s}");
-    println!("{t}");
-}</code></pre>
-  <div class="code__out">hello
-hello</div>
-</figure>
-    <p>
-  الإصلاح أعلاه يستخدم <code>clone</code>، وهو صحيح إن كنت تحتاج فعلًا قيمتين مستقلتين تُعدَّل كل واحدة
-  على حدة. أما إن كنت تقرأ فقط، فالأرخص أن تأخذ <code>reference</code>: <code>let t = &amp;s;</code>،
-  فيبقى <code>s</code> هو الـ <bdi>owner</bdi>، بينما <code>t</code> يشير إليه. الفرق في الثمن: <code>clone</code> تنسخ
-  البيانات على الـ <bdi>heap</bdi>، والـ <code>reference</code> لا تنسخ شيئًا.
-</p>
-<div class="note">
-  <span class="note__label">القاعدة</span>
-  <p>إن كان الهدف قراءة، فخذ <code>&amp;</code>. وإن كان الهدف نسخة تعيش بعد الأصل، فاعمل <code>clone</code> صراحة.</p>
-</div>
   </li>
 </ol>
 

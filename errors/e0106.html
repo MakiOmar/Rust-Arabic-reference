@@ -69,9 +69,11 @@
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يحتاج الـ <bdi>reference</bdi> إلى <code>lifetime</code> حين يخرج من دالة.</p>
 </header>
 
-<p>هذا الخطأ هو النسخة التي يمنعها المترجم من أشهر أخطاء C: إرجاع <code>address</code> إلى متغيّر محلي. الرسالة تتحدث عن <code>lifetime</code>، وهي تسمية دقيقة: المترجم يريد أن يعرف إلى متى يظل الـ <code>reference</code> الذي تعيده صالحًا.</p>
-
 <ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    هذا الخطأ هو النسخة التي يمنعها المترجم من أشهر أخطاء C: إرجاع <code>address</code> إلى متغيّر محلي. الرسالة تتحدث عن <code>lifetime</code>، وهي تسمية دقيقة: المترجم يريد أن يعرف إلى متى يظل الـ <code>reference</code> الذي تعيده صالحًا.
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0106-bad">
@@ -88,8 +90,55 @@ fn main() {
 </figure>
   </li>
   <li>
+    <h3>لماذا رُفض</h3>
+    <p>
+  التوقيع <code>fn dangle() -&gt; &amp;String</code> يقول: سأعيد <code>reference</code>. لكنه إلى ماذا؟
+  لا يوجد في التوقيع معامل من نوع <code>reference</code> يمكن ربط النتيجة به، والـ <code>reference</code>
+  الوحيد في الجسم يشير إلى <code>s</code>، وهو متغيّر محلي يُحرَّر عند نهاية الدالة.
+</p>
+<p>
+  المترجم لا يستطيع أن يخترع <code>lifetime</code>، فيطلب منك أن تحددها. وفي هذه الحالة لا توجد
+  <code>lifetime</code> صحيحة، لأن المشكلة في التصميم لا في التوقيع.
+</p>
+  </li>
+  <li>
+    <h3>الإصلاح، وماذا يطبع</h3>
+    <figure class="code" id="block-e0106-good">
+  <div class="code__bar"><span class="code__name">code/errors/e0106-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn no_dangle() -&gt; String {
+    String::from("hello")
+}
+
+fn main() {
+    let r = no_dangle();
+    println!("{r}");
+}</code></pre>
+  <div class="code__out">hello</div>
+</figure>
+    <p>
+  الإصلاح أعلاه يعيد <code>String</code> نفسها، فتنتقل الـ <bdi>ownership</bdi> إلى المتصل ويصبح هو المسؤول عن
+  تحريرها. وهذا هو الحل الصحيح دائمًا حين تُنشئ الدالة القيمة بنفسها.
+</p>
+<p>
+  والحل الثاني أن تأخذ الدالة <code>reference</code> من الخارج وتعيده:
+  <code>fn first_word(s: &amp;str) -&gt; &amp;str</code>. هنا يربط المترجم <code>lifetime</code> النتيجة
+  بمعاملها تلقائيًا، وهذا ما رأيته في قسم الـ <code>slice</code>.
+</p>
+<p>
+  أما <code>lifetime</code> المكتوبة صراحة مثل <code>&lt;'a&gt;</code>، فمكانها فصلها الخاص. 
+</p>
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p><code>reference</code> يعود من دالة يجب أن يكون مصدره معاملًا داخلًا، لا قيمة محلية.</p>
+</div>
+  </li>
+
+  <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0106]</span>: missing lifetime specifier
@@ -113,46 +162,6 @@ error: aborting due to 1 previous error
 
 For more information about this error, try `rustc --explain E0106`.</pre>
 </figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
-    <p>
-  التوقيع <code>fn dangle() -&gt; &amp;String</code> يقول: سأعيد <code>reference</code>. لكنه إلى ماذا؟
-  لا يوجد في التوقيع معامل من نوع <code>reference</code> يمكن ربط النتيجة به، والـ <code>reference</code>
-  الوحيد في الجسم يشير إلى <code>s</code>، وهو متغيّر محلي يُحرَّر عند نهاية الدالة.
-</p>
-<p>
-  المترجم لا يستطيع أن يخترع <code>lifetime</code>، فيطلب منك أن تحددها. وفي هذه الحالة لا توجد
-  <code>lifetime</code> صحيحة، لأن المشكلة في التصميم لا في التوقيع.
-</p>
-  </li>
-  <li>
-    <h3>الإصلاح</h3>
-    <figure class="code" id="block-e0106-good">
-  <div class="code__bar"><span class="code__name">code/errors/e0106-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>fn no_dangle() -&gt; String {
-    String::from("hello")
-}
-
-fn main() {
-    let r = no_dangle();
-    println!("{r}");
-}</code></pre>
-  <div class="code__out">hello</div>
-</figure>
-    <p>
-  الإصلاح أعلاه يعيد <code>String</code> نفسها، فتنتقل الـ <bdi>ownership</bdi> إلى المتصل ويصبح هو المسؤول عن
-  تحريرها. وهذا هو الحل الصحيح دائمًا حين تُنشئ الدالة القيمة بنفسها.
-</p>
-<p>
-  والحل الثاني أن تأخذ الدالة <code>reference</code> من الخارج وتعيده:
-  <code>fn first_word(s: &amp;str) -&gt; &amp;str</code>. هنا يربط المترجم <code>lifetime</code> النتيجة
-  بمعاملها تلقائيًا، وهذا ما رأيته في قسم الـ <code>slice</code>.
-</p>
-<p>
-  أما <code>lifetime</code> المكتوبة صراحة مثل <code>&lt;'a&gt;</code>، فمكانها فصلها الخاص. ما تحتاجه
-  الآن هو القاعدة: <code>reference</code> يعود من دالة يجب أن يكون مصدره معاملًا داخلًا، لا قيمة محلية.
-</p>
   </li>
 </ol>
 

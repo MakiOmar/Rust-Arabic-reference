@@ -63,15 +63,17 @@
   <p class="lede">لأن القارئ قد يرى شيئًا لم يعد موجودًا. لا يُعدَّل شيء وهناك من يقرأ منه في اللحظة نفسها.</p>
   <div class="meta">
     <span>الرسالة: <code>cannot borrow `s` as mutable because it is also borrowed as immutable</code></span>
-    <span>القسم: <a href="../chapters/memory.html#slices">ownership · الـ slice</a></span>
+    <span>القسم: <a href="../chapters/memory.html#slices">memory · الـ slice</a></span>
   </div>
   <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>slice</code> (المقطع)، الـ <code>reference</code> (المرجع)، الـ <code>&amp;mut</code> (مرجع قابل للتغيير)</p>
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يجتمع <code>&amp;mut</code> مع <code>&amp;</code>.</p>
 </header>
 
-<p>هذا الخطأ هو السبب الذي جعل الكتاب يعيد <code>&amp;str</code> من دالة الكلمة الأولى بدلًا من رقم. حين يعيد الـ <code>reference</code>، يعرف المترجم أن النتيجة مرتبطة بالنص، فيمنع تعديل النص ما دامت النتيجة مستخدمة.</p>
-
 <ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    هذا الخطأ هو السبب الذي جعل الكتاب يعيد <code>&amp;str</code> من دالة الكلمة الأولى بدلًا من رقم. حين يعيد الـ <code>reference</code>، يعرف المترجم أن النتيجة مرتبطة بالنص، فيمنع تعديل النص ما دامت النتيجة مستخدمة.
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0502-bad">
@@ -99,29 +101,7 @@ fn first_word(s: &amp;str) -&gt; &amp;str {
 </figure>
   </li>
   <li>
-    <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
-    <figure class="compiler">
-  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
-  <pre><span class="e-code">error[E0502]</span>: cannot borrow `s` as mutable because it is also borrowed as immutable
- --&gt; src/main.rs:5:5
-  |
-3 |     let word = first_word(&amp;s);
-  |                           -- immutable borrow occurs here
-4 |
-5 |     s.clear();
-  |     ^^^^^^^^^ mutable borrow occurs here
-6 |
-7 |     println!("{word}");
-  |                ---- immutable borrow later used here
-
-error: aborting due to 1 previous error
-
-For more information about this error, try `rustc --explain E0502`.</pre>
-</figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
+    <h3>لماذا رُفض</h3>
     <p>
   <code>first_word(&amp;s)</code> أنشأ <code>&amp;</code> يعيش داخل <code>word</code>. ثم جاء
   <code>s.clear()</code> وطلب <code>&amp;mut</code>، وهو ما يعني تعديل البيانات التي يقرأ منها
@@ -134,7 +114,7 @@ For more information about this error, try `rustc --explain E0502`.</pre>
 </p>
   </li>
   <li>
-    <h3>الإصلاح</h3>
+    <h3>الإصلاح، وماذا يطبع</h3>
     <figure class="code" id="block-e0502-good">
   <div class="code__bar"><span class="code__name">code/errors/e0502-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
@@ -164,9 +144,38 @@ fn first_word(s: &amp;str) -&gt; &amp;str {
   عن عمر المصدر. الثمن نسخة صغيرة، ومقبول لأن الكلمة قصيرة ولأن النتيجة ستعيش أطول من التعديل.
 </p>
 <p>
-  ولو كنت تحتاج الطول فقط، فالأرخص أن تأخذ <code>first_word(&amp;s).len()</code> وتحتفظ برقم. القاعدة:
-  إن كانت النتيجة ستعيش بعد التعديل، فامتلكها. وإن كانت ستُستهلك قبله، فأبقها <code>reference</code>.
+  ولو كنت تحتاج الطول فقط، فالأرخص أن تأخذ <code>first_word(&amp;s).len()</code> وتحتفظ برقم. 
 </p>
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>إن كانت النتيجة ستعيش بعد التعديل، فامتلكها. وإن كانت ستُستهلك قبله، فأبقها <code>reference</code>.</p>
+</div>
+  </li>
+
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0502]</span>: cannot borrow `s` as mutable because it is also borrowed as immutable
+ --&gt; src/main.rs:5:5
+  |
+3 |     let word = first_word(&amp;s);
+  |                           -- immutable borrow occurs here
+4 |
+5 |     s.clear();
+  |     ^^^^^^^^^ mutable borrow occurs here
+6 |
+7 |     println!("{word}");
+  |                ---- immutable borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0502`.</pre>
+</figure>
   </li>
 </ol>
 

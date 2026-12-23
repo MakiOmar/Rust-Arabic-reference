@@ -69,9 +69,11 @@
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يجوز نقل قيمة وهي مُستعارة.</p>
 </header>
 
-<p>الخطأ يجمع قاعدتين في رسالة واحدة: الـ <bdi>move</bdi> ينقل الـ <bdi>ownership</bdi>، والـ <bdi>reference</bdi> يربط نفسه بالـ <bdi>owner</bdi>. لا يحدث الاثنان على القيمة نفسها في وقت واحد.</p>
-
 <ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    الخطأ يجمع قاعدتين في رسالة واحدة: الـ <bdi>move</bdi> ينقل الـ <bdi>ownership</bdi>، والـ <bdi>reference</bdi> يربط نفسه بالـ <bdi>owner</bdi>. لا يحدث الاثنان على القيمة نفسها في وقت واحد.
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0505-bad">
@@ -87,8 +89,49 @@
 </figure>
   </li>
   <li>
+    <h3>لماذا رُفض</h3>
+    <p>
+  <code>let r = &amp;s;</code> أنشأ <code>reference</code> حيًّا. ثم <code>let t = s;</code> حاول أن
+  ينقل الـ <bdi>ownership</bdi> إلى <code>t</code>. لو نجح، لصار <code>r</code> يشير إلى متغيّر لم يعد <bdi>owner</bdi>ًا،
+  وإلى بيانات قد تُحرَّر عند نهاية <bdi>scope</bdi> الـ <code>t</code>، وهذا ما يسمح بالوصول إلى ذاكرة محرَّرة.
+</p>
+<p>
+  المترجم يمنع الـ <bdi>move</bdi>، لا الـ <bdi>borrow</bdi>، لأن الـ <bdi>borrow</bdi> أسبق. ورسالته تشير إلى السطرين معًا لترى الترتيب.
+</p>
+  </li>
+  <li>
+    <h3>الإصلاح، وماذا يطبع</h3>
+    <figure class="code" id="block-e0505-good">
+  <div class="code__bar"><span class="code__name">code/errors/e0505-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let s = String::from("hello");
+    let t = s.clone();
+    let r = &amp;s;
+
+    println!("{r} {t}");
+}</code></pre>
+  <div class="code__out">hello hello</div>
+</figure>
+    <p>
+  الإصلاح أعلاه يعمل <code>clone</code> قبل أن يأخذ الـ <code>reference</code>، فيصبح لكل من
+  <code>t</code> ونظيره <code>s</code> بياناته. وهذا صحيح إن كنت تحتاج الاثنين.
+</p>
+<p>
+  والخيار الثاني أن تنتهي من <code>r</code> أولًا ثم تعمل <code>move</code> لـ <code>s</code>، والثالث
+  أن تعمل <code>move</code> ثم تمرّر <code>&amp;t</code> بدل أن تستعير قبل الـ <bdi>move</bdi>. 
+</p>
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>الترتيب ليس تفصيلًا شكليًا، بل هو الحل نفسه: أعد ترتيب السطور بحيث لا يتقاطع العمران.</p>
+</div>
+  </li>
+
+  <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0505]</span>: cannot move out of `s` because it is borrowed
@@ -114,40 +157,6 @@ error: aborting due to 1 previous error
 
 For more information about this error, try `rustc --explain E0505`.</pre>
 </figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
-    <p>
-  <code>let r = &amp;s;</code> أنشأ <code>reference</code> حيًّا. ثم <code>let t = s;</code> حاول أن
-  ينقل الـ <bdi>ownership</bdi> إلى <code>t</code>. لو نجح، لصار <code>r</code> يشير إلى متغيّر لم يعد <bdi>owner</bdi>ًا،
-  وإلى بيانات قد تُحرَّر عند نهاية <bdi>scope</bdi> الـ <code>t</code>، وهذا ما يسمح بالوصول إلى ذاكرة محرَّرة.
-</p>
-<p>
-  المترجم يمنع الـ <bdi>move</bdi>، لا الـ <bdi>borrow</bdi>، لأن الـ <bdi>borrow</bdi> أسبق. ورسالته تشير إلى السطرين معًا لترى الترتيب.
-</p>
-  </li>
-  <li>
-    <h3>الإصلاح</h3>
-    <figure class="code" id="block-e0505-good">
-  <div class="code__bar"><span class="code__name">code/errors/e0505-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>fn main() {
-    let s = String::from("hello");
-    let t = s.clone();
-    let r = &amp;s;
-
-    println!("{r} {t}");
-}</code></pre>
-  <div class="code__out">hello hello</div>
-</figure>
-    <p>
-  الإصلاح أعلاه يعمل <code>clone</code> قبل أن يأخذ الـ <code>reference</code>، فيصبح لكل من
-  <code>t</code> ونظيره <code>s</code> بياناته. وهذا صحيح إن كنت تحتاج الاثنين.
-</p>
-<p>
-  والخيار الثاني أن تنتهي من <code>r</code> أولًا ثم تعمل <code>move</code> لـ <code>s</code>، والثالث
-  أن تعمل <code>move</code> ثم تمرّر <code>&amp;t</code> بدل أن تستعير قبل الـ <bdi>move</bdi>. الترتيب هنا ليس
-  تفصيلًا شكليًا، بل هو الحل نفسه: أعد ترتيب السطور بحيث لا يتقاطع العمران.
-</p>
   </li>
 </ol>
 

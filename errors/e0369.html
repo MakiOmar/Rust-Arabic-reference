@@ -69,12 +69,14 @@
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تكفي <code>T</code> وحدها للمقارنة، وما القيد الناقص.</p>
 </header>
 
-<p><p>
+<ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    <p>
   هذه أول مرة يخبرك فيها المترجم أن النوع العام لا يعني «أي شيء يفعل أي شيء». <code>T</code> تعني
   «أي نوع»، وهي لا تقول عنه شيئًا: لا أنه يُقارن، ولا أنه يُجمع، ولا أنه يُطبع.
-</p></p>
-
-<ol class="steps">
+</p>
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0369-bad">
@@ -95,30 +97,7 @@ fn main() {
 </figure>
   </li>
   <li>
-    <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
-    <figure class="compiler">
-  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
-  <pre><span class="e-code">error[E0369]</span>: binary operation `&gt;` cannot be applied to type `&amp;T`
- --&gt; src/main.rs:4:17
-  |
-4 |         if item &gt; largest {
-  |            ---- ^ ------- &amp;T
-  |            |
-  |            &amp;T
-  |
-help: consider restricting type parameter `T` with trait `PartialOrd`
-  |
-1 | fn largest&lt;T: std::cmp::PartialOrd&gt;(list: &amp;[T]) -&gt; &amp;T {
-  |             ++++++++++++++++++++++
-
-error: aborting due to 1 previous error
-
-For more information about this error, try `rustc --explain E0369`.</pre>
-</figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
+    <h3>لماذا رُفض</h3>
     <p>
   الدالة تأخذ <code>&amp;[T]</code>، فالـ <code>reference</code> الذي يُقارن نوعه <code>&amp;T</code>.
   والمقارنة بين اثنين من الـ <code>reference</code> تحتاج أن يكون ما يشيران إليه قابلًا للترتيب، وهذا لم يُذكر
@@ -130,7 +109,7 @@ For more information about this error, try `rustc --explain E0369`.</pre>
 </p>
   </li>
   <li>
-    <h3>الإصلاح</h3>
+    <h3>الإصلاح، وماذا يطبع</h3>
     <figure class="code" id="block-e0369-good">
   <div class="code__bar"><span class="code__name">code/errors/e0369-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn largest&lt;T: PartialOrd&gt;(list: &amp;[T]) -&gt; &amp;T {
@@ -153,10 +132,38 @@ fn main() {
   الترتيب. ومنح الوعد ليس مكتوبًا هنا: هو تنفيذ <code>PartialOrd</code> على النوع نفسه، وهذا موضوع الـ
   <code>trait</code> في الفصل التالي.
 </p>
-<p>
-  ولاحظ أن المترجم اقترح الحل بنفسه في سطر <code>help</code>. حين ترى رسالة <code>E0369</code> فاقرأ
-  ذلك السطر أولًا: غالبًا فيه القيد الناقص بالاسم.
-</p>
+
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>حين ترى رسالة <code>E0369</code> فاقرأ سطر <code>help</code> أولًا: غالبًا فيه القيد الناقص بالاسم.</p>
+</div>
+  </li>
+
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0369]</span>: binary operation `&gt;` cannot be applied to type `&amp;T`
+ --&gt; src/main.rs:4:17
+  |
+4 |         if item &gt; largest {
+  |            ---- ^ ------- &amp;T
+  |            |
+  |            &amp;T
+  |
+help: consider restricting type parameter `T` with trait `PartialOrd`
+  |
+1 | fn largest&lt;T: std::cmp::PartialOrd&gt;(list: &amp;[T]) -&gt; &amp;T {
+  |             ++++++++++++++++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0369`.</pre>
+</figure>
   </li>
 </ol>
 

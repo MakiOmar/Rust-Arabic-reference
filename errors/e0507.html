@@ -63,15 +63,17 @@
   <p class="lede">الفهرسة تعطي موضعًا لا قيمة. وسحب قيمة من موضع لا يصح إلا إذا كان النوع قابلًا للنسخ.</p>
   <div class="meta">
     <span>الرسالة: <code>cannot move out of index of `Vec<String>`</code></span>
-    <span>القسم: <a href="../chapters/memory.html#slices">ownership · الـ slice</a></span>
+    <span>القسم: <a href="../chapters/memory.html#slices">memory · الـ slice</a></span>
   </div>
   <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>Copy</code> (النسخ التلقائي)، الـ <code>move</code> (نقل الملكية)، <code>clone</code> (استنساخ)</p>
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يُسحب عنصر من مجموعة وهو مملوك لها.</p>
 </header>
 
-<p>هذا الخطأ يظهر أول مرة عند من يأتي من JavaScript أو Python، حيث <code>words[0]</code> يعيد القيمة نفسها. في Rust يعيد موضعًا داخل المجموعة، والموضع ليس قيمة قابلة للنقل.</p>
-
 <ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    هذا الخطأ يظهر أول مرة عند من يأتي من JavaScript أو Python، حيث <code>words[0]</code> يعيد القيمة نفسها. في Rust يعيد موضعًا داخل المجموعة، والموضع ليس قيمة قابلة للنقل.
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0507-bad">
@@ -85,8 +87,51 @@
 </figure>
   </li>
   <li>
+    <h3>لماذا رُفض</h3>
+    <p>
+  <code>words[0]</code> تعني «العنصر الأول داخل <code>words</code>». ولأن <code>String</code> لا تطبّق
+  <code>Copy</code>، لا يمكن أن تُنسخ من موضعها إلى متغيّر جديد. ولو سُمح بالـ <bdi>move</bdi>، لبقي داخل
+  <code>Vec</code> موضع بلا قيمة، وهذا يخالف أن كل عنصر مملوك.
+</p>
+<p>
+  الرسالة تقدّم حلين: خذ <code>&amp;</code>، أو اعمل <code>clone</code>. الاثنان يعملان، والفرق فيمن
+  يملك النتيجة.
+</p>
+  </li>
+  <li>
+    <h3>الإصلاح، وماذا يطبع</h3>
+    <figure class="code" id="block-e0507-good">
+  <div class="code__bar"><span class="code__name">code/errors/e0507-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let words = [String::from("a"), String::from("b")];
+    let first = &amp;words[0];
+
+    println!("{first}");
+}</code></pre>
+  <div class="code__out">a</div>
+</figure>
+    <p>
+  الإصلاح أعلاه يأخذ <code>reference</code>، وهذا هو الخيار الأول دائمًا: <code>&amp;words[0]</code>
+  يعطيك <code>reference</code> بلا نسخ. وإن كنت تحتاج أن تعيش القيمة بعد موت <code>words</code>،
+  فاعمل <code>clone</code>.
+</p>
+<p>
+  وهناك بديل ثالث لا يظهر في الرسالة: إن كنت تنوي تفكيك المجموعة كلها، فاستخدم
+  <code>into_iter()</code> أو <code>words.remove(0)</code>، لأن الاثنين ينقلان العنصر بموافقتك الصريحة.
+  
+</p>
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>الخطأ ليس في الـ <bdi>move</bdi>، بل في الـ <bdi>move</bdi> الخفي من داخل <code>reference</code>.</p>
+</div>
+  </li>
+
+  <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0507]</span>: cannot move out of index of `Vec&lt;String&gt;`
@@ -108,41 +153,6 @@ error: aborting due to 1 previous error
 
 For more information about this error, try `rustc --explain E0507`.</pre>
 </figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
-    <p>
-  <code>words[0]</code> تعني «العنصر الأول داخل <code>words</code>». ولأن <code>String</code> لا تطبّق
-  <code>Copy</code>، لا يمكن أن تُنسخ من موضعها إلى متغيّر جديد. ولو سُمح بالـ <bdi>move</bdi>، لبقي داخل
-  <code>Vec</code> موضع بلا قيمة، وهذا يخالف أن كل عنصر مملوك.
-</p>
-<p>
-  الرسالة تقدّم حلين: خذ <code>&amp;</code>، أو اعمل <code>clone</code>. الاثنان يعملان، والفرق فيمن
-  يملك النتيجة.
-</p>
-  </li>
-  <li>
-    <h3>الإصلاح</h3>
-    <figure class="code" id="block-e0507-good">
-  <div class="code__bar"><span class="code__name">code/errors/e0507-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>fn main() {
-    let words = [String::from("a"), String::from("b")];
-    let first = &amp;words[0];
-
-    println!("{first}");
-}</code></pre>
-  <div class="code__out">a</div>
-</figure>
-    <p>
-  الإصلاح أعلاه يأخذ <code>reference</code>، وهذا هو الخيار الأول دائمًا: <code>&amp;words[0]</code>
-  يعطيك <code>reference</code> بلا نسخ. وإن كنت تحتاج أن تعيش القيمة بعد موت <code>words</code>،
-  فاعمل <code>clone</code>.
-</p>
-<p>
-  وهناك بديل ثالث لا يظهر في الرسالة: إن كنت تنوي تفكيك المجموعة كلها، فاستخدم
-  <code>into_iter()</code> أو <code>words.remove(0)</code>، لأن الاثنين ينقلان العنصر بموافقتك الصريحة.
-  الخطأ ليس في الـ <bdi>move</bdi>، بل في الـ <bdi>move</bdi> الخفي من داخل <code>reference</code>.
-</p>
   </li>
 </ol>
 

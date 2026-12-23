@@ -69,12 +69,14 @@
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض نوع لم ينفّذ الـ <code>trait</code> الذي تطلبه الدالة.</p>
 </header>
 
-<p><p>
+<ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    <p>
   القيد عقد بين طرفين: الدالة تطلب عملًا، والنوع يعد بأنه يعرفه. حين يصل نوع لم يوقّع العقد، يرفض
   المترجم عند الاستدعاء، لا عند تعريف الدالة.
-</p></p>
-
-<ol class="steps">
+</p>
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0277-bad">
@@ -100,41 +102,7 @@ fn main() {
 </figure>
   </li>
   <li>
-    <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
-    <figure class="compiler">
-  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
-  <pre><span class="e-code">error[E0277]</span>: the trait bound `Note: Summary` is not satisfied
-  --&gt; src/main.rs:17:12
-   |
-17 |     notify(&amp;note);
-   |     ------ ^^^^^ unsatisfied trait bound
-   |     |
-   |     required by a bound introduced by this call
-   |
-help: the trait `Summary` is not implemented for `Note`
-  --&gt; src/main.rs:5:1
-   |
- 5 | struct Note {
-   | ^^^^^^^^^^^
-help: this trait has no implementations, consider adding one
-  --&gt; src/main.rs:1:1
-   |
- 1 | trait Summary {
-   | ^^^^^^^^^^^^^
-note: required by a bound in `notify`
-  --&gt; src/main.rs:9:14
-   |
- 9 | fn notify&lt;T: Summary&gt;(item: &amp;T) {
-   |              ^^^^^^^ required by this bound in `notify`
-
-error: aborting due to 1 previous error
-
-For more information about this error, try `rustc --explain E0277`.</pre>
-</figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
+    <h3>لماذا رُفض</h3>
     <p>
   التوقيع <code>fn notify&lt;T: Summary&gt;</code> يقول: أقبل كل نوع ينفّذ <code>Summary</code>.
   أما <code>Note</code> فنوع عادي، لم يُكتب له <code>impl Summary for Note</code>، فلا شيء يضمن أنه يعرف
@@ -146,7 +114,7 @@ For more information about this error, try `rustc --explain E0277`.</pre>
 </p>
   </li>
   <li>
-    <h3>الإصلاح</h3>
+    <h3>الإصلاح، وماذا يطبع</h3>
     <figure class="code" id="block-e0277-good">
   <div class="code__bar"><span class="code__name">code/errors/e0277-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Summary {
@@ -179,9 +147,50 @@ fn main() {
   الإصلاح أعلاه يكتب التنفيذ لـ <code>Note</code>، فيصير النوع داخل العقد، ويقبل الاستدعاء.
 </p>
 <p>
-  والخيار الثاني أن توسّع القيد في الدالة إن كانت لا تحتاج <code>Summary</code> فعلًا. لكن لا تفعل ذلك
-  لمجرد إسكات الرسالة: القيد الضيّق يحمي الدالة من نوع لا يعرف العمل الذي تستدعيه.
+  والخيار الثاني أن توسّع القيد في الدالة إن كانت لا تحتاج <code>Summary</code> فعلًا. 
 </p>
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>لا توسّع القيد لمجرد إسكات الرسالة: القيد الضيّق يحمي الدالة من نوع لا يعرف العمل الذي تستدعيه.</p>
+</div>
+  </li>
+
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0277]</span>: the trait bound `Note: Summary` is not satisfied
+  --&gt; src/main.rs:17:12
+   |
+17 |     notify(&amp;note);
+   |     ------ ^^^^^ unsatisfied trait bound
+   |     |
+   |     required by a bound introduced by this call
+   |
+help: the trait `Summary` is not implemented for `Note`
+  --&gt; src/main.rs:5:1
+   |
+ 5 | struct Note {
+   | ^^^^^^^^^^^
+help: this trait has no implementations, consider adding one
+  --&gt; src/main.rs:1:1
+   |
+ 1 | trait Summary {
+   | ^^^^^^^^^^^^^
+note: required by a bound in `notify`
+  --&gt; src/main.rs:9:14
+   |
+ 9 | fn notify&lt;T: Summary&gt;(item: &amp;T) {
+   |              ^^^^^^^ required by this bound in `notify`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.</pre>
+</figure>
   </li>
 </ol>
 

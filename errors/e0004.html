@@ -69,9 +69,11 @@
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يجب أن يجيب <code>match</code> عن كل احتمال، وما الفرق بين الذراع الأخيرة وعلامة <code>_</code>.</p>
 </header>
 
-<p>هذا أول خطأ يعلّمك شيئًا عن Rust نفسه لا عن شيفرتك: الـ <code>match</code> ليس <code>if</code> آخر. الـ <code>if</code> قد لا يقع فرعها أبدًا، والـ <code>match</code> يجب أن يجيب عن كل حالة يمكن أن تصلك.</p>
-
 <ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    هذا أول خطأ يعلّمك شيئًا عن Rust نفسه لا عن شيفرتك: الـ <code>match</code> ليس <code>if</code> آخر. الـ <code>if</code> قد لا يقع فرعها أبدًا، والـ <code>match</code> يجب أن يجيب عن كل حالة يمكن أن تصلك.
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0004-bad">
@@ -93,40 +95,7 @@ fn main() {
 </figure>
   </li>
   <li>
-    <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
-    <figure class="compiler">
-  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
-  <pre><span class="e-code">error[E0004]</span>: non-exhaustive patterns: `Direction::East` and `Direction::West` not covered
-  --&gt; src/main.rs:10:11
-   |
-10 |     match d {
-   |           ^ patterns `Direction::East` and `Direction::West` not covered
-   |
-note: `Direction` defined here
-  --&gt; src/main.rs:1:6
-   |
- 1 | enum Direction {
-   |      ^^^^^^^^^
-...
- 4 |     East,
-   |     ---- not covered
- 5 |     West,
-   |     ---- not covered
-   = note: the matched value is of type `Direction`
-help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern, a match arm with multiple or-patterns as shown, or multiple match arms
-   |
-12 ~         Direction::South =&gt; println!("south"),
-13 ~         Direction::East | Direction::West =&gt; todo!(),
-   |
-
-error: aborting due to 1 previous error
-
-For more information about this error, try `rustc --explain E0004`.</pre>
-</figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
+    <h3>لماذا رُفض</h3>
     <p>
   الـ <code>enum</code> هنا أربع <code>variants</code>، والـ <code>match</code> ذكر اثنين. المترجم يعدّ
   <code>variants</code> النوع ويقارنها بالـ <code>patterns</code>، فيجد اثنين بلا <code>pattern</code>،
@@ -138,7 +107,7 @@ For more information about this error, try `rustc --explain E0004`.</pre>
 </p>
   </li>
   <li>
-    <h3>الإصلاح</h3>
+    <h3>الإصلاح، وماذا يطبع</h3>
     <figure class="code" id="block-e0004-good">
   <div class="code__bar"><span class="code__name">code/errors/e0004-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>enum Direction {
@@ -177,6 +146,47 @@ west</div>
   وإن كانت القيم كثيرة، كرقم بين 0 و 255، فاكتب الأذرع التي تهمّك ثم <code>_</code> في النهاية.
   الاثنان مقبولان، والفرق فيمن يحمل عبء التذكّر: أنت أم المترجم.
 </p>
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>اكتب كل الاحتمالات بأسمائها ما دام عددها صغيرًا، وأبقِ <code>_</code> لما يستحيل حصره.</p>
+</div>
+  </li>
+
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0004]</span>: non-exhaustive patterns: `Direction::East` and `Direction::West` not covered
+  --&gt; src/main.rs:10:11
+   |
+10 |     match d {
+   |           ^ patterns `Direction::East` and `Direction::West` not covered
+   |
+note: `Direction` defined here
+  --&gt; src/main.rs:1:6
+   |
+ 1 | enum Direction {
+   |      ^^^^^^^^^
+...
+ 4 |     East,
+   |     ---- not covered
+ 5 |     West,
+   |     ---- not covered
+   = note: the matched value is of type `Direction`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern, a match arm with multiple or-patterns as shown, or multiple match arms
+   |
+12 ~         Direction::South =&gt; println!("south"),
+13 ~         Direction::East | Direction::West =&gt; todo!(),
+   |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0004`.</pre>
+</figure>
   </li>
 </ol>
 

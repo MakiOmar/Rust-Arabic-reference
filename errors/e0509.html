@@ -69,9 +69,11 @@
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يمنع <code>Drop</code> سحب <code>field</code> من نوعه، وكيف تأخذ القيمة بلا كسر.</p>
 </header>
 
-<p>الخطأ يبدو متشدّدًا: الـ <code>field</code> موجود، وأنت تملك الـ <bdi>struct</bdi> كله، فلماذا لا تأخذ واحدًا منه؟ السبب أن الـ <code>Drop</code> يجعل للـ <bdi>struct</bdi> حالة عند الموت، وسحب <code>field</code> يكسر تلك الحالة.</p>
-
 <ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    الخطأ يبدو متشدّدًا: الـ <code>field</code> موجود، وأنت تملك الـ <bdi>struct</bdi> كله، فلماذا لا تأخذ واحدًا منه؟ السبب أن الـ <code>Drop</code> يجعل للـ <bdi>struct</bdi> حالة عند الموت، وسحب <code>field</code> يكسر تلك الحالة.
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0509-bad">
@@ -96,35 +98,7 @@ fn main() {
 </figure>
   </li>
   <li>
-    <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
-    <figure class="compiler">
-  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
-  <pre><span class="e-code">error[E0509]</span>: cannot move out of type `Holder`, which implements the `Drop` trait
-  --&gt; src/main.rs:15:17
-   |
-15 |     let taken = holder.value;
-   |                 ^^^^^^^^^^^^
-   |                 |
-   |                 cannot move out of here
-   |                 move occurs because `holder.value` has type `String`, which does not implement the `Copy` trait
-   |
-help: consider borrowing here
-   |
-15 |     let taken = &amp;holder.value;
-   |                 +
-help: consider cloning the value if the performance cost is acceptable
-   |
-15 |     let taken = holder.value.clone();
-   |                             ++++++++
-
-error: aborting due to 1 previous error
-
-For more information about this error, try `rustc --explain E0509`.</pre>
-</figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
+    <h3>لماذا رُفض</h3>
     <p>
   حين تكتب <code>impl Drop for Holder</code>، صار بينك وبين المترجم عقد: عند نهاية العمر يُنادى
   <code>drop(&amp;mut self)</code>، ويجد الـ <code>fields</code> كلها في مواضعها. سحب <code>value</code>
@@ -137,7 +111,7 @@ For more information about this error, try `rustc --explain E0509`.</pre>
 </p>
   </li>
   <li>
-    <h3>الإصلاح</h3>
+    <h3>الإصلاح، وماذا يطبع</h3>
     <figure class="code" id="block-e0509-good">
   <div class="code__bar"><span class="code__name">code/errors/e0509-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Holder {
@@ -169,6 +143,42 @@ dropping data</div>
   <code>let mut holder</code>: يأخذ القيمة ويترك <code>String</code> فارغة، فيبقى الـ <code>field</code>
   صالحًا للـ <code>drop</code>.
 </p>
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>النوع الذي ينفّذ <code>Drop</code> لا يُفكَّك: خُذ نسخة، أو خُذ القيمة واترك مكانها فارغًا.</p>
+</div>
+  </li>
+
+  <li>
+    <h3>رسالة المترجم، كما هي</h3>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
+    <figure class="compiler">
+  <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
+  <pre><span class="e-code">error[E0509]</span>: cannot move out of type `Holder`, which implements the `Drop` trait
+  --&gt; src/main.rs:15:17
+   |
+15 |     let taken = holder.value;
+   |                 ^^^^^^^^^^^^
+   |                 |
+   |                 cannot move out of here
+   |                 move occurs because `holder.value` has type `String`, which does not implement the `Copy` trait
+   |
+help: consider borrowing here
+   |
+15 |     let taken = &amp;holder.value;
+   |                 +
+help: consider cloning the value if the performance cost is acceptable
+   |
+15 |     let taken = holder.value.clone();
+   |                             ++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0509`.</pre>
+</figure>
   </li>
 </ol>
 

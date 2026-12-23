@@ -69,13 +69,15 @@
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يبقى الـ <bdi>reference</bdi> بعد القيمة التي يشير إليها.</p>
 </header>
 
-<p><p>
+<ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    <p>
   هذه الرسالة هي الصورة اليومية لقاعدة واحدة: لا يبقى <code>reference</code> بعد صاحبه. والمترجم لا
   يقول «خطأ»، بل يرسم الخط الزمني: أين وُلدت القيمة، وأين حُرِّرت، وأين استُخدم الـ
   <code>reference</code> بعدها.
-</p></p>
-
-<ol class="steps">
+</p>
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0597-bad">
@@ -91,8 +93,51 @@
 </figure>
   </li>
   <li>
+    <h3>لماذا رُفض</h3>
+    <p>
+  <code>short</code> متغيّر داخل كتلة داخلية، فيُحرَّر عند قوس الإغلاق. أما <code>kept</code> فمعلن في
+  الكتلة الخارجية، فيعيش أطول. والإسناد <code>kept = &amp;short</code> يجعل الـ
+  <code>reference</code> في الخارج يشير إلى قيمة ماتت في الداخل.
+</p>
+<p>
+  الرسالة تسمّي ثلاثة مواضع بأسمائها: <code>binding short declared here</code>، <code>dropped here
+  while still borrowed</code>، <code>borrow later used here</code>. اقرأها بهذا الترتيب، فيصير
+  التعارض واضحًا.
+</p>
+  </li>
+  <li>
+    <h3>الإصلاح، وماذا يطبع</h3>
+    <figure class="code" id="block-e0597-good">
+  <div class="code__bar"><span class="code__name">code/errors/e0597-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let kept;
+    {
+        let short = String::from("سطر");
+        kept = short;
+    }
+    println!("{}", kept);
+}</code></pre>
+  <div class="code__out">سطر</div>
+</figure>
+    <p>
+  الإصلاح أعلاه ينقل القيمة بدل أخذ <code>reference</code>: <code>kept = short</code> تُخرج
+  <code>String</code> من الكتلة، فتعيش حيث يعيش <code>kept</code>. ولا شيء يُحرَّر في الداخل.
+</p>
+<p>
+  والخيار الثاني أن تبقى القيمة نفسها في الخارج، فلا تحتاج إلى كتلة داخلية أصلًا. 
+</p>
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>العمر الأقصر هو الذي يحكم، فإما تُطيل عمر القيمة، أو تُقصّر عمر الـ <code>reference</code>.</p>
+</div>
+  </li>
+
+  <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0597]</span>: `short` does not live long enough
@@ -111,42 +156,6 @@ error: aborting due to 1 previous error
 
 For more information about this error, try `rustc --explain E0597`.</pre>
 </figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
-    <p>
-  <code>short</code> متغيّر داخل كتلة داخلية، فيُحرَّر عند قوس الإغلاق. أما <code>kept</code> فمعلن في
-  الكتلة الخارجية، فيعيش أطول. والإسناد <code>kept = &amp;short</code> يجعل الـ
-  <code>reference</code> في الخارج يشير إلى قيمة ماتت في الداخل.
-</p>
-<p>
-  الرسالة تسمّي ثلاثة مواضع بأسمائها: <code>binding short declared here</code>، <code>dropped here
-  while still borrowed</code>، <code>borrow later used here</code>. اقرأها بهذا الترتيب، فيصير
-  التعارض واضحًا.
-</p>
-  </li>
-  <li>
-    <h3>الإصلاح</h3>
-    <figure class="code" id="block-e0597-good">
-  <div class="code__bar"><span class="code__name">code/errors/e0597-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>fn main() {
-    let kept;
-    {
-        let short = String::from("سطر");
-        kept = short;
-    }
-    println!("{}", kept);
-}</code></pre>
-  <div class="code__out">سطر</div>
-</figure>
-    <p>
-  الإصلاح أعلاه ينقل القيمة بدل أخذ <code>reference</code>: <code>kept = short</code> تُخرج
-  <code>String</code> من الكتلة، فتعيش حيث يعيش <code>kept</code>. ولا شيء يُحرَّر في الداخل.
-</p>
-<p>
-  والخيار الثاني أن تبقى القيمة نفسها في الخارج، فلا تحتاج إلى كتلة داخلية أصلًا. القاعدة في الحالتين
-  واحدة: العمر الأقصر هو الذي يحكم، فإما تُطيل عمر القيمة، أو تُقصّر عمر الـ <code>reference</code>.
-</p>
   </li>
 </ol>
 

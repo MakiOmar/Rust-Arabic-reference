@@ -69,9 +69,11 @@
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يُقبل إسناد ثانٍ إلى متغيّر غير معلَن بـ <code>mut</code>.</p>
 </header>
 
-<p>Rust تبدأ من الثبات لا من التغيير: لا متغيّر يُعدَّل إلا إذا كتبت <code>mut</code>. هذا الخطأ هو المترجم يطلب منك أن تقرّر: قيمة تتغيّر، أم متغيّر جديد؟</p>
-
 <ol class="steps">
+  <li>
+    <h3>المشكلة</h3>
+    Rust تبدأ من الثبات لا من التغيير: لا متغيّر يُعدَّل إلا إذا كتبت <code>mut</code>. هذا الخطأ هو المترجم يطلب منك أن تقرّر: قيمة تتغيّر، أم متغيّر جديد؟
+  </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
     <figure class="code" id="block-e0384-bad">
@@ -84,8 +86,51 @@
 </figure>
   </li>
   <li>
+    <h3>لماذا رُفض</h3>
+    <p>
+  الرسالة تشير إلى السطر الأول: <code>x</code> عُرِّف هنا، وهذا تعريفه. ثم تشير إلى السطر الذي حاول
+  الإسناد. وفي آخرها اقتراح مباشر: أضف <code>mut</code> إلى التعريف.
+</p>
+<p>
+  الخطأ لا علاقة له بالـ <bdi>ownership</bdi>، لكنه يظهر في هذا الفصل لأنه يفسّر لماذا تحتاج <code>mut</code> في
+  الـ <code>&amp;mut</code> أيضًا: المترجم يريد أن يعرف من التوقيع وحده أي قيمة يمكن أن تتغيّر.
+</p>
+  </li>
+  <li>
+    <h3>الإصلاح، وماذا يطبع</h3>
+    <figure class="code" id="block-e0384-good">
+  <div class="code__bar"><span class="code__name">code/errors/e0384-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let mut x = 5;
+    println!("x = {x}");
+
+    x = 6;
+    println!("x = {x}");
+}</code></pre>
+  <div class="code__out">x = 5
+x = 6</div>
+</figure>
+    <p>
+  إضافة <code>mut</code> تجعل المتغيّر نفسه قابلًا للتغيير، وهذا ما تريده إن كانت القيمة تتطوّر داخل
+  الدالة. وهناك بديل مختلف تمامًا: <code>let x = 6;</code> مرة أخرى بلا <code>mut</code>، وهذا يسمّى
+  <code>shadowing</code>. في الحالة الثانية تُنشأ قيمة جديدة تحمل الاسم نفسه، ولا تُعدَّل القديمة.
+</p>
+<p>
+  الفرق يظهر عند الأنواع: <code>let x = "5"; let x = 5;</code> مشروع مع <code>shadowing</code> لأنه نوع
+  جديد، وغير مشروع مع <code>mut</code> لأنه نفس المتغيّر بنوع واحد. اختر حسب ما تعنيه فعلًا.
+</p>
+  </li>
+  <li>
+    <h3>القاعدة</h3>
+    <div class="note note--rule">
+  <span class="note__label">القاعدة</span>
+  <p>اسأل أولًا: قيمة تتغيّر أم اسم جديد؟ <code>mut</code> للأولى، و <code>let</code> ثانية للثاني.</p>
+</div>
+  </li>
+
+  <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر.</p>
+    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وكل سطر منها مذكور أدناه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0384]</span>: cannot assign twice to immutable variable `x`
@@ -115,41 +160,6 @@ error: aborting due to 1 previous error; 1 warning emitted
 
 For more information about this error, try `rustc --explain E0384`.</pre>
 </figure>
-  </li>
-  <li>
-    <h3>ما الذي يقوله المترجم</h3>
-    <p>
-  الرسالة تشير إلى السطر الأول: <code>x</code> عُرِّف هنا، وهذا تعريفه. ثم تشير إلى السطر الذي حاول
-  الإسناد. وفي آخرها اقتراح مباشر: أضف <code>mut</code> إلى التعريف.
-</p>
-<p>
-  الخطأ لا علاقة له بالـ <bdi>ownership</bdi>، لكنه يظهر في هذا الفصل لأنه يفسّر لماذا تحتاج <code>mut</code> في
-  الـ <code>&amp;mut</code> أيضًا: المترجم يريد أن يعرف من التوقيع وحده أي قيمة يمكن أن تتغيّر.
-</p>
-  </li>
-  <li>
-    <h3>الإصلاح</h3>
-    <figure class="code" id="block-e0384-good">
-  <div class="code__bar"><span class="code__name">code/errors/e0384-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>fn main() {
-    let mut x = 5;
-    println!("x = {x}");
-
-    x = 6;
-    println!("x = {x}");
-}</code></pre>
-  <div class="code__out">x = 5
-x = 6</div>
-</figure>
-    <p>
-  إضافة <code>mut</code> تجعل المتغيّر نفسه قابلًا للتغيير، وهذا ما تريده إن كانت القيمة تتطوّر داخل
-  الدالة. وهناك بديل مختلف تمامًا: <code>let x = 6;</code> مرة أخرى بلا <code>mut</code>، وهذا يسمّى
-  <code>shadowing</code>. في الحالة الثانية تُنشأ قيمة جديدة تحمل الاسم نفسه، ولا تُعدَّل القديمة.
-</p>
-<p>
-  الفرق يظهر عند الأنواع: <code>let x = "5"; let x = 5;</code> مشروع مع <code>shadowing</code> لأنه نوع
-  جديد، وغير مشروع مع <code>mut</code> لأنه نفس المتغيّر بنوع واحد. اختر حسب ما تعنيه فعلًا.
-</p>
   </li>
 </ol>
 

@@ -97,7 +97,7 @@ def main():
             print("check-predict: no run manifest beside this copy; cannot check")
             return 2
     problems = []
-    checked = skipped = 0
+    checked = skipped = conceptual = unbacked = 0
     for page in pages:
         text = page.read_text(encoding="utf-8")
         codes = outputs_for(text) if not zip_mode else built_outputs(text, run)
@@ -117,9 +117,6 @@ def main():
             question = question.replace("&#8288;", " ").replace("\u2060", " ")
             question = re.sub(r"<[^>]+>", " ", question)
             before = [c for c in codes if c[0] < block.start()]
-            if not before:
-                continue
-            _, stem, printed, raw = before[-1]
             declared = re.search(r'data-value="([^"]*)"', attrs)
             if declared:
                 value = declared.group(1).strip()
@@ -130,7 +127,17 @@ def main():
             else:
                 claims = numbers_in(question)
             if not claims:
+                conceptual += 1
                 continue
+            if not before:
+                # it names a value, so there has to be a sample above it to check
+                # that value against; without one the claim is unverified
+                unbacked += 1
+                problems.append((page.name, "-", " ".join(str(n) for n in claims),
+                                 re.sub(r"\s+", " ", question)[:90],
+                                 "no code sample with output above this block"))
+                continue
+            _, stem, printed, raw = before[-1]
             missing = [n for n in claims if n not in printed]
             if missing:
                 problems.append((
@@ -148,7 +155,10 @@ def main():
             print("    q: %s" % question)
             print("    out: %s" % out)
         return 1
-    print("predict check: clean (%d blocks with a number, %d opted out)" % (checked, skipped))
+    total = checked + skipped + conceptual + unbacked
+    print("predict check: clean - %d of %d prediction blocks validated against recorded output "
+          "(%d opted out, %d name no value, %d unbacked)"
+          % (checked, total, skipped, conceptual, unbacked))
     return 0
 
 

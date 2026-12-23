@@ -48,6 +48,9 @@ LITERAL = re.compile(r"الفصل\s+(?:%s|\d+)(?![\u0621-\u064A])" % WORDS)
 # page list now, so a digit typed back into a card kicker is the same defect.
 KICKER = re.compile(r'card__kicker">\s*\d')
 SECTION_LITERAL = re.compile(r"الدرس\s+(?:%s|\d+)(?![\u0621-\u064A])" % WORDS)
+# The build numbers every h2 from its position and drops whatever digit was typed
+# there, so a typed digit is invisible until the order changes. Flag it in source.
+H2_NUM = re.compile(r'<h2 id="[^"]+">\s*\d+\s*\.')
 SEC_TOKEN = re.compile(r"\{\{(SECW?):([a-z0-9-]+)\}\}")
 
 STRIP = [
@@ -118,7 +121,7 @@ def main():
     for path in sources:
         extra = (KICKER,) if path.name == "index.body.html" else ()
         source = path.read_text(encoding="utf-8")
-        for line, token, around in hits(plain(source), extra + (SECTION_LITERAL,)):
+        for line, token, around in hits(plain(source), extra + (SECTION_LITERAL, H2_NUM)):
             problems.append((path.name, line, token, around))
         # a token must name a section on its own page
         ids = set(re.findall(r'<h2 id="([^"]+)"', source))
