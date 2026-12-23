@@ -156,7 +156,7 @@
   "ex25-closures": "unsafe",
   "ex26-pool": "final-project",
   "ex27-request": "final-project",
-  "ex28-primitives": "variables",
+  "ex28-primitives": "error-handling",
   "ex29-options": "error-handling",
   "ex3-longest-word": "ownership",
   "ex30-map": "collections",

@@ -205,7 +205,7 @@
 "p": "chapters/variables.html",
 "s": "6. تمارين على سلّم واحد",
 "k": "",
-"x": "ماذا ستتعلّم: خمسة تمارين، تبدأ بالتوقّع وتنتهي بالكتابة. حاول أولًا دون أن تفتح التلميحات. الخطأ هنا جزء من التعلّم، ولن يضرّ جهازك. توقّع هل يعمل هذا الكود أم يرفضه المترجم؟ let n = 5; n = 6; println!(\"{n}\"); اشرح لماذا يطلب منك المترجم أ"
+"x": "ماذا ستتعلّم: أربعة تمارين، تبدأ بالتوقّع وتنتهي بالكتابة. حاول أولًا دون أن تفتح التلميحات. الخطأ هنا جزء من التعلّم، ولن يضرّ جهازك. توقّع هل يعمل هذا الكود أم يرفضه المترجم؟ let n = 5; n = 6; println!(\"{n}\"); اشرح لماذا يطلب منك المترجم "
 },
 {
 "t": "المتغيّرات والأنواع",
@@ -373,7 +373,7 @@
 "p": "chapters/guessing-game.html",
 "s": "6. تمارين على سلّم واحد",
 "k": "",
-"x": "ماذا ستتعلّم: أربعة تمارين تجعل اللعبة أوضح، ثم تعدّلها. حاول أولًا دون أن تفتح الحلول. وشغّل كل تعديل بـ cargo run . توقّع ماذا يحدث لو حذفت trim() من سطر التحويل، ثم كتبت 7 وضغطت Enter؟ اشرح لماذا كُتب input مع mut ، بينما secret بلا mut "
+"x": "ماذا ستتعلّم: أربعة تمارين، ثم تعدّلها. حاول أولًا دون أن تفتح الحلول. وشغّل كل تعديل بـ cargo run . توقّع ماذا يحدث لو حذفت trim() من سطر التحويل، ثم كتبت 7 وضغطت Enter؟ اشرح لماذا كُتب input مع mut ، بينما secret بلا mut ؟ أجب بجملة من عن"
 },
 {
 "t": "لعبة التخمين",
@@ -853,7 +853,7 @@
 "p": "chapters/error-handling.html",
 "s": "6. تمارين على سلّم واحد",
 "k": "",
-"x": "ماذا ستتعلّم: ستة تمارين، من قراءة النتيجة إلى نوع خطأ تكتبه أنت. حاول أولًا دون فتح الحلول. توقّع عندك نجاح يحمل العدد 5. تفتحه بفرعين للنجاح وللفشل. ماذا تكون قيمة الاسم في فرع النجاح، وأي فرع يعمل؟ اشرح لماذا لا يكفي expect في برنامج يست"
+"x": "ماذا ستتعلّم: سبعة تمارين، من قراءة النتيجة إلى نوع خطأ تكتبه أنت. حاول أولًا دون فتح الحلول. توقّع عندك نجاح يحمل العدد 5. تفتحه بفرعين للنجاح وللفشل. ماذا تكون قيمة الاسم في فرع النجاح، وأي فرع يعمل؟ اشرح لماذا لا يكفي expect في برنامج يس"
 },
 {
 "t": "معالجة الأخطاء",
@@ -1993,33 +1993,25 @@
 },
 {
 "t": "كل التمارين في مكان واحد",
-"u": "exercises.html#variables",
-"p": "exercises.html",
-"s": "1. المتغيّرات والأنواع",
-"k": "",
-"x": "ماذا ستتعلّم: 1 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: المتغيّرات والأنواع حل التمرين الخامس: التحويل والحدود code/exercises/ex28-primitives.rs نسخ fn main() { let big: i64 = 300; let small: i32 = big as i32; println!(\"cast:"
-},
-{
-"t": "كل التمارين في مكان واحد",
 "u": "exercises.html#control-flow",
 "p": "exercises.html",
-"s": "2. التحكّم في المسار",
+"s": "1. التحكّم في المسار",
 "k": "",
-"x": "ماذا ستتعلّم: 1 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: التحكّم في المسار حل التمرين السادس: قيمة من loop، وخروج باسم code/exercises/ex32-flow.rs نسخ fn main() { let mut counter = 0; let value = loop { counter += 1; if counte"
+"x": "ماذا ستتعلّم: 1 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: التحكّم في المسار حل التمرين الأول: قيمة من loop، وخروج باسم code/exercises/ex32-flow.rs نسخ fn main() { let mut counter = 0; let value = loop { counter += 1; if counter"
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#ownership",
 "p": "exercises.html",
-"s": "3. ownership: من يملك البيانات، ومتى تُحرَّر",
+"s": "2. ownership: من يملك البيانات، ومتى تُحرَّر",
 "k": "",
-"x": "ماذا ستتعلّم: 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: ownership: من يملك البيانات، ومتى تُحرَّر حل التمرين الرابع: add_tag code/exercises/ex2-append.rs نسخ fn add_tag(tags: &mut String, tag: &str) { if tags.contains(tag) { "
+"x": "ماذا ستتعلّم: 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: ownership: من يملك البيانات، ومتى تُحرَّر حل التمرين الثاني: add_tag code/exercises/ex2-append.rs نسخ fn add_tag(tags: &mut String, tag: &str) { if tags.contains(tag) { "
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#structs",
 "p": "exercises.html",
-"s": "4. struct: بيانات لها اسم واحد",
+"s": "3. struct: بيانات لها اسم واحد",
 "k": "",
 "x": "ماذا ستتعلّم: 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: struct: بيانات لها اسم واحد حل التمرين الخامس: Inventory code/exercises/ex6-inventory.rs نسخ struct Inventory { items: Vec<String>, } impl Inventory { fn new() -> Self {"
 },
@@ -2027,103 +2019,103 @@
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#enums",
 "p": "exercises.html",
-"s": "5. enum، match: قيمة من عدة احتمالات",
+"s": "4. enum، match: قيمة من عدة احتمالات",
 "k": "",
-"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: enum، match: قيمة من عدة احتمالات حل التمرين الخامس: Light code/exercises/ex7-traffic.rs نسخ #[derive(Debug, PartialEq)] enum Light { Red, Yellow, Green, } impl Light { "
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: enum، match: قيمة من عدة احتمالات حل التمرين الثامن: Light code/exercises/ex7-traffic.rs نسخ #[derive(Debug, PartialEq)] enum Light { Red, Yellow, Green, } impl Light { "
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#modules",
 "p": "exercises.html",
-"s": "6. الحزم والوحدات",
+"s": "5. الحزم والوحدات",
 "k": "",
-"x": "ماذا ستتعلّم: 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: الحزم والوحدات حل التمرين الرابع: store code/exercises/ex9-modules.rs نسخ mod store { pub mod items { pub fn names() -> Vec<String> { vec![String::from(\"pen\"), String::f"
+"x": "ماذا ستتعلّم: 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: الحزم والوحدات حل التمرين العاشر: store code/exercises/ex9-modules.rs نسخ mod store { pub mod items { pub fn names() -> Vec<String> { vec![String::from(\"pen\"), String::f"
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#collections",
 "p": "exercises.html",
-"s": "7. المجموعات: Vec، String، HashMap",
+"s": "6. المجموعات: Vec، String، HashMap",
 "k": "",
-"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: المجموعات: Vec، String، HashMap حل التمرين الرابع: عدّ الكلمات وبعض عمليات النص code/exercises/ex30-map.rs نسخ use std::collections::HashMap; fn main() { let mut counts:"
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: المجموعات: Vec، String، HashMap حل التمرين الثالث عشر: عدّ الكلمات وبعض عمليات النص code/exercises/ex30-map.rs نسخ use std::collections::HashMap; fn main() { let mut cou"
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#error-handling",
 "p": "exercises.html",
-"s": "8. معالجة الأخطاء",
+"s": "7. معالجة الأخطاء",
 "k": "",
-"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: معالجة الأخطاء حل التمرين الخامس: من Option إلى Result code/exercises/ex29-options.rs نسخ fn first_word(text: &str) -> Option<&str> { text.split_whitespace().next() } fn"
+"x": "ماذا ستتعلّم: 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: معالجة الأخطاء حل التمرين الخامس عشر: من Option إلى Result code/exercises/ex29-options.rs نسخ fn first_word(text: &str) -> Option<&str> { text.split_whitespace().next() "
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#iterators",
 "p": "exercises.html",
-"s": "9. iterators، closures: حلقة مكتوبة في سطر",
+"s": "8. iterators، closures: حلقة مكتوبة في سطر",
 "k": "",
-"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: iterators، closures: حلقة مكتوبة في سطر حل التمرين السادس: ترتيب القائمة ونوافذها code/exercises/ex34-vec.rs نسخ fn main() { let mut numbers = vec![3, 1, 2, 2, 5]; numbe"
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: iterators، closures: حلقة مكتوبة في سطر حل التمرين الثامن عشر: ترتيب القائمة ونوافذها code/exercises/ex34-vec.rs نسخ fn main() { let mut numbers = vec![3, 1, 2, 2, 5]; n"
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#cargo",
 "p": "exercises.html",
-"s": "10. cargo: من ملف إلى مشروع",
+"s": "9. cargo: من ملف إلى مشروع",
 "k": "",
-"x": "ماذا ستتعلّم: 5 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: cargo: من ملف إلى مشروع حل التمرين السادس: قراءة أرقام من المدخل code/exercises/ex31-stdin.rs نسخ use std::io::{self, BufRead}; fn main() { let stdin = io::stdin(); let "
+"x": "ماذا ستتعلّم: 5 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: cargo: من ملف إلى مشروع حل التمرين العشرون: قراءة أرقام من المدخل code/exercises/ex31-stdin.rs نسخ use std::io::{self, BufRead}; fn main() { let stdin = io::stdin(); let"
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#smart-pointers",
 "p": "exercises.html",
-"s": "11. smart pointers: قيمة معها سلوك",
+"s": "10. smart pointers: قيمة معها سلوك",
 "k": "",
-"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: smart pointers: قيمة معها سلوك حل التمرين الخامس: شجرة الحساب code/exercises/ex10-box.rs نسخ #[derive(Debug)] enum Expr { Number(i32), Add(Box<Expr>, Box<Expr>), Times(B"
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: smart pointers: قيمة معها سلوك حل التمرين 25: شجرة الحساب code/exercises/ex10-box.rs نسخ #[derive(Debug)] enum Expr { Number(i32), Add(Box<Expr>, Box<Expr>), Times(Box<E"
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#concurrency",
 "p": "exercises.html",
-"s": "12. concurrency: خطوتان في الوقت نفسه",
+"s": "11. concurrency: خطوتان في الوقت نفسه",
 "k": "",
-"x": "ماذا ستتعلّم: 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: concurrency: خطوتان في الوقت نفسه حل التمرين الخامس: نصفان في مسارين code/exercises/ex12-scope.rs نسخ use std::thread; fn main() { let data = [1, 2, 3, 4, 5, 6]; let (fi"
+"x": "ماذا ستتعلّم: 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: concurrency: خطوتان في الوقت نفسه حل التمرين 27: نصفان في مسارين code/exercises/ex12-scope.rs نسخ use std::thread; fn main() { let data = [1, 2, 3, 4, 5, 6]; let (first,"
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#patterns",
 "p": "exercises.html",
-"s": "13. patterns: تفكيك القيمة وقراءة شكلها",
+"s": "12. patterns: تفكيك القيمة وقراءة شكلها",
 "k": "",
-"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: patterns: تفكيك القيمة وقراءة شكلها حل التمرين الخامس: تفكيك مكان مركّب code/exercises/ex14-patterns.rs نسخ struct Point { x: i32, y: i32, } enum Place { Home(Point), Wo"
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: patterns: تفكيك القيمة وقراءة شكلها حل التمرين 30: تفكيك مكان مركّب code/exercises/ex14-patterns.rs نسخ struct Point { x: i32, y: i32, } enum Place { Home(Point), Work {"
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#advanced-traits",
 "p": "exercises.html",
-"s": "14. traits متقدّمة: النوع المرتبط والعمليات والـ newtype",
+"s": "13. traits متقدّمة: النوع المرتبط والعمليات والـ newtype",
 "k": "",
-"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: traits متقدّمة: النوع المرتبط والعمليات والـ newtype حل التمرين الخامس: Area code/exercises/ex16-assoc.rs نسخ trait Area { type Unit; fn area(&self) -> Self::Unit; } str"
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: traits متقدّمة: النوع المرتبط والعمليات والـ newtype حل التمرين 32: Area code/exercises/ex16-assoc.rs نسخ trait Area { type Unit; fn area(&self) -> Self::Unit; } struct "
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#macros",
 "p": "exercises.html",
-"s": "15. macros: كود يكتب كودًا",
+"s": "14. macros: كود يكتب كودًا",
 "k": "",
-"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: macros: كود يكتب كودًا حل التمرين الخامس: HashMap من أزواج code/exercises/ex18-macro.rs نسخ use std::collections::HashMap; macro_rules! map_of { ($($key:expr => $value:e"
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: macros: كود يكتب كودًا حل التمرين 34: HashMap من أزواج code/exercises/ex18-macro.rs نسخ use std::collections::HashMap; macro_rules! map_of { ($($key:expr => $value:expr)"
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#oop",
 "p": "exercises.html",
-"s": "16. OOP في Rust: التغليف والـ dyn وما سقط من الوراثة",
+"s": "15. OOP في Rust: التغليف والـ dyn وما سقط من الوراثة",
 "k": "",
-"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: OOP في Rust: التغليف والـ dyn وما سقط من الوراثة حل التمرين الخامس: قائمة من نوعين code/exercises/ex20-trait-object.rs نسخ trait Summary { fn title(&self) -> &'static st"
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: OOP في Rust: التغليف والـ dyn وما سقط من الوراثة حل التمرين 36: قائمة من نوعين code/exercises/ex20-trait-object.rs نسخ trait Summary { fn title(&self) -> &'static str; f"
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#async",
 "p": "exercises.html",
-"s": "17. async: انتظار بلا خيط إضافي",
+"s": "16. async: انتظار بلا خيط إضافي",
 "k": "",
 "x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: async: انتظار بلا خيط إضافي تمرين code/exercises/ex23-async-result.rs نسخ use std::future::Future; use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker}; fn no"
 },
@@ -2131,17 +2123,17 @@
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#unsafe",
 "p": "exercises.html",
-"s": "18. unsafe، closures متقدّمة: ما بعد القواعد",
+"s": "17. unsafe، closures متقدّمة: ما بعد القواعد",
 "k": "",
-"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: unsafe، closures متقدّمة: ما بعد القواعد حل التمرين الخامس: قسمة آمنة في ظاهرها code/exercises/ex24-unsafe.rs نسخ fn split_two(slice: &mut [i32]) -> (&mut [i32], &mut [i"
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: unsafe، closures متقدّمة: ما بعد القواعد حل التمرين 39: قسمة آمنة في ظاهرها code/exercises/ex24-unsafe.rs نسخ fn split_two(slice: &mut [i32]) -> (&mut [i32], &mut [i32])"
 },
 {
 "t": "كل التمارين في مكان واحد",
 "u": "exercises.html#final-project",
 "p": "exercises.html",
-"s": "19. المشروع الأخير: خادم ويب متعدد الـ threads",
+"s": "18. المشروع الأخير: خادم ويب متعدد الـ threads",
 "k": "",
-"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: المشروع الأخير: خادم ويب متعدد الـ threads حل التمرين الخامس: عاملان يجمعان أربعة أعداد code/exercises/ex26-pool.rs نسخ use std::sync::mpsc; use std::thread; fn main() {"
+"x": "ماذا ستتعلّم: 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته. الفصل: المشروع الأخير: خادم ويب متعدد الـ threads حل التمرين 41: عاملان يجمعان أربعة أعداد code/exercises/ex26-pool.rs نسخ use std::sync::mpsc; use std::thread; fn main() { let"
 },
 {
 "t": "كيف بُني هذا المرجع",

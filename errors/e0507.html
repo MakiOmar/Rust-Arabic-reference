@@ -102,8 +102,12 @@
     <h3>الإصلاح، وماذا يطبع</h3>
     <figure class="code" id="block-e0507-good">
   <div class="code__bar"><span class="code__name">code/errors/e0507-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>fn main() {
-    let words = [String::from("a"), String::from("b")];
+  <pre><code>// The `Vec` stays: the error is about taking an element out of it, not about
+// the container. Only the borrow is added, so the fix changes nothing else.
+// clippy would prefer an array here, and the array would hide that point.
+#[allow(clippy::useless_vec)]
+fn main() {
+    let words = vec![String::from("a"), String::from("b")];
     let first = &amp;words[0];
 
     println!("{first}");

@@ -389,7 +389,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
 </div>
 
 <h2 id="exercises">6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة النتيجة إلى نوع خطأ تكتبه أنت.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> سبعة تمارين، من قراءة النتيجة إلى نوع خطأ تكتبه أنت.</p>
 
 <p>حاول أولًا دون فتح الحلول.</p>
 
@@ -400,6 +400,8 @@ For more information about this error, try `rustc --explain E0277`.</div>
   <li><b>ابنِ</b><span>اكتب دالة تأخذ نصًا. إن كان عددًا صحيحًا غير سالب فأعده داخل نجاح. وإلا فأعد فشلًا فيه «هذا ليس عددًا». اطبع نتيجة <code>42</code> ونتيجة <code>سبعة</code>.</span></li>
   <li><b>انقل</b><span>اكتب دالة تعيد طول أول كلمة، أو تعلن الغياب. ثم حوّل الغياب إلى فشل فيه سبب مفهوم. اطبع النتيجة حين يكون النص فراغات فقط.</span></li>
   <li><b>انقل</b><span>عرّف نوعًا لأخطاء المنفذ: البادئة ناقصة، أو العدد غير صالح. اقرأ نصًا مثل <code>port=8080</code>، ثم افتح كل حالة واطبعها.</span></li>
+
+  <li><b>انقل</b><span>تمرين أصعب: حوّل النص <code>"42"</code> إلى عدد. ثم اكتشف ماذا يحدث حين تزيد واحدًا على أكبر عدد يتسع له <code>i32</code>.</span></li>
 </ol>
 
 <details class="hint">
@@ -535,6 +537,46 @@ bad number: number too large to fit in target type</div>
   <p><code>#[derive(Debug)]</code> تسمح بالطباعة بـ <code>{:?}</code>، كما في <a href="structs.html">فصل struct</a>.</p>
 </details>
 
+<details>
+  <summary>حل التمرين السابع: التحويل والحدود</summary>
+  <p>هذا التمرين يستعمل ما تعلّمته في هذا الفصل: <code>Result</code> نفسها. <a href="error-handling.html">فصل معالجة الأخطاء</a>.</p>
+  <figure class="code" id="block-ex28-primitives">
+  <div class="code__bar"><span class="code__name">code/exercises/ex28-primitives.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let big: i64 = 300;
+    let small: i32 = big as i32;
+    println!("cast: {small}");
+
+    let text = "42";
+    let parsed: Result&lt;i32, _&gt; = text.parse();
+    println!("parsed: {parsed:?}");
+
+    let bad: Result&lt;i32, _&gt; = "4x2".parse();
+    println!("bad: {}", bad.is_err());
+
+    let top = i32::MAX;
+    println!("overflow safe: {:?}", top.checked_add(1));
+    println!("wrapping: {}", top.wrapping_add(1));
+
+    let float = 2.7_f64;
+    println!("trunc: {}", float as i32);
+    println!("rounded: {}", float.round());
+}</code></pre>
+  <div class="code__out">cast: 300
+parsed: Ok(42)
+bad: true
+overflow safe: None
+wrapping: -2147483648
+trunc: 2
+rounded: 3</div>
+</figure>
+  <p>أهم ثلاثة أسطر فيه:</p>
+  <ol>
+    <li><code>parse</code> تحوّل النص إلى عدد. وتعيد <code>Ok(42)</code> إن نجحت، أو خطأً إن كان النص مثل <code>"4x2"</code>.</li>
+    <li><code>checked_add</code> تجمع بأمان. وتعيد <code>None</code>، أي «لا نتيجة»، حين يكبر الناتج عن حدّ النوع.</li>
+    <li><code>wrapping_add</code> تجمع بلا فحص. حين يتجاوز الناتج حدّ <code>i32</code>، يعود العدد من الطرف السالب، فيُطبع <code>-2147483648</code>.</li>
+  </ol>
+</details>
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>أعد كتابة لعبة التخمين بحيث لا تتوقف عند إدخال ليس عددًا. اطبع رسالة عربية، وأعد السؤال، ولا تحسب تلك المحاولة.</p>
