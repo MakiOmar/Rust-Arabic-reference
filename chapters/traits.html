@@ -70,19 +70,19 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج <code>generics</code> (التعميم) من <a href="generics.html">الفصل السابق</a>: الزاوية بعد الاسم، والشرط الذي ظهر عند المقارنة.</p>
-  <p>وتحتاج <code>struct</code> ثم <code>impl</code> ثم <code>&amp;self</code> من <a href="structs.html">فصل struct</a>.</p>
+  <p>تحتاج <code dir="ltr">generics</code> (التعميم) من <a href="generics.html">الفصل السابق</a>: الزاوية بعد الاسم، والشرط الذي ظهر عند المقارنة.</p>
+  <p>وتحتاج <code dir="ltr">struct</code> ثم <code dir="ltr">impl</code> ثم <code dir="ltr">&amp;self</code> من <a href="structs.html">فصل struct</a>.</p>
 </div>
 
-<h2 id="problem">1. نوعان لا يجمعهما شكل واحد<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
+<h2 id="problem">القسم 1. نوعان لا يجمعهما شكل واحد<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يكفي نوعان منفصلان حين تحتاج دالة أن تعرض ملخّص أيّهما.</p>
 
 <p>عندك مقال، وعندك رسالة قصيرة. لكل منهما بياناته الخاصة، ولا يجمعهما نوع واحد.</p>
 <p>وتحتاج دالة تطبع ملخّصًا: مرّة للمقال، ومرّة للرسالة.</p>
-<p>لو كتبت الدالة لتأخذ المقال فقط، لما قبلت الرسالة. ولو نسخت الدالة، لعاد التكرار الذي هربت منه في فصل <code>generics</code>.</p>
+<p>لو كتبت الدالة لتأخذ المقال فقط، لما قبلت الرسالة. ولو نسخت الدالة، لعاد التكرار الذي هربت منه في فصل <code dir="ltr">generics</code>.</p>
 
 <p>ما يجمع المقال والرسالة ليس شكل البيانات. الذي يجمعهما عمل مشترك: كل منهما يعرف كيف يلخّص نفسه.</p>
-<p><b><code>trait</code> (السمة) قائمة أعمال بأسمائها. النوع الذي يريد الدخول في القائمة يكتب جسم كل عمل عنده.</b></p>
+<p><b><code dir="ltr">trait</code> (السمة) قائمة أعمال بأسمائها. النوع الذي يريد الدخول في القائمة يكتب جسم كل عمل عنده.</b></p>
 <p>تخيّلها ورقة شروط لوظيفة. الورقة لا تعمل بنفسها. من يوقّعها يلتزم أن يؤدي الأعمال المكتوبة فيها. والفرق أن المترجم يفحص التوقيع قبل التشغيل، ويرفض النوع إن نقص عمل.</p>
 
 <div class="predict" data-kind="concept" data-value="none">
@@ -101,10 +101,10 @@
   </details>
 </div>
 
-<h2 id="define">2. تعريف القائمة وتنفيذها<a class="anchor" href="#define" aria-hidden="true">#</a></h2>
+<h2 id="define">القسم 2. تعريف القائمة وتنفيذها<a class="anchor" href="#define" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب قائمة الأعمال، وكيف يعطيها نوع معيّن جسمًا.</p>
 
-<p>التعريف يشبه تعريف <code>struct</code> في الشكل العام، لكنه لا يحفظ بيانات. فيه أسماء دوال وتوقيعاتها.</p>
+<p>التعريف يشبه تعريف <code dir="ltr">struct</code> في الشكل العام، لكنه لا يحفظ بيانات. فيه أسماء دوال وتوقيعاتها.</p>
 <p>كل توقيع هنا ينتهي بفاصلة منقوطة، لأن الجسم لا يُكتب في القائمة. الجسم يأتي عند النوع.</p>
 
 <pre class="snippet"><code>trait Summary {
@@ -117,12 +117,12 @@
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>trait</code></td><td>ابدأ قائمة أعمال جديدة.</td></tr>
-    <tr><td><code>Summary</code></td><td>اسم القائمة. اخترته أنت.</td></tr>
-    <tr><td><code>fn summarize</code></td><td>اسم العمل الذي يجب أن يعرفه النوع.</td></tr>
-    <tr><td><code>&amp;self</code></td><td>العمل يقرأ القيمة ولا يأخذها، كما في دوال <code>struct</code>.</td></tr>
-    <tr><td><code>-&gt; String</code></td><td>الملخّص يعود نصًا يملكه من طلبه.</td></tr>
-    <tr><td><code>;</code></td><td>لا جسم هنا. الجسم يُكتب لاحقًا.</td></tr>
+    <tr><td><code dir="ltr">trait</code></td><td>ابدأ قائمة أعمال جديدة.</td></tr>
+    <tr><td><code dir="ltr">Summary</code></td><td>اسم القائمة. اخترته أنت.</td></tr>
+    <tr><td><code dir="ltr">fn summarize</code></td><td>اسم العمل الذي يجب أن يعرفه النوع.</td></tr>
+    <tr><td><code dir="ltr">&amp;self</code></td><td>العمل يقرأ القيمة ولا يأخذها، كما في دوال <code dir="ltr">struct</code>.</td></tr>
+    <tr><td><code dir="ltr">-&gt; String</code></td><td>الملخّص يعود نصًا يملكه من طلبه.</td></tr>
+    <tr><td><code dir="ltr">;</code></td><td>لا جسم هنا. الجسم يُكتب لاحقًا.</td></tr>
   </tbody>
 </table>
 </div>
@@ -175,15 +175,15 @@ omar: أول <bdi>trait</bdi></div>
 </figure>
 
 <ol>
-  <li><code>Article</code> فيه اسم المقال واسم الكاتب. أما <code>Tweet</code> ففيه اسم الحساب ونص الرسالة. البيانات مختلفة.</li>
-  <li><code>impl Summary for Article</code> معناها: هذا النوع يدخل في قائمة <code>Summary</code>. كلمة <code>for</code> هنا تربط القائمة بالنوع.</li>
+  <li><code dir="ltr">Article</code> فيه اسم المقال واسم الكاتب. أما <code dir="ltr">Tweet</code> ففيه اسم الحساب ونص الرسالة. البيانات مختلفة.</li>
+  <li><code dir="ltr">impl Summary for Article</code> معناها: هذا النوع يدخل في قائمة <code dir="ltr">Summary</code>. كلمة <code dir="ltr">for</code> هنا تربط القائمة بالنوع.</li>
   <li>جسم المقال يجمع الاسم واسم الكاتب. لذلك طُبع سطر المقال كما في المخرجات أعلاه.</li>
-  <li><code>impl Summary for Tweet</code> يعطي الرسالة جسمًا آخر: اسم الحساب، ثم نقطتان، ثم النص.</li>
+  <li><code dir="ltr">impl Summary for Tweet</code> يعطي الرسالة جسمًا آخر: اسم الحساب، ثم نقطتان، ثم النص.</li>
   <li>لذلك طُبع في السطر الثاني <code>omar: أول trait</code>.</li>
-  <li>الاستدعاء <code>article.summarize()</code> يطلب العمل من القيمة. النوع هو الذي يعرف الجسم.</li>
+  <li>الاستدعاء <code dir="ltr">article.summarize()</code> يطلب العمل من القيمة. النوع هو الذي يعرف الجسم.</li>
 </ol>
 
-<p><code>format!</code> تجمع نصًا كما في <a href="collections.html">فصل المجموعات</a>. هنا تبني جملة الملخّص.</p>
+<p><code dir="ltr">format!</code> تجمع نصًا كما في <a href="collections.html">فصل المجموعات</a>. هنا تبني جملة الملخّص.</p>
 
 <div class="two">
   <div><b><bdi>trait</bdi></b><span>أسماء الأعمال وتوقيعاتها. بلا بيانات محفوظة.</span></div>
@@ -195,10 +195,10 @@ omar: أول <bdi>trait</bdi></div>
   <p>إن نسيت عملًا واحدًا من القائمة، رفض المترجم التنفيذ وسمّى العمل الناقص. لا يكفي أن تكتب بعض القائمة.</p>
 </div>
 
-<div class="ask"><strong>سؤال:</strong> هل يعرف <code>Article</code> بوجود <code>Tweet</code>؟</div>
+<div class="ask"><strong>سؤال:</strong> هل يعرف <code dir="ltr">Article</code> بوجود <code dir="ltr">Tweet</code>؟</div>
 <p>لا. كل نوع كتب جسمه وحده. القائمة هي الاسم المشترك الذي تستدعي به الدالة العمل.</p>
 
-<h2 id="default">3. جسم جاهز داخل القائمة<a class="anchor" href="#default" aria-hidden="true">#</a></h2>
+<h2 id="default">القسم 3. جسم جاهز داخل القائمة<a class="anchor" href="#default" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تضع جسمًا في القائمة نفسها، ومتى يحق للنوع أن يستبدله.</p>
 
 <p>أحيانًا يكون لمعظم الأنواع الجواب نفسه. تكرار هذا الجواب في كل تنفيذ متعب.</p>
@@ -254,14 +254,14 @@ fn main() {
 </figure>
 
 <ol>
-  <li><code>headline</code> بلا جسم. كل نوع يجب أن يكتبها، لأنها تختلف من نوع إلى نوع.</li>
-  <li><code>summarize</code> لها جسم داخل القائمة: تسبق الملخّص بكلمة «اقرأ»، ثم تضع ما أعادته <code>headline</code>.</li>
-  <li><code>Article</code> كتب <code>headline</code> فقط، فأخذ <code>summarize</code> الجاهزة. لذلك طُبع <code>اقرأ: الـ traits</code>.</li>
-  <li><code>Note</code> كتب <code>headline</code>، ثم كتب <code>summarize</code> من جديد. جسمه غلب الجسم الجاهز.</li>
+  <li><code dir="ltr">headline</code> بلا جسم. كل نوع يجب أن يكتبها، لأنها تختلف من نوع إلى نوع.</li>
+  <li><code dir="ltr">summarize</code> لها جسم داخل القائمة: تسبق الملخّص بكلمة «اقرأ»، ثم تضع ما أعادته <code dir="ltr">headline</code>.</li>
+  <li><code dir="ltr">Article</code> كتب <code dir="ltr">headline</code> فقط، فأخذ <code dir="ltr">summarize</code> الجاهزة. لذلك طُبع <code>اقرأ: الـ traits</code>.</li>
+  <li><code dir="ltr">Note</code> كتب <code dir="ltr">headline</code>، ثم كتب <code dir="ltr">summarize</code> من جديد. جسمه غلب الجسم الجاهز.</li>
   <li>لذلك طُبع للملاحظة <code>ملاحظة: لا تنسَ التمرين</code>، بلا كلمة «اقرأ».</li>
 </ol>
 
-<p><code>clone</code> هنا تنسخ اسم المقال حتى تبقى القيمة كما هي. هذا من <a href="ownership.html">فصل ownership</a>.</p>
+<p><code dir="ltr">clone</code> هنا تنسخ اسم المقال حتى تبقى القيمة كما هي. هذا من <a href="ownership.html">فصل ownership</a>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
@@ -269,9 +269,9 @@ fn main() {
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: في هذا المثال، لماذا طبع المقال جملة تبدأ بـ «اقرأ»، وطبعت الملاحظة جملة أخرى؟ <a class="ref-block" href="#block-51-trait-default">(انظر الكتلة <code>code/chapters/51-trait-default.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: في هذا المثال، لماذا طبع المقال جملة تبدأ بـ «اقرأ»، وطبعت الملاحظة جملة أخرى؟ <a class="ref-block" href="#block-51-trait-default">(انظر الكتلة <code dir="ltr">code/chapters/51-trait-default.rs</code>&#8288;)</a></p>
   <details>
-    <summary>لأن المقال نسي <code>summarize</code>، فطبع المترجم نصًا بديلًا.</summary>
+    <summary>لأن المقال نسي <code dir="ltr">summarize</code>، فطبع المترجم نصًا بديلًا.</summary>
     <p>لا. المقال أخذ الجسم الجاهز عن قصد. والنص المطبوع هو ما كتبه ذلك الجسم.</p>
   </details>
   <details>
@@ -284,7 +284,7 @@ fn main() {
   </details>
 </div>
 
-<h2 id="bound">4. طلب القائمة في توقيع الدالة<a class="anchor" href="#bound" aria-hidden="true">#</a></h2>
+<h2 id="bound">القسم 4. طلب القائمة في توقيع الدالة<a class="anchor" href="#bound" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> الطريقتان اللتان تطلب بهما القائمة من نوع مفتوح.</p>
 
 <p>هنا يلتقي هذا الفصل بالفصل السابق. الشرط الذي طلبه المترجم عند المقارنة هو اسم قائمة.</p>
@@ -299,10 +299,10 @@ fn shout(item: impl Summary)</code></pre>
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>T: Summary</code></td><td>النوع المفتوح يجب أن يكون قد دخل قائمة <code>Summary</code>.</td></tr>
-    <tr><td><code>:</code></td><td>بعد اسم النوع تعني «بشرط».</td></tr>
-    <tr><td><code>impl Summary</code></td><td>المعامل من أي نوع دخل القائمة. بلا اسم مستقل للنوع.</td></tr>
-    <tr><td><code>&amp;T</code></td><td>الدالة تقرأ القيمة ولا تأخذها.</td></tr>
+    <tr><td><code dir="ltr">T: Summary</code></td><td>النوع المفتوح يجب أن يكون قد دخل قائمة <code dir="ltr">Summary</code>.</td></tr>
+    <tr><td><code dir="ltr">:</code></td><td>بعد اسم النوع تعني «بشرط».</td></tr>
+    <tr><td><code dir="ltr">impl Summary</code></td><td>المعامل من أي نوع دخل القائمة. بلا اسم مستقل للنوع.</td></tr>
+    <tr><td><code dir="ltr">&amp;T</code></td><td>الدالة تقرأ القيمة ولا تأخذها.</td></tr>
   </tbody>
 </table>
 </div>
@@ -363,16 +363,16 @@ fn main() {
 </figure>
 
 <ol>
-  <li><code>notify</code> تطلب <code>T: Summary</code>، ثم تنادي <code>summarize</code>. لذلك طُبع <code>جديد: تقرير</code>.</li>
-  <li><code>shout</code> تطلب <code>impl Summary</code>، وتطبع الملخّص ثم علامة التعجّب. طُبع <code>عاجل!</code>.</li>
-  <li><code>notify_all</code> تأخذ قائمة من النوع <code>T</code> نفسه. كل العناصر مقالات، فمرّت الحلقة عليها.</li>
+  <li><code dir="ltr">notify</code> تطلب <code dir="ltr">T: Summary</code>، ثم تنادي <code dir="ltr">summarize</code>. لذلك طُبع <code>جديد: تقرير</code>.</li>
+  <li><code dir="ltr">shout</code> تطلب <code dir="ltr">impl Summary</code>، وتطبع الملخّص ثم علامة التعجّب. طُبع <code>عاجل!</code>.</li>
+  <li><code dir="ltr">notify_all</code> تأخذ قائمة من النوع <code dir="ltr">T</code> نفسه. كل العناصر مقالات، فمرّت الحلقة عليها.</li>
   <li>لذلك طُبع بعد ذلك <code>جديد: أول</code> ثم <code>جديد: ثانٍ</code>.</li>
 </ol>
 
 <p>الاسم في الزاوية يفيدك حين يظهر النوع أكثر من مرة في التوقيع. الشكل الأقصر يكفي حين تحتاج الشرط على معامل واحد.</p>
 
-<div class="ask"><strong>سؤال:</strong> هل تقبل <code>notify_all</code> قائمة فيها مقال ورسالة معًا؟</div>
-<p>لا، في هذا الشكل. <code>T</code> اسم واحد، فعناصر القائمة من نوع واحد. خلط نوعين مختلفين يحتاج أسلوبًا يأتي في فصل لاحق.</p>
+<div class="ask"><strong>سؤال:</strong> هل تقبل <code dir="ltr">notify_all</code> قائمة فيها مقال ورسالة معًا؟</div>
+<p>لا، في هذا الشكل. <code dir="ltr">T</code> اسم واحد، فعناصر القائمة من نوع واحد. خلط نوعين مختلفين يحتاج أسلوبًا يأتي في فصل لاحق.</p>
 
 <p>والآن عُد إلى دالة الأكبر التي رفضها المترجم في الفصل السابق. الشرط صار سطرًا مفهومًا.</p>
 
@@ -400,9 +400,9 @@ fn main() {
 </figure>
 
 <ol>
-  <li><code>T: PartialOrd</code> يعني أن النوع يقبل الترتيب. <code>PartialOrd</code> قائمة جاهزة في المكتبة، وليست من كتابتك.</li>
+  <li><code dir="ltr">T: PartialOrd</code> يعني أن النوع يقبل الترتيب. <code dir="ltr">PartialOrd</code> قائمة جاهزة في المكتبة، وليست من كتابتك.</li>
   <li>الدالة تبدأ بأول عنصر، ثم تمرّ على البقية. إن وجدت أكبر، حفظت إشارته.</li>
-  <li>في قائمة الأعداد كان الأكبر <code>100</code>، وهذا ما طُبع.</li>
+  <li>في قائمة الأعداد كان الأكبر <code dir="ltr">100</code>، وهذا ما طُبع.</li>
   <li>في قائمة النصين أعادت الدالة <code>تفاح</code>. الترتيب هنا ترتيب الحروف، لا ترتيب الإدخال.</li>
 </ol>
 
@@ -410,13 +410,13 @@ fn main() {
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>هذه الدالة تقرأ <code>list[0]</code> بلا فحص. إن كانت القائمة فارغة، يتوقف البرنامج. افحص الفراغ أولًا إن كان الغياب ممكنًا.</p>
+  <p>هذه الدالة تقرأ <code dir="ltr">list[0]</code> بلا فحص. إن كانت القائمة فارغة، يتوقف البرنامج. افحص الفراغ أولًا إن كان الغياب ممكنًا.</p>
 </div>
 
-<h2 id="error">5. رسالة الخطأ: نوع لم يدخل القائمة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+<h2 id="error">القسم 5. رسالة الخطأ: نوع لم يدخل القائمة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ رفض المترجم حين تمرّر نوعًا لم يكتب الأعمال المطلوبة.</p>
 
-<p>الدالة تطلب <code>Summary</code>. مرّرت إليها قيمة من نوع <code>Note</code>، وهذا النوع لم يكتب <code>impl Summary for Note</code>.</p>
+<p>الدالة تطلب <code dir="ltr">Summary</code>. مرّرت إليها قيمة من نوع <code dir="ltr">Note</code>، وهذا النوع لم يكتب <code dir="ltr">impl Summary for Note</code>.</p>
 
 <div class="errbox">
   <div class="head">error[E0277]: the <bdi>trait</bdi> bound `Note: Summary` is not satisfied</div>
@@ -451,15 +451,15 @@ For more information about this error, try `rustc --explain E0277`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى الرسالة</dt>
-      <dd><bdi>trait</bdi> bound هنا هو الشرط. not satisfied معناها «لم يتحقق». النوع <code>Note</code> لم يدخل قائمة <code>Summary</code>.</dd>
+      <dd><bdi>trait</bdi> bound هنا هو الشرط. not satisfied معناها «لم يتحقق». النوع <code dir="ltr">Note</code> لم يدخل قائمة <code dir="ltr">Summary</code>.</dd>
       <dt>أين الخطأ؟</dt>
-      <dd>في السطر 17، عند <code>&amp;note</code>. الاستدعاء نفسه في <code>notify(&amp;note)</code>.</dd>
+      <dd>في السطر 17، عند <code dir="ltr">&amp;note</code>. الاستدعاء نفسه في <code dir="ltr">notify(&amp;note)</code>.</dd>
       <dt>ماذا كان ينتظر؟</dt>
-      <dd>كان ينتظر نوعًا كتب أعمال <code>Summary</code>. سطر required by a bound يريك أين كُتب الشرط: في توقيع <code>notify</code>.</dd>
+      <dd>كان ينتظر نوعًا كتب أعمال <code dir="ltr">Summary</code>. سطر required by a bound يريك أين كُتب الشرط: في توقيع <code dir="ltr">notify</code>.</dd>
       <dt>ماذا وجد؟</dt>
-      <dd>وجد <code>Note</code>، وفيه بيانات، بلا تنفيذ للقائمة. سطر help يقول إن القائمة غير منفَّذة لهذا النوع.</dd>
+      <dd>وجد <code dir="ltr">Note</code>، وفيه بيانات، بلا تنفيذ للقائمة. سطر help يقول إن القائمة غير منفَّذة لهذا النوع.</dd>
       <dt>كيف تصلحه؟</dt>
-      <dd>اكتب <code>impl Summary for Note</code> وأعط العمل جسمًا. أو لا تمرّر هذا النوع إلى الدالة.</dd>
+      <dd>اكتب <code dir="ltr">impl Summary for Note</code> وأعط العمل جسمًا. أو لا تمرّر هذا النوع إلى الدالة.</dd>
     </dl>
   </div>
 </div>
@@ -470,18 +470,18 @@ For more information about this error, try `rustc --explain E0277`.</div>
         self.body.clone()
     }
 }</code></pre>
-<p>بعد هذا التنفيذ يقبل المترجم <code>notify(&amp;note)</code>، لأن الشرط صار مكتوبًا عند النوع.</p>
+<p>بعد هذا التنفيذ يقبل المترجم <code dir="ltr">notify(&amp;note)</code>، لأن الشرط صار مكتوبًا عند النوع.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
   <p>الشرط لا يُفترض من شكل البيانات. يتحقق فقط إن كُتب التنفيذ، أو إن كانت المكتبة قد كتبته لهذا النوع.</p>
 </div>
 
-<h2 id="scope">6. القائمة يجب أن تكون ظاهرة عند الاستدعاء<a class="anchor" href="#scope" aria-hidden="true">#</a></h2>
+<h2 id="scope">القسم 6. القائمة يجب أن تكون ظاهرة عند الاستدعاء<a class="anchor" href="#scope" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> سببًا مفاجئًا لرسالة تقول إن الدالة غير موجودة.</p>
 
 <p>كتبت التنفيذ في وحدة، ثم ناديت العمل من وحدة أخرى. التنفيذ موجود، ومع ذلك قد يرفض المترجم الاستدعاء.</p>
-<p><b>حتى تستدعي عملًا جاء من قائمة، يجب أن تكون القائمة نفسها ظاهرة في مكان الاستدعاء.</b> تجلبها بـ <code>use</code>، كما تجلب أي اسم من <a href="modules.html">فصل الوحدات</a>.</p>
+<p><b>حتى تستدعي عملًا جاء من قائمة، يجب أن تكون القائمة نفسها ظاهرة في مكان الاستدعاء.</b> تجلبها بـ <code dir="ltr">use</code>، كما تجلب أي اسم من <a href="modules.html">فصل الوحدات</a>.</p>
 
 <p>بدون ذلك يبحث المترجم عن دالة عادية بالاسم نفسه عند النوع. لا يجدها، فيقول إن الدالة غير موجودة.</p>
 <p>هذا هو الخطأ <a href="../errors/e0599.html">E0599</a>. الصفحة المربوطة تعرض وجهًا من هذا الرقم: المترجم لم يجد الدالة. وحين تأتي الدالة من قائمة، يضيف المترجم أن القائمة يجب أن تكون ظاهرة عند الاستدعاء.</p>
@@ -502,22 +502,22 @@ For more information about this error, try `rustc --explain E0277`.</div>
   </details>
 </div>
 
-<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<h2 id="exercises">القسم 7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من قراءة الجسم الجاهز إلى قائمة تعمل على شكلين.</p>
 
 <p>حاول أولًا دون فتح الحلول.</p>
 
 <ol class="ladder">
   <li><b>توقّع</b><span>ماذا تطبع الملاحظة في مثال الجسم الجاهز، ولماذا اختلف سطرها عن سطر المقال؟</span></li>
-  <li><b>اشرح</b><span>ما الفرق بين قائمة الأعمال وبين <code>struct</code>؟ أجب بجملة واحدة من عندك.</span></li>
-  <li><b>أصلح</b><span>أصلح مثال الرسالة السابقة: اكتب تنفيذ <code>Summary</code> للنوع <code>Note</code> حتى يقبل المترجم الاستدعاء.</span></li>
-  <li><b>عدّل</b><span>أضف إلى <code>Summary</code> عملًا جاهزًا اسمه <code>is_long</code>. يعيد <code>true</code> إن زاد طول الملخّص على 50 بايت، وإلا يعيد <code>false</code>. جرّبه على ملخّص قصير واطبع الجواب.</span></li>
-  <li><b>ابنِ</b><span>اكتب قائمة اسمها <code>Shape</code> فيها عمل المساحة. نفّذها لمربع طول ضلعه 3، ولدائرة نصف قطرها 2. ثم اكتب دالة تقبل أي شكل دخل القائمة، وتطبع مساحته. للمساحة استعمل <code>3.14</code> للدائرة.</span></li>
+  <li><b>اشرح</b><span>ما الفرق بين قائمة الأعمال وبين <code dir="ltr">struct</code>؟ أجب بجملة واحدة من عندك.</span></li>
+  <li><b>أصلح</b><span>أصلح مثال الرسالة السابقة: اكتب تنفيذ <code dir="ltr">Summary</code> للنوع <code dir="ltr">Note</code> حتى يقبل المترجم الاستدعاء.</span></li>
+  <li><b>عدّل</b><span>أضف إلى <code dir="ltr">Summary</code> عملًا جاهزًا اسمه <code dir="ltr">is_long</code>. يعيد <code dir="ltr">true</code> إن زاد طول الملخّص على 50 بايت، وإلا يعيد <code dir="ltr">false</code>. جرّبه على ملخّص قصير واطبع الجواب.</span></li>
+  <li><b>ابنِ</b><span>اكتب قائمة اسمها <code dir="ltr">Shape</code> فيها عمل المساحة. نفّذها لمربع طول ضلعه 3، ولدائرة نصف قطرها 2. ثم اكتب دالة تقبل أي شكل دخل القائمة، وتطبع مساحته. للمساحة استعمل <code dir="ltr">3.14</code> للدائرة.</span></li>
 </ol>
 
 <details class="hint">
   <summary>تلميح أول: أي فكرة يحتاجها التمرين الخامس؟</summary>
-  <p>الدالة تحتاج نوعًا مفتوحًا بشرط <code>Shape</code>، كما احتاجت <code>notify</code> شرط <code>Summary</code>.</p>
+  <p>الدالة تحتاج نوعًا مفتوحًا بشرط <code dir="ltr">Shape</code>، كما احتاجت <code dir="ltr">notify</code> شرط <code dir="ltr">Summary</code>.</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: من يحسب المساحة؟</summary>
@@ -525,19 +525,19 @@ For more information about this error, try `rustc --explain E0277`.</div>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول والثاني</summary>
-  <p>الأول: تطبع الملاحظة <code>ملاحظة: لا تنسَ التمرين</code>. اختلف السطر لأن الملاحظة كتبت <code>summarize</code> بنفسها، والمقال أخذ الجسم الجاهز.</p>
-  <p>الثاني: القائمة تصف أعمالًا، و <code>struct</code> يحفظ بيانات. النوع الواحد قد يحفظ بيانات ويدخل قائمة في الوقت نفسه.</p>
+  <p>الأول: تطبع الملاحظة <code>ملاحظة: لا تنسَ التمرين</code>. اختلف السطر لأن الملاحظة كتبت <code dir="ltr">summarize</code> بنفسها، والمقال أخذ الجسم الجاهز.</p>
+  <p>الثاني: القائمة تصف أعمالًا، و <code dir="ltr">struct</code> يحفظ بيانات. النوع الواحد قد يحفظ بيانات ويدخل قائمة في الوقت نفسه.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>اكتب التنفيذ الذي يعيد نص الملاحظة، كما في درس الرسالة. بعدها يعرف المترجم أن <code>Note</code> دخل القائمة.</p>
+  <p>اكتب التنفيذ الذي يعيد نص الملاحظة، كما في درس الرسالة. بعدها يعرف المترجم أن <code dir="ltr">Note</code> دخل القائمة.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
   <pre class="snippet"><code>fn is_long(&amp;self) -&gt; bool {
     self.summarize().len() &gt; 50
 }</code></pre>
-  <p>الجسم الجاهز ينادي <code>summarize</code>. ثم إن <code>len</code> تعدّ البايتات. على ملخّص قصير يُطبع <code>false</code>.</p>
+  <p>الجسم الجاهز ينادي <code dir="ltr">summarize</code>. ثم إن <code dir="ltr">len</code> تعدّ البايتات. على ملخّص قصير يُطبع <code dir="ltr">false</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الخامس</summary>
@@ -552,17 +552,17 @@ impl Shape for Square {
 impl Shape for Circle {
     fn area(&amp;self) -&gt; f64 { 3.14 * self.radius * self.radius }
 }</code></pre>
-  <p>ثم نادِ <code>show</code> على مربع ضلعه 3، وعلى دائرة نصف قطرها 2.</p>
-  <p>مساحة المربع <code>9</code>. ومساحة الدائرة بنصف القطر 2 تقارب <code>12.56</code> إن ضربت <code>3.14</code> في نصف القطر مرتين.</p>
+  <p>ثم نادِ <code dir="ltr">show</code> على مربع ضلعه 3، وعلى دائرة نصف قطرها 2.</p>
+  <p>مساحة المربع <code dir="ltr">9</code>. ومساحة الدائرة بنصف القطر 2 تقارب <code dir="ltr">12.56</code> إن ضربت <code dir="ltr">3.14</code> في نصف القطر مرتين.</p>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب قائمة اسمها <code>Inventory</code> فيها عدد العناصر، وعمل جاهز يقول هل العدد صفر. نفّذها لنوعين مختلفين في البيانات.</p>
+  <p>اكتب قائمة اسمها <code dir="ltr">Inventory</code> فيها عدد العناصر، وعمل جاهز يقول هل العدد صفر. نفّذها لنوعين مختلفين في البيانات.</p>
   <p>ثم اكتب دالة تطبع تقريرًا لأي نوع دخل القائمة، واستدعها على النوعين.</p>
 </div>
 
-<h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<h2 id="summary">القسم 8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> جمل قصيرة تحمل الفصل كله.</p>
 
 <ol class="rules">

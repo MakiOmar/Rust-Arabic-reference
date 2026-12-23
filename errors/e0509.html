@@ -58,21 +58,21 @@
   <p class="eyebrow">خطأ مترجم · E0509</p>
   <div class="err-head">
     <span class="err-code">E0509</span>
-    <h1>لماذا لا يُسحب <code>field</code> من نوع ينفّذ <code>Drop</code>؟</h1>
+    <h1>لماذا لا يُسحب <code dir="ltr">field</code> من نوع ينفّذ <code dir="ltr">Drop</code>؟</h1>
   </div>
-  <p class="lede">النوع الذي ينفّذ <code>Drop</code> له عمل عند الموت. وسحب <code>field</code> منه يتركه نصف ميت، فلا يجد الـ <code>Drop</code> ما يعمل عليه.</p>
+  <p class="lede">النوع الذي ينفّذ <code dir="ltr">Drop</code> له عمل عند الموت. وسحب <code dir="ltr">field</code> منه يتركه نصف ميت، فلا يجد الـ <code dir="ltr">Drop</code> ما يعمل عليه.</p>
   <div class="meta">
-    <span>الرسالة: <code>cannot move out of type `Holder`, which implements the `Drop` trait</code></span>
+    <span>الرسالة: <code dir="ltr">cannot move out of type `Holder`, which implements the `Drop` trait</code></span>
     <span>القسم: <a href="../chapters/smart-pointers.html#drop">smart-pointers · Drop</a></span>
   </div>
-  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>field</code> (الحقل)، الـ <code>Drop</code> (التنظيف عند الموت)، الـ <code>move</code> (نقل الملكية)، <code>clone</code> (استنساخ)، <code>mem::take</code> (أخذ القيمة وترك بديل)</p>
-  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يمنع <code>Drop</code> سحب <code>field</code> من نوعه، وكيف تأخذ القيمة بلا كسر.</p>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code dir="ltr">field</code> (الحقل)، الـ <code dir="ltr">Drop</code> (التنظيف عند الموت)، الـ <code dir="ltr">move</code> (نقل الملكية)، <code dir="ltr">clone</code> (استنساخ)، <code dir="ltr">mem::take</code> (أخذ القيمة وترك بديل)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يمنع <code dir="ltr">Drop</code> سحب <code dir="ltr">field</code> من نوعه، وكيف تأخذ القيمة بلا كسر.</p>
 </header>
 
 <ol class="steps">
   <li>
     <h3>المشكلة</h3>
-    الخطأ يبدو متشدّدًا: الـ <code>field</code> موجود، وأنت تملك الـ <bdi>struct</bdi> كله، فلماذا لا تأخذ واحدًا منه؟ السبب أن الـ <code>Drop</code> يجعل للـ <bdi>struct</bdi> حالة عند الموت، وسحب <code>field</code> يكسر تلك الحالة.
+    الخطأ يبدو متشدّدًا: الـ <code dir="ltr">field</code> موجود، وأنت تملك الـ <bdi>struct</bdi> كله، فلماذا لا تأخذ واحدًا منه؟ السبب أن الـ <code dir="ltr">Drop</code> يجعل للـ <bdi>struct</bdi> حالة عند الموت، وسحب <code dir="ltr">field</code> يكسر تلك الحالة.
   </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
@@ -100,14 +100,14 @@ fn main() {
   <li>
     <h3>لماذا رُفض</h3>
     <p>
-  حين تكتب <code>impl Drop for Holder</code>، صار بينك وبين المترجم عقد: عند نهاية العمر يُنادى
-  <code>drop(&amp;mut self)</code>، ويجد الـ <code>fields</code> كلها في مواضعها. سحب <code>value</code>
-  إلى متغيّر جديد يتركه فارغًا، ثم يُنادى الـ <code>drop</code> على <bdi>struct</bdi> ناقص.
+  حين تكتب <code dir="ltr">impl Drop for Holder</code>، صار بينك وبين المترجم عقد: عند نهاية العمر يُنادى
+  <code dir="ltr">drop(&amp;mut self)</code>، ويجد الـ <code dir="ltr">fields</code> كلها في مواضعها. سحب <code dir="ltr">value</code>
+  إلى متغيّر جديد يتركه فارغًا، ثم يُنادى الـ <code dir="ltr">drop</code> على <bdi>struct</bdi> ناقص.
 </p>
 <p>
-  الرسالة تسمّي النوع والـ <code>trait</code> معًا، لأن الحل يعتمد عليهما: إما أن تترك الـ
-  <code>field</code> في مكانه وتأخذ <code>reference</code> أو <code>clone</code>، وإما أن تتفكّك
-  الـ <bdi>struct</bdi> تفكيكًا كاملًا بلا <code>Drop</code>.
+  الرسالة تسمّي النوع والـ <code dir="ltr">trait</code> معًا، لأن الحل يعتمد عليهما: إما أن تترك الـ
+  <code dir="ltr">field</code> في مكانه وتأخذ <code dir="ltr">reference</code> أو <code dir="ltr">clone</code>، وإما أن تتفكّك
+  الـ <bdi>struct</bdi> تفكيكًا كاملًا بلا <code dir="ltr">Drop</code>.
 </p>
   </li>
   <li>
@@ -135,25 +135,25 @@ fn main() {
 dropping data</div>
 </figure>
     <p>
-  الإصلاح أعلاه يعمل <code>clone</code>، فتبقى النسخة الأصلية في مكانها ويصل الـ <code>drop</code>
+  الإصلاح أعلاه يعمل <code dir="ltr">clone</code>، فتبقى النسخة الأصلية في مكانها ويصل الـ <code dir="ltr">drop</code>
   إليها كاملة. الثمن نسخة إضافية في الذاكرة.
 </p>
 <p>
-  وإن أردت القيمة نفسها بلا نسخ، فاستخدم <code>std::mem::take(&amp;mut holder.value)</code> مع
-  <code>let mut holder</code>: يأخذ القيمة ويترك <code>String</code> فارغة، فيبقى الـ <code>field</code>
-  صالحًا للـ <code>drop</code>.
+  وإن أردت القيمة نفسها بلا نسخ، فاستخدم <code dir="ltr">std::mem::take(&amp;mut holder.value)</code> مع
+  <code dir="ltr">let mut holder</code>: يأخذ القيمة ويترك <code dir="ltr">String</code> فارغة، فيبقى الـ <code dir="ltr">field</code>
+  صالحًا للـ <code dir="ltr">drop</code>.
 </p>
   </li>
   <li>
     <h3>القاعدة</h3>
     <div class="note note--rule">
-  <p>النوع الذي ينفّذ <code>Drop</code> لا يُفكَّك: خُذ نسخة، أو خُذ القيمة واترك مكانها فارغًا.</p>
+  <p>النوع الذي ينفّذ <code dir="ltr">Drop</code> لا يُفكَّك: خُذ نسخة، أو خُذ القيمة واترك مكانها فارغًا.</p>
 </div>
   </li>
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
+    <p>هذه رسالة <code dir="ltr">rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0509]</span>: cannot move out of type `Holder`, which implements the `Drop` trait
@@ -184,8 +184,8 @@ For more information about this error, try `rustc --explain E0509`.</pre>
 
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
-  <a href="e0507.html"><small>الخطأ السابق</small><strong>E0507 · لماذا لا يمكن سحب عنصر من داخل <code>Vec</code>؟</strong></a>
-  <a href="e0560.html"><small>الخطأ التالي</small><strong>E0560 · لماذا يرفض المترجم <code>field</code> لا يوجد في الـ <code>struct</code>؟</strong></a>
+  <a href="e0507.html"><small>الخطأ السابق</small><strong>E0507 · لماذا لا يمكن سحب عنصر من داخل <code dir="ltr">Vec</code>؟</strong></a>
+  <a href="e0560.html"><small>الخطأ التالي</small><strong>E0560 · لماذا يرفض المترجم <code dir="ltr">field</code> لا يوجد في الـ <code dir="ltr">struct</code>؟</strong></a>
 </nav>
 
 </main>

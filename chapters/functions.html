@@ -70,25 +70,25 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج من <a href="first-program.html">فصل أول برنامج</a> أن الدالة <code>main</code> هي نقطة البداية، وأن <code>println!</code> تطبع سطرًا.</p>
-  <p>وتحتاج من <a href="variables.html">فصل المتغيّرات</a> أن <code>let</code> تحفظ قيمة في اسم، وأن النوع <code>i32</code> عدد صحيح، وأن <code>&amp;str</code> نص.</p>
+  <p>تحتاج من <a href="first-program.html">فصل أول برنامج</a> أن الدالة <code dir="ltr">main</code> هي نقطة البداية، وأن <code dir="ltr">println!</code> تطبع سطرًا.</p>
+  <p>وتحتاج من <a href="variables.html">فصل المتغيّرات</a> أن <code dir="ltr">let</code> تحفظ قيمة في اسم، وأن النوع <code dir="ltr">i32</code> عدد صحيح، وأن <code dir="ltr">&amp;str</code> نص.</p>
 </div>
 
-<h2 id="what">1. الدالة: قطعة عمل لها اسم<a class="anchor" href="#what" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعرّف دالة جديدة، وكيف تناديها من <code>main</code>.</p>
+<h2 id="what">القسم 1. الدالة: قطعة عمل لها اسم<a class="anchor" href="#what" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تعرّف دالة جديدة، وكيف تناديها من <code dir="ltr">main</code>.</p>
 
 <p>تخيّل أن برنامجك يجمع عددين في ثلاثة مواضع. هل تكتب عملية الجمع ثلاث مرات؟</p>
 <p>لو فعلت، ثم أردت أن تغيّر طريقة الجمع، فستعدّل المواضع الثلاثة. وقد تنسى واحدًا.</p>
 <p>الأسهل أن تكتب الجمع مرة، وتعطيه اسمًا، ثم تطلب هذا الاسم كلما احتجت الناتج. هذا هو عمل الدالة.</p>
-<p>الدالة (function) قطعة تعليمات لها اسم. <b>تعرّفها مرة، وتناديها باسمها كلما أردت أن تعمل.</b> رأيت دالة واحدة من قبل: <code>main</code>.</p>
+<p>الدالة (function) قطعة تعليمات لها اسم. <b>تعرّفها مرة، وتناديها باسمها كلما أردت أن تعمل.</b> رأيت دالة واحدة من قبل: <code dir="ltr">main</code>.</p>
 
 <p>النداء سطر يذكر اسم الدالة، ثم قوسين. إن احتاجت الدالة قيمًا، وضعتها بين القوسين.</p>
 
-<pre class="snippet"><code>greet("Omar");</code></pre>
+<pre class="snippet"><code dir="ltr">greet("Omar");</code></pre>
 
-<p>هذا نداء. الاسم <code>greet</code>، والقيمة المعطاة هي النص <code>"Omar"</code>، والفاصلة المنقوطة تنهي التعليمة. وسنرى تعريف <code>greet</code> بعد قليل.</p>
+<p>هذا نداء. الاسم <code dir="ltr">greet</code>، والقيمة المعطاة هي النص <code dir="ltr">"Omar"</code>، والفاصلة المنقوطة تنهي التعليمة. وسنرى تعريف <code dir="ltr">greet</code> بعد قليل.</p>
 
-<p>هذا برنامج كامل. فيه <code>main</code>، وثلاث دوال أخرى. اقرأه الآن، وسنشرح كل جزء في موضعه.</p>
+<p>هذا برنامج كامل. فيه <code dir="ltr">main</code>، وثلاث دوال أخرى. اقرأه الآن، وسنشرح كل جزء في موضعه.</p>
 
 <figure class="code" id="block-03-functions">
   <div class="code__bar"><span class="code__name">code/chapters/03-functions.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -118,28 +118,28 @@ doubled = 10
 hello Omar</div>
 </figure>
 
-<p>النتيجة ثلاثة أسطر: <code>sum = 5</code>، ثم <code>doubled = 10</code>، ثم <code>hello Omar</code>.</p>
-<p>اقرأ <code>main</code> بالترتيب، وقارن كل نداء بما طُبع:</p>
+<p>النتيجة ثلاثة أسطر: <code dir="ltr">sum = 5</code>، ثم <code dir="ltr">doubled = 10</code>، ثم <code dir="ltr">hello Omar</code>.</p>
+<p>اقرأ <code dir="ltr">main</code> بالترتيب، وقارن كل نداء بما طُبع:</p>
 <ol>
-  <li><code>add(2, 3)</code> جمعت 2 و 3، فصار الناتج 5. وحُفظ الناتج في الاسم <code>sum</code>، ثم طُبع <code>sum = 5</code>.</li>
-  <li><code>double(sum)</code> أخذت القيمة 5، فضاعفتها إلى 10. وحُفظت في <code>doubled</code>، ثم طُبع <code>doubled = 10</code>.</li>
-  <li><code>greet("Omar")</code> طبعت <code>hello Omar</code>. وهذه الدالة تطبع، ولا تعطي <code>main</code> قيمة تحفظها.</li>
+  <li><code dir="ltr">add(2, 3)</code> جمعت 2 و 3، فصار الناتج 5. وحُفظ الناتج في الاسم <code dir="ltr">sum</code>، ثم طُبع <code dir="ltr">sum = 5</code>.</li>
+  <li><code dir="ltr">double(sum)</code> أخذت القيمة 5، فضاعفتها إلى 10. وحُفظت في <code dir="ltr">doubled</code>، ثم طُبع <code dir="ltr">doubled = 10</code>.</li>
+  <li><code dir="ltr">greet("Omar")</code> طبعت <code dir="ltr">hello Omar</code>. وهذه الدالة تطبع، ولا تعطي <code dir="ltr">main</code> قيمة تحفظها.</li>
 </ol>
 
-<p>تعريف الدالة يبدأ كما بدأت <code>main</code>: كلمة <code>fn</code>، ثم الاسم، ثم قوسان، ثم جسم بين القوسين <code>{</code>، <code>}</code>.</p>
+<p>تعريف الدالة يبدأ كما بدأت <code dir="ltr">main</code>: كلمة <code dir="ltr">fn</code>، ثم الاسم، ثم قوسان، ثم جسم بين القوسين <code dir="ltr">{</code>، <code dir="ltr">}</code>.</p>
 <p>والجديد هنا أن القوسين قد يحملان أسماء، وأن الدالة قد تعيد قيمة. وهذا موضوع الدرس التالي.</p>
 
-<p>لاحظ أن <code>add</code> مكتوبة بعد <code>main</code>، ومع ذلك ناداها <code>main</code> في أول سطر. الترتيب في الملف لا يمنع النداء.</p>
+<p>لاحظ أن <code dir="ltr">add</code> مكتوبة بعد <code dir="ltr">main</code>، ومع ذلك ناداها <code dir="ltr">main</code> في أول سطر. الترتيب في الملف لا يمنع النداء.</p>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: هل يجب أن تُكتب الدالة <code>add</code> قبل السطر الذي يناديها؟ <a class="ref-block" href="#block-03-functions">(انظر الكتلة <code>code/chapters/03-functions.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: هل يجب أن تُكتب الدالة <code dir="ltr">add</code> قبل السطر الذي يناديها؟ <a class="ref-block" href="#block-03-functions">(انظر الكتلة <code dir="ltr">code/chapters/03-functions.rs</code>&#8288;)</a></p>
   <details>
     <summary>نعم، لأن البرنامج يُقرأ من أعلى إلى أسفل، سطرًا سطرًا.</summary>
-    <p>لا. التنفيذ يبدأ من <code>main</code> ويتبع النداءات. أما المترجم فيقرأ الملف كله قبل أن يبدأ العمل، فيعرف الدوال ولو كُتبت في آخر الملف.</p>
+    <p>لا. التنفيذ يبدأ من <code dir="ltr">main</code> ويتبع النداءات. أما المترجم فيقرأ الملف كله قبل أن يبدأ العمل، فيعرف الدوال ولو كُتبت في آخر الملف.</p>
   </details>
   <details>
-    <summary>لا، ويمكن نداء دالة مكتوبة بعد <code>main</code>.</summary>
-    <p>نعم. في هذا البرنامج <code>add</code> مكتوبة بعد <code>main</code>، والنداء عمل، وظهرت النتيجة 5.</p>
+    <summary>لا، ويمكن نداء دالة مكتوبة بعد <code dir="ltr">main</code>.</summary>
+    <p>نعم. في هذا البرنامج <code dir="ltr">add</code> مكتوبة بعد <code dir="ltr">main</code>، والنداء عمل، وظهرت النتيجة 5.</p>
   </details>
   <details>
     <summary>يعمل النداء فقط إذا كانت الدالة في ملف آخر.</summary>
@@ -152,10 +152,10 @@ hello Omar</div>
   <p>تعريف الدالة يكتب عملها. ونداؤها يطلب أن يعمل هذا العمل الآن. والاسم وحده، بلا قوسين، ليس نداءً.</p>
 </div>
 
-<h2 id="params">2. المعاملات والقيمة المعادة<a class="anchor" href="#params" aria-hidden="true">#</a></h2>
+<h2 id="params">القسم 2. المعاملات والقيمة المعادة<a class="anchor" href="#params" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> الفرق بين الاسم في التعريف والقيمة عند النداء، وكيف تعيد الدالة نتيجة.</p>
 
-<p>الدالة <code>add</code> لا تجمع عددين ثابتين دائمًا. مرة تجمع 2 و 3، ومرة قد تجمع عددين آخرين. لذلك تحتاج أن تستقبل العددين من الخارج.</p>
+<p>الدالة <code dir="ltr">add</code> لا تجمع عددين ثابتين دائمًا. مرة تجمع 2 و 3، ومرة قد تجمع عددين آخرين. لذلك تحتاج أن تستقبل العددين من الخارج.</p>
 
 <p>هذا تعريفها، من البرنامج السابق:</p>
 
@@ -171,11 +171,11 @@ hello Omar</div>
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>fn add</code></td><td>دالة اسمها <code>add</code>.</td></tr>
-    <tr><td><code>a: i32</code></td><td>معامل اسمه <code>a</code>، ونوعه عدد صحيح.</td></tr>
-    <tr><td><code>,</code></td><td>فاصلة تفصل بين معامل والذي يليه.</td></tr>
-    <tr><td><code>b: i32</code></td><td>معامل ثانٍ، اسمه <code>b</code>، ونوعه عدد صحيح أيضًا.</td></tr>
-    <tr><td><code>-&gt; i32</code></td><td>السهم يقول: هذه الدالة تعيد قيمة، ونوعها <code>i32</code>.</td></tr>
+    <tr><td><code dir="ltr">fn add</code></td><td>دالة اسمها <code dir="ltr">add</code>.</td></tr>
+    <tr><td><code dir="ltr">a: i32</code></td><td>معامل اسمه <code dir="ltr">a</code>، ونوعه عدد صحيح.</td></tr>
+    <tr><td><code dir="ltr">,</code></td><td>فاصلة تفصل بين معامل والذي يليه.</td></tr>
+    <tr><td><code dir="ltr">b: i32</code></td><td>معامل ثانٍ، اسمه <code dir="ltr">b</code>، ونوعه عدد صحيح أيضًا.</td></tr>
+    <tr><td><code dir="ltr">-&gt; i32</code></td><td>السهم يقول: هذه الدالة تعيد قيمة، ونوعها <code dir="ltr">i32</code>.</td></tr>
   </tbody>
 </table>
 </div>
@@ -184,53 +184,53 @@ hello Omar</div>
 <p>وحين تنادي الدالة، تضع قيمًا حقيقية مكان هذه الخانات. القيمة التي تعطيها عند النداء اسمها الوسيط (argument).</p>
 
 <div class="two">
-  <div><b>المعامل</b><span>في التعريف: <code>a: i32</code>. اسم ونوع، بلا قيمة بعد.</span></div>
-  <div><b>الوسيط</b><span>عند النداء: العدد <code>2</code> في <code>add(2, 3)</code>.</span></div>
+  <div><b>المعامل</b><span>في التعريف: <code dir="ltr">a: i32</code>. اسم ونوع، بلا قيمة بعد.</span></div>
+  <div><b>الوسيط</b><span>عند النداء: العدد <code dir="ltr">2</code> في <code dir="ltr">add(2, 3)</code>.</span></div>
 </div>
 
-<p>عند النداء <code>add(2, 3)</code> يحدث هذا:</p>
+<p>عند النداء <code dir="ltr">add(2, 3)</code> يحدث هذا:</p>
 <ol>
-  <li>يأخذ المعامل <code>a</code> القيمة 2.</li>
-  <li>يأخذ المعامل <code>b</code> القيمة 3.</li>
-  <li>يحسب الجسم <code>a + b</code>، أي 2 + 3، فيصير الناتج 5.</li>
-  <li>تعود القيمة 5 إلى موضع النداء، فتحفظها <code>let sum = add(2, 3);</code>.</li>
+  <li>يأخذ المعامل <code dir="ltr">a</code> القيمة 2.</li>
+  <li>يأخذ المعامل <code dir="ltr">b</code> القيمة 3.</li>
+  <li>يحسب الجسم <code dir="ltr">a + b</code>، أي 2 + 3، فيصير الناتج 5.</li>
+  <li>تعود القيمة 5 إلى موضع النداء، فتحفظها <code dir="ltr">let sum = add(2, 3);</code>.</li>
 </ol>
 
-<p>الترتيب مهم. الوسيط الأول يذهب إلى المعامل الأول، والثاني إلى الثاني. ولو كتبت <code>add(3, 2)</code> لبقي الناتج 5 هنا، لأن الجمع لا يتغيّر بعكس العددين. وفي دالة تطرح، سيتغيّر الناتج.</p>
+<p>الترتيب مهم. الوسيط الأول يذهب إلى المعامل الأول، والثاني إلى الثاني. ولو كتبت <code dir="ltr">add(3, 2)</code> لبقي الناتج 5 هنا، لأن الجمع لا يتغيّر بعكس العددين. وفي دالة تطرح، سيتغيّر الناتج.</p>
 
-<p>السهم <code>-&gt;</code> يتكوّن من شرطتين: <code>-</code> ثم <code>&gt;</code>. وما بعده نوع القيمة المعادة (return value). <b>والقيمة المعادة هي النتيجة التي ترجع من الدالة إلى موضع النداء.</b></p>
-<p>في <code>add</code> النوع المعاد <code>i32</code>، لأن مجموع عددين صحيحين عدد صحيح.</p>
+<p>السهم <code dir="ltr">-&gt;</code> يتكوّن من شرطتين: <code dir="ltr">-</code> ثم <code dir="ltr">&gt;</code>. وما بعده نوع القيمة المعادة (return value). <b>والقيمة المعادة هي النتيجة التي ترجع من الدالة إلى موضع النداء.</b></p>
+<p>في <code dir="ltr">add</code> النوع المعاد <code dir="ltr">i32</code>، لأن مجموع عددين صحيحين عدد صحيح.</p>
 
-<p>جسم <code>add</code> سطر واحد: <code>a + b</code> بلا فاصلة منقوطة. هذا السطر هو القيمة التي ترجع. لماذا غياب الفاصلة مقصود؟ هذا موضوع الدرس التالي.</p>
+<p>جسم <code dir="ltr">add</code> سطر واحد: <code dir="ltr">a + b</code> بلا فاصلة منقوطة. هذا السطر هو القيمة التي ترجع. لماذا غياب الفاصلة مقصود؟ هذا موضوع الدرس التالي.</p>
 
-<p>الدالة <code>double</code> لها معامل واحد، وتعيد ضعف قيمته. عند النداء كانت القيمة 5، فصار الناتج 10، وهذا ما طُبع.</p>
+<p>الدالة <code dir="ltr">double</code> لها معامل واحد، وتعيد ضعف قيمته. عند النداء كانت القيمة 5، فصار الناتج 10، وهذا ما طُبع.</p>
 
-<p>أما <code>greet</code> فتعريفها بلا سهم:</p>
+<p>أما <code dir="ltr">greet</code> فتعريفها بلا سهم:</p>
 
 <pre class="snippet"><code>fn greet(name: &amp;str) {
     println!("hello {name}");
 }</code></pre>
 
-<p>المعامل <code>name</code> نوعه <code>&amp;str</code>، أي نص، كما رأيت في فصل المتغيّرات. وعند النداء أخذ النص <code>"Omar"</code>.</p>
-<p>لا سهم بعد القوسين، فالدالة لا تعيد قيمة إلى <code>main</code>. هي تطبع، ثم تنتهي. لذلك لم نكتب <code>let</code> قبل ندائها.</p>
+<p>المعامل <code dir="ltr">name</code> نوعه <code dir="ltr">&amp;str</code>، أي نص، كما رأيت في فصل المتغيّرات. وعند النداء أخذ النص <code dir="ltr">"Omar"</code>.</p>
+<p>لا سهم بعد القوسين، فالدالة لا تعيد قيمة إلى <code dir="ltr">main</code>. هي تطبع، ثم تنتهي. لذلك لم نكتب <code dir="ltr">let</code> قبل ندائها.</p>
 
-<div class="ask"><strong>سؤال:</strong> هل أستطيع أن أحفظ نتيجة <code>greet</code> في متغيّر؟</div>
-<p>لا فائدة من ذلك هنا. <code>greet</code> لا تعيد عددًا ولا نصًا. عملها أن تطبع، والطباعة ظهرت على الشاشة مباشرة.</p>
+<div class="ask"><strong>سؤال:</strong> هل أستطيع أن أحفظ نتيجة <code dir="ltr">greet</code> في متغيّر؟</div>
+<p>لا فائدة من ذلك هنا. <code dir="ltr">greet</code> لا تعيد عددًا ولا نصًا. عملها أن تطبع، والطباعة ظهرت على الشاشة مباشرة.</p>
 <p>احفظ النتيجة حين يكون للدالة سهم، وحين تحتاج الناتج بعد النداء.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>إن ناديت <code>add(2)</code> بوسيط واحد، أو <code>add(2, 3, 4)</code> بثلاثة، رفض المترجم النداء. عدد الوسطاء يجب أن يساوي عدد المعاملات، ونوع كل وسيط يجب أن يناسب نوع معامله.</p>
+  <p>إن ناديت <code dir="ltr">add(2)</code> بوسيط واحد، أو <code dir="ltr">add(2, 3, 4)</code> بثلاثة، رفض المترجم النداء. عدد الوسطاء يجب أن يساوي عدد المعاملات، ونوع كل وسيط يجب أن يناسب نوع معامله.</p>
 </div>
 
-<h2 id="blocks">3. الكتل والتعبيرات<a class="anchor" href="#blocks" aria-hidden="true">#</a></h2>
+<h2 id="blocks">القسم 3. الكتل والتعبيرات<a class="anchor" href="#blocks" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا الفاصلة المنقوطة في آخر الدالة تغيّر النتيجة من عدد إلى لا شيء.</p>
 
 <p>في فصل أول برنامج عرفت التعليمة: أمر كامل، وكثير منه ينتهي بفاصلة منقوطة. وهنا تحتاج اسمًا ثانيًا.</p>
-<p>التعبير (expression) قطعة كود تعطي قيمة. <b><code>2 + 3</code> تعبير، لأن له ناتجًا، وهو 5.</b></p>
-<p>والتعليمة (statement) أمر ينفَّذ، ولا يعطيك قيمة تستخدمها بعد ذلك. <code>let x = 5;</code> تعليمة: هي تحفظ، ولا ترجع ناتجًا تضعه في مكان آخر.</p>
+<p>التعبير (expression) قطعة كود تعطي قيمة. <b><code dir="ltr">2 + 3</code> تعبير، لأن له ناتجًا، وهو 5.</b></p>
+<p>والتعليمة (statement) أمر ينفَّذ، ولا يعطيك قيمة تستخدمها بعد ذلك. <code dir="ltr">let x = 5;</code> تعليمة: هي تحفظ، ولا ترجع ناتجًا تضعه في مكان آخر.</p>
 
-<p>الكتلة (block) ما بين القوسين <code>{</code>، <code>}</code>. <b>وقيمة الكتلة هي قيمة آخر تعبير فيها، إن انتهى هذا التعبير بلا فاصلة منقوطة.</b></p>
+<p>الكتلة (block) ما بين القوسين <code dir="ltr">{</code>، <code dir="ltr">}</code>. <b>وقيمة الكتلة هي قيمة آخر تعبير فيها، إن انتهى هذا التعبير بلا فاصلة منقوطة.</b></p>
 <p>جسم الدالة كتلة. لذلك تستطيع الدالة أن تعيد قيمة آخر سطر، بلا كلمة إضافية.</p>
 
 <figure class="code" id="block-03-blocks">
@@ -247,23 +247,23 @@ hello Omar</div>
   <div class="code__out">x = 6</div>
 </figure>
 
-<p>النتيجة <code>x = 6</code>. اقرأ الكتلة التي حُفظت في <code>x</code>:</p>
+<p>النتيجة <code dir="ltr">x = 6</code>. اقرأ الكتلة التي حُفظت في <code dir="ltr">x</code>:</p>
 <ol>
-  <li><code>let a = 2;</code> حفظت 2. هذه تعليمة، وليست قيمة الكتلة.</li>
-  <li><code>let b = 3;</code> حفظت 3. وهذه أيضًا تعليمة.</li>
-  <li><code>a * b</code> بلا فاصلة. قيمتها 2 × 3، أي 6. هذه قيمة الكتلة كلها.</li>
-  <li>لذلك صارت <code>x</code> تساوي 6، وهذا ما طُبع.</li>
+  <li><code dir="ltr">let a = 2;</code> حفظت 2. هذه تعليمة، وليست قيمة الكتلة.</li>
+  <li><code dir="ltr">let b = 3;</code> حفظت 3. وهذه أيضًا تعليمة.</li>
+  <li><code dir="ltr">a * b</code> بلا فاصلة. قيمتها 2 × 3، أي 6. هذه قيمة الكتلة كلها.</li>
+  <li>لذلك صارت <code dir="ltr">x</code> تساوي 6، وهذا ما طُبع.</li>
 </ol>
 
-<p>لو كتبت <code>a * b;</code> بالفاصلة، لصارت قيمة الكتلة <code>()</code>، أي لا شيء. يقبل المترجم حفظ ذلك في <code>x</code>. ثم يرفض <code>println!</code> طباعة <code>()</code> بالشكل <code>{}</code>.</p>
+<p>لو كتبت <code dir="ltr">a * b;</code> بالفاصلة، لصارت قيمة الكتلة <code dir="ltr">()</code>، أي لا شيء. يقبل المترجم حفظ ذلك في <code dir="ltr">x</code>. ثم يرفض <code dir="ltr">println!</code> طباعة <code dir="ltr">()</code> بالشكل <code dir="ltr">{}</code>.</p>
 
 <div class="two">
-  <div><b>بلا فاصلة</b><span><code>a * b</code> تعبير. قيمته تخرج من الكتلة.</span></div>
-  <div><b>مع فاصلة</b><span><code>a * b;</code> تعليمة. تُحسب، ثم تُنسى، ولا ترجع قيمة.</span></div>
+  <div><b>بلا فاصلة</b><span><code dir="ltr">a * b</code> تعبير. قيمته تخرج من الكتلة.</span></div>
+  <div><b>مع فاصلة</b><span><code dir="ltr">a * b;</code> تعليمة. تُحسب، ثم تُنسى، ولا ترجع قيمة.</span></div>
 </div>
 
-<p>القاعدة نفسها تعمل في آخر الدالة. <code>add</code> وعدت بعد السهم أن تعيد <code>i32</code>. وآخر سطر فيها <code>a + b</code> بلا فاصلة، فقيمته هي ما رجع.</p>
-<p>إن وضعت فاصلة بعد <code>a + b</code>، صار آخر شيء تعليمة. والتعليمة لا تعطي <code>i32</code>. فترى رسالة الخطأ في الدرس التالي.</p>
+<p>القاعدة نفسها تعمل في آخر الدالة. <code dir="ltr">add</code> وعدت بعد السهم أن تعيد <code dir="ltr">i32</code>. وآخر سطر فيها <code dir="ltr">a + b</code> بلا فاصلة، فقيمته هي ما رجع.</p>
+<p>إن وضعت فاصلة بعد <code dir="ltr">a + b</code>، صار آخر شيء تعليمة. والتعليمة لا تعطي <code dir="ltr">i32</code>. فترى رسالة الخطأ في الدرس التالي.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
@@ -271,29 +271,29 @@ hello Omar</div>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: دالة تقول بعد السهم إنها تعيد <code>i32</code>، وآخر سطر في جسمها <code>a + b;</code> بالفاصلة. ماذا يحدث؟</p>
+  <p class="q">توقّع: دالة تقول بعد السهم إنها تعيد <code dir="ltr">i32</code>، وآخر سطر في جسمها <code dir="ltr">a + b;</code> بالفاصلة. ماذا يحدث؟</p>
   <details>
     <summary>تعمل، والفاصلة لا تغيّر الناتج.</summary>
     <p>لا. الفاصلة تحوّل التعبير إلى تعليمة. والتعليمة لا تعطي العدد الذي وعدت به الدالة.</p>
   </details>
   <details>
     <summary>يرفض المترجم الملف، لأن النوع الموعود ليس هو ما رجع.</summary>
-    <p>نعم. الدالة وعدت بـ <code>i32</code>، ورجعت بلا قيمة. وسترى الرسالة بأرقامها في الدرس التالي.</p>
+    <p>نعم. الدالة وعدت بـ <code dir="ltr">i32</code>، ورجعت بلا قيمة. وسترى الرسالة بأرقامها في الدرس التالي.</p>
   </details>
   <details>
     <summary>تُطبع قيمة الجمع مكان السطر.</summary>
-    <p>لا. Rust لا تطبع شيئًا من نفسها. والطباعة تحتاج <code>println!</code>، ولم تُكتب هنا.</p>
+    <p>لا. Rust لا تطبع شيئًا من نفسها. والطباعة تحتاج <code dir="ltr">println!</code>، ولم تُكتب هنا.</p>
   </details>
 </div>
 
 <div class="ask"><strong>سؤال:</strong> هل توجد طريقة أخرى لإرجاع القيمة، غير آخر سطر؟</div>
-<p>نعم. كلمة <code>return</code> تعيد قيمة وتنهي الدالة فورًا. شكلها: <code>return a + b;</code>، وهنا الفاصلة بعد <code>return</code> صحيحة، لأن <code>return</code> نفسها هي التعليمة.</p>
+<p>نعم. كلمة <code dir="ltr">return</code> تعيد قيمة وتنهي الدالة فورًا. شكلها: <code dir="ltr">return a + b;</code>، وهنا الفاصلة بعد <code dir="ltr">return</code> صحيحة، لأن <code dir="ltr">return</code> نفسها هي التعليمة.</p>
 <p>في الدوال القصيرة يكفي آخر تعبير بلا فاصلة. وهذا هو الأسلوب الذي تراه في هذا الفصل.</p>
 
-<h2 id="error">4. رسالة الخطأ: تعبير صار تعليمة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+<h2 id="error">القسم 4. رسالة الخطأ: تعبير صار تعليمة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ أشهر خطأ في هذا الفصل، وأين تنظر في الرسالة.</p>
 
-<p>الملف الذي أنتج الرسالة التالية فيه دالة <code>add</code> تعد بإعادة <code>i32</code>. وآخر سطر فيها <code>a + b;</code> بالفاصلة.</p>
+<p>الملف الذي أنتج الرسالة التالية فيه دالة <code dir="ltr">add</code> تعد بإعادة <code dir="ltr">i32</code>. وآخر سطر فيها <code dir="ltr">a + b;</code> بالفاصلة.</p>
 
 <div class="errbox">
   <div class="head">error[E0308]: mismatched types</div>
@@ -316,53 +316,53 @@ For more information about this error, try `rustc --explain E0308`.</div>
       <dt>معنى الرسالة</dt>
       <dd>العبارة mismatched types معناها «النوعان لا يتطابقان». والرمز E0308 رقم هذه الرسالة، تستطيع البحث عنه إن أردت.</dd>
       <dt>أين الخطأ</dt>
-      <dd>الموضع <code>src/main.rs:1:27</code> يشير إلى السطر 1. والأسهم تحت <code>i32</code> بعد السهم تقول: هنا النوع الذي وعدت به الدالة.</dd>
+      <dd>الموضع <code dir="ltr">src/main.rs:1:27</code> يشير إلى السطر 1. والأسهم تحت <code dir="ltr">i32</code> بعد السهم تقول: هنا النوع الذي وعدت به الدالة.</dd>
       <dt>ماذا كان ينتظر، وماذا وجد</dt>
-      <dd>expected معناها «توقّعت»، و found معناها «وجدت». توقّع <code>i32</code>، ووجد <code>()</code>. والقوسان الفارغان هنا معناهما: لا قيمة.</dd>
+      <dd>expected معناها «توقّعت»، و found معناها «وجدت». توقّع <code dir="ltr">i32</code>، ووجد <code dir="ltr">()</code>. والقوسان الفارغان هنا معناهما: لا قيمة.</dd>
       <dt>لماذا حدث هذا</dt>
-      <dd>الجملة implicitly returns معناها «تعيد ضمنًا». أي أن الدالة رجعت <code>()</code> لأن جسمها بلا تعبير أخير، وبلا كلمة <code>return</code>.</dd>
+      <dd>الجملة implicitly returns معناها «تعيد ضمنًا». أي أن الدالة رجعت <code dir="ltr">()</code> لأن جسمها بلا تعبير أخير، وبلا كلمة <code dir="ltr">return</code>.</dd>
       <dt>كيف تصلحه</dt>
-      <dd>سطر المساعدة يقول: احذف هذه الفاصلة المنقوطة حتى تُعاد هذه القيمة. احذف الفاصلة بعد <code>a + b</code> فقط.</dd>
+      <dd>سطر المساعدة يقول: احذف هذه الفاصلة المنقوطة حتى تُعاد هذه القيمة. احذف الفاصلة بعد <code dir="ltr">a + b</code> فقط.</dd>
     </dl>
   </div>
 </div>
 
 <p>خذ من الرسالة ثلاثة أشياء، حتى لو بقي الشرح الإنجليزي طويلًا:</p>
 <ol>
-  <li>النوع المتوقع: <code>i32</code>، وهو ما بعد expected.</li>
-  <li>النوع الموجود: <code>()</code>، وهو ما بعد found.</li>
+  <li>النوع المتوقع: <code dir="ltr">i32</code>، وهو ما بعد expected.</li>
+  <li>النوع الموجود: <code dir="ltr">()</code>، وهو ما بعد found.</li>
   <li>سطر المساعدة الذي يشير إلى الفاصلة، ويقول remove this semicolon، أي «احذف هذه الفاصلة المنقوطة».</li>
 </ol>
 
-<p>بعد الحذف، يصير <code>a + b</code> تعبيرًا أخيرًا، فترجع الدالة عددًا، ويختفي الخطأ.</p>
+<p>بعد الحذف، يصير <code dir="ltr">a + b</code> تعبيرًا أخيرًا، فترجع الدالة عددًا، ويختفي الخطأ.</p>
 
-<h2 id="exercises">5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<h2 id="exercises">القسم 5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أربعة تمارين، من التوقّع إلى كتابة دالة.</p>
 
 <p>حاول أولًا دون أن تفتح الحلول.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>ما الذي يطبعه هذا النداء؟ الدالة <code>fn f() -&gt; i32 { 3 }</code>، ثم <code>println!("{}", f());</code>.</span></li>
+  <li><b>توقّع</b><span>ما الذي يطبعه هذا النداء؟ الدالة <code dir="ltr">fn f() -&gt; i32 { 3 }</code>، ثم <code dir="ltr">println!("{}", f());</code>.</span></li>
   <li><b>اشرح</b><span>ما الفرق بين المعامل والوسيط؟ أجب بجملتك، وبلا نقل من الدرس.</span></li>
-  <li><b>أصلح</b><span>الدالة في رسالة الخطأ أعلاه مرفوضة. أصلحها بأقل تغيير، حتى تعيد مجموع المعاملين <code>a</code>، <code>b</code>.</span></li>
-  <li><b>ابنِ</b><span>اكتب دالة اسمها <code>max</code> تأخذ عددين صحيحين، وتعيد الأكبر منهما. ثم نادها من <code>main</code> بالعددين 2 و 9، واطبع الناتج. يجب أن يُطبع 9.</span></li>
+  <li><b>أصلح</b><span>الدالة في رسالة الخطأ أعلاه مرفوضة. أصلحها بأقل تغيير، حتى تعيد مجموع المعاملين <code dir="ltr">a</code>، <code dir="ltr">b</code>.</span></li>
+  <li><b>ابنِ</b><span>اكتب دالة اسمها <code dir="ltr">max</code> تأخذ عددين صحيحين، وتعيد الأكبر منهما. ثم نادها من <code dir="ltr">main</code> بالعددين 2 و 9، واطبع الناتج. يجب أن يُطبع 9.</span></li>
 </ol>
 
 <details class="hint">
   <summary>تلميح أول: ماذا تعيد الدالة في التمرين الأول؟</summary>
-  <p>السهم يقول إنها تعيد <code>i32</code>. وآخر شيء في جسمها هو العدد <code>3</code> بلا فاصلة.</p>
+  <p>السهم يقول إنها تعيد <code dir="ltr">i32</code>. وآخر شيء في جسمها هو العدد <code dir="ltr">3</code> بلا فاصلة.</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: أين تذهب قيمة الدالة؟</summary>
-  <p>النداء <code>f()</code> يوضع داخل <code>println!</code>. والقوسان الفارغان <code>{}</code> موضع يُطبع فيه ناتج.</p>
+  <p>النداء <code dir="ltr">f()</code> يوضع داخل <code dir="ltr">println!</code>. والقوسان الفارغان <code dir="ltr">{}</code> موضع يُطبع فيه ناتج.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول</summary>
-  <p>يُطبع <code>3</code>. الدالة لا تأخذ وسطاء، وترجع 3، والطباعة تعرض هذا الناتج.</p>
+  <p>يُطبع <code dir="ltr">3</code>. الدالة لا تأخذ وسطاء، وترجع 3، والطباعة تعرض هذا الناتج.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
-  <p>المعامل اسم ونوع في تعريف الدالة، مثل <code>a: i32</code>. والوسيط هو القيمة التي تعطيها عند النداء، مثل <code>2</code> في <code>add(2, 3)</code>.</p>
+  <p>المعامل اسم ونوع في تعريف الدالة، مثل <code dir="ltr">a: i32</code>. والوسيط هو القيمة التي تعطيها عند النداء، مثل <code dir="ltr">2</code> في <code dir="ltr">add(2, 3)</code>.</p>
 </details>
 <details class="hint">
   <summary>تلميح التمرين الثالث</summary>
@@ -370,35 +370,36 @@ For more information about this error, try `rustc --explain E0308`.</div>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>احذف الفاصلة، فيصير آخر السطر <code>a + b</code>. هكذا ترجع قيمة الجمع، كما وعد السهم.</p>
+  <p>احذف الفاصلة، فيصير آخر السطر <code dir="ltr">a + b</code>. هكذا ترجع قيمة الجمع، كما وعد السهم.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p>هذا الحل يستخدم <code>if</code>، وهي تُشرح في <a href="control-flow.html">الفصل التالي</a>. معناها هنا: إن كان <code>a</code> أكبر من <code>b</code> فأعد <code>a</code>، وإلا فأعد <code>b</code>.</p>
+  <p>هذا الحل يستخدم <code dir="ltr">if</code>، وهي تُشرح في <a href="control-flow.html">الفصل التالي</a>. معناها هنا: إن كان <code dir="ltr">a</code> أكبر من <code dir="ltr">b</code> فأعد <code dir="ltr">a</code>، وإلا فأعد <code dir="ltr">b</code>.</p>
   <pre class="snippet"><code>fn max(a: i32, b: i32) -> i32 {
     if a > b { a } else { b }
 }</code></pre>
-  <p>ثم في <code>main</code>: <code>println!("{}", max(2, 9));</code>. يُطبع 9، لأن 9 أكبر من 2.</p>
+  <p>ثم في <code dir="ltr">main</code>: <code dir="ltr">println!("{}", max(2, 9));</code>. يُطبع 9، لأن 9 أكبر من 2.</p>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب ثلاث دوال. الأولى اسمها <code>square</code>، تأخذ عددًا صحيحًا وتعيد مربّعه. والثانية اسمها <code>add</code>، تجمع عددين. والثالثة اسمها <code>show</code>، تطبع عددًا ولا تعيد شيئًا.</p>
-  <p>ثم اكتب <code>main</code> تنادي الثلاث. احسب مربّع 3، وأضف إليه 1، ثم اطبع الناتج في سطر واحد. يجب أن يُطبع 10.</p>
+  <p>اكتب ثلاث دوال. الأولى اسمها <code dir="ltr">square</code>، تأخذ عددًا صحيحًا وتعيد مربّعه. والثانية اسمها <code dir="ltr">add</code>، تجمع عددين. والثالثة اسمها <code dir="ltr">show</code>، تطبع عددًا ولا تعيد شيئًا.</p>
+  <p>ثم اكتب <code dir="ltr">main</code> تنادي الثلاث. احسب مربّع 3، وأضف إليه 1، ثم اطبع الناتج في سطر واحد. يجب أن يُطبع 10.</p>
   <p>إن نسيت أين توضع الفاصلة، فارجع إلى الدرس <a href="#blocks">الثالث</a>.</p>
 </div>
 
-<h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<h2 id="summary">القسم 6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> جمل قصيرة تحمل الفصل كله.</p>
 
 <ol class="rules">
-  <li><b>الدالة عمل له اسم.</b><span>تعرّفها بـ <code>fn</code>، وتناديها بالاسم ثم القوسين.</span></li>
+  <li><b>الدالة عمل له اسم.</b><span>تعرّفها بـ <code dir="ltr">fn</code>، وتناديها بالاسم ثم القوسين.</span></li>
   <li><b>المعامل في التعريف، والوسيط عند النداء.</b><span>والعدد يجب أن يتطابق، والنوع كذلك.</span></li>
-  <li><b>السهم <code>-&gt;</code> يعلن القيمة المعادة.</b><span>ومن دون سهم لا ترجع الدالة قيمة تحفظها.</span></li>
+  <li><b>السهم <code dir="ltr">-&gt;</code> يعلن القيمة المعادة.</b><span>ومن دون سهم لا ترجع الدالة قيمة تحفظها.</span></li>
   <li><b>الكتلة قيمتها آخر تعبير فيها.</b><span>والفاصلة المنقوطة تحوّل التعبير إلى تعليمة بلا قيمة.</span></li>
 </ol>
 
 <p>في الفصل القادم تجعل البرنامج يقرّر بين طريقين، ويكرّر عملًا أكثر من مرة.</p>
+<p>بعد هذا الفصل تستطيع أن تكتب دالة تأخذ قيمًا وتعيد قيمة، وأن تعرف من أين تبدأ قراءة أي دالة.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="variables.html"><small>السابق</small><strong>المتغيّرات والأنواع</strong></a>

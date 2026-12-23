@@ -58,21 +58,21 @@
   <p class="eyebrow">خطأ مترجم · E0004</p>
   <div class="err-head">
     <span class="err-code">E0004</span>
-    <h1>لماذا يجب أن يغطّي <code>match</code> كل الـ <code>variants</code>؟</h1>
+    <h1>لماذا يجب أن يغطّي <code dir="ltr">match</code> كل الـ <code dir="ltr">variants</code>؟</h1>
   </div>
-  <p class="lede">المترجم يقرأ الـ <code>enum</code> كقائمة <code>variants</code> مغلقة. فإن أسقطت واحدًا منها، لا يعرف ماذا يفعل حين يصل إليه، فيوقفك قبل التشغيل.</p>
+  <p class="lede">المترجم يقرأ الـ <code dir="ltr">enum</code> كقائمة <code dir="ltr">variants</code> مغلقة. فإن أسقطت واحدًا منها، لا يعرف ماذا يفعل حين يصل إليه، فيوقفك قبل التشغيل.</p>
   <div class="meta">
-    <span>الرسالة: <code>non-exhaustive patterns: `Direction::East` and `Direction::West` not covered</code></span>
+    <span>الرسالة: <code dir="ltr">non-exhaustive patterns: `Direction::East` and `Direction::West` not covered</code></span>
     <span>القسم: <a href="../chapters/enums.html#match">enums · الـ match</a></span>
   </div>
-  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>enum</code> (التعداد)، الـ <code>variant</code> (الصيغة)، الـ <code>match</code> (المطابقة)، الـ <code>pattern</code> (النمط)، الـ <code>exhaustive</code> (المستوفي)</p>
-  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يجب أن يجيب <code>match</code> عن كل احتمال، وما الفرق بين الذراع الأخيرة وعلامة <code>_</code>.</p>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code dir="ltr">enum</code> (التعداد)، الـ <code dir="ltr">variant</code> (الصيغة)، الـ <code dir="ltr">match</code> (المطابقة)، الـ <code dir="ltr">pattern</code> (النمط)، الـ <code dir="ltr">exhaustive</code> (المستوفي)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يجب أن يجيب <code dir="ltr">match</code> عن كل احتمال، وما الفرق بين الذراع الأخيرة وعلامة <code dir="ltr">_</code>.</p>
 </header>
 
 <ol class="steps">
   <li>
     <h3>المشكلة</h3>
-    هذا أول خطأ يعلّمك شيئًا عن Rust نفسه لا عن شيفرتك: الـ <code>match</code> ليس <code>if</code> آخر. الـ <code>if</code> قد لا يقع فرعها أبدًا، والـ <code>match</code> يجب أن يجيب عن كل حالة يمكن أن تصلك.
+    هذا أول خطأ يعلّمك شيئًا عن Rust نفسه لا عن شيفرتك: الـ <code dir="ltr">match</code> ليس <code dir="ltr">if</code> آخر. الـ <code dir="ltr">if</code> قد لا يقع فرعها أبدًا، والـ <code dir="ltr">match</code> يجب أن يجيب عن كل حالة يمكن أن تصلك.
   </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
@@ -97,13 +97,13 @@ fn main() {
   <li>
     <h3>لماذا رُفض</h3>
     <p>
-  الـ <code>enum</code> هنا أربع <code>variants</code>، والـ <code>match</code> ذكر اثنين. المترجم يعدّ
-  <code>variants</code> النوع ويقارنها بالـ <code>patterns</code>، فيجد اثنين بلا <code>pattern</code>،
+  الـ <code dir="ltr">enum</code> هنا أربع <code dir="ltr">variants</code>، والـ <code dir="ltr">match</code> ذكر اثنين. المترجم يعدّ
+  <code dir="ltr">variants</code> النوع ويقارنها بالـ <code dir="ltr">patterns</code>، فيجد اثنين بلا <code dir="ltr">pattern</code>،
   ويسمّيهما في الرسالة. وهذا معنى non-exhaustive: غير مستوفي.
 </p>
 <p>
-  لو كان النوع رقمًا لاستحال عدّ قيمه، ولهذا يطلب المترجم ذراعًا أخيرة بعلامة <code>_</code>، وهي
-  الـ <code>wildcard</code> التي تعني «كل ما تبقّى».
+  لو كان النوع رقمًا لاستحال عدّ قيمه، ولهذا يطلب المترجم ذراعًا أخيرة بعلامة <code dir="ltr">_</code>، وهي
+  الـ <code dir="ltr">wildcard</code> التي تعني «كل ما تبقّى».
 </p>
   </li>
   <li>
@@ -138,25 +138,25 @@ east
 west</div>
 </figure>
     <p>
-  الإصلاح أعلاه كتب الأذرع الأربعة، وهذا أفضل من <code>_</code> حين تكون الـ <code>variants</code>
-  قليلة ومعلومة: يوم تضيف <code>variant</code> خامسًا، يصير كل <code>match</code> ناقصًا فورًا
-  فيخبرك المترجم. أما <code>_</code> فيسكت عن الـ <code>variant</code> الجديد، وقد يسكت عن خطأ حقيقي.
+  الإصلاح أعلاه كتب الأذرع الأربعة، وهذا أفضل من <code dir="ltr">_</code> حين تكون الـ <code dir="ltr">variants</code>
+  قليلة ومعلومة: يوم تضيف <code dir="ltr">variant</code> خامسًا، يصير كل <code dir="ltr">match</code> ناقصًا فورًا
+  فيخبرك المترجم. أما <code dir="ltr">_</code> فيسكت عن الـ <code dir="ltr">variant</code> الجديد، وقد يسكت عن خطأ حقيقي.
 </p>
 <p>
-  وإن كانت القيم كثيرة، كرقم بين 0 و 255، فاكتب الأذرع التي تهمّك ثم <code>_</code> في النهاية.
+  وإن كانت القيم كثيرة، كرقم بين 0 و 255، فاكتب الأذرع التي تهمّك ثم <code dir="ltr">_</code> في النهاية.
   الاثنان مقبولان، والفرق فيمن يحمل عبء التذكّر: أنت أم المترجم.
 </p>
   </li>
   <li>
     <h3>القاعدة</h3>
     <div class="note note--rule">
-  <p>اكتب كل الاحتمالات بأسمائها ما دام عددها صغيرًا، وأبقِ <code>_</code> لما يستحيل حصره.</p>
+  <p>اكتب كل الاحتمالات بأسمائها ما دام عددها صغيرًا، وأبقِ <code dir="ltr">_</code> لما يستحيل حصره.</p>
 </div>
   </li>
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
+    <p>هذه رسالة <code dir="ltr">rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0004]</span>: non-exhaustive patterns: `Direction::East` and `Direction::West` not covered
@@ -192,8 +192,8 @@ For more information about this error, try `rustc --explain E0004`.</pre>
 
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
-  <a href="e0716.html"><small>الخطأ السابق</small><strong>E0716 · لماذا انتهى الـ <code>reference</code> قبل أن تستخدمه؟</strong></a>
-  <a href="e0106.html"><small>الخطأ التالي</small><strong>E0106 · لماذا لا تُعيد دالة <code>reference</code> إلى متغيّر محلي؟</strong></a>
+  <a href="e0716.html"><small>الخطأ السابق</small><strong>E0716 · لماذا انتهى الـ <code dir="ltr">reference</code> قبل أن تستخدمه؟</strong></a>
+  <a href="e0106.html"><small>الخطأ التالي</small><strong>E0106 · لماذا لا تُعيد دالة <code dir="ltr">reference</code> إلى متغيّر محلي؟</strong></a>
 </nav>
 
 </main>

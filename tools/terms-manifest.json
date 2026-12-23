@@ -1,0 +1,51 @@
+{
+  "note": "For each term: the chapter that first explains it, in plain words, and how the page names it. check-terms.py fails when a page uses the term before that chapter, or when the named chapter never says it.",
+  "terms": [
+    {
+      "term": "rustup",
+      "explained_in": "intro",
+      "pattern": "rustup"
+    },
+    {
+      "term": "rustc",
+      "explained_in": "intro",
+      "pattern": "rustc",
+      "landing_ok": true,
+      "landing_note": "the landing page lede names the compiler; the same sentence glosses it as المترجم rustc"
+    },
+    {
+      "term": "cargo",
+      "explained_in": "intro",
+      "pattern": "cargo",
+      "landing_ok": true,
+      "landing_note": "chapter title in the landing page chapter list"
+    },
+    {
+      "term": "curl",
+      "explained_in": "intro",
+      "pattern": "curl"
+    },
+    {
+      "term": "the linker",
+      "explained_in": "intro",
+      "pattern": "linker|الرابط"
+    },
+    {
+      "term": "the terminal",
+      "explained_in": "intro",
+      "pattern": "الطرفية",
+      "landing_ok": true,
+      "landing_note": "the landing page card for chapter 00 names it as نافذة الأوامر (الطرفية)"
+    },
+    {
+      "term": "VS Code",
+      "explained_in": "intro",
+      "pattern": "VS Code"
+    },
+    {
+      "term": "edition",
+      "explained_in": "intro",
+      "pattern": "edition|الإصدار"
+    }
+  ]
+}

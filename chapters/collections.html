@@ -58,7 +58,7 @@
   <p class="eyebrow">الفصل 11 · من الكتاب الرسمي (فصل 8 في الكتاب)</p>
   <h1>المجموعات: <bdi>Vec</bdi>، <bdi>String</bdi>، HashMap</h1>
   <p class="lede">
-    حتى الآن كان لكل اسم قيمة واحدة: عدد، أو نص، أو <code>struct</code>.
+    حتى الآن كان لكل اسم قيمة واحدة: عدد، أو نص، أو <code dir="ltr">struct</code>.
     في هذا الفصل تحفظ قائمة من قيم، ونصًّا يطول والبرنامج يعمل، وجدولًا تبحث فيه بالاسم لا بالموضع.
     وقواعد الفصل السادس تبقى كما هي: المجموعة تملك ما بداخلها، كما يملك المتغيّر قيمته.
   </p>
@@ -71,23 +71,23 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج من <a href="ownership.html">فصل <code>ownership</code></a>: أن <code>move</code> (نقل الملكية) يعطي القيمة اسمًا جديدًا ويوقف القديم، وأن <code>borrow</code> (الاستعارة) تقرأ القيمة أو تعدّلها دون أن تأخذها.</p>
-  <p>وتحتاج <code>Option</code> من <a href="enums.html">فصل <code>enum</code></a>: <code>Some</code> تحمل قيمة، و <code>None</code> تعني لا قيمة. وتحتاج الحلقة <code>for</code> من <a href="control-flow.html">فصل التحكّم</a>.</p>
+  <p>تحتاج من <a href="ownership.html">فصل <code dir="ltr">ownership</code></a>: أن <code dir="ltr">move</code> (نقل الملكية) يعطي القيمة اسمًا جديدًا ويوقف القديم، وأن <code dir="ltr">borrow</code> (الاستعارة) تقرأ القيمة أو تعدّلها دون أن تأخذها.</p>
+  <p>وتحتاج <code dir="ltr">Option</code> من <a href="enums.html">فصل <code dir="ltr">enum</code></a>: <code dir="ltr">Some</code> تحمل قيمة، و <code dir="ltr">None</code> تعني لا قيمة. وتحتاج الحلقة <code dir="ltr">for</code> من <a href="control-flow.html">فصل التحكّم</a>.</p>
 </div>
 
-<h2 id="vec">1. <bdi>Vec</bdi>: قائمة تنمو<a class="anchor" href="#vec" aria-hidden="true">#</a></h2>
+<h2 id="vec">القسم 1. <bdi>Vec</bdi>: قائمة تنمو<a class="anchor" href="#vec" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تحفظ عدة قيم من نوع واحد، وكيف تقرأ موضعًا بأمان.</p>
 
-<p>تخيّل قائمة مشترين. العدد غير معروف سلفًا: قد يأتي مشترٍ جديد، وقد يغادر واحد. الـ <code>array</code> (المصفوفة) ثابتة الحجم، فلا تكفي، لأنك لا تعرف الطول قبل التشغيل.</p>
-<p>تحتاج قائمة تطول وتقصر. هذا هو <code>Vec</code>: <b>قائمة مرتّبة، كل عناصرها من النوع نفسه، وطولها يتغيّر والبرنامج يعمل.</b></p>
+<p>تخيّل قائمة مشترين. العدد غير معروف سلفًا: قد يأتي مشترٍ جديد، وقد يغادر واحد. الـ <code dir="ltr">array</code> (المصفوفة) ثابتة الحجم، فلا تكفي، لأنك لا تعرف الطول قبل التشغيل.</p>
+<p>تحتاج قائمة تطول وتقصر. هذا هو <code dir="ltr">Vec</code>: <b>قائمة مرتّبة، كل عناصرها من النوع نفسه، وطولها يتغيّر والبرنامج يعمل.</b></p>
 <p>تخيّلها صفًّا من الخانات المتلاصقة. تضيف خانة في الآخر، وتقرأ خانة برقمها. الرقم يبدأ من صفر: أول عنصر موضعه 0، والثاني موضعه 1.</p>
 
 <pre class="snippet"><code>let mut numbers = vec![10, 20, 30];
 numbers.push(40);</code></pre>
 
-<p>السطر الأول ينشئ القائمة وفيها ثلاثة أعداد. علامة <code>vec!</code> اختصار جاهز. وكتبنا <code>mut</code> لأننا سنزيد عنصرًا.</p>
-<p>السطر الثاني ينادي <code>push</code>: أضف 40 في آخر القائمة. كانت ثلاثة عناصر، فصارت أربعة.</p>
-<p>ويمكن إنشاء قائمة فارغة بـ <code>Vec::new()</code>، ثم الإضافة بعد ذلك. النوع يُستنتج من أول قيمة تضيفها، أو تكتبه أنت.</p>
+<p>السطر الأول ينشئ القائمة وفيها ثلاثة أعداد. علامة <code dir="ltr">vec!</code> اختصار جاهز. وكتبنا <code dir="ltr">mut</code> لأننا سنزيد عنصرًا.</p>
+<p>السطر الثاني ينادي <code dir="ltr">push</code>: أضف 40 في آخر القائمة. كانت ثلاثة عناصر، فصارت أربعة.</p>
+<p>ويمكن إنشاء قائمة فارغة بـ <code dir="ltr">Vec::new()</code>، ثم الإضافة بعد ذلك. النوع يُستنتج من أول قيمة تضيفها، أو تكتبه أنت.</p>
 
 <figure class="code" id="block-07-vec">
   <div class="code__bar"><span class="code__name">code/chapters/07-vec.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -123,19 +123,19 @@ no ninth item</div>
 </figure>
 
 <ol>
-  <li>بعد <code>push</code> طبعت القائمة كلها بـ <code>{numbers:?}</code>. علامة <code>:?</code> تطبع الشكل الداخلي للمبرمج. فظهر <code>[10, 20, 30, 40]</code>.</li>
-  <li><code>numbers[0]</code> قرأ الموضع الأول. القيمة 10، فطُبع <code>first = 10</code>.</li>
-  <li>الحلقة <code>for n in &amp;numbers</code> مرّت على العناصر. علامة <code>&amp;</code> هنا <code>borrow</code>: نقرأ القائمة دون أن نأخذها. لذلك بقيت <code>numbers</code> صالحة بعد الحلقة. وطُبع كل عدد في سطر: 10 ثم 20 ثم 30 ثم 40.</li>
-  <li><code>numbers.get(2)</code> طلب الموضع الثالث. العدد هناك 30، فأعادت <code>Some</code>، وطُبع <code>third = 30</code>.</li>
-  <li><code>numbers.get(9)</code> طلب موضعًا غير موجود. القائمة طولها 4، فأعادت <code>None</code>، وطُبع <code>no ninth item</code>. والبرنامج لم يتوقّف.</li>
+  <li>بعد <code dir="ltr">push</code> طبعت القائمة كلها بـ <code dir="ltr">{numbers:?}</code>. علامة <code dir="ltr">:?</code> تطبع الشكل الداخلي للمبرمج. فظهر <code dir="ltr">[10, 20, 30, 40]</code>.</li>
+  <li><code dir="ltr">numbers[0]</code> قرأ الموضع الأول. القيمة 10، فطُبع <code dir="ltr">first = 10</code>.</li>
+  <li>الحلقة <code dir="ltr">for n in &amp;numbers</code> مرّت على العناصر. علامة <code dir="ltr">&amp;</code> هنا <code dir="ltr">borrow</code>: نقرأ القائمة دون أن نأخذها. لذلك بقيت <code dir="ltr">numbers</code> صالحة بعد الحلقة. وطُبع كل عدد في سطر: 10 ثم 20 ثم 30 ثم 40.</li>
+  <li><code dir="ltr">numbers.get(2)</code> طلب الموضع الثالث. العدد هناك 30، فأعادت <code dir="ltr">Some</code>، وطُبع <code dir="ltr">third = 30</code>.</li>
+  <li><code dir="ltr">numbers.get(9)</code> طلب موضعًا غير موجود. القائمة طولها 4، فأعادت <code dir="ltr">None</code>، وطُبع <code dir="ltr">no ninth item</code>. والبرنامج لم يتوقّف.</li>
 </ol>
 
-<div class="ask"><strong>سؤال:</strong> لماذا لا نقرأ دائمًا بـ <code>numbers[9]</code>؟</div>
-<p>لأن القوسين المربّعين يفترضان أن الموضع موجود. إن لم يوجد، يتوقّف البرنامج برسالة <code>index out of bounds</code>، أي أن الرقم خارج الحدود. أما <code>get</code> فتعيد <code>Option</code>، وأنت تكتب ماذا يحدث عند <code>None</code>.</p>
+<div class="ask"><strong>سؤال:</strong> لماذا لا نقرأ دائمًا بـ <code dir="ltr">numbers[9]</code>؟</div>
+<p>لأن القوسين المربّعين يفترضان أن الموضع موجود. إن لم يوجد، يتوقّف البرنامج برسالة <code dir="ltr">index out of bounds</code>، أي أن الرقم خارج الحدود. أما <code dir="ltr">get</code> فتعيد <code dir="ltr">Option</code>، وأنت تكتب ماذا يحدث عند <code dir="ltr">None</code>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>إن كنت واثقًا أن الموضع موجود، فالقراءة بـ <code>[ ]</code> واضحة. وإن كان الموضع قد يغيب، فاستخدم <code>get</code> وافحص <code>Option</code>.</p>
+  <p>إن كنت واثقًا أن الموضع موجود، فالقراءة بـ <code dir="ltr">[ ]</code> واضحة. وإن كان الموضع قد يغيب، فاستخدم <code dir="ltr">get</code> وافحص <code dir="ltr">Option</code>.</p>
 </div>
 
 <div class="note note--warn">
@@ -144,26 +144,26 @@ no ninth item</div>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لماذا تعيد <code>get</code> قيمة من نوع <code>Option</code>، ولا تعيد العدد مباشرة؟</p>
+  <p class="q">توقّع: لماذا تعيد <code dir="ltr">get</code> قيمة من نوع <code dir="ltr">Option</code>، ولا تعيد العدد مباشرة؟</p>
   <details>
-    <summary>لأن <code>Option</code> أسرع في التنفيذ.</summary>
+    <summary>لأن <code dir="ltr">Option</code> أسرع في التنفيذ.</summary>
     <p>لا. السبب ليس السرعة. السبب أن الجواب قد يكون «لا يوجد عنصر هنا».</p>
   </details>
   <details>
     <summary>لأن الموضع قد لا يوجد، فالغياب جزء من الجواب.</summary>
-    <p>نعم. <code>Some</code> تقول وُجدت القيمة، و <code>None</code> تقول لا قيمة. وأنت تقرّر ماذا يفعل البرنامج في الحالتين.</p>
+    <p>نعم. <code dir="ltr">Some</code> تقول وُجدت القيمة، و <code dir="ltr">None</code> تقول لا قيمة. وأنت تقرّر ماذا يفعل البرنامج في الحالتين.</p>
   </details>
   <details>
-    <summary>لأن عناصر <code>Vec</code> قد تكون نصوصًا.</summary>
+    <summary>لأن عناصر <code dir="ltr">Vec</code> قد تكون نصوصًا.</summary>
     <p>لا. القاعدة واحدة للأعداد وللنصوص. الذي يقرّر شكل الجواب هو احتمال غياب الموضع، لا نوع العنصر.</p>
   </details>
 </div>
 
-<h2 id="string">2. <bdi>String</bdi>: نص ينمو<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
+<h2 id="string">القسم 2. <bdi>String</bdi>: نص ينمو<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تطيل نصًّا، وكيف تفرّق بين عدد البايتات وعدد الحروف.</p>
 
-<p>في فصل المتغيّرات رأيت نوعين للنص. <code>&amp;str</code> نص تقرؤه، وغالبًا لا تغيّر طوله. أما <code>String</code> فنص تملكه، ويستطيع أن يطول.</p>
-<p>تخيّل أنك تكتب رسالة على مراحل: تضيف كلمة، ثم علامة. تحتاج نصًّا يقبل الإضافة. <code>String</code> هو هذا النص.</p>
+<p>في فصل المتغيّرات رأيت نوعين للنص. <code dir="ltr">&amp;str</code> نص تقرؤه، وغالبًا لا تغيّر طوله. أما <code dir="ltr">String</code> فنص تملكه، ويستطيع أن يطول.</p>
+<p>تخيّل أنك تكتب رسالة على مراحل: تضيف كلمة، ثم علامة. تحتاج نصًّا يقبل الإضافة. <code dir="ltr">String</code> هو هذا النص.</p>
 
 <figure class="code" id="block-07-string">
   <div class="code__bar"><span class="code__name">code/chapters/07-string.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -190,18 +190,18 @@ word = world!</div>
 </figure>
 
 <ol>
-  <li>بدأ النص <code>hello</code>. كتبنا <code>mut</code> لأننا سنغيّره.</li>
-  <li><code>push_str(" world")</code> أضافت كلمة ومعها الفراغ قبلها. صار النص <code>hello world</code>.</li>
-  <li><code>push('!')</code> أضافت حرفًا واحدًا. الحرف بين علامتين مفردتين. صار النص <code>hello world!</code>، وهذا ما طُبع في السطر الأول.</li>
-  <li><code>text.len()</code> أعادت 12. هذا عدد البايتات. الحروف الإنجليزية هنا بايت واحد لكل حرف، فالعدد يساوي عدد الحروف أيضًا. فطُبع <code>length = 12</code>.</li>
-  <li><code>format!</code> بنت نصًّا جديدًا من النص القديم والعدد 2026. النص القديم بقي كما هو. وطُبع <code>hello world! / 2026</code>.</li>
-  <li><code>split_whitespace</code> قسمت النص عند الفراغ. فطُبع <code>word = hello</code> ثم <code>word = world!</code>. علامة التعجّب التصقت بالكلمة الثانية لأنها بلا فراغ قبلها.</li>
+  <li>بدأ النص <code dir="ltr">hello</code>. كتبنا <code dir="ltr">mut</code> لأننا سنغيّره.</li>
+  <li><code dir="ltr">push_str(" world")</code> أضافت كلمة ومعها الفراغ قبلها. صار النص <code dir="ltr">hello world</code>.</li>
+  <li><code dir="ltr">push('!')</code> أضافت حرفًا واحدًا. الحرف بين علامتين مفردتين. صار النص <code dir="ltr">hello world!</code>، وهذا ما طُبع في السطر الأول.</li>
+  <li><code dir="ltr">text.len()</code> أعادت 12. هذا عدد البايتات. الحروف الإنجليزية هنا بايت واحد لكل حرف، فالعدد يساوي عدد الحروف أيضًا. فطُبع <code dir="ltr">length = 12</code>.</li>
+  <li><code dir="ltr">format!</code> بنت نصًّا جديدًا من النص القديم والعدد 2026. النص القديم بقي كما هو. وطُبع <code dir="ltr">hello world! / 2026</code>.</li>
+  <li><code dir="ltr">split_whitespace</code> قسمت النص عند الفراغ. فطُبع <code dir="ltr">word = hello</code> ثم <code dir="ltr">word = world!</code>. علامة التعجّب التصقت بالكلمة الثانية لأنها بلا فراغ قبلها.</li>
 </ol>
 
-<div class="ask"><strong>سؤال:</strong> هل <code>len</code> تعدّ الحروف دائمًا؟</div>
-<p>لا. <code>len</code> تعدّ البايتات. الحرف العربي في الترميز <code>UTF-8</code> يأخذ أكثر من بايت. لذلك لا تستخدم <code>len</code> حين تريد عدد الحروف التي يراها القارئ.</p>
+<div class="ask"><strong>سؤال:</strong> هل <code dir="ltr">len</code> تعدّ الحروف دائمًا؟</div>
+<p>لا. <code dir="ltr">len</code> تعدّ البايتات. الحرف العربي في الترميز <code dir="ltr">UTF-8</code> يأخذ أكثر من بايت. لذلك لا تستخدم <code dir="ltr">len</code> حين تريد عدد الحروف التي يراها القارئ.</p>
 
-<p>جرّب النص <code>"عمر"</code>. فيه ثلاثة حروف. لكن كل حرف من هذه الحروف بايتان، فتكون <code>"عمر".len()</code> تساوي 6. لعدّ الحروف استخدم <code>chars().count()</code>. هذا السطر يمرّ على الحروف ويعدّها. تفصيل المرور يأتي في فصل لاحق، والنتيجة هنا 3.</p>
+<p>جرّب النص <code>"عمر"</code>. فيه ثلاثة حروف. لكن كل حرف من هذه الحروف بايتان، فتكون <code>"عمر".len()</code> تساوي 6. لعدّ الحروف استخدم <code dir="ltr">chars().count()</code>. هذا السطر يمرّ على الحروف ويعدّها. تفصيل المرور يأتي في فصل لاحق، والنتيجة هنا 3.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
@@ -212,11 +212,11 @@ word = world!</div>
   <p class="q">توقّع: ما قيمة <code>"عمر".len()</code>؟</p>
   <details>
     <summary>ثلاثة، لأن الحروف ثلاثة.</summary>
-    <p>لا. <code>len</code> لا تعدّ الحروف. تعدّ البايتات التي حُفظ بها النص.</p>
+    <p>لا. <code dir="ltr">len</code> لا تعدّ الحروف. تعدّ البايتات التي حُفظ بها النص.</p>
   </details>
   <details>
     <summary>ستة، لأن كل حرف من هذه الحروف بايتان.</summary>
-    <p>نعم. في <code>UTF-8</code> يأخذ كل حرف من حروف <code>عمر</code> بايتين. ثلاثة حروف، فالمجموع ستة.</p>
+    <p>نعم. في <code dir="ltr">UTF-8</code> يأخذ كل حرف من حروف <code>عمر</code> بايتين. ثلاثة حروف، فالمجموع ستة.</p>
   </details>
   <details>
     <summary>لا يمكن معرفة الرقم قبل التشغيل.</summary>
@@ -224,18 +224,18 @@ word = world!</div>
   </details>
 </div>
 
-<h2 id="hashmap">3. HashMap: اسم وقيمته<a class="anchor" href="#hashmap" aria-hidden="true">#</a></h2>
+<h2 id="hashmap">القسم 3. HashMap: اسم وقيمته<a class="anchor" href="#hashmap" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تربط مفتاحًا بقيمة، وكيف تضيف قيمة فقط إن كان المفتاح غير موجود.</p>
 
 <p>عندك درجات طلاب. تريد أن تسأل: ما درجة عمر؟ البحث بالموضع لا يكفي، لأنك لا تريد «الدرجة الثالثة». تريد درجة الطالب الذي اسمه عمر.</p>
-<p>هذا هو <code>HashMap</code>: <b>جدول يربط مفتاحًا بقيمة. تعطي المفتاح، فيعيد القيمة إن وُجدت.</b></p>
-<p>تخيّله دفتر أسماء. أمام كل اسم درجة. المفتاح هو الاسم، والقيمة هي الدرجة. المقارنة تتوقف هنا: ترتيب الأسماء في الدفتر الورقي ثابت، أما <code>HashMap</code> فلا يعدك بترتيب معيّن حين تمرّ عليه.</p>
+<p>هذا هو <code dir="ltr">HashMap</code>: <b>جدول يربط مفتاحًا بقيمة. تعطي المفتاح، فيعيد القيمة إن وُجدت.</b></p>
+<p>تخيّله دفتر أسماء. أمام كل اسم درجة. المفتاح هو الاسم، والقيمة هي الدرجة. المقارنة تتوقف هنا: ترتيب الأسماء في الدفتر الورقي ثابت، أما <code dir="ltr">HashMap</code> فلا يعدك بترتيب معيّن حين تمرّ عليه.</p>
 
-<p>النوع ليس في المتناول تلقائيًا. تجلبه بسطر <code>use</code>، كما جلبت أسماء الوحدات في الفصل السابق:</p>
+<p>النوع ليس في المتناول تلقائيًا. تجلبه بسطر <code dir="ltr">use</code>، كما جلبت أسماء الوحدات في الفصل السابق:</p>
 
-<pre class="snippet"><code>use std::collections::HashMap;</code></pre>
+<pre class="snippet"><code dir="ltr">use std::collections::HashMap;</code></pre>
 
-<p><code>std</code> هي المكتبة القياسية. ثم <code>collections</code> جزء منها فيه المجموعات. ثم <code>HashMap</code> هو الجدول.</p>
+<p><code dir="ltr">std</code> هي المكتبة القياسية. ثم <code dir="ltr">collections</code> جزء منها فيه المجموعات. ثم <code dir="ltr">HashMap</code> هو الجدول.</p>
 
 <figure class="code" id="block-07-hashmap">
   <div class="code__bar"><span class="code__name">code/chapters/07-hashmap.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -270,22 +270,22 @@ Omar: 90
 Sara: 85</div>
 </figure>
 
-<p>الكتابة <code>HashMap&lt;String, u32&gt;</code> تعني: المفتاح <code>String</code>، والقيمة <code>u32</code>. القوسان <code>&lt; &gt;</code> هنا يحدّدان النوعين. شرحهما العام في فصل قادم.</p>
+<p>الكتابة <code dir="ltr">HashMap&lt;String, u32&gt;</code> تعني: المفتاح <code dir="ltr">String</code>، والقيمة <code dir="ltr">u32</code>. القوسان <code dir="ltr">&lt; &gt;</code> هنا يحدّدان النوعين. شرحهما العام في فصل قادم.</p>
 
 <ol>
-  <li>أنشأنا جدولًا فارغًا، وكتبنا <code>mut</code> لأننا سنضيف.</li>
-  <li><code>insert</code> وضعت <code>Omar</code> ودرجته 90، ثم <code>Sara</code> ودرجتها 85. الاسم انتقل إلى الجدول بـ <code>move</code>، لأن <code>insert</code> تأخذ المفتاح.</li>
-  <li><code>scores.get("Omar")</code> بحثت بالاسم. وجدت 90، فدخلت <code>Some</code> وطُبع <code>Omar = 90</code>. لو لم يوجد الاسم لأعادت <code>None</code>.</li>
-  <li><code>entry(...).or_insert(0)</code> على <code>Omar</code>: المفتاح موجود، لذلك لم تتغيّر الدرجة. بقيت 90.</li>
-  <li>الأمر نفسه على <code>Lina</code>: المفتاح غير موجود، فأُدخل ومعه 70. وأعادت العملية <code>reference</code> (المرجع) إلى القيمة داخل الجدول.</li>
-  <li><code>*count += 5</code> زادت تلك القيمة. علامة <code>*</code> تصل إلى العدد نفسه. كانت 70، فصارت 75.</li>
+  <li>أنشأنا جدولًا فارغًا، وكتبنا <code dir="ltr">mut</code> لأننا سنضيف.</li>
+  <li><code dir="ltr">insert</code> وضعت <code dir="ltr">Omar</code> ودرجته 90، ثم <code dir="ltr">Sara</code> ودرجتها 85. الاسم انتقل إلى الجدول بـ <code dir="ltr">move</code>، لأن <code dir="ltr">insert</code> تأخذ المفتاح.</li>
+  <li><code dir="ltr">scores.get("Omar")</code> بحثت بالاسم. وجدت 90، فدخلت <code dir="ltr">Some</code> وطُبع <code dir="ltr">Omar = 90</code>. لو لم يوجد الاسم لأعادت <code dir="ltr">None</code>.</li>
+  <li><code dir="ltr">entry(...).or_insert(0)</code> على <code dir="ltr">Omar</code>: المفتاح موجود، لذلك لم تتغيّر الدرجة. بقيت 90.</li>
+  <li>الأمر نفسه على <code dir="ltr">Lina</code>: المفتاح غير موجود، فأُدخل ومعه 70. وأعادت العملية <code dir="ltr">reference</code> (المرجع) إلى القيمة داخل الجدول.</li>
+  <li><code dir="ltr">*count += 5</code> زادت تلك القيمة. علامة <code dir="ltr">*</code> تصل إلى العدد نفسه. كانت 70، فصارت 75.</li>
 </ol>
 
-<p>بعد ذلك جمعنا الأزواج في قائمة، ورتّبناها، ثم طبعناها. فعلنا هذا لأن المرور على <code>HashMap</code> لا يضمن ترتيب الأسماء. بعد الترتيب طُبع:</p>
+<p>بعد ذلك جمعنا الأزواج في قائمة، ورتّبناها، ثم طبعناها. فعلنا هذا لأن المرور على <code dir="ltr">HashMap</code> لا يضمن ترتيب الأسماء. بعد الترتيب طُبع:</p>
 <ol>
-  <li><code>Lina: 75</code></li>
-  <li><code>Omar: 90</code></li>
-  <li><code>Sara: 85</code></li>
+  <li><code dir="ltr">Lina: 75</code></li>
+  <li><code dir="ltr">Omar: 90</code></li>
+  <li><code dir="ltr">Sara: 85</code></li>
 </ol>
 
 <div class="note note--rule">
@@ -301,7 +301,7 @@ Sara: 85</div>
   </details>
   <details>
     <summary>تُستبدل القيمة القديمة بالقيمة الجديدة.</summary>
-    <p>نعم. <code>insert</code> تضع القيمة الجديدة. وتعيد القيمة القديمة إن كانت موجودة، حتى تعرف ماذا استبدلت.</p>
+    <p>نعم. <code dir="ltr">insert</code> تضع القيمة الجديدة. وتعيد القيمة القديمة إن كانت موجودة، حتى تعرف ماذا استبدلت.</p>
   </details>
   <details>
     <summary>يرفض المترجم البرنامج.</summary>
@@ -309,11 +309,11 @@ Sara: 85</div>
   </details>
 </div>
 
-<h2 id="error">4. رسالة الخطأ: تعديل أثناء القراءة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+<h2 id="error">القسم 4. رسالة الخطأ: تعديل أثناء القراءة<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تعدّل القائمة وأنت ما زلت تمسك عنصرًا منها.</p>
 
 <p>قرأت أول عدد في القائمة، وتريد أن تطبعه بعد قليل. وفي السطر الذي بينهما أضفت عددًا جديدًا. الإضافة قد تنقل القائمة كلها إلى مكان أوسع في الذاكرة. عندها تصير القراءة القديمة إشارة إلى مكان لم يعد صالحًا.</p>
-<p>تذكّر من فصل <code>ownership</code>: لا تجتمع قراءة وكتابة على القيمة نفسها في اللحظة نفسها. الإضافة كتابة، والإمساك بالعنصر قراءة.</p>
+<p>تذكّر من فصل <code dir="ltr">ownership</code>: لا تجتمع قراءة وكتابة على القيمة نفسها في اللحظة نفسها. الإضافة كتابة، والإمساك بالعنصر قراءة.</p>
 
 <pre class="snippet"><code>let mut numbers = vec![1, 2, 3];
 let first = &amp;numbers[0];
@@ -321,9 +321,9 @@ numbers.push(4);
 println!("{first}");</code></pre>
 
 <ol>
-  <li><code>let first = &amp;numbers[0];</code> أخذ <code>borrow</code> للقراءة. <code>first</code> يشير إلى العدد 1 داخل القائمة.</li>
-  <li><code>numbers.push(4)</code> يحتاج <code>borrow</code> للتعديل، لأن الإضافة تغيّر القائمة.</li>
-  <li>السطر الأخير ما زال يستخدم <code>first</code>. لذلك لم تنته القراءة قبل التعديل.</li>
+  <li><code dir="ltr">let first = &amp;numbers[0];</code> أخذ <code dir="ltr">borrow</code> للقراءة. <code dir="ltr">first</code> يشير إلى العدد 1 داخل القائمة.</li>
+  <li><code dir="ltr">numbers.push(4)</code> يحتاج <code dir="ltr">borrow</code> للتعديل، لأن الإضافة تغيّر القائمة.</li>
+  <li>السطر الأخير ما زال يستخدم <code dir="ltr">first</code>. لذلك لم تنته القراءة قبل التعديل.</li>
 </ol>
 
 <div class="errbox">
@@ -345,63 +345,63 @@ For more information about this error, try `rustc --explain E0502`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى الرسالة</dt>
-      <dd>معناها: لا يمكن عمل <code>borrow</code> لـ <code>numbers</code> من أجل التعديل، لأن <code>borrow</code> للقراءة قائمة في الوقت نفسه. <code>mutable</code> معناها للتعديل، و <code>immutable</code> معناها للقراءة فقط.</dd>
+      <dd>معناها: لا يمكن عمل <code dir="ltr">borrow</code> لـ <code dir="ltr">numbers</code> من أجل التعديل، لأن <code dir="ltr">borrow</code> للقراءة قائمة في الوقت نفسه. <code dir="ltr">mutable</code> معناها للتعديل، و <code dir="ltr">immutable</code> معناها للقراءة فقط.</dd>
       <dt>أين الخطأ؟</dt>
       <dd>الإضافة في السطر 4. والقراءة بدأت في السطر 3، واستُخدمت بعد الإضافة في السطر 5.</dd>
       <dt>ماذا كان المترجم ينتظر؟</dt>
-      <dd>أن تنتهي القراءة قبل التعديل. مثلًا أن تطبع <code>first</code> قبل <code>push</code>، أو ألا تحتفظ بالإشارة بعد الإضافة.</dd>
+      <dd>أن تنتهي القراءة قبل التعديل. مثلًا أن تطبع <code dir="ltr">first</code> قبل <code dir="ltr">push</code>، أو ألا تحتفظ بالإشارة بعد الإضافة.</dd>
       <dt>ماذا وجد؟</dt>
       <dd>وجد قراءة ما زالت حيّة، ثم تعديلًا، ثم استخدامًا للقراءة بعد التعديل. لذلك رفض الجمع.</dd>
       <dt>كيف تصلحه؟</dt>
-      <dd>اطبع <code>first</code> قبل <code>push</code>. أو انسخ العدد إلى متغيّر مستقل إن كان صغيرًا، ثم عدّل القائمة. صفحة <a href="../errors/e0502.html"><code>E0502</code></a> تشرح القاعدة نفسها.</dd>
+      <dd>اطبع <code dir="ltr">first</code> قبل <code dir="ltr">push</code>. أو انسخ العدد إلى متغيّر مستقل إن كان صغيرًا، ثم عدّل القائمة. صفحة <a href="../errors/e0502.html"><code dir="ltr">E0502</code></a> تشرح القاعدة نفسها.</dd>
     </dl>
   </div>
 </div>
 
 <p>المجموعة ليست استثناءً. هي تملك عناصرها. ومن يقرأ عنصرًا يقرأ جزءًا منها، فلا يجوز تغييرها حتى تنتهي تلك القراءة.</p>
 
-<h2 id="exercises">5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة <code>get</code> إلى جدول يعدّ الكلمات.</p>
+<h2 id="exercises">القسم 5. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من قراءة <code dir="ltr">get</code> إلى جدول يعدّ الكلمات.</p>
 
 <p>حاول أولًا دون أن تفتح الحلول.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>ماذا يطبع هذا السطر؟ <code>let v = vec![1, 2];</code> ثم <code>println!("{:?}", v.get(2));</code></span></li>
-  <li><b>اشرح</b><span>لماذا تعيد <code>get</code> قيمة من نوع <code>Option</code>، بينما <code>v[0]</code> تعطي العدد مباشرة؟ أجب بجملة من عندك.</span></li>
+  <li><b>توقّع</b><span>ماذا يطبع هذا السطر؟ <code dir="ltr">let v = vec![1, 2];</code> ثم <code dir="ltr">println!("{:?}", v.get(2));</code></span></li>
+  <li><b>اشرح</b><span>لماذا تعيد <code dir="ltr">get</code> قيمة من نوع <code dir="ltr">Option</code>، بينما <code dir="ltr">v[0]</code> تعطي العدد مباشرة؟ أجب بجملة من عندك.</span></li>
   <li><b>أصلح</b><span>أصلح كود رسالة الخطأ في الدرس <a href="#error">الرابع</a> بأقل تغيير، حتى يُطبع العدد الأول ثم تُضاف القيمة 4. لا تحذف الطباعة.</span></li>
-  <li><b>ابنِ</b><span>ابدأ من النص <code>a b a c a</code>. احفظ في <code>HashMap</code> عدد مرات كل كلمة. زد العدد بـ <code>entry</code>. ثم رتّب الأزواج واطبعها. بعد ذلك خذ النص <code>  alpha beta  </code>. اطبعه بعد حذف فراغ الطرفين. ثم اطبع أجزاءه، وحروفه الكبيرة. واطبع هل يحتوي <code>beta</code>. ثم اطبعه بعد تبديل <code>beta</code> بـ <code>gamma</code>.</span></li>
-  <li><b>انقل</b><span>ابدأ من <code>String</code> فيها <code>alpha</code>. أضف <code> beta</code> ثم <code>!</code>. اطبع النص، وعدد حروفه، وعدد بايتاته، وأول حرف. ثم اقسمه عند الفراغ، واطبع الأجزاء، والنص بحروف كبيرة، والعدد 42 بعد تحويله وزيادة 1، والأجزاء موصولة بشرطة.</span></li>
-  <li><b>انقل</b><span>أعد تمرين العدّ: لكل كلمة في جملة قصيرة، زد عدّادها في <code>HashMap</code> بـ <code>entry</code>. اطبع النتيجة بعد الترتيب حتى لا يعتمد الخرج على ترتيب الجدول.</span></li>
+  <li><b>ابنِ</b><span>ابدأ من النص <code dir="ltr">a b a c a</code>. احفظ في <code dir="ltr">HashMap</code> عدد مرات كل كلمة. زد العدد بـ <code dir="ltr">entry</code>. ثم رتّب الأزواج واطبعها. بعد ذلك خذ النص <code dir="ltr">  alpha beta  </code>. اطبعه بعد حذف فراغ الطرفين. ثم اطبع أجزاءه، وحروفه الكبيرة. واطبع هل يحتوي <code dir="ltr">beta</code>. ثم اطبعه بعد تبديل <code dir="ltr">beta</code> بـ <code dir="ltr">gamma</code>.</span></li>
+  <li><b>انقل</b><span>ابدأ من <code dir="ltr">String</code> فيها <code dir="ltr">alpha</code>. أضف <code dir="ltr"> beta</code> ثم <code dir="ltr">!</code>. اطبع النص، وعدد حروفه، وعدد بايتاته، وأول حرف. ثم اقسمه عند الفراغ، واطبع الأجزاء، والنص بحروف كبيرة، والعدد 42 بعد تحويله وزيادة 1، والأجزاء موصولة بشرطة.</span></li>
+  <li><b>انقل</b><span>أعد تمرين العدّ: لكل كلمة في جملة قصيرة، زد عدّادها في <code dir="ltr">HashMap</code> بـ <code dir="ltr">entry</code>. اطبع النتيجة بعد الترتيب حتى لا يعتمد الخرج على ترتيب الجدول.</span></li>
 </ol>
 
 <details class="hint">
   <summary>تلميح أول للتمرين الأول</summary>
-  <p>القائمة فيها عنصران. المواضع الصالحة 0 و 1. ماذا طلب <code>get(2)</code>؟</p>
+  <p>القائمة فيها عنصران. المواضع الصالحة 0 و 1. ماذا طلب <code dir="ltr">get(2)</code>؟</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ للتمرين الأول</summary>
-  <p><code>get</code> لا توقف البرنامج حين يغيب الموضع. تعيد <code>None</code>، والطباعة بـ <code>:?</code> تظهر هذه الكلمة.</p>
+  <p><code dir="ltr">get</code> لا توقف البرنامج حين يغيب الموضع. تعيد <code dir="ltr">None</code>، والطباعة بـ <code dir="ltr">:?</code> تظهر هذه الكلمة.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول</summary>
-  <p>يطبع <code>None</code>. الموضع 2 غير موجود، لأن العنصرين في الموضعين 0 و 1.</p>
+  <p>يطبع <code dir="ltr">None</code>. الموضع 2 غير موجود، لأن العنصرين في الموضعين 0 و 1.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
-  <p>لأن الموضع قد لا يوجد. <code>get</code> تجعل الغياب جوابًا تراه وتفحصه. أما <code>[0]</code> فتفترض أن الموضع موجود، وتوقف البرنامج إن لم يكن كذلك.</p>
+  <p>لأن الموضع قد لا يوجد. <code dir="ltr">get</code> تجعل الغياب جوابًا تراه وتفحصه. أما <code dir="ltr">[0]</code> فتفترض أن الموضع موجود، وتوقف البرنامج إن لم يكن كذلك.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>انقل سطر الطباعة ليصير قبل <code>push</code>:</p>
+  <p>انقل سطر الطباعة ليصير قبل <code dir="ltr">push</code>:</p>
   <pre class="snippet"><code>let first = &amp;numbers[0];
 println!("{first}");
 numbers.push(4);</code></pre>
-  <p>بعد الطباعة تنتهي القراءة، فيجوز تعديل القائمة. أو انسخ العدد: <code>let first = numbers[0];</code> ثم أضف واطبع. العدد من نوع يُنسخ وحده، فلا تبقى إشارة إلى داخل القائمة.</p>
+  <p>بعد الطباعة تنتهي القراءة، فيجوز تعديل القائمة. أو انسخ العدد: <code dir="ltr">let first = numbers[0];</code> ثم أضف واطبع. العدد من نوع يُنسخ وحده، فلا تبقى إشارة إلى داخل القائمة.</p>
 </details>
 
 <details>
   <summary>حل التمرين الرابع: عدّ الكلمات وبعض عمليات النص</summary>
-  <p>في هذا الحل <code>into_iter</code>، <code>collect</code>. معناهما هنا: حوّل الجدول إلى قائمة أزواج حتى يمكن ترتيبها. التفصيل في فصل لاحق.</p>
+  <p>في هذا الحل <code dir="ltr">into_iter</code>، <code dir="ltr">collect</code>. معناهما هنا: حوّل الجدول إلى قائمة أزواج حتى يمكن ترتيبها. التفصيل في فصل لاحق.</p>
   <figure class="code" id="block-ex30-map">
   <div class="code__bar"><span class="code__name">code/exercises/ex30-map.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
@@ -436,15 +436,15 @@ contains: true
 replaced: alpha gamma</div>
 </figure>
   <ol>
-    <li>الكلمة <code>a</code> ظهرت 3 مرات، و <code>b</code> مرة، و <code>c</code> مرة. بعد الترتيب طُبع ذلك في سطر واحد.</li>
-    <li><code>trim</code> حذفت الفراغ من الطرفين، فظهر <code>alpha beta</code>.</li>
-    <li>التقسيم أعاد جزأين. ثم <code>to_uppercase</code> جعل الحروف كبيرة. ثم <code>contains</code> أعادت <code>true</code>.</li>
-    <li><code>replace</code> بدّلت الكلمة، فظهر <code>alpha gamma</code>.</li>
+    <li>الكلمة <code dir="ltr">a</code> ظهرت 3 مرات، و <code dir="ltr">b</code> مرة، و <code dir="ltr">c</code> مرة. بعد الترتيب طُبع ذلك في سطر واحد.</li>
+    <li><code dir="ltr">trim</code> حذفت الفراغ من الطرفين، فظهر <code dir="ltr">alpha beta</code>.</li>
+    <li>التقسيم أعاد جزأين. ثم <code dir="ltr">to_uppercase</code> جعل الحروف كبيرة. ثم <code dir="ltr">contains</code> أعادت <code dir="ltr">true</code>.</li>
+    <li><code dir="ltr">replace</code> بدّلت الكلمة، فظهر <code dir="ltr">alpha gamma</code>.</li>
   </ol>
 </details>
 
 <details>
-  <summary>حل التمرين الخامس: عمليات <code>String</code></summary>
+  <summary>حل التمرين الخامس: عمليات <code dir="ltr">String</code></summary>
   <figure class="code" id="block-ex33-strings">
   <div class="code__bar"><span class="code__name">code/exercises/ex33-strings.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
@@ -482,40 +482,40 @@ number: 43
 joined: alpha-beta!</div>
 </figure>
   <ol>
-    <li>بعد الإضافتين صار النص <code>alpha beta!</code>.</li>
-    <li>عدد الحروف 11، وعدد البايتات 11، لأن الحروف هنا إنجليزية. وأول حرف <code>Some('a')</code>.</li>
-    <li>القسمة عند الفراغ أعطت <code>alpha</code>، <code>beta!</code>.</li>
-    <li>الحروف الكبيرة <code>ALPHA BETA!</code>. وتحويل <code>42</code> ثم زيادة 1 أعطى 43. والوصل بشرطة أعطى <code>alpha-beta!</code>.</li>
+    <li>بعد الإضافتين صار النص <code dir="ltr">alpha beta!</code>.</li>
+    <li>عدد الحروف 11، وعدد البايتات 11، لأن الحروف هنا إنجليزية. وأول حرف <code dir="ltr">Some('a')</code>.</li>
+    <li>القسمة عند الفراغ أعطت <code dir="ltr">alpha</code>، <code dir="ltr">beta!</code>.</li>
+    <li>الحروف الكبيرة <code dir="ltr">ALPHA BETA!</code>. وتحويل <code dir="ltr">42</code> ثم زيادة 1 أعطى 43. والوصل بشرطة أعطى <code dir="ltr">alpha-beta!</code>.</li>
   </ol>
-  <p><code>parse</code> تحاول تحويل النص إلى عدد. ثم <code>unwrap_or(0)</code> تقول: إن فشل التحويل فاستخدم 0. التفصيل في فصل معالجة الأخطاء. هنا النص <code>42</code> صالح، فالنتيجة 42 ثم 43.</p>
+  <p><code dir="ltr">parse</code> تحاول تحويل النص إلى عدد. ثم <code dir="ltr">unwrap_or(0)</code> تقول: إن فشل التحويل فاستخدم 0. التفصيل في فصل معالجة الأخطاء. هنا النص <code dir="ltr">42</code> صالح، فالنتيجة 42 ثم 43.</p>
 </details>
 
 <details>
   <summary>حل التمرين السادس: العدّ مع الترتيب</summary>
   <p>هذا هو جزء العدّ من حل التمرين الرابع. إن طبعت الجدول مباشرة، فقد يتغيّر ترتيب الأسطر من تشغيل إلى تشغيل. لذلك حوّل الأزواج إلى قائمة، ثم رتّبها، ثم اطبع.</p>
-  <p>السطر الذي يزيد العدّاد: <code>*counts.entry(word).or_insert(0) += 1;</code></p>
+  <p>السطر الذي يزيد العدّاد: <code dir="ltr">*counts.entry(word).or_insert(0) += 1;</code></p>
   <p>إن كانت الكلمة جديدة، يبدأ عدّادها من 0 ثم يصير 1. وإن كانت موجودة، يزيد العدّاد الحالي واحدًا.</p>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب برنامجًا يقرأ أسماء من الطرفية حتى تكتب <code>stop</code>. احفظ الأسماء في <code>Vec</code>. ثم اطبع كل اسم مع عدد مرات ظهوره، بعد ترتيب الأسماء.</p>
-  <p>قراءة الطرفية تعلّمتها في <a href="guessing-game.html">لعبة التخمين</a>. وعدّ التكرار بـ <code>entry</code> في الدرس <a href="#hashmap">الثالث</a>. إن احتجت أحدهما فارجع إليه ثم عُد.</p>
+  <p>اكتب برنامجًا يقرأ أسماء من الطرفية حتى تكتب <code dir="ltr">stop</code>. احفظ الأسماء في <code dir="ltr">Vec</code>. ثم اطبع كل اسم مع عدد مرات ظهوره، بعد ترتيب الأسماء.</p>
+  <p>قراءة الطرفية تعلّمتها في <a href="guessing-game.html">لعبة التخمين</a>. وعدّ التكرار بـ <code dir="ltr">entry</code> في الدرس <a href="#hashmap">الثالث</a>. إن احتجت أحدهما فارجع إليه ثم عُد.</p>
 </div>
 
-<h2 id="summary">6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<h2 id="summary">القسم 6. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أي مجموعة تختار، وماذا يأتي بعد ذلك.</p>
 
 <div class="two">
-  <div><b><code>Vec</code></b><span>قائمة مرتّبة. تصل إلى العنصر برقمه، وتضيف في الآخر.</span></div>
-  <div><b><code>HashMap</code></b><span>جدول. تصل إلى القيمة بمفتاحها، لا بموضعها.</span></div>
+  <div><b><code dir="ltr">Vec</code></b><span>قائمة مرتّبة. تصل إلى العنصر برقمه، وتضيف في الآخر.</span></div>
+  <div><b><code dir="ltr">HashMap</code></b><span>جدول. تصل إلى القيمة بمفتاحها، لا بموضعها.</span></div>
 </div>
 
 <ol class="rules">
-  <li><b><code>Vec</code> قائمة تنمو.</b><span><code>get</code> تعيد <code>Option</code>، والقراءة بـ <code>[ ]</code> تتوقّف إن غاب الموضع.</span></li>
-  <li><b><code>String</code> نص تملكه ويطول.</b><span><code>len</code> تعدّ البايتات، لا الحروف التي يراها القارئ.</span></li>
-  <li><b><code>HashMap</code> مفتاح وقيمة.</b><span>إدخال المفتاح نفسه يستبدل القيمة. أما <code>entry</code> فتُدخل القيمة فقط إن غاب المفتاح.</span></li>
-  <li><b>لا تعدّل المجموعة وأنت تمسك عنصرًا منها.</b><span>هذا الخطأ <code>E0502</code>. أنهِ القراءة أولًا.</span></li>
+  <li><b><code dir="ltr">Vec</code> قائمة تنمو.</b><span><code dir="ltr">get</code> تعيد <code dir="ltr">Option</code>، والقراءة بـ <code dir="ltr">[ ]</code> تتوقّف إن غاب الموضع.</span></li>
+  <li><b><code dir="ltr">String</code> نص تملكه ويطول.</b><span><code dir="ltr">len</code> تعدّ البايتات، لا الحروف التي يراها القارئ.</span></li>
+  <li><b><code dir="ltr">HashMap</code> مفتاح وقيمة.</b><span>إدخال المفتاح نفسه يستبدل القيمة. أما <code dir="ltr">entry</code> فتُدخل القيمة فقط إن غاب المفتاح.</span></li>
+  <li><b>لا تعدّل المجموعة وأنت تمسك عنصرًا منها.</b><span>هذا الخطأ <code dir="ltr">E0502</code>. أنهِ القراءة أولًا.</span></li>
 </ol>
 
 <p>في الفصل القادم تتعامل مع الفشل كقيمة: الدالة تقول نجحت أو تشرح الخطأ، بدل أن يتوقّف البرنامج فجأة. <a href="error-handling.html">الفصل التالي</a>.</p>

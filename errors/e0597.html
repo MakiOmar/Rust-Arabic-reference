@@ -58,14 +58,14 @@
   <p class="eyebrow">خطأ مترجم · E0597</p>
   <div class="err-head">
     <span class="err-code">E0597</span>
-    <h1>لماذا لا يبقى الـ <code>reference</code> بعد قيمته؟</h1>
+    <h1>لماذا لا يبقى الـ <code dir="ltr">reference</code> بعد قيمته؟</h1>
   </div>
-  <p class="lede">لأن القيمة حُرِّرت عند نهاية كتلتها، والـ <code>reference</code> إليها استُخدم بعد ذلك.</p>
+  <p class="lede">لأن القيمة حُرِّرت عند نهاية كتلتها، والـ <code dir="ltr">reference</code> إليها استُخدم بعد ذلك.</p>
   <div class="meta">
-    <span>الرسالة: <code>`short` does not live long enough</code></span>
+    <span>الرسالة: <code dir="ltr">`short` does not live long enough</code></span>
     <span>القسم: <a href="../chapters/lifetimes.html#outlive">lifetime · قيمة لا تعيش بما يكفي</a></span>
   </div>
-  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>lifetime</code> (مدة الصلاحية)، الـ <code>reference</code> (المرجع)، <code>ownership</code> (الملكية)</p>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code dir="ltr">lifetime</code> (مدة الصلاحية)، الـ <code dir="ltr">reference</code> (المرجع)، <code dir="ltr">ownership</code> (الملكية)</p>
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يبقى الـ <bdi>reference</bdi> بعد القيمة التي يشير إليها.</p>
 </header>
 
@@ -73,9 +73,9 @@
   <li>
     <h3>المشكلة</h3>
     <p>
-  هذه الرسالة هي الصورة اليومية لقاعدة واحدة: لا يبقى <code>reference</code> بعد صاحبه. والمترجم لا
+  هذه الرسالة هي الصورة اليومية لقاعدة واحدة: لا يبقى <code dir="ltr">reference</code> بعد صاحبه. والمترجم لا
   يقول «خطأ»، بل يرسم الخط الزمني: أين وُلدت القيمة، وأين حُرِّرت، وأين استُخدم الـ
-  <code>reference</code> بعدها.
+  <code dir="ltr">reference</code> بعدها.
 </p>
   </li>
   <li>
@@ -95,13 +95,13 @@
   <li>
     <h3>لماذا رُفض</h3>
     <p>
-  <code>short</code> متغيّر داخل كتلة داخلية، فيُحرَّر عند قوس الإغلاق. أما <code>kept</code> فمعلن في
-  الكتلة الخارجية، فيعيش أطول. والإسناد <code>kept = &amp;short</code> يجعل الـ
-  <code>reference</code> في الخارج يشير إلى قيمة ماتت في الداخل.
+  <code dir="ltr">short</code> متغيّر داخل كتلة داخلية، فيُحرَّر عند قوس الإغلاق. أما <code dir="ltr">kept</code> فمعلن في
+  الكتلة الخارجية، فيعيش أطول. والإسناد <code dir="ltr">kept = &amp;short</code> يجعل الـ
+  <code dir="ltr">reference</code> في الخارج يشير إلى قيمة ماتت في الداخل.
 </p>
 <p>
-  الرسالة تسمّي ثلاثة مواضع بأسمائها: <code>binding short declared here</code>، <code>dropped here
-  while still borrowed</code>، <code>borrow later used here</code>. اقرأها بهذا الترتيب، فيصير
+  الرسالة تسمّي ثلاثة مواضع بأسمائها: <code dir="ltr">binding short declared here</code>، <code>dropped here
+  while still borrowed</code>، <code dir="ltr">borrow later used here</code>. اقرأها بهذا الترتيب، فيصير
   التعارض واضحًا.
 </p>
   </li>
@@ -120,8 +120,8 @@
   <div class="code__out">سطر</div>
 </figure>
     <p>
-  الإصلاح أعلاه ينقل القيمة بدل أخذ <code>reference</code>: <code>kept = short</code> تُخرج
-  <code>String</code> من الكتلة، فتعيش حيث يعيش <code>kept</code>. ولا شيء يُحرَّر في الداخل.
+  الإصلاح أعلاه ينقل القيمة بدل أخذ <code dir="ltr">reference</code>: <code dir="ltr">kept = short</code> تُخرج
+  <code dir="ltr">String</code> من الكتلة، فتعيش حيث يعيش <code dir="ltr">kept</code>. ولا شيء يُحرَّر في الداخل.
 </p>
 <p>
   والخيار الثاني أن تبقى القيمة نفسها في الخارج، فلا تحتاج إلى كتلة داخلية أصلًا. 
@@ -130,13 +130,13 @@
   <li>
     <h3>القاعدة</h3>
     <div class="note note--rule">
-  <p>العمر الأقصر هو الذي يحكم، فإما تُطيل عمر القيمة، أو تُقصّر عمر الـ <code>reference</code>.</p>
+  <p>العمر الأقصر هو الذي يحكم، فإما تُطيل عمر القيمة، أو تُقصّر عمر الـ <code dir="ltr">reference</code>.</p>
 </div>
   </li>
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
+    <p>هذه رسالة <code dir="ltr">rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0597]</span>: `short` does not live long enough
@@ -161,8 +161,8 @@ For more information about this error, try `rustc --explain E0597`.</pre>
 
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
-  <a href="e0596.html"><small>الخطأ السابق</small><strong>E0596 · لماذا يرفض التعديل على متغيّر بلا <code>mut</code>؟</strong></a>
-  <a href="e0599.html"><small>الخطأ التالي</small><strong>E0599 · لماذا لا يجد المترجم الـ <code>method</code> التي استدعيتها؟</strong></a>
+  <a href="e0596.html"><small>الخطأ السابق</small><strong>E0596 · لماذا يرفض التعديل على متغيّر بلا <code dir="ltr">mut</code>؟</strong></a>
+  <a href="e0599.html"><small>الخطأ التالي</small><strong>E0599 · لماذا لا يجد المترجم الـ <code dir="ltr">method</code> التي استدعيتها؟</strong></a>
 </nav>
 
 </main>

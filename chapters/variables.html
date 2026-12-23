@@ -70,11 +70,11 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج شيئين من <a href="first-program.html">الفصل السابق</a>: أن تشغّل برنامجًا بالأمر <code>cargo run</code>، وأن تعرف أن <code>println!</code> تطبع سطرًا على الشاشة.</p>
-  <p>جرّب كل مثال بنفسك: انسخه إلى الملف <code>src/main.rs</code>، ثم شغّله.</p>
+  <p>تحتاج شيئين من <a href="first-program.html">الفصل السابق</a>: أن تشغّل برنامجًا بالأمر <code dir="ltr">cargo run</code>، وأن تعرف أن <code dir="ltr">println!</code> تطبع سطرًا على الشاشة.</p>
+  <p>جرّب كل مثال بنفسك: انسخه إلى الملف <code dir="ltr">src/main.rs</code>، ثم شغّله.</p>
 </div>
 
-<h2 id="variable">1. المتغيّر: اسم لقيمة<a class="anchor" href="#variable" aria-hidden="true">#</a></h2>
+<h2 id="variable">القسم 1. المتغيّر: اسم لقيمة<a class="anchor" href="#variable" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تحفظ قيمة في اسم، وكيف تستخدمها بعد ذلك.</p>
 
 <p>تخيّل أن برنامجك يكتب اسم المستخدم في عشرة أماكن. هل تكتب «Omar» عشر مرات؟</p>
@@ -83,7 +83,7 @@
 
 <p>تخيّله صندوقًا عليه ملصق. القيمة داخل الصندوق، والملصق هو الاسم الذي تطلبها به.</p>
 
-<pre class="snippet"><code>let name = "Omar";</code></pre>
+<pre class="snippet"><code dir="ltr">let name = "Omar";</code></pre>
 
 <p>اقرأ السطر قطعة قطعة:</p>
 
@@ -93,16 +93,16 @@
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>let</code></td><td>أنشئ متغيّرًا جديدًا.</td></tr>
-    <tr><td><code>name</code></td><td>الاسم الذي اخترته له.</td></tr>
-    <tr><td><code>=</code></td><td>ضع القيمة التي بعدي في هذا الاسم.</td></tr>
-    <tr><td><code>"Omar"</code></td><td>القيمة نفسها، وهي هنا نص.</td></tr>
-    <tr><td><code>;</code></td><td>انتهى الأمر.</td></tr>
+    <tr><td><code dir="ltr">let</code></td><td>أنشئ متغيّرًا جديدًا.</td></tr>
+    <tr><td><code dir="ltr">name</code></td><td>الاسم الذي اخترته له.</td></tr>
+    <tr><td><code dir="ltr">=</code></td><td>ضع القيمة التي بعدي في هذا الاسم.</td></tr>
+    <tr><td><code dir="ltr">"Omar"</code></td><td>القيمة نفسها، وهي هنا نص.</td></tr>
+    <tr><td><code dir="ltr">;</code></td><td>انتهى الأمر.</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>علامة <code>=</code> هنا ليست سؤالًا عن التساوي كما في الرياضيات. هي أمر: «احفظ».</p>
+<p>علامة <code dir="ltr">=</code> هنا ليست سؤالًا عن التساوي كما في الرياضيات. هي أمر: «احفظ».</p>
 
 <p>هذا برنامج كامل. فيه ثلاثة أشياء: متغيّر ثابت، ومتغيّر يتغيّر، ومتغيّر يُنشأ من جديد. اقرأه الآن، وسنشرح كل جزء في درسه.</p>
 
@@ -124,35 +124,35 @@ count = 1
 count after shadowing = 10</div>
 </figure>
 
-<p>انظر الآن إلى أول سطرين فقط داخل <code>main</code>:</p>
+<p>انظر الآن إلى أول سطرين فقط داخل <code dir="ltr">main</code>:</p>
 <ol>
-  <li>السطر الأول حفظ النص <code>"Omar"</code> في الاسم <code>name</code>.</li>
-  <li>السطر الثاني طبع ما في <code>name</code>. الاسم داخل القوسين، مثل <code>{name}</code>، يعني: ضع هنا قيمة هذا المتغيّر.</li>
+  <li>السطر الأول حفظ النص <code dir="ltr">"Omar"</code> في الاسم <code dir="ltr">name</code>.</li>
+  <li>السطر الثاني طبع ما في <code dir="ltr">name</code>. الاسم داخل القوسين، مثل <code dir="ltr">{name}</code>، يعني: ضع هنا قيمة هذا المتغيّر.</li>
 </ol>
-<p>لذلك ظهر على الشاشة <code>Omar</code>، ولم تظهر كلمة <code>name</code>.</p>
+<p>لذلك ظهر على الشاشة <code dir="ltr">Omar</code>، ولم تظهر كلمة <code dir="ltr">name</code>.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>لو نسيت القوسين وكتبت <code>println!("name")</code>، ستُطبع كلمة name نفسها، لأنها صارت نصًا عاديًا.</p>
+  <p>لو نسيت القوسين وكتبت <code dir="ltr">println!("name")</code>، ستُطبع كلمة name نفسها، لأنها صارت نصًا عاديًا.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لو كتبت <code>count = 5;</code> بلا <code>let</code> في برنامج جديد، ماذا يحدث؟</p>
+  <p class="q">توقّع: لو كتبت <code dir="ltr">count = 5;</code> بلا <code dir="ltr">let</code> في برنامج جديد، ماذا يحدث؟</p>
   <details>
     <summary>يُنشأ متغيّر جديد اسمه count.</summary>
-    <p>لا. كلمة <code>let</code> وحدها هي التي تُنشئ متغيّرًا. بدونها تبحث Rust عن متغيّر موجود من قبل.</p>
+    <p>لا. كلمة <code dir="ltr">let</code> وحدها هي التي تُنشئ متغيّرًا. بدونها تبحث Rust عن متغيّر موجود من قبل.</p>
   </details>
   <details>
     <summary>تظهر رسالة تقول إن الاسم غير معروف.</summary>
-    <p>نعم. تبحث Rust عن متغيّر اسمه <code>count</code>، فلا تجده، فتخبرك بذلك.</p>
+    <p>نعم. تبحث Rust عن متغيّر اسمه <code dir="ltr">count</code>، فلا تجده، فتخبرك بذلك.</p>
   </details>
   <details>
     <summary>يعمل البرنامج، وتُطبع 5.</summary>
-    <p>لا. البرنامج لا يعمل أصلًا. وحتى لو عمل، فلن يُطبع شيء، لأننا لم نكتب <code>println!</code>.</p>
+    <p>لا. البرنامج لا يعمل أصلًا. وحتى لو عمل، فلن يُطبع شيء، لأننا لم نكتب <code dir="ltr">println!</code>.</p>
   </details>
 </div>
 
-<h2 id="mut">2. mut: لماذا يجب أن تطلب التغيير؟<a class="anchor" href="#mut" aria-hidden="true">#</a></h2>
+<h2 id="mut">القسم 2. mut: لماذا يجب أن تطلب التغيير؟<a class="anchor" href="#mut" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تتغيّر القيمة وحدها، وكيف تسمح بتغييرها.</p>
 
 <p>تريد الآن أن تعدّ شيئًا: عدد النقاط في لعبة مثلًا. العدد يبدأ من صفر، ثم يزيد.</p>
@@ -162,13 +162,13 @@ count after shadowing = 10</div>
 count = 1; // rejected</code></pre>
 
 <p>هذا الكود مرفوض. المترجم (compiler)، أي البرنامج الذي يحوّل ملفك إلى برنامج يعمل، يوقفك عند السطر الثاني.</p>
-<p>السبب: <b>في Rust، القيمة التي حفظتها بـ <code>let</code> ثابتة، إلا إذا طلبت غير ذلك.</b></p>
-<p>والطلب كلمة واحدة: <code>mut</code>. هي اختصار <bdi>mutable</bdi> (قابل للتغيير).</p>
+<p>السبب: <b>في Rust، القيمة التي حفظتها بـ <code dir="ltr">let</code> ثابتة، إلا إذا طلبت غير ذلك.</b></p>
+<p>والطلب كلمة واحدة: <code dir="ltr">mut</code>. هي اختصار <bdi>mutable</bdi> (قابل للتغيير).</p>
 
 <pre class="snippet"><code>let mut count = 0;
 count = 1; // accepted</code></pre>
 
-<p>لاحظ أن <code>mut</code> تُكتب مرة واحدة فقط، عند إنشاء المتغيّر. ولاحظ أن السطر الثاني بلا <code>let</code>، لأننا نغيّر متغيّرًا موجودًا ولا ننشئ جديدًا.</p>
+<p>لاحظ أن <code dir="ltr">mut</code> تُكتب مرة واحدة فقط، عند إنشاء المتغيّر. ولاحظ أن السطر الثاني بلا <code dir="ltr">let</code>، لأننا نغيّر متغيّرًا موجودًا ولا ننشئ جديدًا.</p>
 
 <p>عُد الآن إلى هذا الجزء من البرنامج الأول:</p>
 
@@ -176,7 +176,7 @@ count = 1; // accepted</code></pre>
 count += 1;
 println!("count = {count}");</code></pre>
 
-<p>السطر <code>count += 1</code> معناه: زِد واحدًا على القيمة الحالية. كانت القيمة 0، فصارت 1، وهذا ما طُبع.</p>
+<p>السطر <code dir="ltr">count += 1</code> معناه: زِد واحدًا على القيمة الحالية. كانت القيمة 0، فصارت 1، وهذا ما طُبع.</p>
 
 <p>ولماذا لا تسمح Rust بالتغيير دائمًا وتريحك؟</p>
 <p>تخيّل برنامجًا من ألف سطر، وفيه سعر منتج يجب ألا يتغيّر. لو غيّره سطر بالخطأ، فستبحث طويلًا عن ذلك السطر.</p>
@@ -184,7 +184,7 @@ println!("count = {count}");</code></pre>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>اكتب <code>let</code> وحدها أولًا. وأضف <code>mut</code> فقط حين تحتاج أن تتغيّر القيمة.</p>
+  <p>اكتب <code dir="ltr">let</code> وحدها أولًا. وأضف <code dir="ltr">mut</code> فقط حين تحتاج أن تتغيّر القيمة.</p>
 </div>
 
 <div class="predict" data-kind="concept">
@@ -195,7 +195,7 @@ println!("count = {count}");</code></pre>
   </details>
   <details>
     <summary>تمنع أن تتغيّر قيمة بالخطأ في مكان آخر من البرنامج.</summary>
-    <p>نعم. وفيها فائدة ثانية للقارئ: حين يرى <code>mut</code> يعرف أن هذه القيمة ستتغيّر، فينتبه لها.</p>
+    <p>نعم. وفيها فائدة ثانية للقارئ: حين يرى <code dir="ltr">mut</code> يعرف أن هذه القيمة ستتغيّر، فينتبه لها.</p>
   </details>
   <details>
     <summary>تجعل البرنامج أسرع.</summary>
@@ -203,7 +203,7 @@ println!("count = {count}");</code></pre>
   </details>
 </div>
 
-<h2 id="types">3. الأنواع<a class="anchor" href="#types" aria-hidden="true">#</a></h2>
+<h2 id="types">القسم 3. الأنواع<a class="anchor" href="#types" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ما النوع، وما الأنواع الأولى التي ستستخدمها.</p>
 
 <p>تستطيع أن تجمع 5 و 3. لكن هل تستطيع أن تجمع 5 وكلمة «مرحبا»؟ لا معنى لذلك.</p>
@@ -212,9 +212,9 @@ println!("count = {count}");</code></pre>
 
 <p>تكتب النوع بعد الاسم، وبينهما نقطتان:</p>
 
-<pre class="snippet"><code>let age: u8 = 40;</code></pre>
+<pre class="snippet"><code dir="ltr">let age: u8 = 40;</code></pre>
 
-<p>اقرأها هكذا: «أنشئ متغيّرًا اسمه <code>age</code>، نوعه <code>u8</code>، وقيمته 40».</p>
+<p>اقرأها هكذا: «أنشئ متغيّرًا اسمه <code dir="ltr">age</code>، نوعه <code dir="ltr">u8</code>، وقيمته 40».</p>
 
 <figure class="code" id="block-02-types">
   <div class="code__bar"><span class="code__name">code/chapters/02-types.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -251,40 +251,40 @@ age as a float = 40</div>
     <tr><th>النوع</th><th>ما الذي يحفظه</th><th>مثال</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>u8</code></td><td>عدد صحيح صغير من 0 إلى 255، بلا سالب</td><td><code>40</code></td></tr>
-    <tr><td><code>f64</code></td><td>عدد عشري (float)، أي عدد فيه فاصلة</td><td><code>19.99</code></td></tr>
-    <tr><td><code>bool</code></td><td>قيمة منطقية (boolean): نعم أو لا فقط</td><td><code>true</code></td></tr>
-    <tr><td><code>char</code></td><td>حرف واحد، بين علامتين مفردتين</td><td><code>'R'</code></td></tr>
-    <tr><td><code>&amp;str</code></td><td>نص كتبته أنت داخل الكود</td><td><code>"hello"</code></td></tr>
-    <tr><td><code>String</code></td><td>نص يستطيع أن يطول والبرنامج يعمل</td><td><code>String::from("hello")</code></td></tr>
+    <tr><td><code dir="ltr">u8</code></td><td>عدد صحيح صغير من 0 إلى 255، بلا سالب</td><td><code dir="ltr">40</code></td></tr>
+    <tr><td><code dir="ltr">f64</code></td><td>عدد عشري (float)، أي عدد فيه فاصلة</td><td><code dir="ltr">19.99</code></td></tr>
+    <tr><td><code dir="ltr">bool</code></td><td>قيمة منطقية (boolean): نعم أو لا فقط</td><td><code dir="ltr">true</code></td></tr>
+    <tr><td><code dir="ltr">char</code></td><td>حرف واحد، بين علامتين مفردتين</td><td><code dir="ltr">'R'</code></td></tr>
+    <tr><td><code dir="ltr">&amp;str</code></td><td>نص كتبته أنت داخل الكود</td><td><code dir="ltr">"hello"</code></td></tr>
+    <tr><td><code dir="ltr">String</code></td><td>نص يستطيع أن يطول والبرنامج يعمل</td><td><code dir="ltr">String::from("hello")</code></td></tr>
   </tbody>
 </table>
 </div>
 
-<p>العدد الصحيح (integer) هو عدد بلا فاصلة، وله في Rust عدة أنواع. أكثرها استخدامًا <code>i32</code>، وهو يقبل الموجب والسالب.</p>
+<p>العدد الصحيح (integer) هو عدد بلا فاصلة، وله في Rust عدة أنواع. أكثرها استخدامًا <code dir="ltr">i32</code>، وهو يقبل الموجب والسالب.</p>
 
-<p>الحرف في الاسم يدلّ على الإشارة: <code>u</code> بلا سالب، و <code>i</code> يقبل السالب. والرقم يدلّ على الحجم، وكلما كبر الرقم اتسع النوع لأعداد أكبر.</p>
+<p>الحرف في الاسم يدلّ على الإشارة: <code dir="ltr">u</code> بلا سالب، و <code dir="ltr">i</code> يقبل السالب. والرقم يدلّ على الحجم، وكلما كبر الرقم اتسع النوع لأعداد أكبر.</p>
 
 <p>لماذا للنص نوعان؟ الفرق بينهما يحتاج فكرة لم نصل إليها بعد، وستفهمه في <a href="ownership.html">فصل ownership</a>. يكفيك الآن أن تعرف أن كليهما نص.</p>
 
-<p>آخر سطر في البرنامج هو <code>f64::from(age)</code>. هو يحوّل العدد الصحيح إلى عدد عشري. Rust لا تحوّل بين الأنواع من نفسها، بل تنتظر أن تطلب أنت.</p>
+<p>آخر سطر في البرنامج هو <code dir="ltr">f64::from(age)</code>. هو يحوّل العدد الصحيح إلى عدد عشري. Rust لا تحوّل بين الأنواع من نفسها، بل تنتظر أن تطلب أنت.</p>
 
 <div class="ask"><strong>سؤال:</strong> لكننا لم نكتب أي نوع في الدرس <a href="#variable">الأول</a>، فلماذا عمل البرنامج؟</div>
-<p>لأن المترجم يستنتج النوع من القيمة. يرى <code>"Omar"</code> فيعرف أنه نص. ويرى <code>0</code> فيعرف أنه عدد صحيح، ويختار له <code>i32</code>.</p>
+<p>لأن المترجم يستنتج النوع من القيمة. يرى <code dir="ltr">"Omar"</code> فيعرف أنه نص. ويرى <code dir="ltr">0</code> فيعرف أنه عدد صحيح، ويختار له <code dir="ltr">i32</code>.</p>
 <p>اكتب النوع بنفسك حين تريد نوعًا محددًا، أو حين يطلبه المترجم منك.</p>
 
-<h2 id="shadowing">4. shadowing: اسم جديد فوق الاسم<a class="anchor" href="#shadowing" aria-hidden="true">#</a></h2>
+<h2 id="shadowing">القسم 4. shadowing: اسم جديد فوق الاسم<a class="anchor" href="#shadowing" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تُعيد استخدام اسم بقيمة جديدة، وكيف يختلف ذلك عن mut.</p>
 
 <p>بقي في البرنامج الأول سطر غريب:</p>
 
-<pre class="snippet"><code>let count = count * 10;</code></pre>
+<pre class="snippet"><code dir="ltr">let count = count * 10;</code></pre>
 
-<p>المتغيّر <code>count</code> موجود من قبل، ومع ذلك كتبنا <code>let</code> مرة ثانية. ماذا حدث؟</p>
+<p>المتغيّر <code dir="ltr">count</code> موجود من قبل، ومع ذلك كتبنا <code dir="ltr">let</code> مرة ثانية. ماذا حدث؟</p>
 <ol>
   <li>حسبت Rust الجزء الأيمن أولًا: القيمة القديمة 1، مضروبة في 10، فالناتج 10.</li>
-  <li>ثم أنشأت متغيّرًا <b>جديدًا</b>، اسمه <code>count</code> أيضًا، ووضعت فيه 10.</li>
-  <li>من هذا السطر فصاعدًا، كلمة <code>count</code> تعني المتغيّر الجديد.</li>
+  <li>ثم أنشأت متغيّرًا <b>جديدًا</b>، اسمه <code dir="ltr">count</code> أيضًا، ووضعت فيه 10.</li>
+  <li>من هذا السطر فصاعدًا، كلمة <code dir="ltr">count</code> تعني المتغيّر الجديد.</li>
 </ol>
 
 <p>لم نغيّر القيمة القديمة، بل غطّيناها. كأنك وضعت ملصقًا جديدًا فوق ملصق قديم: القديم ما زال تحته، لكنك لا تراه.</p>
@@ -295,7 +295,7 @@ age as a float = 40</div>
 <pre class="snippet"><code>let age = "40"; // text
 let age = 40;   // number</code></pre>
 
-<p>بدأنا بنص، وانتهينا بعدد، والاسم واحد لأن المعنى واحد. ولولا التظليل لاحتجت اسمين، مثل <code>age_text</code> ثم <code>age_number</code>.</p>
+<p>بدأنا بنص، وانتهينا بعدد، والاسم واحد لأن المعنى واحد. ولولا التظليل لاحتجت اسمين، مثل <code dir="ltr">age_text</code> ثم <code dir="ltr">age_number</code>.</p>
 
 <div class="two">
   <div><b>mut</b><span>المتغيّر نفسه، بقيمة جديدة. والنوع لا يتغيّر أبدًا.</span></div>
@@ -305,25 +305,25 @@ let age = 40;   // number</code></pre>
 <div class="predict" data-kind="concept">
   <p class="q">توقّع: عندك متغيّر فيه نص، وتريد أن يحمل الاسم نفسه عددًا. ماذا تستخدم؟</p>
   <details>
-    <summary>أستخدم <code>mut</code>، لأن القيمة ستتغيّر.</summary>
-    <p>لا. <code>mut</code> تسمح بتغيير القيمة، ولا تسمح بتغيير النوع. المتغيّر الذي بدأ نصًا يبقى نصًا.</p>
+    <summary>أستخدم <code dir="ltr">mut</code>، لأن القيمة ستتغيّر.</summary>
+    <p>لا. <code dir="ltr">mut</code> تسمح بتغيير القيمة، ولا تسمح بتغيير النوع. المتغيّر الذي بدأ نصًا يبقى نصًا.</p>
   </details>
   <details>
-    <summary>أستخدم <code>let</code> مرة ثانية بالاسم نفسه.</summary>
-    <p>نعم. <code>let</code> تُنشئ متغيّرًا جديدًا، والمتغيّر الجديد حرّ في اختيار نوعه.</p>
+    <summary>أستخدم <code dir="ltr">let</code> مرة ثانية بالاسم نفسه.</summary>
+    <p>نعم. <code dir="ltr">let</code> تُنشئ متغيّرًا جديدًا، والمتغيّر الجديد حرّ في اختيار نوعه.</p>
   </details>
   <details>
     <summary>لا فرق، كلاهما يعمل.</summary>
-    <p>لا. يتشابهان حين يبقى النوع واحدًا، ويظهر الفرق حين يتغيّر النوع: <code>mut</code> مرفوضة، و <code>let</code> مقبولة.</p>
+    <p>لا. يتشابهان حين يبقى النوع واحدًا، ويظهر الفرق حين يتغيّر النوع: <code dir="ltr">mut</code> مرفوضة، و <code dir="ltr">let</code> مقبولة.</p>
   </details>
 </div>
 
-<h2 id="error">5. حين تختلف الأنواع<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
+<h2 id="error">القسم 5. حين تختلف الأنواع<a class="anchor" href="#error" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أشهر رسالة خطأ في أول أسبوع، وكيف تقرأها بلا خوف.</p>
 
 <p>ماذا لو قلت إن العمر عدد، ثم وضعت فيه نصًا؟</p>
 
-<pre class="snippet"><code>let age: u8 = "forty";</code></pre>
+<pre class="snippet"><code dir="ltr">let age: u8 = "forty";</code></pre>
 
 <p>الكلام يناقض نفسه، فيرفضه المترجم. وهذه رسالته كما تظهر على شاشتك:</p>
 
@@ -346,7 +346,7 @@ For more information about this error, try `rustc --explain E0308`.</div>
       <dt>معنى الرسالة</dt>
       <dd>العبارة mismatched types معناها «النوعان لا يتطابقان».</dd>
       <dt>القاعدة التي كُسرت</dt>
-      <dd>قلت إن <code>age</code> من نوع <code>u8</code>، أي عدد، ثم أعطيته نصًا.</dd>
+      <dd>قلت إن <code dir="ltr">age</code> من نوع <code dir="ltr">u8</code>، أي عدد، ثم أعطيته نصًا.</dd>
       <dt>متى تصطدم به</dt>
       <dd>حين تضع نصًا مكان عدد، أو عددًا عشريًا مكان عدد صحيح.</dd>
       <dt>كيف تُصلحه</dt>
@@ -357,43 +357,43 @@ For more information about this error, try `rustc --explain E0308`.</div>
 
 <p>الرسالة بالإنجليزية وتبدو طويلة، لكنك تحتاج منها ثلاثة أشياء فقط:</p>
 <ol>
-  <li><b>أين الخطأ؟</b> في <code>src/main.rs:2:19</code>، أي في السطر 2، عند الحرف رقم 19.</li>
-  <li><b>ماذا كان المترجم ينتظر؟</b> بعد كلمة expected تجد <code>u8</code>.</li>
-  <li><b>ماذا وجد؟</b> بعد كلمة found تجد <code>&amp;str</code>، أي نصًا.</li>
+  <li><b>أين الخطأ؟</b> في <code dir="ltr">src/main.rs:2:19</code>، أي في السطر 2، عند الحرف رقم 19.</li>
+  <li><b>ماذا كان المترجم ينتظر؟</b> بعد كلمة expected تجد <code dir="ltr">u8</code>.</li>
+  <li><b>ماذا وجد؟</b> بعد كلمة found تجد <code dir="ltr">&amp;str</code>، أي نصًا.</li>
 </ol>
 
 <p>احفظ هاتين الكلمتين: expected معناها «توقّعت»، و found معناها «وجدت». ستراهما في عشرات الرسائل.</p>
 
-<h2 id="exercises">6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<h2 id="exercises">القسم 6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، تبدأ بالتوقّع وتنتهي بالكتابة.</p>
 
 <p>حاول أولًا دون أن تفتح التلميحات. الخطأ هنا جزء من التعلّم، ولن يضرّ جهازك.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>هل يعمل هذا الكود أم يرفضه المترجم؟ <code>let n = 5; n = 6; println!("{n}");</code></span></li>
-  <li><b>اشرح</b><span>لماذا يطلب منك المترجم أن تكتب <code>mut</code>، ولا يسمح بالتغيير دائمًا؟ أجب بجملة من عندك.</span></li>
+  <li><b>توقّع</b><span>هل يعمل هذا الكود أم يرفضه المترجم؟ <code dir="ltr">let n = 5; n = 6; println!("{n}");</code></span></li>
+  <li><b>اشرح</b><span>لماذا يطلب منك المترجم أن تكتب <code dir="ltr">mut</code>، ولا يسمح بالتغيير دائمًا؟ أجب بجملة من عندك.</span></li>
   <li><b>أصلح</b><span>أصلح الكود في التمرين الأول. تكفيك كلمة واحدة.</span></li>
-  <li><b>عدّل</b><span>أضف إلى برنامج الأنواع متغيّرًا اسمه <code>is_student</code>، قيمته <code>true</code> أو <code>false</code>، ثم اطبعه.</span></li>
-  <li><b>انقل</b><span>تمرين أصعب: حوّل النص <code>"42"</code> إلى عدد. ثم اكتشف ماذا يحدث حين تزيد واحدًا على أكبر عدد يتسع له <code>i32</code>.</span></li>
+  <li><b>عدّل</b><span>أضف إلى برنامج الأنواع متغيّرًا اسمه <code dir="ltr">is_student</code>، قيمته <code dir="ltr">true</code> أو <code dir="ltr">false</code>، ثم اطبعه.</span></li>
+  <li><b>انقل</b><span>تمرين أصعب: حوّل النص <code dir="ltr">"42"</code> إلى عدد. ثم اكتشف ماذا يحدث حين تزيد واحدًا على أكبر عدد يتسع له <code dir="ltr">i32</code>.</span></li>
 </ol>
 
 <details class="hint">
   <summary>تلميح أول: من أين أبدأ في التمرين الأول؟</summary>
-  <p>انظر إلى السطر الذي أنشأ <code>n</code>. هل طلبت فيه أن تكون القيمة قابلة للتغيير؟</p>
+  <p>انظر إلى السطر الذي أنشأ <code dir="ltr">n</code>. هل طلبت فيه أن تكون القيمة قابلة للتغيير؟</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: أين الخطأ بالتحديد؟</summary>
-  <p>المتغيّر أُنشئ بلا <code>mut</code>، ثم حاول الأمر الثاني أن يغيّره. هذا هو الخطأ <a href="../errors/e0384.html">E0384</a>. والإصلاح في سطر الإنشاء، لا في سطر التغيير.</p>
+  <p>المتغيّر أُنشئ بلا <code dir="ltr">mut</code>، ثم حاول الأمر الثاني أن يغيّره. هذا هو الخطأ <a href="../errors/e0384.html">E0384</a>. والإصلاح في سطر الإنشاء، لا في سطر التغيير.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول والثالث</summary>
-  <p>الأول: يرفضه المترجم، لأن <code>n</code> ثابت.</p>
-  <p>الثالث: اكتب <code>let mut n = 5;</code>، وبعدها يعمل <code>n = 6;</code> ويُطبع 6.</p>
+  <p>الأول: يرفضه المترجم، لأن <code dir="ltr">n</code> ثابت.</p>
+  <p>الثالث: اكتب <code dir="ltr">let mut n = 5;</code>، وبعدها يعمل <code dir="ltr">n = 6;</code> ويُطبع 6.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p>سطر للإنشاء: <code>let is_student: bool = true;</code></p>
-  <p>وسطر للطباعة: <code>println!("{is_student}");</code></p>
+  <p>سطر للإنشاء: <code dir="ltr">let is_student: bool = true;</code></p>
+  <p>وسطر للطباعة: <code dir="ltr">println!("{is_student}");</code></p>
 </details>
 
 <details>
@@ -422,10 +422,10 @@ rounded: 3</div>
 </figure>
   <p>أهم أربعة أسطر فيه:</p>
   <ol>
-    <li><code>as</code> تحوّل بين الأنواع العددية. هنا صار <code>i64</code> من قيمته 300 عددًا من نوع <code>i32</code>، والقيمة صغيرة فلم يضع منها شيء.</li>
-    <li><code>checked_add</code> تجمع بأمان. وتعيد <code>None</code>، أي «لا نتيجة»، حين يكبر الناتج عن حدّ النوع.</li>
-    <li><code>wrapping_add</code> تجمع بلا فحص. حين يتجاوز الناتج حدّ <code>i32</code>، يعود العدد من الطرف السالب، فيُطبع <code>-2147483648</code>.</li>
-    <li><code>as</code> مع <code>f64</code> تقصّ الكسر، فتصير 2.7 اثنين. أما <code>round</code> فتقرّب إلى 3.</li>
+    <li><code dir="ltr">as</code> تحوّل بين الأنواع العددية. هنا صار <code dir="ltr">i64</code> من قيمته 300 عددًا من نوع <code dir="ltr">i32</code>، والقيمة صغيرة فلم يضع منها شيء.</li>
+    <li><code dir="ltr">checked_add</code> تجمع بأمان. وتعيد <code dir="ltr">None</code>، أي «لا نتيجة»، حين يكبر الناتج عن حدّ النوع.</li>
+    <li><code dir="ltr">wrapping_add</code> تجمع بلا فحص. حين يتجاوز الناتج حدّ <code dir="ltr">i32</code>، يعود العدد من الطرف السالب، فيُطبع <code dir="ltr">-2147483648</code>.</li>
+    <li><code dir="ltr">as</code> مع <code dir="ltr">f64</code> تقصّ الكسر، فتصير 2.7 اثنين. أما <code dir="ltr">round</code> فتقرّب إلى 3.</li>
   </ol>
 </details>
 
@@ -435,17 +435,18 @@ rounded: 3</div>
   <p>إن نسيت اسم نوع، فارجع إلى الجدول في الدرس <a href="#types">الثالث</a>. الرجوع إلى الجدول ليس غشًّا، فالمبرمجون يفعلون ذلك كل يوم.</p>
 </div>
 
-<h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<h2 id="summary">القسم 7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أربع جمل تحمل الفصل كله.</p>
 
 <ol class="rules">
-  <li><b><code>let</code> تُنشئ متغيّرًا.</b><span>اسم تختاره، يدلّ على قيمة محفوظة.</span></li>
-  <li><b><code>mut</code> تسمح بتغيير القيمة.</b><span>وبدونها تبقى القيمة ثابتة.</span></li>
+  <li><b><code dir="ltr">let</code> تُنشئ متغيّرًا.</b><span>اسم تختاره، يدلّ على قيمة محفوظة.</span></li>
+  <li><b><code dir="ltr">mut</code> تسمح بتغيير القيمة.</b><span>وبدونها تبقى القيمة ثابتة.</span></li>
   <li><b>النوع يحدّد ما يمكن حفظه.</b><span>والمترجم يستنتجه غالبًا من القيمة.</span></li>
-  <li><b><code>let</code> مرة ثانية تُنشئ متغيّرًا جديدًا.</b><span>يخفي القديم، وقد يختلف عنه في النوع.</span></li>
+  <li><b><code dir="ltr">let</code> مرة ثانية تُنشئ متغيّرًا جديدًا.</b><span>يخفي القديم، وقد يختلف عنه في النوع.</span></li>
 </ol>
 
 <p>في الفصل القادم تجمع عدة أسطر تحت اسم واحد، وتستدعيها متى شئت. هذه هي الدوال.</p>
+<p>بعد هذا الفصل تستطيع أن تخزّن قيمة في اسم، وأن تختار نوعها، وأن تقرأ رسالة نوع لا يطابق.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="first-program.html"><small>السابق</small><strong>أول برنامج</strong></a>

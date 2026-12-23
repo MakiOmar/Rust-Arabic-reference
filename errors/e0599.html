@@ -58,21 +58,21 @@
   <p class="eyebrow">خطأ مترجم · E0599</p>
   <div class="err-head">
     <span class="err-code">E0599</span>
-    <h1>لماذا لا يجد المترجم الـ <code>method</code> التي استدعيتها؟</h1>
+    <h1>لماذا لا يجد المترجم الـ <code dir="ltr">method</code> التي استدعيتها؟</h1>
   </div>
-  <p class="lede">الدوال لا تُخترع بالاستدعاء. كل <code>method</code> تناديها يجب أن تكون مكتوبة في <code>impl</code>، أو قادمة من <code>trait</code> مطبّق في الـ <code>scope</code>.</p>
+  <p class="lede">الدوال لا تُخترع بالاستدعاء. كل <code dir="ltr">method</code> تناديها يجب أن تكون مكتوبة في <code dir="ltr">impl</code>، أو قادمة من <code dir="ltr">trait</code> مطبّق في الـ <code dir="ltr">scope</code>.</p>
   <div class="meta">
-    <span>الرسالة: <code>no method named `increment` found for struct `Counter` in the current scope</code></span>
+    <span>الرسالة: <code dir="ltr">no method named `increment` found for struct `Counter` in the current scope</code></span>
     <span>القسم: <a href="../chapters/structs.html#methods">structs · الدوال على الـ struct</a></span>
   </div>
-  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>method</code> (الدالة على النوع)، الـ <code>impl</code> (كتلة التنفيذ)، الـ <code>trait</code> (السلوك المشترك)، الـ <code>scope</code> (النطاق)</p>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code dir="ltr">method</code> (الدالة على النوع)، الـ <code dir="ltr">impl</code> (كتلة التنفيذ)، الـ <code dir="ltr">trait</code> (السلوك المشترك)، الـ <code dir="ltr">scope</code> (النطاق)</p>
   <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يكفي أن تكتب اسم دالة، وأين يبحث المترجم عنها.</p>
 </header>
 
 <ol class="steps">
   <li>
     <h3>المشكلة</h3>
-    كتبت increment، والمكتوب في الـ <code>impl</code> اسمه bump. هذا الخطأ لا يخص الأنواع ولا الـ <code>ownership</code>، بل الاسم: المترجم بحث في كل <code>impl</code> لهذا النوع وفي كل <code>trait</code> في الـ <code>scope</code>، فلم يجد.
+    كتبت increment، والمكتوب في الـ <code dir="ltr">impl</code> اسمه bump. هذا الخطأ لا يخص الأنواع ولا الـ <code dir="ltr">ownership</code>، بل الاسم: المترجم بحث في كل <code dir="ltr">impl</code> لهذا النوع وفي كل <code dir="ltr">trait</code> في الـ <code dir="ltr">scope</code>، فلم يجد.
   </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
@@ -102,9 +102,9 @@ fn main() {
   <li>
     <h3>لماذا رُفض</h3>
     <p>
-  عند الاستدعاء، يبحث المترجم عن <code>method</code> بهذا الاسم على النوع: أولًا في الـ
-  <code>impl</code> المباشرة، ثم في <code>traits</code> المطبّقة على النوع والموجودة في الـ
-  <code>scope</code>. لم يجد <code>increment</code>، فأبلغك.
+  عند الاستدعاء، يبحث المترجم عن <code dir="ltr">method</code> بهذا الاسم على النوع: أولًا في الـ
+  <code dir="ltr">impl</code> المباشرة، ثم في <code dir="ltr">traits</code> المطبّقة على النوع والموجودة في الـ
+  <code dir="ltr">scope</code>. لم يجد <code dir="ltr">increment</code>، فأبلغك.
 </p>
 <p>
   الرسالة تعرض النوع نفسه تحت السهم، لتدلّك على المكان الذي بحث فيه. وإن كان الاسم قريبًا من اسم
@@ -137,20 +137,20 @@ fn main() {
   <div class="code__out">1</div>
 </figure>
     <p>
-  الإصلاح أعلاه استدعى <code>bump</code> كما هو مكتوب في الـ <code>impl</code>.
+  الإصلاح أعلاه استدعى <code dir="ltr">bump</code> كما هو مكتوب في الـ <code dir="ltr">impl</code>.
 </p>
 
   </li>
   <li>
     <h3>القاعدة</h3>
     <div class="note note--rule">
-  <p>إن كانت الـ <code>method</code> موجودة فعلًا في <code>trait</code>، فالسبب غالبًا أنك لم تُدخل الـ <code>trait</code> إلى الـ <code>scope</code> بـ <code>use</code>: المترجم لا يبحث في <code>traits</code> غير المستوردة.</p>
+  <p>إن كانت الـ <code dir="ltr">method</code> موجودة فعلًا في <code dir="ltr">trait</code>، فالسبب غالبًا أنك لم تُدخل الـ <code dir="ltr">trait</code> إلى الـ <code dir="ltr">scope</code> بـ <code dir="ltr">use</code>: المترجم لا يبحث في <code dir="ltr">traits</code> غير المستوردة.</p>
 </div>
   </li>
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
+    <p>هذه رسالة <code dir="ltr">rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0599]</span>: no method named `increment` found for struct `Counter` in the current scope
@@ -172,8 +172,8 @@ For more information about this error, try `rustc --explain E0599`.</pre>
 
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
-  <a href="e0597.html"><small>الخطأ السابق</small><strong>E0597 · لماذا لا يبقى الـ <code>reference</code> بعد قيمته؟</strong></a>
-  <a href="e0716.html"><small>الخطأ التالي</small><strong>E0716 · لماذا انتهى الـ <code>reference</code> قبل أن تستخدمه؟</strong></a>
+  <a href="e0597.html"><small>الخطأ السابق</small><strong>E0597 · لماذا لا يبقى الـ <code dir="ltr">reference</code> بعد قيمته؟</strong></a>
+  <a href="e0716.html"><small>الخطأ التالي</small><strong>E0716 · لماذا انتهى الـ <code dir="ltr">reference</code> قبل أن تستخدمه؟</strong></a>
 </nav>
 
 </main>

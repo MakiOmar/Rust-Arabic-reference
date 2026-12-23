@@ -58,15 +58,15 @@
   <p class="eyebrow">خطأ مترجم · E0277</p>
   <div class="err-head">
     <span class="err-code">E0277</span>
-    <h1>لماذا رُفض نوع لم ينفّذ الـ <code>trait</code>؟</h1>
+    <h1>لماذا رُفض نوع لم ينفّذ الـ <code dir="ltr">trait</code>؟</h1>
   </div>
-  <p class="lede">لأن الدالة وعدت بقبول كل نوع ينفّذ <code>Summary</code>، والنوع الذي مررته لم ينفّذها.</p>
+  <p class="lede">لأن الدالة وعدت بقبول كل نوع ينفّذ <code dir="ltr">Summary</code>، والنوع الذي مررته لم ينفّذها.</p>
   <div class="meta">
-    <span>الرسالة: <code>the trait bound `Note: Summary` is not satisfied</code></span>
+    <span>الرسالة: <code dir="ltr">the trait bound `Note: Summary` is not satisfied</code></span>
     <span>القسم: <a href="../chapters/traits.html#error">trait · القيد</a></span>
   </div>
-  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>trait</code> (السمة)، الـ <code>generics</code> (التعميم)، الـ <code>struct</code> (الهيكل)</p>
-  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض نوع لم ينفّذ الـ <code>trait</code> الذي تطلبه الدالة.</p>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code dir="ltr">trait</code> (السمة)، الـ <code dir="ltr">generics</code> (التعميم)، الـ <code dir="ltr">struct</code> (الهيكل)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض نوع لم ينفّذ الـ <code dir="ltr">trait</code> الذي تطلبه الدالة.</p>
 </header>
 
 <ol class="steps">
@@ -104,12 +104,12 @@ fn main() {
   <li>
     <h3>لماذا رُفض</h3>
     <p>
-  التوقيع <code>fn notify&lt;T: Summary&gt;</code> يقول: أقبل كل نوع ينفّذ <code>Summary</code>.
-  أما <code>Note</code> فنوع عادي، لم يُكتب له <code>impl Summary for Note</code>، فلا شيء يضمن أنه يعرف
-  <code>summarize</code>.
+  التوقيع <code dir="ltr">fn notify&lt;T: Summary&gt;</code> يقول: أقبل كل نوع ينفّذ <code dir="ltr">Summary</code>.
+  أما <code dir="ltr">Note</code> فنوع عادي، لم يُكتب له <code dir="ltr">impl Summary for Note</code>، فلا شيء يضمن أنه يعرف
+  <code dir="ltr">summarize</code>.
 </p>
 <p>
-  والرسالة مفصّلة على غير عادتها: تعرض سطر القيد، وتقول إن الـ <code>trait</code> نفسه بلا أي تنفيذ،
+  والرسالة مفصّلة على غير عادتها: تعرض سطر القيد، وتقول إن الـ <code dir="ltr">trait</code> نفسه بلا أي تنفيذ،
   ثم تطلب منك أن تضيف واحدًا. هذا لأن المترجم يفرّق بين «نوع لم ينفّذ بعد» و«نوع لا يمكنه التنفيذ».
 </p>
   </li>
@@ -144,10 +144,10 @@ fn main() {
   <div class="code__out">تذكير</div>
 </figure>
     <p>
-  الإصلاح أعلاه يكتب التنفيذ لـ <code>Note</code>، فيصير النوع داخل العقد، ويقبل الاستدعاء.
+  الإصلاح أعلاه يكتب التنفيذ لـ <code dir="ltr">Note</code>، فيصير النوع داخل العقد، ويقبل الاستدعاء.
 </p>
 <p>
-  والخيار الثاني أن توسّع القيد في الدالة إن كانت لا تحتاج <code>Summary</code> فعلًا. 
+  والخيار الثاني أن توسّع القيد في الدالة إن كانت لا تحتاج <code dir="ltr">Summary</code> فعلًا. 
 </p>
   </li>
   <li>
@@ -159,7 +159,7 @@ fn main() {
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
+    <p>هذه رسالة <code dir="ltr">rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0277]</span>: the trait bound `Note: Summary` is not satisfied
@@ -196,8 +196,8 @@ For more information about this error, try `rustc --explain E0277`.</pre>
 
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
-  <a href="e0106.html"><small>الخطأ السابق</small><strong>E0106 · لماذا لا تُعيد دالة <code>reference</code> إلى متغيّر محلي؟</strong></a>
-  <a href="e0369.html"><small>الخطأ التالي</small><strong>E0369 · لماذا لا يستطيع المترجم أن يقارن <code>T</code>؟</strong></a>
+  <a href="e0106.html"><small>الخطأ السابق</small><strong>E0106 · لماذا لا تُعيد دالة <code dir="ltr">reference</code> إلى متغيّر محلي؟</strong></a>
+  <a href="e0369.html"><small>الخطأ التالي</small><strong>E0369 · لماذا لا يستطيع المترجم أن يقارن <code dir="ltr">T</code>؟</strong></a>
 </nav>
 
 </main>

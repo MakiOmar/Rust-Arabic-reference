@@ -58,21 +58,21 @@
   <p class="eyebrow">خطأ مترجم · E0596</p>
   <div class="err-head">
     <span class="err-code">E0596</span>
-    <h1>لماذا يرفض التعديل على متغيّر بلا <code>mut</code>؟</h1>
+    <h1>لماذا يرفض التعديل على متغيّر بلا <code dir="ltr">mut</code>؟</h1>
   </div>
-  <p class="lede">الإذن بالتعديل يُعلَن عند التعريف، لا عند الاستخدام. والمترجم يرفض <code>&amp;mut</code> من شيء لم يُعلَن كذلك.</p>
+  <p class="lede">الإذن بالتعديل يُعلَن عند التعريف، لا عند الاستخدام. والمترجم يرفض <code dir="ltr">&amp;mut</code> من شيء لم يُعلَن كذلك.</p>
   <div class="meta">
-    <span>الرسالة: <code>cannot borrow `s` as mutable, as it is not declared as mutable</code></span>
+    <span>الرسالة: <code dir="ltr">cannot borrow `s` as mutable, as it is not declared as mutable</code></span>
     <span>القسم: <a href="../chapters/ownership.html#mut-borrow">ownership · &mut</a></span>
   </div>
-  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>&amp;mut</code> (مرجع قابل للتغيير)، الـ <code>reference</code> (المرجع)، <code>ownership</code> (الملكية)</p>
-  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تُعدَّل قيمة غير معلنة بـ <code>mut</code>.</p>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code dir="ltr">&amp;mut</code> (مرجع قابل للتغيير)، الـ <code dir="ltr">reference</code> (المرجع)، <code dir="ltr">ownership</code> (الملكية)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تُعدَّل قيمة غير معلنة بـ <code dir="ltr">mut</code>.</p>
 </header>
 
 <ol class="steps">
   <li>
     <h3>المشكلة</h3>
-    الخطأ يبدو غريبًا لأنك تملك <code>s</code> فعلًا. لكن الـ <bdi>ownership</bdi> تعطي الحق في التصرّف، بينما <code>mut</code> يعطي الحق في التغيير. الحقّان منفصلان في Rust، وكلاهما مطلوب.
+    الخطأ يبدو غريبًا لأنك تملك <code dir="ltr">s</code> فعلًا. لكن الـ <bdi>ownership</bdi> تعطي الحق في التصرّف، بينما <code dir="ltr">mut</code> يعطي الحق في التغيير. الحقّان منفصلان في Rust، وكلاهما مطلوب.
   </li>
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
@@ -89,13 +89,13 @@
   <li>
     <h3>لماذا رُفض</h3>
     <p>
-  <code>push_str</code> تأخذ <code>&amp;mut self</code>، أي أنها تطلب <code>reference</code> قابلًا
-  للتغيير. لكن <code>s</code> عُرِّفت بـ <code>let s</code> بلا <code>mut</code>، فلا يمكن أخذ
-  <code>&amp;mut</code> منها. المترجم يقول بالحرف: <code>not declared as mutable</code>.
+  <code dir="ltr">push_str</code> تأخذ <code dir="ltr">&amp;mut self</code>، أي أنها تطلب <code dir="ltr">reference</code> قابلًا
+  للتغيير. لكن <code dir="ltr">s</code> عُرِّفت بـ <code dir="ltr">let s</code> بلا <code dir="ltr">mut</code>، فلا يمكن أخذ
+  <code dir="ltr">&amp;mut</code> منها. المترجم يقول بالحرف: <code dir="ltr">not declared as mutable</code>.
 </p>
 <p>
-  الرسالة تقترح إضافة <code>mut</code> إلى التعريف، وهذا هو الحل المباشر. لاحظ أن التعديل في سطر
-  الاستخدام لا يكفي: <code>let mut s</code> في سطر التعريف، لا في سطر النداء.
+  الرسالة تقترح إضافة <code dir="ltr">mut</code> إلى التعريف، وهذا هو الحل المباشر. لاحظ أن التعديل في سطر
+  الاستخدام لا يكفي: <code dir="ltr">let mut s</code> في سطر التعريف، لا في سطر النداء.
 </p>
   </li>
   <li>
@@ -111,23 +111,23 @@
   <div class="code__out">hello world</div>
 </figure>
     <p>
-  <code>mut</code> ليست جزءًا من نوع <code>String</code>، بل من تعريف المتغيّر. لذلك يمكن أن يكون لديك
-  <code>&amp;String</code> إلى قيمة أصلها معلَن بـ <code>mut</code>، ولا يمكنك التعديل من خلاله، لأن الـ
-  <code>reference</code> نفسه من نوع <code>&amp;</code> لا <code>&amp;mut</code>. الإذنان مستقلان: واحد على القيمة، وواحد على الـ
-  <code>reference</code>.
+  <code dir="ltr">mut</code> ليست جزءًا من نوع <code dir="ltr">String</code>، بل من تعريف المتغيّر. لذلك يمكن أن يكون لديك
+  <code dir="ltr">&amp;String</code> إلى قيمة أصلها معلَن بـ <code dir="ltr">mut</code>، ولا يمكنك التعديل من خلاله، لأن الـ
+  <code dir="ltr">reference</code> نفسه من نوع <code dir="ltr">&amp;</code> لا <code dir="ltr">&amp;mut</code>. الإذنان مستقلان: واحد على القيمة، وواحد على الـ
+  <code dir="ltr">reference</code>.
 </p>
 
   </li>
   <li>
     <h3>القاعدة</h3>
     <div class="note note--rule">
-  <p><code>&amp;mut T</code> تعني «يمكنني التعديل من خلال هذا الـ <bdi>reference</bdi>». أما <code>let mut x</code> فتعني «يمكنني إعادة الإسناد إلى هذا المتغيّر أو أخذ <code>&amp;mut</code> منه». تحتاج الاثنين معًا لتعدّل عبر <code>reference</code>.</p>
+  <p><code dir="ltr">&amp;mut T</code> تعني «يمكنني التعديل من خلال هذا الـ <bdi>reference</bdi>». أما <code dir="ltr">let mut x</code> فتعني «يمكنني إعادة الإسناد إلى هذا المتغيّر أو أخذ <code dir="ltr">&amp;mut</code> منه». تحتاج الاثنين معًا لتعدّل عبر <code dir="ltr">reference</code>.</p>
 </div>
   </li>
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
+    <p>هذه رسالة <code dir="ltr">rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0596]</span>: cannot borrow `s` as mutable, as it is not declared as mutable
@@ -151,8 +151,8 @@ For more information about this error, try `rustc --explain E0596`.</pre>
 
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
-  <a href="e0560.html"><small>الخطأ السابق</small><strong>E0560 · لماذا يرفض المترجم <code>field</code> لا يوجد في الـ <code>struct</code>؟</strong></a>
-  <a href="e0597.html"><small>الخطأ التالي</small><strong>E0597 · لماذا لا يبقى الـ <code>reference</code> بعد قيمته؟</strong></a>
+  <a href="e0560.html"><small>الخطأ السابق</small><strong>E0560 · لماذا يرفض المترجم <code dir="ltr">field</code> لا يوجد في الـ <code dir="ltr">struct</code>؟</strong></a>
+  <a href="e0597.html"><small>الخطأ التالي</small><strong>E0597 · لماذا لا يبقى الـ <code dir="ltr">reference</code> بعد قيمته؟</strong></a>
 </nav>
 
 </main>

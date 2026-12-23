@@ -58,7 +58,7 @@
   <p class="eyebrow">الفصل 18 · من الكتاب الرسمي (فصل 13 في الكتاب)</p>
   <h1>iterators، closures: من الحلقة إلى السطر</h1>
   <p class="lede">
-    تعرف الحلقة <code>for</code>: تمر على كل عنصر، وتنفّذ عملًا. هذا الفصل لا يلغي تلك الحلقة.
+    تعرف الحلقة <code dir="ltr">for</code>: تمر على كل عنصر، وتنفّذ عملًا. هذا الفصل لا يلغي تلك الحلقة.
     يريك كيف تكتب العمل نفسه بعد أن تفهمه، بسطر يقول ماذا تريد، لا كيف تمشي على العناصر.
   </p>
   <div class="meta">
@@ -70,11 +70,11 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج الحلقة <code>for</code> من <a href="control-flow.html">فصل التحكم في المسار</a>، والدالة من <a href="functions.html">فصل الدوال</a>.</p>
-  <p>وتحتاج <code>Vec</code> من <a href="collections.html">فصل المجموعات</a>. وحلقة البحث في <a href="project.html">الفصل السابق</a> مثال جاهز لما سنختصره.</p>
+  <p>تحتاج الحلقة <code dir="ltr">for</code> من <a href="control-flow.html">فصل التحكم في المسار</a>، والدالة من <a href="functions.html">فصل الدوال</a>.</p>
+  <p>وتحتاج <code dir="ltr">Vec</code> من <a href="collections.html">فصل المجموعات</a>. وحلقة البحث في <a href="project.html">الفصل السابق</a> مثال جاهز لما سنختصره.</p>
 </div>
 
-<h2 id="problem">1. المشكلة: حلقة لعمل واحد<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
+<h2 id="problem">القسم 1. المشكلة: حلقة لعمل واحد<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> شكل الحلقة العادية، ولماذا نبحث عن كتابة أقصر بعد أن نفهمها.</p>
 
 <p>عندك أعداد: 1 ثم 2 ثم 3، حتى 6. تريد قائمة جديدة فيها ضعف كل عدد.</p>
@@ -86,30 +86,30 @@ for n in numbers {
 }</code></pre>
 
 <ol>
-  <li><code>numbers</code> هنا هي <code>[1, 2, 3, 4, 5, 6]</code>.</li>
-  <li>الحلقة تأخذ <code>n</code> مرة بعد مرة: أولًا 1، ثم 2، وهكذا.</li>
-  <li>في كل مرة نحسب <code>n * 2</code>، ونضيف الناتج إلى <code>doubled</code>.</li>
-  <li>بعد العدد 1 تصير القائمة <code>[2]</code>. وبعد 2 تصير <code>[2, 4]</code>. وفي النهاية <code>[2, 4, 6, 8, 10, 12]</code>.</li>
+  <li><code dir="ltr">numbers</code> هنا هي <code dir="ltr">[1, 2, 3, 4, 5, 6]</code>.</li>
+  <li>الحلقة تأخذ <code dir="ltr">n</code> مرة بعد مرة: أولًا 1، ثم 2، وهكذا.</li>
+  <li>في كل مرة نحسب <code dir="ltr">n * 2</code>، ونضيف الناتج إلى <code dir="ltr">doubled</code>.</li>
+  <li>بعد العدد 1 تصير القائمة <code dir="ltr">[2]</code>. وبعد 2 تصير <code dir="ltr">[2, 4]</code>. وفي النهاية <code dir="ltr">[2, 4, 6, 8, 10, 12]</code>.</li>
 </ol>
 
 <p>الحلقة صحيحة وواضحة. لكن المعنى في رأسك جملة واحدة: ضاعف كل عنصر.</p>
-<p>الأربعة أسطر تشرح الخطوات. الخطأ يقع غالبًا في خطوة: نسيان <code>mut</code>، أو نسيان <code>push</code>، أو قائمة لم تُنشأ.</p>
+<p>الأربعة أسطر تشرح الخطوات. الخطأ يقع غالبًا في خطوة: نسيان <code dir="ltr">mut</code>، أو نسيان <code dir="ltr">push</code>، أو قائمة لم تُنشأ.</p>
 <p>ما نريده لاحقًا أن نقول المعنى. لكن لا نبدأ من السطر القصير. نبدأ من هذه الحلقة، ثم نحوّلها قطعة قطعة.</p>
 
-<div class="ask"><strong>سؤال:</strong> هل الحلقة <code>for</code> صارت خطأ بعد هذا الفصل؟</div>
+<div class="ask"><strong>سؤال:</strong> هل الحلقة <code dir="ltr">for</code> صارت خطأ بعد هذا الفصل؟</div>
 <p>لا. الحلقة تبقى صحيحة، وتبقى أوضح حين يكون العمل طويلًا أو فيه أكثر من قرار. الأدوات الجديدة تختصر أعمالًا متكررة على العناصر.</p>
 
-<h2 id="closure">2. closure: دالة تُكتب في مكانها<a class="anchor" href="#closure" aria-hidden="true">#</a></h2>
+<h2 id="closure">القسم 2. closure: دالة تُكتب في مكانها<a class="anchor" href="#closure" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب عملًا قصيرًا بلا اسم دالة، وكيف تقرأ هذه الدالة ما حولها.</p>
 
-<p>في الحلقة كتبنا <code>n * 2</code> داخل الجسم. أحيانًا تريد أن تعطي هذا العمل لأداة أخرى، كما تعطي دالة.</p>
+<p>في الحلقة كتبنا <code dir="ltr">n * 2</code> داخل الجسم. أحيانًا تريد أن تعطي هذا العمل لأداة أخرى، كما تعطي دالة.</p>
 <p>الدالة العادية تحتاج اسمًا، وتحتاج أن تُكتب في مكان مستقل. للعمل القصير هذا ثقيل.</p>
-<p><b><code>closure</code> (الدالة المُغلَقة) عمل مكتوب في مكانه، بلا اسم، ويمكن أن يُحفظ في متغيّر.</b></p>
+<p><b><code dir="ltr">closure</code> (الدالة المُغلَقة) عمل مكتوب في مكانه، بلا اسم، ويمكن أن يُحفظ في متغيّر.</b></p>
 <p>سمّيت مغلقة لأنها تستطيع أن تغلق على متغيّرات حولها: تراها وتستخدمها. سيتضح هذا بعد المثال.</p>
 
 <p>أصغر شكل يجمع عددين:</p>
 
-<pre class="snippet"><code>let add = |a: i32, b: i32| a + b;</code></pre>
+<pre class="snippet"><code dir="ltr">let add = |a: i32, b: i32| a + b;</code></pre>
 
 <div class="table-wrap">
 <table>
@@ -117,10 +117,10 @@ for n in numbers {
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>|a: i32, b: i32|</code></td><td>المعاملات بين خطّين عموديين. كل معامل له نوع هنا.</td></tr>
-    <tr><td><code>a + b</code></td><td>جسم العمل. إن كان تعبيرًا واحدًا، لا تحتاج أقواس الكتلة.</td></tr>
-    <tr><td><code>let add = ...</code></td><td>حفظنا العمل في اسم، حتى نناديه لاحقًا.</td></tr>
-    <tr><td><code>add(2, 3)</code></td><td>النداء مثل نداء أي دالة. هنا الوسيطان 2 و 3.</td></tr>
+    <tr><td><code dir="ltr">|a: i32, b: i32|</code></td><td>المعاملات بين خطّين عموديين. كل معامل له نوع هنا.</td></tr>
+    <tr><td><code dir="ltr">a + b</code></td><td>جسم العمل. إن كان تعبيرًا واحدًا، لا تحتاج أقواس الكتلة.</td></tr>
+    <tr><td><code dir="ltr">let add = ...</code></td><td>حفظنا العمل في اسم، حتى نناديه لاحقًا.</td></tr>
+    <tr><td><code dir="ltr">add(2, 3)</code></td><td>النداء مثل نداء أي دالة. هنا الوسيطان 2 و 3.</td></tr>
   </tbody>
 </table>
 </div>
@@ -150,50 +150,50 @@ true
 </figure>
 
 <ol>
-  <li><code>add(2, 3)</code> تحسب 2 + 3، فيُطبع 5. هذا مثل دالة عادية، لكن بلا كلمة <code>fn</code>.</li>
-  <li><code>limit</code> قيمتها 10. والـ <code>closure</code> الثانية تسأل: هل <code>value</code> أكبر من <code>limit</code>؟</li>
-  <li>لم نمرّر <code>limit</code> معاملًا. قرأتها من حولها. <code>above_limit(12)</code> صحيحة، فيُطبع <code>true</code>.</li>
-  <li>الثالثة بلا معاملات: <code>||</code>. جسمها يزيد <code>count</code> واحدًا، ثم يعيد القيمة الجديدة.</li>
-  <li>أول نداء يجعل <code>count</code> تساوي 1، فيُطبع 1. والنداء الثاني يجعلها 2، فيُطبع 2.</li>
+  <li><code dir="ltr">add(2, 3)</code> تحسب 2 + 3، فيُطبع 5. هذا مثل دالة عادية، لكن بلا كلمة <code dir="ltr">fn</code>.</li>
+  <li><code dir="ltr">limit</code> قيمتها 10. والـ <code dir="ltr">closure</code> الثانية تسأل: هل <code dir="ltr">value</code> أكبر من <code dir="ltr">limit</code>؟</li>
+  <li>لم نمرّر <code dir="ltr">limit</code> معاملًا. قرأتها من حولها. <code dir="ltr">above_limit(12)</code> صحيحة، فيُطبع <code dir="ltr">true</code>.</li>
+  <li>الثالثة بلا معاملات: <code dir="ltr">||</code>. جسمها يزيد <code dir="ltr">count</code> واحدًا، ثم يعيد القيمة الجديدة.</li>
+  <li>أول نداء يجعل <code dir="ltr">count</code> تساوي 1، فيُطبع 1. والنداء الثاني يجعلها 2، فيُطبع 2.</li>
 </ol>
 
-<p>لأن الثالثة تغيّر <code>count</code>، كتبنا <code>let mut count</code>. ولأن النداء نفسه يغيّر ما أغلق عليه، كتبنا <code>let mut bump</code>.</p>
+<p>لأن الثالثة تغيّر <code dir="ltr">count</code>، كتبنا <code dir="ltr">let mut count</code>. ولأن النداء نفسه يغيّر ما أغلق عليه، كتبنا <code dir="ltr">let mut bump</code>.</p>
 
 <div class="two">
   <div><b>دالة عادية</b><span>ترى ما يُمرَّر إليها في المعاملات فقط.</span></div>
-  <div><b><code>closure</code></b><span>ترى ما حولها أيضًا، وتقرؤه أو تغيّره عند الحاجة.</span></div>
+  <div><b><code dir="ltr">closure</code></b><span>ترى ما حولها أيضًا، وتقرؤه أو تغيّره عند الحاجة.</span></div>
 </div>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>كتابة <code>let bump</code> بلا <code>mut</code>، ثم نداؤها مرتين وهي تغيّر قيمة خارجها. المترجم يرفض ذلك، لأن التغيير يحتاج إذنًا.</p>
+  <p>كتابة <code dir="ltr">let bump</code> بلا <code dir="ltr">mut</code>، ثم نداؤها مرتين وهي تغيّر قيمة خارجها. المترجم يرفض ذلك، لأن التغيير يحتاج إذنًا.</p>
 </div>
 
-<h2 id="iterator">3. iterator: العناصر واحدًا واحدًا<a class="anchor" href="#iterator" aria-hidden="true">#</a></h2>
+<h2 id="iterator">القسم 3. iterator: العناصر واحدًا واحدًا<a class="anchor" href="#iterator" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف نحوّل حلقة المضاعفة، خطوة خطوة، إلى سطر واحد.</p>
 
 <p>عُد إلى حلقة المضاعفة. سنبقي الناتج نفسه، ونغيّر طريقة الكتابة على ثلاث خطوات.</p>
 
-<p>الخطوة الأولى: اطلب من القائمة أن تعطيك عناصرها واحدًا واحدًا. هذا الطلب اسمه <code>iter()</code>.</p>
-<p><b><code>iterator</code> (المكرِّر) شيء يعرف العنصر التالي، ويعطيك إياه حتى تنتهي العناصر.</b></p>
-<p>الخطوة الثانية: قل ماذا تفعل بكل عنصر. هنا يأتي دور <code>map</code>، ومعها <code>closure</code>.</p>
-<p><code>map</code> تمر على كل عنصر، وتعطي عنصرًا جديدًا. لا تجمع القائمة بنفسها.</p>
+<p>الخطوة الأولى: اطلب من القائمة أن تعطيك عناصرها واحدًا واحدًا. هذا الطلب اسمه <code dir="ltr">iter()</code>.</p>
+<p><b><code dir="ltr">iterator</code> (المكرِّر) شيء يعرف العنصر التالي، ويعطيك إياه حتى تنتهي العناصر.</b></p>
+<p>الخطوة الثانية: قل ماذا تفعل بكل عنصر. هنا يأتي دور <code dir="ltr">map</code>، ومعها <code dir="ltr">closure</code>.</p>
+<p><code dir="ltr">map</code> تمر على كل عنصر، وتعطي عنصرًا جديدًا. لا تجمع القائمة بنفسها.</p>
 
-<pre class="snippet"><code>numbers.iter().map(|n| n * 2)</code></pre>
+<pre class="snippet"><code dir="ltr">numbers.iter().map(|n| n * 2)</code></pre>
 
 <ol>
-  <li><code>numbers.iter()</code> تبدأ المرور. العنصر الأول 1، لكن على شكل <code>reference</code> (المرجع) إليه، لا العدد وحده.</li>
-  <li><code>|n|</code> تستقبل ذلك العنصر. هنا لم نكتب النوع، لأن المترجم يستنتجه.</li>
-  <li><code>n * 2</code> تضاعف. مع أن <code>n</code> إشارة إلى العدد، تقبل Rust الضرب هنا، فالناتج 2 ثم 4 ثم 6.</li>
+  <li><code dir="ltr">numbers.iter()</code> تبدأ المرور. العنصر الأول 1، لكن على شكل <code dir="ltr">reference</code> (المرجع) إليه، لا العدد وحده.</li>
+  <li><code dir="ltr">|n|</code> تستقبل ذلك العنصر. هنا لم نكتب النوع، لأن المترجم يستنتجه.</li>
+  <li><code dir="ltr">n * 2</code> تضاعف. مع أن <code dir="ltr">n</code> إشارة إلى العدد، تقبل Rust الضرب هنا، فالناتج 2 ثم 4 ثم 6.</li>
   <li>بعد هذه القطعة لم تُطبع قائمة بعد. عندنا شكل العمل، لا النتيجة المجموعة.</li>
 </ol>
 
-<p>الخطوة الثالثة: اجمع النواتج في <code>Vec</code>. هذا عمل <code>collect</code>.</p>
+<p>الخطوة الثالثة: اجمع النواتج في <code dir="ltr">Vec</code>. هذا عمل <code dir="ltr">collect</code>.</p>
 
-<pre class="snippet"><code>let doubled: Vec&lt;i32&gt; = numbers.iter().map(|n| n * 2).collect();</code></pre>
+<pre class="snippet"><code dir="ltr">let doubled: Vec&lt;i32&gt; = numbers.iter().map(|n| n * 2).collect();</code></pre>
 
-<p>كتبنا نوع <code>doubled</code> لأن <code>collect</code> تستطيع أن تجمع في أشكال كثيرة. النوع يقول: أريد قائمة أعداد.</p>
-<p>الناتج هو نفسه ناتج الحلقة: <code>[2, 4, 6, 8, 10, 12]</code>.</p>
+<p>كتبنا نوع <code dir="ltr">doubled</code> لأن <code dir="ltr">collect</code> تستطيع أن تجمع في أشكال كثيرة. النوع يقول: أريد قائمة أعداد.</p>
+<p>الناتج هو نفسه ناتج الحلقة: <code dir="ltr">[2, 4, 6, 8, 10, 12]</code>.</p>
 
 <p>وللإبقاء على بعض العناصر حلقة تعرفها أيضًا. نريد الأعداد الزوجية فقط:</p>
 
@@ -204,12 +204,12 @@ for n in numbers {
     }
 }</code></pre>
 
-<p>الحلقة تفحص كل عدد. إن كان الباقي صفرًا بعد القسمة على 2، تضيفه. الناتج <code>[2, 4, 6]</code>.</p>
-<p>التحويل: <code>filter</code> تبقي العنصر إن أعادت الـ <code>closure</code> قيمة <code>true</code>.</p>
+<p>الحلقة تفحص كل عدد. إن كان الباقي صفرًا بعد القسمة على 2، تضيفه. الناتج <code dir="ltr">[2, 4, 6]</code>.</p>
+<p>التحويل: <code dir="ltr">filter</code> تبقي العنصر إن أعادت الـ <code dir="ltr">closure</code> قيمة <code dir="ltr">true</code>.</p>
 
-<pre class="snippet"><code>numbers.iter().filter(|n| **n % 2 == 0).collect()</code></pre>
+<pre class="snippet"><code dir="ltr">numbers.iter().filter(|n| **n % 2 == 0).collect()</code></pre>
 
-<p>لماذا نجمتان؟ لأن <code>filter</code> تعطيك إشارة إلى العنصر الذي أعطاه <code>iter</code>. ثم إن <code>iter</code> أعطى أصلًا إشارة إلى العدد. صار عندنا طبقتان، ونحتاج <code>**</code> حتى نصل إلى العدد ونقسمه.</p>
+<p>لماذا نجمتان؟ لأن <code dir="ltr">filter</code> تعطيك إشارة إلى العنصر الذي أعطاه <code dir="ltr">iter</code>. ثم إن <code dir="ltr">iter</code> أعطى أصلًا إشارة إلى العدد. صار عندنا طبقتان، ونحتاج <code dir="ltr">**</code> حتى نصل إلى العدد ونقسمه.</p>
 
 <p>والجمع بحلقة:</p>
 
@@ -218,7 +218,7 @@ for n in numbers {
     total += n;
 }</code></pre>
 
-<p>كانت <code>total</code> صفرًا. بعد 1 صارت 1، ثم 3، ثم 6، حتى 21. والأداة الجاهزة <code>sum</code> تفعل هذا الجمع.</p>
+<p>كانت <code dir="ltr">total</code> صفرًا. بعد 1 صارت 1، ثم 3، ثم 6، حتى 21. والأداة الجاهزة <code dir="ltr">sum</code> تفعل هذا الجمع.</p>
 
 <figure class="code" id="block-91-iterators">
   <div class="code__bar"><span class="code__name">code/chapters/91-iterators.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -241,21 +241,21 @@ for n in numbers {
 </figure>
 
 <ol>
-  <li>السطر الأول يضاعف ويجمع. الطباعة بـ <code>{:?}</code> تعرض القائمة بشكل يقرؤه المبرمج، بين قوسين مربعين.</li>
-  <li>السطر الثاني يبقي الزوجي. نوع النتيجة <code>Vec&lt;&amp;i32&gt;</code>، لأننا أبقينا إشارات إلى الأعداد الأصلية.</li>
-  <li>السطر الثالث يجمع. <code>sum</code> لا تحتاج <code>collect</code>، لأنها هي التي تطلب العناصر وتحسب الناتج.</li>
+  <li>السطر الأول يضاعف ويجمع. الطباعة بـ <code dir="ltr">{:?}</code> تعرض القائمة بشكل يقرؤه المبرمج، بين قوسين مربعين.</li>
+  <li>السطر الثاني يبقي الزوجي. نوع النتيجة <code dir="ltr">Vec&lt;&amp;i32&gt;</code>، لأننا أبقينا إشارات إلى الأعداد الأصلية.</li>
+  <li>السطر الثالث يجمع. <code dir="ltr">sum</code> لا تحتاج <code dir="ltr">collect</code>، لأنها هي التي تطلب العناصر وتحسب الناتج.</li>
   <li>المخرجات ثلاث: القائمة المضاعفة، ثم الزوجية، ثم 21.</li>
 </ol>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p><code>map</code>، <code>filter</code> تحددان العمل. <code>collect</code> أو <code>sum</code> أو حلقة <code>for</code> هي التي تطلب النتيجة.</p>
+  <p><code dir="ltr">map</code>، <code dir="ltr">filter</code> تحددان العمل. <code dir="ltr">collect</code> أو <code dir="ltr">sum</code> أو حلقة <code dir="ltr">for</code> هي التي تطلب النتيجة.</p>
 </div>
 
-<h2 id="chain">4. السلسلة: خطوات مربوطة<a class="anchor" href="#chain" aria-hidden="true">#</a></h2>
+<h2 id="chain">القسم 4. السلسلة: خطوات مربوطة<a class="anchor" href="#chain" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تحوّل حلقة بحث مرقّمة إلى سلسلة، خطوة بعد خطوة.</p>
 
-<p>عندك ثلاثة أسطر. تريد الأسطر التي فيها كلمة <code>ownership</code> (الملكية)، ومع كل سطر رقمه في النص، بدءًا من 1.</p>
+<p>عندك ثلاثة أسطر. تريد الأسطر التي فيها كلمة <code dir="ltr">ownership</code> (الملكية)، ومع كل سطر رقمه في النص، بدءًا من 1.</p>
 <p>بالحلقة العادية تحتاج عدّادًا، وشرطًا، وقائمة:</p>
 
 <pre class="snippet"><code>let mut matches = Vec::new();
@@ -272,11 +272,11 @@ for line in lines {
 
 <p>الآن نحوّل الحلقة إلى سلسلة. كل قطعة تقابل سطرًا في الحلقة:</p>
 <ol>
-  <li><code>lines.iter()</code> تبدأ من الأسطر، كما بدأت الحلقة.</li>
-  <li><code>enumerate()</code> تضيف الرقم مع كل سطر. هذا بدل العدّاد الذي كنت تزيده بيدك. أول رقم 0.</li>
-  <li><code>filter</code> تبقي الزوج إن كان السطر يحتوي الكلمة. هذا مكان <code>if</code>.</li>
-  <li><code>map</code> تحوّل الزوج: تزيد الرقم 1، وتبقي السطر. هذا مكان <code>index + 1</code>.</li>
-  <li><code>collect</code> تجمع الأزواج في <code>Vec</code>. هذا مكان <code>push</code>.</li>
+  <li><code dir="ltr">lines.iter()</code> تبدأ من الأسطر، كما بدأت الحلقة.</li>
+  <li><code dir="ltr">enumerate()</code> تضيف الرقم مع كل سطر. هذا بدل العدّاد الذي كنت تزيده بيدك. أول رقم 0.</li>
+  <li><code dir="ltr">filter</code> تبقي الزوج إن كان السطر يحتوي الكلمة. هذا مكان <code dir="ltr">if</code>.</li>
+  <li><code dir="ltr">map</code> تحوّل الزوج: تزيد الرقم 1، وتبقي السطر. هذا مكان <code dir="ltr">index + 1</code>.</li>
+  <li><code dir="ltr">collect</code> تجمع الأزواج في <code dir="ltr">Vec</code>. هذا مكان <code dir="ltr">push</code>.</li>
 </ol>
 
 <figure class="code" id="block-92-iterator-chain">
@@ -306,35 +306,35 @@ for line in lines {
 </figure>
 
 <p>اقرأ السلسلة من أعلى إلى أسفل. المصدر أولًا، ثم الترقيم، ثم الإبقاء، ثم الشكل النهائي، ثم الجمع.</p>
-<p>في <code>filter</code> كتبنا <code>|(_, line)|</code>. الشرطة السفلية <code>_</code> معناها: هذا الجزء لا أحتاجه هنا، وهو الرقم.</p>
-<p>وفي <code>map</code> فككنا الزوج: <code>(index, line)</code>. النجمة <code>*line</code> تزيل طبقة الإشارة، كما في فصل المشروع.</p>
+<p>في <code dir="ltr">filter</code> كتبنا <code dir="ltr">|(_, line)|</code>. الشرطة السفلية <code dir="ltr">_</code> معناها: هذا الجزء لا أحتاجه هنا، وهو الرقم.</p>
+<p>وفي <code dir="ltr">map</code> فككنا الزوج: <code dir="ltr">(index, line)</code>. النجمة <code dir="ltr">*line</code> تزيل طبقة الإشارة، كما في فصل المشروع.</p>
 <p>المخرجات تطابق الحلقة: السطر 1، ثم السطر 3، ثم العدد 2.</p>
 
 <div class="predict">
-  <p class="q">توقّع: سلسلة فيها <code>map</code> تطبع جملة عند كل عنصر، ولم نطلب <code>collect</code> ولا حلقة. هل تُطبع الجمل؟</p>
+  <p class="q">توقّع: سلسلة فيها <code dir="ltr">map</code> تطبع جملة عند كل عنصر، ولم نطلب <code dir="ltr">collect</code> ولا حلقة. هل تُطبع الجمل؟</p>
   <pre class="snippet"><code>let quiet = [1, 2, 3].iter().map(|n| {
     println!("أحسب {n}");
     n * 10
 });</code></pre>
   <details>
-    <summary>نعم، لأن <code>map</code> تنفّذ العمل فور كتابتها.</summary>
-    <p>لا. كتابة السلسلة تحدّد العمل فقط. بلا طلب للنتيجة، لا تمر <code>map</code> على العناصر، فلا تُطبع الجمل.</p>
+    <summary>نعم، لأن <code dir="ltr">map</code> تنفّذ العمل فور كتابتها.</summary>
+    <p>لا. كتابة السلسلة تحدّد العمل فقط. بلا طلب للنتيجة، لا تمر <code dir="ltr">map</code> على العناصر، فلا تُطبع الجمل.</p>
   </details>
   <details>
     <summary>لا، لأن النتيجة لم تُطلب بعد.</summary>
-    <p>نعم. <code>map</code> تنتظر من يطلب العناصر. سنرى هذا مطبوعًا في الدرس التالي.</p>
+    <p>نعم. <code dir="ltr">map</code> تنتظر من يطلب العناصر. سنرى هذا مطبوعًا في الدرس التالي.</p>
   </details>
   <details>
     <summary>تُطبع مرة واحدة عند سطر التعريف فقط.</summary>
-    <p>لا. التعريف يحفظ الشكل. لا ينادي الـ <code>closure</code>، ولا يطبع شيئًا من داخلها.</p>
+    <p>لا. التعريف يحفظ الشكل. لا ينادي الـ <code dir="ltr">closure</code>، ولا يطبع شيئًا من داخلها.</p>
   </details>
 </div>
 
-<h2 id="lazy">5. العمل ينتظر الطلب<a class="anchor" href="#lazy" aria-hidden="true">#</a></h2>
+<h2 id="lazy">القسم 5. العمل ينتظر الطلب<a class="anchor" href="#lazy" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يُحسب شيء حين تكتب السلسلة، ومتى يبدأ الحساب.</p>
 
 <p>في الدرس السابق حدّدنا عملًا ولم نجمعه. هذا مقصود. السلسلة كسولة: لا تعمل حتى يطلب أحد نتيجتها.</p>
-<p>الطلب قد يكون <code>collect</code>، أو <code>sum</code>، أو حلقة <code>for</code> على السلسلة.</p>
+<p>الطلب قد يكون <code dir="ltr">collect</code>، أو <code dir="ltr">sum</code>، أو حلقة <code dir="ltr">for</code> على السلسلة.</p>
 
 <figure class="code" id="block-93-lazy">
   <div class="code__bar"><span class="code__name">code/chapters/93-lazy.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -357,10 +357,10 @@ for line in lines {
 </figure>
 
 <ol>
-  <li>كتبنا <code>map</code> تطبع <code>أحسب</code> ثم تضرب العدد في عشرة. وحفظنا الشكل في <code>loud</code>. لم يُطبع شيء من داخل <code>map</code> بعد.</li>
-  <li>طبعنا <code>لم يُحسب شيء بعد</code>. هذا السطر ظهر أولًا في المخرجات، مع أن <code>map</code> كُتبت قبله.</li>
-  <li>ثم <code>take(2)</code> تطلب عنصرين فقط. لذلك حُسب 1 ثم 2، وطُبع <code>أحسب 1</code> ثم <code>أحسب 2</code>.</li>
-  <li>العدد 3 لم يُحسب. <code>take(2)</code> توقفت بعد عنصرين. والناتج <code>[10, 20]</code>.</li>
+  <li>كتبنا <code dir="ltr">map</code> تطبع <code>أحسب</code> ثم تضرب العدد في عشرة. وحفظنا الشكل في <code dir="ltr">loud</code>. لم يُطبع شيء من داخل <code dir="ltr">map</code> بعد.</li>
+  <li>طبعنا <code>لم يُحسب شيء بعد</code>. هذا السطر ظهر أولًا في المخرجات، مع أن <code dir="ltr">map</code> كُتبت قبله.</li>
+  <li>ثم <code dir="ltr">take(2)</code> تطلب عنصرين فقط. لذلك حُسب 1 ثم 2، وطُبع <code>أحسب 1</code> ثم <code>أحسب 2</code>.</li>
+  <li>العدد 3 لم يُحسب. <code dir="ltr">take(2)</code> توقفت بعد عنصرين. والناتج <code dir="ltr">[10, 20]</code>.</li>
 </ol>
 
 <div class="ask"><strong>سؤال:</strong> ما فائدة الانتظار؟</div>
@@ -368,45 +368,45 @@ for line in lines {
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>كتابة <code>map</code> فيها طباعة أو تغيير، ثم نسيان <code>collect</code> أو حلقة. تظن أن العمل حدث، والمخرجات تبقى فارغة.</p>
+  <p>كتابة <code dir="ltr">map</code> فيها طباعة أو تغيير، ثم نسيان <code dir="ltr">collect</code> أو حلقة. تظن أن العمل حدث، والمخرجات تبقى فارغة.</p>
 </div>
 
-<h2 id="exercises">6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<h2 id="exercises">القسم 6. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> سبعة تمارين، من التوقّع إلى سلسلة كاملة، ثم عمل على القوائم.</p>
 
 <p>اكتب الحلقة العادية أولًا إن احتجت. ثم حوّلها. الناتج يجب أن يطابق ناتج الحلقة.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>على القائمة <code>[1, 12, 30]</code>، ماذا يعيد سطر الإبقاء والعدّ المكتوب بعد هذه القائمة؟ اكتب الرقم.</span></li>
-  <li><b>اشرح</b><span>لماذا نكتب <code>collect</code> بعد <code>map</code> إن أردنا <code>Vec</code>؟ أجب بجملة من عندك.</span></li>
+  <li><b>توقّع</b><span>على القائمة <code dir="ltr">[1, 12, 30]</code>، ماذا يعيد سطر الإبقاء والعدّ المكتوب بعد هذه القائمة؟ اكتب الرقم.</span></li>
+  <li><b>اشرح</b><span>لماذا نكتب <code dir="ltr">collect</code> بعد <code dir="ltr">map</code> إن أردنا <code dir="ltr">Vec</code>؟ أجب بجملة من عندك.</span></li>
   <li><b>أصلح</b><span>السطر التالي يجمع الأعداد كما هي، والمطلوب قائمة نصوص. أضف التحويل في المكان الصحيح.</span></li>
-  <li><b>عدّل</b><span>في برنامج السلسلة، اطبع أرقام الأسطر التي فيها <code>ownership</code> فقط، بلا نصوصها. يجب أن يُطبع 1 ثم 3.</span></li>
+  <li><b>عدّل</b><span>في برنامج السلسلة، اطبع أرقام الأسطر التي فيها <code dir="ltr">ownership</code> فقط، بلا نصوصها. يجب أن يُطبع 1 ثم 3.</span></li>
   <li><b>ابنِ</b><span>اكتب دالة تأخذ قائمة أسطر، وحرفًا. تعيد عدد الكلمات التي تبدأ بذلك الحرف. استخدم سلسلة واحدة، وافصل كلمات كل سطر.</span></li>
   <li><b>انقل</b><span>رتّب قائمة أعداد، واحذف المتجاور المكرر، وأبقِ ما هو أكبر من 1، ثم اطبع النوافذ ذات العنصرين.</span></li>
-  <li><b>انقل</b><span>عدّ تكرار كل كلمة في قائمة، واحفظ العدّ في <code>HashMap</code>، ثم اطبع المفاتيح مرتّبة مع أعدادها.</span></li>
+  <li><b>انقل</b><span>عدّ تكرار كل كلمة في قائمة، واحفظ العدّ في <code dir="ltr">HashMap</code>، ثم اطبع المفاتيح مرتّبة مع أعدادها.</span></li>
 </ol>
 
-<pre class="snippet"><code>numbers.iter().filter(|n| **n &gt; 10).count()</code></pre>
-<pre class="snippet"><code>let texts: Vec&lt;i32&gt; = numbers.iter().collect();</code></pre>
+<pre class="snippet"><code dir="ltr">numbers.iter().filter(|n| **n &gt; 10).count()</code></pre>
+<pre class="snippet"><code dir="ltr">let texts: Vec&lt;i32&gt; = numbers.iter().collect();</code></pre>
 <details class="hint">
   <summary>تلميح أول: أين يبدأ التمرين الخامس؟</summary>
   <p>كل سطر قد يحمل كلمات كثيرة. افصل الكلمات أولًا، ثم أبقِ ما يبدأ بالحرف، ثم عدّ.</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: الفصل والإبقاء</summary>
-  <p><code>flat_map</code> تفصل كلمات كل سطر وتفردها في مرور واحد. بعدها <code>filter</code> على أول حرف، ثم <code>count</code>.</p>
+  <p><code dir="ltr">flat_map</code> تفصل كلمات كل سطر وتفردها في مرور واحد. بعدها <code dir="ltr">filter</code> على أول حرف، ثم <code dir="ltr">count</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول</summary>
-  <p>يعيد 2. العددان 12 و 30 أكبر من 10، والعدد 1 ليس كذلك. <code>count</code> تعدّ ما أبقته <code>filter</code>.</p>
+  <p>يعيد 2. العددان 12 و 30 أكبر من 10، والعدد 1 ليس كذلك. <code dir="ltr">count</code> تعدّ ما أبقته <code dir="ltr">filter</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
-  <p>لأن <code>map</code> تحدّد التحويل ولا تبني القائمة. <code>collect</code> هي التي تطلب العناصر وتضعها في <code>Vec</code>.</p>
+  <p>لأن <code dir="ltr">map</code> تحدّد التحويل ولا تبني القائمة. <code dir="ltr">collect</code> هي التي تطلب العناصر وتضعها في <code dir="ltr">Vec</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>ضع التحويل داخل <code>map</code> قبل <code>collect</code>:</p>
+  <p>ضع التحويل داخل <code dir="ltr">map</code> قبل <code dir="ltr">collect</code>:</p>
   <pre class="snippet"><code>let texts: Vec&lt;String&gt; = numbers
     .iter()
     .map(|n| n.to_string())
@@ -414,7 +414,7 @@ for line in lines {
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p>بعد <code>collect</code>، في حلقة الطباعة، اطبع <code>number</code> وحده. أو غيّر <code>map</code> حتى تعيد الرقم فقط، ثم اجمع الأرقام.</p>
+  <p>بعد <code dir="ltr">collect</code>، في حلقة الطباعة، اطبع <code dir="ltr">number</code> وحده. أو غيّر <code dir="ltr">map</code> حتى تعيد الرقم فقط، ثم اجمع الأرقام.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الخامس</summary>
@@ -425,12 +425,12 @@ for line in lines {
         .filter(|word| word.starts_with(letter))
         .count()
 }</code></pre>
-  <p><code>starts_with</code> تقبل حرفًا. أما <code>count</code> فتعيد عدد ما بقي بعد الإبقاء.</p>
+  <p><code dir="ltr">starts_with</code> تقبل حرفًا. أما <code dir="ltr">count</code> فتعيد عدد ما بقي بعد الإبقاء.</p>
 </details>
 
 <details>
   <summary>حل التمرين السادس: ترتيب القائمة ونوافذها</summary>
-  <p><code>sort_unstable</code> ترتّب. ثم <code>dedup</code> تحذف المتجاور المتساوي بعد الترتيب. ثم <code>retain</code> تبقي ما يحقّق الشرط. ثم <code>windows(2)</code> تعطيك كل زوج متجاور.</p>
+  <p><code dir="ltr">sort_unstable</code> ترتّب. ثم <code dir="ltr">dedup</code> تحذف المتجاور المتساوي بعد الترتيب. ثم <code dir="ltr">retain</code> تبقي ما يحقّق الشرط. ثم <code dir="ltr">windows(2)</code> تعطيك كل زوج متجاور.</p>
   <figure class="code" id="block-ex34-vec">
   <div class="code__bar"><span class="code__name">code/exercises/ex34-vec.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
@@ -464,12 +464,12 @@ windows: [[2, 3], [3, 5]]
 extended: [2, 3, 5, 8, 9]
 contains 9: true</div>
 </figure>
-  <p>بعد الترتيب صارت القائمة <code>[1, 2, 2, 3, 5]</code>. وبعد حذف المكرر بقي <code>[1, 2, 3, 5]</code>. وبعد الإبقاء على ما فوق 1 بقي <code>[2, 3, 5]</code>، ومجموعها 10.</p>
+  <p>بعد الترتيب صارت القائمة <code dir="ltr">[1, 2, 2, 3, 5]</code>. وبعد حذف المكرر بقي <code dir="ltr">[1, 2, 3, 5]</code>. وبعد الإبقاء على ما فوق 1 بقي <code dir="ltr">[2, 3, 5]</code>، ومجموعها 10.</p>
 </details>
 
 <details>
   <summary>حل التمرين السابع: العدّ في HashMap</summary>
-  <p><code>fold</code> تبدأ بقيمة، وتمر على العناصر، وتحدّث القيمة. هنا القيمة خريطة فارغة. أما <code>entry</code> فتفتح مكان الكلمة: إن غابت تبدأ من 0، ثم نزيد 1.</p>
+  <p><code dir="ltr">fold</code> تبدأ بقيمة، وتمر على العناصر، وتحدّث القيمة. هنا القيمة خريطة فارغة. أما <code dir="ltr">entry</code> فتفتح مكان الكلمة: إن غابت تبدأ من 0، ثم نزيد 1.</p>
   <figure class="code" id="block-ex37-map2">
   <div class="code__bar"><span class="code__name">code/exercises/ex37-map2.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
@@ -507,27 +507,27 @@ total keys: 3
 lengths: 3
 alpha length: 5</div>
 </figure>
-  <p><code>alpha</code> ظهرت مرتين، فطُبع 2. أما <code>get</code> فتعيد <code>Some</code> إن وُجد المفتاح، وتعيد <code>None</code> إن غاب، كما في فصل <code>enum</code>.</p>
+  <p><code dir="ltr">alpha</code> ظهرت مرتين، فطُبع 2. أما <code dir="ltr">get</code> فتعيد <code dir="ltr">Some</code> إن وُجد المفتاح، وتعيد <code dir="ltr">None</code> إن غاب، كما في فصل <code dir="ltr">enum</code>.</p>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>خذ دالة <code>search</code> من الفصل السابق. أعد كتابتها بسلسلة: <code>iter</code>، ثم <code>filter</code>، ثم <code>collect</code>. أبقِ التوقيع كما هو.</p>
+  <p>خذ دالة <code dir="ltr">search</code> من الفصل السابق. أعد كتابتها بسلسلة: <code dir="ltr">iter</code>، ثم <code dir="ltr">filter</code>، ثم <code dir="ltr">collect</code>. أبقِ التوقيع كما هو.</p>
   <p>ثم أعد الاختبارات التي تتحقق من وجود الكلمة ومن غيابها. إن بقي الناتج نفسه، فالتحويل نجح.</p>
   <p>إن نسيت ترتيب الخطوات، فارجع إلى الدرس <a href="#chain">الرابع</a> ثم أكمل.</p>
 </div>
 
-<h2 id="summary">7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<h2 id="summary">القسم 7. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> جمل قصيرة تحمل الفصل كله.</p>
 
 <ol class="rules">
-  <li><b>ابدأ من حلقة <code>for</code>.</b><span>افهم الخطوات قبل أن تختصرها.</span></li>
-  <li><b><code>closure</code> عمل في مكانه.</b><span>ترى ما حولها، وتُمرَّر إلى أدوات العناصر.</span></li>
-  <li><b><code>iterator</code> يعطي العناصر واحدًا واحدًا.</b><span><code>map</code> تحوّل، و <code>filter</code> تبقي، و <code>collect</code> تجمع.</span></li>
-  <li><b>السلسلة تنتظر الطلب.</b><span>بلا <code>collect</code> أو حلقة، لا يُحسب العمل.</span></li>
+  <li><b>ابدأ من حلقة <code dir="ltr">for</code>.</b><span>افهم الخطوات قبل أن تختصرها.</span></li>
+  <li><b><code dir="ltr">closure</code> عمل في مكانه.</b><span>ترى ما حولها، وتُمرَّر إلى أدوات العناصر.</span></li>
+  <li><b><code dir="ltr">iterator</code> يعطي العناصر واحدًا واحدًا.</b><span><code dir="ltr">map</code> تحوّل، و <code dir="ltr">filter</code> تبقي، و <code dir="ltr">collect</code> تجمع.</span></li>
+  <li><b>السلسلة تنتظر الطلب.</b><span>بلا <code dir="ltr">collect</code> أو حلقة، لا يُحسب العمل.</span></li>
 </ol>
 
-<p>في الفصل القادم ننتقل من ملف واحد إلى مشروع يديره <code>cargo</code>: أوامر البناء، والمكتبات، وقراءة ملف من القرص. <a href="cargo.html">cargo</a>.</p>
+<p>في الفصل القادم ننتقل من ملف واحد إلى مشروع يديره <code dir="ltr">cargo</code>: أوامر البناء، والمكتبات، وقراءة ملف من القرص. <a href="cargo.html">cargo</a>.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="project.html"><small>السابق</small><strong>مشروع صغير</strong></a>

@@ -58,7 +58,7 @@
   <p class="eyebrow">فهرس · أخطاء المترجم</p>
   <h1>أخطاء المترجم، مشروحة بالعربية</h1>
   <p class="lede">
-    رسالة <code>rustc</code> ليست عقوبة، بل أقرب شيء إلى مراجع كود يعرف نيتك أكثر منك. كل صفحة هنا تعرض
+    رسالة <code dir="ltr">rustc</code> ليست عقوبة، بل أقرب شيء إلى مراجع كود يعرف نيتك أكثر منك. كل صفحة هنا تعرض
     الشيفرة التي رُفضت، ورسالة المترجم الحقيقية كما خرجت منه، وما تعنيه بالعربية، والإصلاح الذي مرّ على
     المترجم بالفعل.
   </p>
@@ -77,28 +77,28 @@
 <div class="grid">
 <a class="card" href="e0004.html">
 <span class="card__kicker">E0004</span>
-<h3>لماذا يجب أن يغطّي <code>match</code> كل الـ <code>variants</code>؟</h3>
-<p>المترجم يقرأ الـ <code>enum</code> كقائمة <code>variants</code> مغلقة. فإن أسقطت واحدًا منها، لا يعرف ماذا يفعل حين يصل إليه، فيوقفك قبل التشغيل.</p>
+<h3>لماذا يجب أن يغطّي <code dir="ltr">match</code> كل الـ <code dir="ltr">variants</code>؟</h3>
+<p>المترجم يقرأ الـ <code dir="ltr">enum</code> كقائمة <code dir="ltr">variants</code> مغلقة. فإن أسقطت واحدًا منها، لا يعرف ماذا يفعل حين يصل إليه، فيوقفك قبل التشغيل.</p>
 </a>
 <a class="card" href="e0106.html">
 <span class="card__kicker">E0106</span>
-<h3>لماذا لا تُعيد دالة <code>reference</code> إلى متغيّر محلي؟</h3>
-<p>لأن الـ <code>reference</code> الوحيد المتاح يشير إلى بيانات تموت عند نهاية الدالة.</p>
+<h3>لماذا لا تُعيد دالة <code dir="ltr">reference</code> إلى متغيّر محلي؟</h3>
+<p>لأن الـ <code dir="ltr">reference</code> الوحيد المتاح يشير إلى بيانات تموت عند نهاية الدالة.</p>
 </a>
 <a class="card" href="e0277.html">
 <span class="card__kicker">E0277</span>
-<h3>لماذا رُفض نوع لم ينفّذ الـ <code>trait</code>؟</h3>
-<p>لأن الدالة وعدت بقبول كل نوع ينفّذ <code>Summary</code>، والنوع الذي مررته لم ينفّذها.</p>
+<h3>لماذا رُفض نوع لم ينفّذ الـ <code dir="ltr">trait</code>؟</h3>
+<p>لأن الدالة وعدت بقبول كل نوع ينفّذ <code dir="ltr">Summary</code>، والنوع الذي مررته لم ينفّذها.</p>
 </a>
 <a class="card" href="e0369.html">
 <span class="card__kicker">E0369</span>
-<h3>لماذا لا يستطيع المترجم أن يقارن <code>T</code>؟</h3>
-<p>لأن <code>T</code> نوع لم يُحدَّد بعد، والمقارنة عملية تحتاج نوعًا يعرف كيف يُرتَّب.</p>
+<h3>لماذا لا يستطيع المترجم أن يقارن <code dir="ltr">T</code>؟</h3>
+<p>لأن <code dir="ltr">T</code> نوع لم يُحدَّد بعد، والمقارنة عملية تحتاج نوعًا يعرف كيف يُرتَّب.</p>
 </a>
 <a class="card" href="e0382.html">
 <span class="card__kicker">E0382</span>
-<h3>لماذا لا تعمل <code>s</code> بعد <code>let t = s</code>؟</h3>
-<p>لأن الـ move نقل الـ ownership إلى <code>t</code>، ولم يبقَ لـ <code>s</code> شيء تملكه.</p>
+<h3>لماذا لا تعمل <code dir="ltr">s</code> بعد <code dir="ltr">let t = s</code>؟</h3>
+<p>لأن الـ move نقل الـ ownership إلى <code dir="ltr">t</code>، ولم يبقَ لـ <code dir="ltr">s</code> شيء تملكه.</p>
 </a>
 <a class="card" href="e0384.html">
 <span class="card__kicker">E0384</span>
@@ -107,53 +107,53 @@
 </a>
 <a class="card" href="e0499.html">
 <span class="card__kicker">E0499</span>
-<h3>لماذا لا يسمح المترجم بـ <code>&amp;mut</code> مرتين؟</h3>
-<p>لأن كل واحد منهما قد يغيّر ما يراه الآخر، والقاعدة أن <code>&amp;mut</code> واحد في كل لحظة.</p>
+<h3>لماذا لا يسمح المترجم بـ <code dir="ltr">&amp;mut</code> مرتين؟</h3>
+<p>لأن كل واحد منهما قد يغيّر ما يراه الآخر، والقاعدة أن <code dir="ltr">&amp;mut</code> واحد في كل لحظة.</p>
 </a>
 <a class="card" href="e0502.html">
 <span class="card__kicker">E0502</span>
-<h3>لماذا لا يجتمع <code>&amp;mut</code> مع <code>&amp;</code>؟</h3>
+<h3>لماذا لا يجتمع <code dir="ltr">&amp;mut</code> مع <code dir="ltr">&amp;</code>؟</h3>
 <p>لأن القارئ قد يرى شيئًا لم يعد موجودًا. لا يُعدَّل شيء وهناك من يقرأ منه في اللحظة نفسها.</p>
 </a>
 <a class="card" href="e0505.html">
 <span class="card__kicker">E0505</span>
 <h3>لماذا لا يعمل move لقيمة مُستعارة؟</h3>
-<p>لأن <code>reference</code> إليها ما يزال حيًّا، وكان سيشير إلى <code>owner</code> جديد بعد الـ move.</p>
+<p>لأن <code dir="ltr">reference</code> إليها ما يزال حيًّا، وكان سيشير إلى <code dir="ltr">owner</code> جديد بعد الـ move.</p>
 </a>
 <a class="card" href="e0507.html">
 <span class="card__kicker">E0507</span>
-<h3>لماذا لا يمكن سحب عنصر من داخل <code>Vec</code>؟</h3>
+<h3>لماذا لا يمكن سحب عنصر من داخل <code dir="ltr">Vec</code>؟</h3>
 <p>الفهرسة تعطي موضعًا لا قيمة. وسحب قيمة من موضع لا يصح إلا إذا كان النوع قابلًا للنسخ.</p>
 </a>
 <a class="card" href="e0509.html">
 <span class="card__kicker">E0509</span>
-<h3>لماذا لا يُسحب <code>field</code> من نوع ينفّذ <code>Drop</code>؟</h3>
-<p>النوع الذي ينفّذ <code>Drop</code> له عمل عند الموت. وسحب <code>field</code> منه يتركه نصف ميت، فلا يجد الـ <code>Drop</code> ما يعمل عليه.</p>
+<h3>لماذا لا يُسحب <code dir="ltr">field</code> من نوع ينفّذ <code dir="ltr">Drop</code>؟</h3>
+<p>النوع الذي ينفّذ <code dir="ltr">Drop</code> له عمل عند الموت. وسحب <code dir="ltr">field</code> منه يتركه نصف ميت، فلا يجد الـ <code dir="ltr">Drop</code> ما يعمل عليه.</p>
 </a>
 <a class="card" href="e0560.html">
 <span class="card__kicker">E0560</span>
-<h3>لماذا يرفض المترجم <code>field</code> لا يوجد في الـ <code>struct</code>؟</h3>
-<p>الـ <code>struct</code> عقد مكتوب. والـ <code>field</code> الذي لا تجده في تعريفه لا يُقبل في تهيئته، ولو كان اسمه قريبًا من اسم صحيح.</p>
+<h3>لماذا يرفض المترجم <code dir="ltr">field</code> لا يوجد في الـ <code dir="ltr">struct</code>؟</h3>
+<p>الـ <code dir="ltr">struct</code> عقد مكتوب. والـ <code dir="ltr">field</code> الذي لا تجده في تعريفه لا يُقبل في تهيئته، ولو كان اسمه قريبًا من اسم صحيح.</p>
 </a>
 <a class="card" href="e0596.html">
 <span class="card__kicker">E0596</span>
-<h3>لماذا يرفض التعديل على متغيّر بلا <code>mut</code>؟</h3>
-<p>الإذن بالتعديل يُعلَن عند التعريف، لا عند الاستخدام. والمترجم يرفض <code>&amp;mut</code> من شيء لم يُعلَن كذلك.</p>
+<h3>لماذا يرفض التعديل على متغيّر بلا <code dir="ltr">mut</code>؟</h3>
+<p>الإذن بالتعديل يُعلَن عند التعريف، لا عند الاستخدام. والمترجم يرفض <code dir="ltr">&amp;mut</code> من شيء لم يُعلَن كذلك.</p>
 </a>
 <a class="card" href="e0597.html">
 <span class="card__kicker">E0597</span>
-<h3>لماذا لا يبقى الـ <code>reference</code> بعد قيمته؟</h3>
-<p>لأن القيمة حُرِّرت عند نهاية كتلتها، والـ <code>reference</code> إليها استُخدم بعد ذلك.</p>
+<h3>لماذا لا يبقى الـ <code dir="ltr">reference</code> بعد قيمته؟</h3>
+<p>لأن القيمة حُرِّرت عند نهاية كتلتها، والـ <code dir="ltr">reference</code> إليها استُخدم بعد ذلك.</p>
 </a>
 <a class="card" href="e0599.html">
 <span class="card__kicker">E0599</span>
-<h3>لماذا لا يجد المترجم الـ <code>method</code> التي استدعيتها؟</h3>
-<p>الدوال لا تُخترع بالاستدعاء. كل <code>method</code> تناديها يجب أن تكون مكتوبة في <code>impl</code>، أو قادمة من <code>trait</code> مطبّق في الـ <code>scope</code>.</p>
+<h3>لماذا لا يجد المترجم الـ <code dir="ltr">method</code> التي استدعيتها؟</h3>
+<p>الدوال لا تُخترع بالاستدعاء. كل <code dir="ltr">method</code> تناديها يجب أن تكون مكتوبة في <code dir="ltr">impl</code>، أو قادمة من <code dir="ltr">trait</code> مطبّق في الـ <code dir="ltr">scope</code>.</p>
 </a>
 <a class="card" href="e0716.html">
 <span class="card__kicker">E0716</span>
-<h3>لماذا انتهى الـ <code>reference</code> قبل أن تستخدمه؟</h3>
-<p>القيمة المؤقتة تُحرَّر عند نهاية السطر، والـ <code>reference</code> الذي أخذته منها يبقى بعدها، فيصير معلّقًا.</p>
+<h3>لماذا انتهى الـ <code dir="ltr">reference</code> قبل أن تستخدمه؟</h3>
+<p>القيمة المؤقتة تُحرَّر عند نهاية السطر، والـ <code dir="ltr">reference</code> الذي أخذته منها يبقى بعدها، فيصير معلّقًا.</p>
 </a>
 </div>
 

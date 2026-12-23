@@ -58,22 +58,22 @@
   <p class="eyebrow">خطأ مترجم · E0369</p>
   <div class="err-head">
     <span class="err-code">E0369</span>
-    <h1>لماذا لا يستطيع المترجم أن يقارن <code>T</code>؟</h1>
+    <h1>لماذا لا يستطيع المترجم أن يقارن <code dir="ltr">T</code>؟</h1>
   </div>
-  <p class="lede">لأن <code>T</code> نوع لم يُحدَّد بعد، والمقارنة عملية تحتاج نوعًا يعرف كيف يُرتَّب.</p>
+  <p class="lede">لأن <code dir="ltr">T</code> نوع لم يُحدَّد بعد، والمقارنة عملية تحتاج نوعًا يعرف كيف يُرتَّب.</p>
   <div class="meta">
-    <span>الرسالة: <code>binary operation `>` cannot be applied to type `&T`</code></span>
+    <span>الرسالة: <code dir="ltr">binary operation `>` cannot be applied to type `&T`</code></span>
     <span>القسم: <a href="../chapters/generics.html#bound">generics · الحدّ</a></span>
   </div>
-  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code>generics</code> (التعميم)، الـ <code>trait</code> (السمة)، الـ <code>reference</code> (المرجع)</p>
-  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تكفي <code>T</code> وحدها للمقارنة، وما القيد الناقص.</p>
+  <p class="terms"><span class="terms__label">مصطلحات هذه الصفحة</span> الـ <code dir="ltr">generics</code> (التعميم)، الـ <code dir="ltr">trait</code> (السمة)، الـ <code dir="ltr">reference</code> (المرجع)</p>
+  <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تكفي <code dir="ltr">T</code> وحدها للمقارنة، وما القيد الناقص.</p>
 </header>
 
 <ol class="steps">
   <li>
     <h3>المشكلة</h3>
     <p>
-  هذه أول مرة يخبرك فيها المترجم أن النوع العام لا يعني «أي شيء يفعل أي شيء». <code>T</code> تعني
+  هذه أول مرة يخبرك فيها المترجم أن النوع العام لا يعني «أي شيء يفعل أي شيء». <code dir="ltr">T</code> تعني
   «أي نوع»، وهي لا تقول عنه شيئًا: لا أنه يُقارن، ولا أنه يُجمع، ولا أنه يُطبع.
 </p>
   </li>
@@ -99,12 +99,12 @@ fn main() {
   <li>
     <h3>لماذا رُفض</h3>
     <p>
-  الدالة تأخذ <code>&amp;[T]</code>، فالـ <code>reference</code> الذي يُقارن نوعه <code>&amp;T</code>.
-  والمقارنة بين اثنين من الـ <code>reference</code> تحتاج أن يكون ما يشيران إليه قابلًا للترتيب، وهذا لم يُذكر
+  الدالة تأخذ <code dir="ltr">&amp;[T]</code>، فالـ <code dir="ltr">reference</code> الذي يُقارن نوعه <code dir="ltr">&amp;T</code>.
+  والمقارنة بين اثنين من الـ <code dir="ltr">reference</code> تحتاج أن يكون ما يشيران إليه قابلًا للترتيب، وهذا لم يُذكر
   في الزاوية.
 </p>
 <p>
-  لهذا يرفض المترجم عند سطر <code>&gt;</code> لا عند تعريف الدالة: التعريف صحيح في ذاته، والعملية هي
+  لهذا يرفض المترجم عند سطر <code dir="ltr">&gt;</code> لا عند تعريف الدالة: التعريف صحيح في ذاته، والعملية هي
   التي تحتاج وعدًا لم يُعطَ.
 </p>
   </li>
@@ -128,22 +128,22 @@ fn main() {
   <div class="code__out">3</div>
 </figure>
     <p>
-  الإصلاح أعلاه يضيف <code>PartialOrd</code> إلى الزاوية، فيصير <code>T</code> نوعًا وعد بأنه يقبل
-  الترتيب. ومنح الوعد ليس مكتوبًا هنا: هو تنفيذ <code>PartialOrd</code> على النوع نفسه، وهذا موضوع الـ
-  <code>trait</code> في الفصل التالي.
+  الإصلاح أعلاه يضيف <code dir="ltr">PartialOrd</code> إلى الزاوية، فيصير <code dir="ltr">T</code> نوعًا وعد بأنه يقبل
+  الترتيب. ومنح الوعد ليس مكتوبًا هنا: هو تنفيذ <code dir="ltr">PartialOrd</code> على النوع نفسه، وهذا موضوع الـ
+  <code dir="ltr">trait</code> في الفصل التالي.
 </p>
 
   </li>
   <li>
     <h3>القاعدة</h3>
     <div class="note note--rule">
-  <p>حين ترى رسالة <code>E0369</code> فاقرأ سطر <code>help</code> أولًا: غالبًا فيه القيد الناقص بالاسم.</p>
+  <p>حين ترى رسالة <code dir="ltr">E0369</code> فاقرأ سطر <code dir="ltr">help</code> أولًا: غالبًا فيه القيد الناقص بالاسم.</p>
 </div>
   </li>
 
   <li>
     <h3>رسالة المترجم، كما هي</h3>
-    <p>هذه رسالة <code>rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
+    <p>هذه رسالة <code dir="ltr">rustc</code> الحقيقية لهذا الملف، بلا تعديل. الأرقام على اليسار هي أرقام الأسطر، وقد قرأت ما تقوله في «لماذا رُفض» أعلاه.</p>
     <figure class="compiler">
   <div class="compiler__bar"><span class="dot" aria-hidden="true"></span>rustc 1.100.1 (20ddd0171 2026-11-25)</div>
   <pre><span class="e-code">error[E0369]</span>: binary operation `&gt;` cannot be applied to type `&amp;T`
@@ -169,8 +169,8 @@ For more information about this error, try `rustc --explain E0369`.</pre>
 
 
 <nav class="pager" aria-label="التنقل بين أخطاء المترجم">
-  <a href="e0277.html"><small>الخطأ السابق</small><strong>E0277 · لماذا رُفض نوع لم ينفّذ الـ <code>trait</code>؟</strong></a>
-  <a href="e0382.html"><small>الخطأ التالي</small><strong>E0382 · لماذا لا تعمل <code>s</code> بعد <code>let t = s</code>؟</strong></a>
+  <a href="e0277.html"><small>الخطأ السابق</small><strong>E0277 · لماذا رُفض نوع لم ينفّذ الـ <code dir="ltr">trait</code>؟</strong></a>
+  <a href="e0382.html"><small>الخطأ التالي</small><strong>E0382 · لماذا لا تعمل <code dir="ltr">s</code> بعد <code dir="ltr">let t = s</code>؟</strong></a>
 </nav>
 
 </main>

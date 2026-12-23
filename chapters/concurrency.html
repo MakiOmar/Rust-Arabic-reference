@@ -71,12 +71,12 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>من <a href="smart-pointers.html">فصل smart pointers</a>: <code>Rc</code> يعدّ من يشارك القيمة، ثم <code>RefCell</code> يفحص التعديل عند التشغيل.</p>
-  <p>من <a href="iterators.html">فصل iterators</a>: الـ <code>closure</code> (الدالة المُغلَقة) دالة بلا اسم، تُكتب بين خطّين <code>||</code>.</p>
-  <p>من <a href="ownership.html">فصل ownership</a>: القيمة لها <code>owner</code> واحد، والـ <code>reference</code> لا يعيش أطول من صاحبه.</p>
+  <p>من <a href="smart-pointers.html">فصل smart pointers</a>: <code dir="ltr">Rc</code> يعدّ من يشارك القيمة، ثم <code dir="ltr">RefCell</code> يفحص التعديل عند التشغيل.</p>
+  <p>من <a href="iterators.html">فصل iterators</a>: الـ <code dir="ltr">closure</code> (الدالة المُغلَقة) دالة بلا اسم، تُكتب بين خطّين <code dir="ltr">||</code>.</p>
+  <p>من <a href="ownership.html">فصل ownership</a>: القيمة لها <code dir="ltr">owner</code> واحد، والـ <code dir="ltr">reference</code> لا يعيش أطول من صاحبه.</p>
 </div>
 
-<h2 id="why">1. لماذا يصير العمل المتوازي خطرًا<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
+<h2 id="why">القسم 1. لماذا يصير العمل المتوازي خطرًا<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ما الذي يفسد حين يقرأ مساران قيمة واحدة ويكتبان فيها.</p>
 
 <p>شخصان يقرآن العدد 3 معًا. كل منهما يزيد واحدًا ويكتب 4. ضاعت زيادة، لأن الترتيب لم يُضبط.</p>
@@ -108,14 +108,14 @@
   </details>
 </div>
 
-<h2 id="spawn">2. تشغيل thread وانتظار نتيجته<a class="anchor" href="#spawn" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تبدأ عملًا بجانب <code>main</code>، وكيف تنتظر حتى ينتهي.</p>
+<h2 id="spawn">القسم 2. تشغيل thread وانتظار نتيجته<a class="anchor" href="#spawn" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> كيف تبدأ عملًا بجانب <code dir="ltr">main</code>، وكيف تنتظر حتى ينتهي.</p>
 
 <p>تريد أن تحسب 21 × 2، وفي الوقت نفسه تطبع أنك تنتظر. الحساب ينتظر قليلًا قبل أن ينتهي.</p>
-<p><code>thread::spawn</code> تأخذ <code>closure</code> وتشغّلها في thread جديد. <b><code>spawn</code> تبدأ العمل، ولا تنتظره.</b></p>
+<p><code dir="ltr">thread::spawn</code> تأخذ <code dir="ltr">closure</code> وتشغّلها في thread جديد. <b><code dir="ltr">spawn</code> تبدأ العمل، ولا تنتظره.</b></p>
 
-<p>حتى تنتظر النتيجة استعمل <code>join</code>. <b><code>join</code> توقف المسار الحالي حتى ينتهي الـ thread، ثم تعيد ما أعادته الـ <code>closure</code>.</b></p>
-<p>إن توقف الـ thread بخطأ، تعيد <code>join</code> خطأ أيضًا. <code>expect</code> تطبع رسالتك إن حدث ذلك.</p>
+<p>حتى تنتظر النتيجة استعمل <code dir="ltr">join</code>. <b><code dir="ltr">join</code> توقف المسار الحالي حتى ينتهي الـ thread، ثم تعيد ما أعادته الـ <code dir="ltr">closure</code>.</b></p>
+<p>إن توقف الـ thread بخطأ، تعيد <code dir="ltr">join</code> خطأ أيضًا. <code dir="ltr">expect</code> تطبع رسالتك إن حدث ذلك.</p>
 
 <p>هذا برنامج كامل. الـ thread ينتظر 20 جزءًا من الألف من الثانية، ثم يعيد 42.</p>
 
@@ -145,99 +145,99 @@ answer: 42</div>
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>use std::thread;</code></td><td>اجلب أدوات المسارات من المكتبة.</td></tr>
-    <tr><td><code>Duration::from_millis(20)</code></td><td>مدة مقدارها 20 جزءًا من الألف من الثانية.</td></tr>
-    <tr><td><code>|| { ... }</code></td><td><code>closure</code> بلا معاملات. ما بين القوسين هو عمل الـ thread.</td></tr>
-    <tr><td><code>21 * 2</code></td><td>آخر تعبير في الـ <code>closure</code>، وهو القيمة التي تعيدها. الناتج 42.</td></tr>
-    <tr><td><code>handle</code></td><td>مقبض تنتظر به هذا الـ thread لاحقًا.</td></tr>
+    <tr><td><code dir="ltr">use std::thread;</code></td><td>اجلب أدوات المسارات من المكتبة.</td></tr>
+    <tr><td><code dir="ltr">Duration::from_millis(20)</code></td><td>مدة مقدارها 20 جزءًا من الألف من الثانية.</td></tr>
+    <tr><td><code dir="ltr">|| { ... }</code></td><td><code dir="ltr">closure</code> بلا معاملات. ما بين القوسين هو عمل الـ thread.</td></tr>
+    <tr><td><code dir="ltr">21 * 2</code></td><td>آخر تعبير في الـ <code dir="ltr">closure</code>، وهو القيمة التي تعيدها. الناتج 42.</td></tr>
+    <tr><td><code dir="ltr">handle</code></td><td>مقبض تنتظر به هذا الـ thread لاحقًا.</td></tr>
   </tbody>
 </table>
 </div>
 
 <ol>
-  <li><code>spawn</code> تبدأ الـ thread، ثم ينتقل <code>main</code> إلى الطباعة.</li>
-  <li>لذلك ظهرت <code>waiting</code> قبل النتيجة. الـ thread كان ما زال ينتظر.</li>
-  <li><code>handle.join()</code> ينتظر نهاية الـ thread، ويأخذ 42.</li>
-  <li>بعدها تُطبع <code>answer: 42</code>.</li>
+  <li><code dir="ltr">spawn</code> تبدأ الـ thread، ثم ينتقل <code dir="ltr">main</code> إلى الطباعة.</li>
+  <li>لذلك ظهرت <code dir="ltr">waiting</code> قبل النتيجة. الـ thread كان ما زال ينتظر.</li>
+  <li><code dir="ltr">handle.join()</code> ينتظر نهاية الـ thread، ويأخذ 42.</li>
+  <li>بعدها تُطبع <code dir="ltr">answer: 42</code>.</li>
 </ol>
 
-<div class="ask"><strong>سؤال:</strong> ماذا لو انتهى <code>main</code> قبل الـ thread؟</div>
-<p>ينتهي البرنامج كله. ما بقي من عمل الـ thread يُقطع بلا ضمان. لذلك ننتظر بـ <code>join</code> قبل نهاية <code>main</code>.</p>
+<div class="ask"><strong>سؤال:</strong> ماذا لو انتهى <code dir="ltr">main</code> قبل الـ thread؟</div>
+<p>ينتهي البرنامج كله. ما بقي من عمل الـ thread يُقطع بلا ضمان. لذلك ننتظر بـ <code dir="ltr">join</code> قبل نهاية <code dir="ltr">main</code>.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>حذف <code>join</code> لا يرفضه المترجم. البرنامج قد ينتهي قبل أن يعيد الـ thread نتيجته إلى <code>main</code>، أو قبل أن يكمل عمله.</p>
+  <p>حذف <code dir="ltr">join</code> لا يرفضه المترجم. البرنامج قد ينتهي قبل أن يعيد الـ thread نتيجته إلى <code dir="ltr">main</code>، أو قبل أن يكمل عمله.</p>
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو أزلت <code>join</code> من هذا المثال؟ <a class="ref-block" href="#block-110-thread">(انظر الكتلة <code>code/chapters/110-thread.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يحدث لو أزلت <code dir="ltr">join</code> من هذا المثال؟ <a class="ref-block" href="#block-110-thread">(انظر الكتلة <code dir="ltr">code/chapters/110-thread.rs</code>&#8288;)</a></p>
   <details>
     <summary>قد لا تظهر النتيجة، لأن لا أحد ينتظر الـ thread.</summary>
-    <p>نعم. <code>main</code> قد ينتهي بعد <code>waiting</code>، فيُقطع الـ thread قبل أن يعيد 42 إلى <code>main</code>.</p>
+    <p>نعم. <code dir="ltr">main</code> قد ينتهي بعد <code dir="ltr">waiting</code>، فيُقطع الـ thread قبل أن يعيد 42 إلى <code dir="ltr">main</code>.</p>
   </details>
   <details>
     <summary>يرفض المترجم البرنامج.</summary>
     <p>الكود يبقى مقبولًا عند الترجمة. المشكلة في التوقيت، لا في نوع القيمة.</p>
   </details>
   <details>
-    <summary>يعمل كما هو، لأن كل thread ينتهي دائمًا قبل <code>main</code>.</summary>
+    <summary>يعمل كما هو، لأن كل thread ينتهي دائمًا قبل <code dir="ltr">main</code>.</summary>
     <p>لا يوجد هذا الضمان. نهاية البرنامج تقطع المسارات الباقية.</p>
   </details>
 </div>
 
-<h2 id="move">3. <bdi>move</bdi>: لماذا يُرفض أن يقرأ الـ thread متغيّرًا من main<a class="anchor" href="#move" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يطلب المترجم نقل القيمة إلى الـ thread، وماذا يبقى في <code>main</code> بعدها.</p>
+<h2 id="move">القسم 3. <bdi>move</bdi>: لماذا يُرفض أن يقرأ الـ thread متغيّرًا من main<a class="anchor" href="#move" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يطلب المترجم نقل القيمة إلى الـ thread، وماذا يبقى في <code dir="ltr">main</code> بعدها.</p>
 
 <p>عندك اسم، وتريد أن يطبعه thread جديد. القراءة تبدو بريئة.</p>
 
 <pre class="snippet"><code>let name = String::from("Omar");
 thread::spawn(|| println!("{name}")); // rejected</code></pre>
 
-<p>يرفض المترجم هذا الكود. رقم الخطأ <code>E0373</code>.</p>
-<p>الـ <code>closure</code> تستعير <code>name</code>، والـ thread قد يعيش بعد <code>main</code>. لذلك يمنع المترجم هذا الـ <code>borrow</code> (الاستعارة). <code>borrow</code> تعني قراءة بلا أخذ القيمة.</p>
+<p>يرفض المترجم هذا الكود. رقم الخطأ <code dir="ltr">E0373</code>.</p>
+<p>الـ <code dir="ltr">closure</code> تستعير <code dir="ltr">name</code>، والـ thread قد يعيش بعد <code dir="ltr">main</code>. لذلك يمنع المترجم هذا الـ <code dir="ltr">borrow</code> (الاستعارة). <code dir="ltr">borrow</code> تعني قراءة بلا أخذ القيمة.</p>
 
-<p>الحل كلمة <code>move</code> (نقل الملكية). <b><code>move</code> تنقل القيمة إلى الـ <code>closure</code>، فيصير الـ thread هو المسؤول عنها.</b></p>
+<p>الحل كلمة <code dir="ltr">move</code> (نقل الملكية). <b><code dir="ltr">move</code> تنقل القيمة إلى الـ <code dir="ltr">closure</code>، فيصير الـ thread هو المسؤول عنها.</b></p>
 
 <pre class="snippet"><code>let name = String::from("Omar");
 thread::spawn(move || println!("{name}"));</code></pre>
 
-<p>بعد النقل لم يعد <code>name</code> صالحًا في <code>main</code>. إن احتجته هناك أيضًا، فانسخه قبل النقل.</p>
+<p>بعد النقل لم يعد <code dir="ltr">name</code> صالحًا في <code dir="ltr">main</code>. إن احتجته هناك أيضًا، فانسخه قبل النقل.</p>
 
-<div class="ask"><strong>سؤال:</strong> هل يُرفض العدد 5 أيضًا بلا <code>move</code>؟</div>
-<p>نعم. الرفض لأن الـ <code>closure</code> تستعير المتغيّر. بعد <code>move</code> يبقى العدد صالحًا في <code>main</code>، لأنه يُنسخ تلقائيًا.</p>
+<div class="ask"><strong>سؤال:</strong> هل يُرفض العدد 5 أيضًا بلا <code dir="ltr">move</code>؟</div>
+<p>نعم. الرفض لأن الـ <code dir="ltr">closure</code> تستعير المتغيّر. بعد <code dir="ltr">move</code> يبقى العدد صالحًا في <code dir="ltr">main</code>، لأنه يُنسخ تلقائيًا.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>ما تقرأه <code>closure</code> الـ thread من خارجها يجب أن تملكه. اكتب <code>move</code> لتنقل تلك القيم إليها.</p>
+  <p>ما تقرأه <code dir="ltr">closure</code> الـ thread من خارجها يجب أن تملكه. اكتب <code dir="ltr">move</code> لتنقل تلك القيم إليها.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لماذا لا يكفي أن تقرأ الـ <code>closure</code> الاسم بلا <code>move</code>؟</p>
+  <p class="q">توقّع: لماذا لا يكفي أن تقرأ الـ <code dir="ltr">closure</code> الاسم بلا <code dir="ltr">move</code>؟</p>
   <details>
     <summary>لأن الطباعة تغيّر الاسم.</summary>
-    <p>الطباعة لا تغيّر الاسم. الرفض لأن الـ <code>borrow</code> قد تطول بعد حياة المتغيّر في <code>main</code>.</p>
+    <p>الطباعة لا تغيّر الاسم. الرفض لأن الـ <code dir="ltr">borrow</code> قد تطول بعد حياة المتغيّر في <code dir="ltr">main</code>.</p>
   </details>
   <details>
     <summary>لأن الـ thread قد يبقى بعد المتغيّر الذي يستعيره.</summary>
-    <p>نعم. المترجم يمنع <code>reference</code> قد يشير إلى قيمة انتهى عمرها.</p>
+    <p>نعم. المترجم يمنع <code dir="ltr">reference</code> قد يشير إلى قيمة انتهى عمرها.</p>
   </details>
   <details>
-    <summary>لأن <code>spawn</code> تقبل نصوصًا ثابتة فقط.</summary>
-    <p><code>spawn</code> تقبل <code>String</code> أيضًا، بشرط أن تنتقل إلى الـ <code>closure</code>.</p>
+    <summary>لأن <code dir="ltr">spawn</code> تقبل نصوصًا ثابتة فقط.</summary>
+    <p><code dir="ltr">spawn</code> تقبل <code dir="ltr">String</code> أيضًا، بشرط أن تنتقل إلى الـ <code dir="ltr">closure</code>.</p>
   </details>
 </div>
 
-<h2 id="channel">4. channel: تسليم قيمة من thread إلى آخر<a class="anchor" href="#channel" aria-hidden="true">#</a></h2>
+<h2 id="channel">القسم 4. channel: تسليم قيمة من thread إلى آخر<a class="anchor" href="#channel" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف يرسل thread قيمة إلى thread آخر بلا دفتر مشترك.</p>
 
 <p>إن كتب مساران في المكان نفسه بلا ترتيب، فسد العدد. طريق آخر: لا تشارك المكان. سلّم القيمة كرسالة.</p>
 <p>الـ channel طريق للرسائل بين المسارات. <b>طرف يرسل، وطرف يستقبل، والقيمة تنتقل مع الرسالة.</b></p>
-<p>تخيّله أنبوبًا: تضع ظرفًا من جهة، ويخرج من الجهة الأخرى. التشبيه يتوقف عند <code>ownership</code> (الملكية): بعد الإرسال لم تعد القيمة عند المرسل.</p>
+<p>تخيّله أنبوبًا: تضع ظرفًا من جهة، ويخرج من الجهة الأخرى. التشبيه يتوقف عند <code dir="ltr">ownership</code> (الملكية): بعد الإرسال لم تعد القيمة عند المرسل.</p>
 
-<p><code>mpsc::channel</code> تعيد طرفين: مرسلون كثر، ومستقبل واحد.</p>
-<p>العادة أن تسمّي طرف الإرسال <code>tx</code>، وطرف الاستقبال <code>rx</code>.</p>
+<p><code dir="ltr">mpsc::channel</code> تعيد طرفين: مرسلون كثر، ومستقبل واحد.</p>
+<p>العادة أن تسمّي طرف الإرسال <code dir="ltr">tx</code>، وطرف الاستقبال <code dir="ltr">rx</code>.</p>
 
-<p>هذا برنامج كامل. thread يرسل 1 ثم 2 ثم 3، و <code>main</code> يجمعها.</p>
+<p>هذا برنامج كامل. thread يرسل 1 ثم 2 ثم 3، و <code dir="ltr">main</code> يجمعها.</p>
 
 <figure class="code" id="block-111-channel">
   <div class="code__bar"><span class="code__name">code/chapters/111-channel.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -264,39 +264,39 @@ fn main() {
 </figure>
 
 <ol>
-  <li><code>let (tx, rx) = mpsc::channel();</code> يصنع الأنبوب. <code>tx</code> للإرسال، و <code>rx</code> للاستقبال.</li>
-  <li><code>move</code> تنقل <code>tx</code> إلى الـ thread المرسل. بعدها لا يستعمل <code>main</code> هذا الطرف.</li>
-  <li>الحلقة ترسل 1 ثم 2 ثم 3. <code>send</code> تعيد نجاحًا أو خطأ إن اختفى المستقبل.</li>
-  <li><code>join</code> ينتظر حتى يفرغ المرسل من الإرسال.</li>
+  <li><code dir="ltr">let (tx, rx) = mpsc::channel();</code> يصنع الأنبوب. <code dir="ltr">tx</code> للإرسال، و <code dir="ltr">rx</code> للاستقبال.</li>
+  <li><code dir="ltr">move</code> تنقل <code dir="ltr">tx</code> إلى الـ thread المرسل. بعدها لا يستعمل <code dir="ltr">main</code> هذا الطرف.</li>
+  <li>الحلقة ترسل 1 ثم 2 ثم 3. <code dir="ltr">send</code> تعيد نجاحًا أو خطأ إن اختفى المستقبل.</li>
+  <li><code dir="ltr">join</code> ينتظر حتى يفرغ المرسل من الإرسال.</li>
   <li>في هذا البرنامج، انتهى المرسل قبل حلقة الجمع. القيم الثلاث تنتظر داخل الـ channel.</li>
-  <li><code>for value in rx</code> يأخذ القيم واحدة واحدة. <code>total</code> يبدأ 0، فيصير 1، ثم 3، ثم 6.</li>
-  <li>حين ينتهي الـ thread يُحرَّر <code>tx</code>، فتنتهي الحلقة وحدها. لذلك طُبع <code>total: 6</code>.</li>
+  <li><code dir="ltr">for value in rx</code> يأخذ القيم واحدة واحدة. <code dir="ltr">total</code> يبدأ 0، فيصير 1، ثم 3، ثم 6.</li>
+  <li>حين ينتهي الـ thread يُحرَّر <code dir="ltr">tx</code>، فتنتهي الحلقة وحدها. لذلك طُبع <code dir="ltr">total: 6</code>.</li>
 </ol>
 
-<div class="ask"><strong>سؤال:</strong> لماذا انتهت حلقة <code>rx</code> بلا رقم يحدّها؟</div>
-<p>لأن الاستقبال ينتظر ما دام طرف إرسال حيًّا. حين يُحرَّر آخر <code>tx</code>، يعرف <code>rx</code> أن لا رسائل جديدة، فتتوقف الحلقة.</p>
+<div class="ask"><strong>سؤال:</strong> لماذا انتهت حلقة <code dir="ltr">rx</code> بلا رقم يحدّها؟</div>
+<p>لأن الاستقبال ينتظر ما دام طرف إرسال حيًّا. حين يُحرَّر آخر <code dir="ltr">tx</code>، يعرف <code dir="ltr">rx</code> أن لا رسائل جديدة، فتتوقف الحلقة.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>إن بقي طرف إرسال حيًّا، تنتظر حلقة <code>rx</code> رسالة جديدة. حرّر كل <code>tx</code> لن ترسل منه.</p>
+  <p>إن بقي طرف إرسال حيًّا، تنتظر حلقة <code dir="ltr">rx</code> رسالة جديدة. حرّر كل <code dir="ltr">tx</code> لن ترسل منه.</p>
 </div>
 
-<h2 id="mutex">5. Arc مع Mutex: قيمة واحدة يعدّلها أكثر من thread<a class="anchor" href="#mutex" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض <code>Rc</code> بين المسارات، وكيف يحمي <code>Mutex</code> التعديل.</p>
+<h2 id="mutex">القسم 5. Arc مع Mutex: قيمة واحدة يعدّلها أكثر من thread<a class="anchor" href="#mutex" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض <code dir="ltr">Rc</code> بين المسارات، وكيف يحمي <code dir="ltr">Mutex</code> التعديل.</p>
 
-<p>تريد أربعة مسارات، كل واحد يزيد عدّادًا مشتركًا مرة. بعد <a href="smart-pointers.html">فصل smart pointers</a> قد تكتب <code>Rc</code>.</p>
+<p>تريد أربعة مسارات، كل واحد يزيد عدّادًا مشتركًا مرة. بعد <a href="smart-pointers.html">فصل smart pointers</a> قد تكتب <code dir="ltr">Rc</code>.</p>
 
 <pre class="snippet"><code>let counter = Rc::new(0);
 let copy = Rc::clone(&amp;counter);
 thread::spawn(move || println!("{copy}")); // rejected</code></pre>
 
-<p>يرفض المترجم هذا الكود. عدّاد <code>Rc</code> غير محمي إن لمسه مساران في اللحظة نفسها. الرسالة تقول إن <code>Rc</code> لا يُرسل إلى thread آخر.</p>
+<p>يرفض المترجم هذا الكود. عدّاد <code dir="ltr">Rc</code> غير محمي إن لمسه مساران في اللحظة نفسها. الرسالة تقول إن <code dir="ltr">Rc</code> لا يُرسل إلى thread آخر.</p>
 
-<p><code>Arc</code> هو البديل. <b><code>Arc</code> يعدّ المشاركين كما يفعل <code>Rc</code>، وعدّه يبقى صحيحًا بين المسارات.</b></p>
+<p><code dir="ltr">Arc</code> هو البديل. <b><code dir="ltr">Arc</code> يعدّ المشاركين كما يفعل <code dir="ltr">Rc</code>، وعدّه يبقى صحيحًا بين المسارات.</b></p>
 <p>الحرفان من atomic <bdi>reference</bdi> counting. أي عدّ يبقى صحيحًا إن زاد مساران معًا.</p>
 
-<p><code>Arc</code> وحده يعطي مشاركة للقراءة. التعديل يحتاج بابًا يسمح لواحد في كل مرة. هذا عمل <code>Mutex</code>.</p>
-<p><b><code>Mutex</code> قفل: من يمسكه يعدّل القيمة، وغيره ينتظر.</b></p>
+<p><code dir="ltr">Arc</code> وحده يعطي مشاركة للقراءة. التعديل يحتاج بابًا يسمح لواحد في كل مرة. هذا عمل <code dir="ltr">Mutex</code>.</p>
+<p><b><code dir="ltr">Mutex</code> قفل: من يمسكه يعدّل القيمة، وغيره ينتظر.</b></p>
 
 <p>هذا برنامج كامل. أربعة مسارات، كل واحد يزيد العدّاد. الناتج 4.</p>
 
@@ -327,34 +327,34 @@ fn main() {
 </figure>
 
 <ol>
-  <li><code>Arc::new(Mutex::new(0))</code> يضع 0 داخل قفل، ثم يضع القفل داخل <code>Arc</code>. العدد الآن 1.</li>
-  <li>الحلقة تدور 4 مرات. في كل مرة تعمل <code>Arc::clone</code>، فيزيد عدد المشاركين.</li>
-  <li><code>move</code> تنقل تلك النسخة إلى thread جديد، ويُحفظ مقبضه في <code>handles</code>.</li>
-  <li><code>counter.lock()</code> يطلب القفل. إن نجح، صار هذا الـ thread وحده يعدّل العدد.</li>
-  <li><code>let mut guard</code> يحفظ نتيجة القفل. <code>*guard += 1</code> يزيد العدد. كان 0 في أول دخول، ويصير 4 بعد الأربعة.</li>
-  <li>حين ينتهي جسم الـ thread، يخرج <code>guard</code> من الـ <code>scope</code> (النطاق) الخاص به، فينفتح القفل وحده.</li>
-  <li>بعد انتظار كل المقابض، يقفل <code>main</code> العدّاد ويطبع 4. لذلك ظهر <code>count: 4</code>.</li>
+  <li><code dir="ltr">Arc::new(Mutex::new(0))</code> يضع 0 داخل قفل، ثم يضع القفل داخل <code dir="ltr">Arc</code>. العدد الآن 1.</li>
+  <li>الحلقة تدور 4 مرات. في كل مرة تعمل <code dir="ltr">Arc::clone</code>، فيزيد عدد المشاركين.</li>
+  <li><code dir="ltr">move</code> تنقل تلك النسخة إلى thread جديد، ويُحفظ مقبضه في <code dir="ltr">handles</code>.</li>
+  <li><code dir="ltr">counter.lock()</code> يطلب القفل. إن نجح، صار هذا الـ thread وحده يعدّل العدد.</li>
+  <li><code dir="ltr">let mut guard</code> يحفظ نتيجة القفل. <code dir="ltr">*guard += 1</code> يزيد العدد. كان 0 في أول دخول، ويصير 4 بعد الأربعة.</li>
+  <li>حين ينتهي جسم الـ thread، يخرج <code dir="ltr">guard</code> من الـ <code dir="ltr">scope</code> (النطاق) الخاص به، فينفتح القفل وحده.</li>
+  <li>بعد انتظار كل المقابض، يقفل <code dir="ltr">main</code> العدّاد ويطبع 4. لذلك ظهر <code dir="ltr">count: 4</code>.</li>
 </ol>
 
 <p>كلمة poisoned تعني أن thread سابق توقف وهو ماسك القفل. هنا نوقف البرنامج برسالة واضحة إن حدث ذلك.</p>
 
 <div class="ask"><strong>سؤال:</strong> هل أحتاج أن أفتح القفل بسطر خاص؟</div>
-<p>لا. فتح القفل يحدث حين ينتهي <code>guard</code>. إن حفظت <code>guard</code> طويلًا، انتظر الآخرون طويلًا. أبقِ القفل لأقصر وقت يكفي.</p>
+<p>لا. فتح القفل يحدث حين ينتهي <code dir="ltr">guard</code>. إن حفظت <code dir="ltr">guard</code> طويلًا، انتظر الآخرون طويلًا. أبقِ القفل لأقصر وقت يكفي.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>بين المسارات، استعمل <code>Arc</code> للمشاركة. وإن وُجد تعديل، ضع القيمة داخل <code>Mutex</code>.</p>
+  <p>بين المسارات، استعمل <code dir="ltr">Arc</code> للمشاركة. وإن وُجد تعديل، ضع القيمة داخل <code dir="ltr">Mutex</code>.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا يحدث لو استعملت <code>Rc</code> مع <code>thread::spawn</code>؟</p>
+  <p class="q">توقّع: ماذا يحدث لو استعملت <code dir="ltr">Rc</code> مع <code dir="ltr">thread::spawn</code>؟</p>
   <details>
     <summary>يعمل البرنامج، وقد تكون النتيجة خطأ.</summary>
     <p>Rust لا تترك هذا لوقت التشغيل. المشاركة غير الآمنة بين المسارات تُرفض قبل أن يعمل البرنامج.</p>
   </details>
   <details>
-    <summary>يرفض المترجم الكود، لأن <code>Rc</code> لا يُرسل إلى thread آخر.</summary>
-    <p>نعم. الخاصية الناقصة اسمها <code>Send</code>، وستراها في الدرس <a href="#send">السابع</a>. البديل هنا <code>Arc</code>.</p>
+    <summary>يرفض المترجم الكود، لأن <code dir="ltr">Rc</code> لا يُرسل إلى thread آخر.</summary>
+    <p>نعم. الخاصية الناقصة اسمها <code dir="ltr">Send</code>، وستراها في الدرس <a href="#send">السابع</a>. البديل هنا <code dir="ltr">Arc</code>.</p>
   </details>
   <details>
     <summary>يتوقف البرنامج عند أول زيادة.</summary>
@@ -362,14 +362,14 @@ fn main() {
   </details>
 </div>
 
-<h2 id="scope">6. thread::<bdi>scope</bdi>: <bdi>borrow</bdi> بلا Arc<a class="anchor" href="#scope" aria-hidden="true">#</a></h2>
+<h2 id="scope">القسم 6. thread::<bdi>scope</bdi>: <bdi>borrow</bdi> بلا Arc<a class="anchor" href="#scope" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> متى يجوز للـ thread أن يقرأ متغيّرك بلا نقل وبلا عدّ مشترك.</p>
 
-<p>عندك قائمة أرقام في <code>main</code>، وتريد جمعها في thread، ثم استعمال القائمة بعدها.</p>
-<p>مع <code>spawn</code> العادي، الـ <code>borrow</code> مرفوضة، كما في درس <code>move</code>. النقل ينجح، لكن القائمة تغادر <code>main</code>.</p>
+<p>عندك قائمة أرقام في <code dir="ltr">main</code>، وتريد جمعها في thread، ثم استعمال القائمة بعدها.</p>
+<p>مع <code dir="ltr">spawn</code> العادي، الـ <code dir="ltr">borrow</code> مرفوضة، كما في درس <code dir="ltr">move</code>. النقل ينجح، لكن القائمة تغادر <code dir="ltr">main</code>.</p>
 
-<p><code>thread::scope</code> يحلّ هذا حين تكون المسارات مؤقتة. <b>الـ <bdi>scope</bdi> هنا يضمن أن كل thread داخله ينتهي قبل أن ينتهي الـ <bdi>scope</bdi>.</b></p>
-<p>ما دام الـ thread سينتهي قبلك، جاز أن يستعير <code>numbers</code>. لن تبقى الـ <code>borrow</code> بعد صاحب القائمة.</p>
+<p><code dir="ltr">thread::scope</code> يحلّ هذا حين تكون المسارات مؤقتة. <b>الـ <bdi>scope</bdi> هنا يضمن أن كل thread داخله ينتهي قبل أن ينتهي الـ <bdi>scope</bdi>.</b></p>
+<p>ما دام الـ thread سينتهي قبلك، جاز أن يستعير <code dir="ltr">numbers</code>. لن تبقى الـ <code dir="ltr">borrow</code> بعد صاحب القائمة.</p>
 
 <p>هذا برنامج كامل. يجمع 1 و 2 و 3 و 4، ثم يطبع القائمة كما هي.</p>
 
@@ -393,40 +393,40 @@ numbers still here: [1, 2, 3, 4]</div>
 </figure>
 
 <ol>
-  <li><code>numbers</code> قائمة فيها أربعة أعداد. مجموعها 10.</li>
-  <li><code>thread::scope</code> تفتح <code>scope</code>، وتعطيك <code>scope</code> تنشئ به المسارات.</li>
-  <li><code>scope.spawn</code> تبدأ thread يقرأ <code>numbers</code>. لا توجد كلمة <code>move</code>، لأن الـ <code>borrow</code> مضمونة هنا.</li>
-  <li><code>sum</code> تجمع الأعداد. الكتابة <code>sum::&lt;i32&gt;</code> تخبر المترجم أن الناتج عدد صحيح من هذا النوع.</li>
-  <li><code>join</code> ينتظر ذلك الـ thread، ويعيد 10. هذه القيمة تصير <code>total</code>.</li>
-  <li>قبل أن تعود <code>scope</code>، تنتظر كل مساراتها. لذلك بقيت <code>numbers</code> صالحة بعدها.</li>
-  <li>طُبع <code>total: 10</code>، ثم <code>numbers still here: [1, 2, 3, 4]</code>.</li>
+  <li><code dir="ltr">numbers</code> قائمة فيها أربعة أعداد. مجموعها 10.</li>
+  <li><code dir="ltr">thread::scope</code> تفتح <code dir="ltr">scope</code>، وتعطيك <code dir="ltr">scope</code> تنشئ به المسارات.</li>
+  <li><code dir="ltr">scope.spawn</code> تبدأ thread يقرأ <code dir="ltr">numbers</code>. لا توجد كلمة <code dir="ltr">move</code>، لأن الـ <code dir="ltr">borrow</code> مضمونة هنا.</li>
+  <li><code dir="ltr">sum</code> تجمع الأعداد. الكتابة <code dir="ltr">sum::&lt;i32&gt;</code> تخبر المترجم أن الناتج عدد صحيح من هذا النوع.</li>
+  <li><code dir="ltr">join</code> ينتظر ذلك الـ thread، ويعيد 10. هذه القيمة تصير <code dir="ltr">total</code>.</li>
+  <li>قبل أن تعود <code dir="ltr">scope</code>، تنتظر كل مساراتها. لذلك بقيت <code dir="ltr">numbers</code> صالحة بعدها.</li>
+  <li>طُبع <code dir="ltr">total: 10</code>، ثم <code dir="ltr">numbers still here: [1, 2, 3, 4]</code>.</li>
 </ol>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>لا تستعمل <code>thread::spawn</code> العادي مع <code>borrow</code> لمتغيّر محلي. تلك الدالة لا تضمن أن الـ thread سينتهي قبل المتغيّر. الضمان هنا خاص بـ <code>thread::scope</code>.</p>
+  <p>لا تستعمل <code dir="ltr">thread::spawn</code> العادي مع <code dir="ltr">borrow</code> لمتغيّر محلي. تلك الدالة لا تضمن أن الـ thread سينتهي قبل المتغيّر. الضمان هنا خاص بـ <code dir="ltr">thread::scope</code>.</p>
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: لماذا بقيت <code>numbers</code> قابلة للطباعة بعد الـ <bdi>scope</bdi>؟ <a class="ref-block" href="#block-113-scoped">(انظر الكتلة <code>code/chapters/113-scoped.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: لماذا بقيت <code dir="ltr">numbers</code> قابلة للطباعة بعد الـ <bdi>scope</bdi>؟ <a class="ref-block" href="#block-113-scoped">(انظر الكتلة <code dir="ltr">code/chapters/113-scoped.rs</code>&#8288;)</a></p>
   <details>
     <summary>لأن القائمة نُسخت إلى الـ thread.</summary>
     <p>لا نسخة في هذا البرنامج. الـ thread قرأ القائمة نفسها، ثم انتهى قبل نهاية الـ <bdi>scope</bdi>.</p>
   </details>
   <details>
-    <summary>لأن الـ <bdi>scope</bdi> لا ينتهي حتى تنتهي مساراته، فالـ <code>borrow</code> لا تعيش بعد القائمة.</summary>
-    <p>نعم. لهذا جازت القراءة بلا <code>move</code>. وبعد الـ <bdi>scope</bdi> عادت القائمة إلى <code>main</code> وحدها.</p>
+    <summary>لأن الـ <bdi>scope</bdi> لا ينتهي حتى تنتهي مساراته، فالـ <code dir="ltr">borrow</code> لا تعيش بعد القائمة.</summary>
+    <p>نعم. لهذا جازت القراءة بلا <code dir="ltr">move</code>. وبعد الـ <bdi>scope</bdi> عادت القائمة إلى <code dir="ltr">main</code> وحدها.</p>
   </details>
   <details>
-    <summary>لأن <code>Vec</code> لا تنتقل أبدًا.</summary>
-    <p><code>Vec</code> تنتقل إن أعطيتها لـ thread عادي بـ <code>move</code>. الذي حفظها هنا هو ضمان الـ <bdi>scope</bdi>.</p>
+    <summary>لأن <code dir="ltr">Vec</code> لا تنتقل أبدًا.</summary>
+    <p><code dir="ltr">Vec</code> تنتقل إن أعطيتها لـ thread عادي بـ <code dir="ltr">move</code>. الذي حفظها هنا هو ضمان الـ <bdi>scope</bdi>.</p>
   </details>
 </div>
 
-<h2 id="send">7. Send ثم Sync: سؤالان قبل عبور المسار<a class="anchor" href="#send" aria-hidden="true">#</a></h2>
+<h2 id="send">القسم 7. Send ثم Sync: سؤالان قبل عبور المسار<a class="anchor" href="#send" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> الشرطين اللذين يفحصهما المترجم قبل أن يسمح لقيمة بعبور thread.</p>
 
-<p>جمعت في الفصل السابق <code>Rc</code> مع <code>RefCell</code>، ونجح ذلك في مسار واحد. هل يكفي الشكل نفسه هنا؟</p>
+<p>جمعت في الفصل السابق <code dir="ltr">Rc</code> مع <code dir="ltr">RefCell</code>، ونجح ذلك في مسار واحد. هل يكفي الشكل نفسه هنا؟</p>
 
 <pre class="snippet"><code>let cell = Rc::new(RefCell::new(0));
 let copy = Rc::clone(&amp;cell);
@@ -435,43 +435,43 @@ thread::spawn(move || {
 }); // rejected</code></pre>
 
 <p>يرفض المترجم هذا الكود. الشكل مألوف، لكنه بُني لمسار واحد.</p>
-<p><code>Send</code> تعني أن القيمة يمكن أن تنتقل إلى thread آخر. <code>Rc</code> لا تنفّذ <code>Send</code>، لأن عدّها غير محمي بين المسارات.</p>
-<p><code>Sync</code> تعني أن <code>reference</code> إلى القيمة يمكن أن يُشارك بين المسارات. <code>RefCell</code> لا تنفّذ <code>Sync</code>، لأن فحصها غير محمي بين المسارات.</p>
-<p>المترجم يسأل عن الشرطين قبل أن يقبل <code>spawn</code>.</p>
+<p><code dir="ltr">Send</code> تعني أن القيمة يمكن أن تنتقل إلى thread آخر. <code dir="ltr">Rc</code> لا تنفّذ <code dir="ltr">Send</code>، لأن عدّها غير محمي بين المسارات.</p>
+<p><code dir="ltr">Sync</code> تعني أن <code dir="ltr">reference</code> إلى القيمة يمكن أن يُشارك بين المسارات. <code dir="ltr">RefCell</code> لا تنفّذ <code dir="ltr">Sync</code>، لأن فحصها غير محمي بين المسارات.</p>
+<p>المترجم يسأل عن الشرطين قبل أن يقبل <code dir="ltr">spawn</code>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>ما بُني لمسار واحد يحتاج بديلًا قبل أن يعبر إلى مسارات. هنا البديل <code>Arc</code> مع <code>Mutex</code>.</p>
+  <p>ما بُني لمسار واحد يحتاج بديلًا قبل أن يعبر إلى مسارات. هنا البديل <code dir="ltr">Arc</code> مع <code dir="ltr">Mutex</code>.</p>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لماذا رُفض <code>Rc</code> مع <code>RefCell</code> داخل <code>spawn</code>؟</p>
+  <p class="q">توقّع: لماذا رُفض <code dir="ltr">Rc</code> مع <code dir="ltr">RefCell</code> داخل <code dir="ltr">spawn</code>؟</p>
   <details>
-    <summary>لأن <code>RefCell</code> لا يقبل العدد 0.</summary>
-    <p><code>RefCell</code> يقبل العدد. الرفض لأن النوعين غير آمنين للمشاركة بين المسارات.</p>
+    <summary>لأن <code dir="ltr">RefCell</code> لا يقبل العدد 0.</summary>
+    <p><code dir="ltr">RefCell</code> يقبل العدد. الرفض لأن النوعين غير آمنين للمشاركة بين المسارات.</p>
   </details>
   <details>
-    <summary>لأن القيمة المرسلة <code>Rc</code>، و <code>Rc</code> ليست <code>Send</code>.</summary>
-    <p>نعم. الرسالة تقول إن <code>Rc</code> لا تُرسل إلى thread آخر. أما <code>Sync</code> فتخص مشاركة <code>reference</code>.</p>
+    <summary>لأن القيمة المرسلة <code dir="ltr">Rc</code>، و <code dir="ltr">Rc</code> ليست <code dir="ltr">Send</code>.</summary>
+    <p>نعم. الرسالة تقول إن <code dir="ltr">Rc</code> لا تُرسل إلى thread آخر. أما <code dir="ltr">Sync</code> فتخص مشاركة <code dir="ltr">reference</code>.</p>
   </details>
   <details>
-    <summary>لأن <code>spawn</code> لا تقبل <code>closure</code> فيها تعديل.</summary>
-    <p><code>spawn</code> تقبل التعديل إن كانت الأنواع آمنة للمشاركة. الرفض من نوع القيمة، لا من وجود التعديل.</p>
+    <summary>لأن <code dir="ltr">spawn</code> لا تقبل <code dir="ltr">closure</code> فيها تعديل.</summary>
+    <p><code dir="ltr">spawn</code> تقبل التعديل إن كانت الأنواع آمنة للمشاركة. الرفض من نوع القيمة، لا من وجود التعديل.</p>
   </details>
 </div>
 
-<h2 id="exercises">8. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<h2 id="exercises">القسم 8. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> سبعة تمارين، من قراءة رفض إلى قياس مدة انتظار.</p>
 
 <p>حاول أولًا دون الحلول. اكتب ما يطلبه التمرين، ثم شغّله.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>هل يقبل المترجم هذا السطر؟ <code>thread::spawn(|| println!("{n}"));</code> والمتغيّر <code>n</code> قيمته 5. إن رُفض، فما الإصلاح بكلمة واحدة؟</span></li>
-  <li><b>اشرح</b><span>لماذا لا يكفي <code>join</code> وحده إن أراد thread عامل أن يسلّم قيمًا كثيرة إلى thread عامل آخر أثناء العمل؟ أجب بجملتين.</span></li>
-  <li><b>أصلح</b><span>الشيفرة بعد السلّم ترسل <code>Rc</code> إلى thread. أصلحها بأقل تغيير، حتى يُطبع العدد من الـ thread ثم من <code>main</code>.</span></li>
+  <li><b>توقّع</b><span>هل يقبل المترجم هذا السطر؟ <code dir="ltr">thread::spawn(|| println!("{n}"));</code> والمتغيّر <code dir="ltr">n</code> قيمته 5. إن رُفض، فما الإصلاح بكلمة واحدة؟</span></li>
+  <li><b>اشرح</b><span>لماذا لا يكفي <code dir="ltr">join</code> وحده إن أراد thread عامل أن يسلّم قيمًا كثيرة إلى thread عامل آخر أثناء العمل؟ أجب بجملتين.</span></li>
+  <li><b>أصلح</b><span>الشيفرة بعد السلّم ترسل <code dir="ltr">Rc</code> إلى thread. أصلحها بأقل تغيير، حتى يُطبع العدد من الـ thread ثم من <code dir="ltr">main</code>.</span></li>
   <li><b>عدّل</b><span>اجعل برنامج الـ channel يرسل ثلاثة نصوص بدل الأرقام 1 و 2 و 3. اطبع كل نص في سطر حين يصل.</span></li>
-  <li><b>ابنِ</b><span>اقسم الأعداد من 1 إلى 6 نصفين. اجمع كل نصف في thread داخل <code>thread::scope</code>. اطبع النصفين ثم المجموع 21.</span></li>
-  <li><b>انقل</b><span>شغّل ثلاثة مسارات تضيف 30 و 10 و 20 إلى قائمة مشتركة بـ <code>Mutex</code>. بعد الانتظار رتّب القائمة واطبع <code>collected: [10, 20, 30]</code>.</span></li>
+  <li><b>ابنِ</b><span>اقسم الأعداد من 1 إلى 6 نصفين. اجمع كل نصف في thread داخل <code dir="ltr">thread::scope</code>. اطبع النصفين ثم المجموع 21.</span></li>
+  <li><b>انقل</b><span>شغّل ثلاثة مسارات تضيف 30 و 10 و 20 إلى قائمة مشتركة بـ <code dir="ltr">Mutex</code>. بعد الانتظار رتّب القائمة واطبع <code dir="ltr">collected: [10, 20, 30]</code>.</span></li>
   <li><b>انقل</b><span>اجمع مدة 250 جزءًا من الألف مع ثانية واحدة، واطبع المجموع بالملي ثانية. ثم انتظر 10 أجزاء من الألف، وتحقّق أن الوقت المنقضي لا يقل عن ذلك.</span></li>
 </ol>
 
@@ -493,40 +493,40 @@ fn main() {
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: ما البديل؟</summary>
-  <p><code>Rc</code> يُستبدل بـ <code>Arc</code>. الاستدعاء يبقى <code>clone</code>، لكن على <code>Arc</code>.</p>
+  <p><code dir="ltr">Rc</code> يُستبدل بـ <code dir="ltr">Arc</code>. الاستدعاء يبقى <code dir="ltr">clone</code>، لكن على <code dir="ltr">Arc</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول</summary>
-  <p>يرفض المترجم السطر بالخطأ <code>E0373</code>، لأن الـ <code>closure</code> تستعير <code>n</code>.</p>
-  <p>أضف <code>move</code> ثم انتظر بـ <code>join</code>:</p>
-  <pre class="snippet"><code>thread::spawn(move || println!("{n}"));</code></pre>
+  <p>يرفض المترجم السطر بالخطأ <code dir="ltr">E0373</code>، لأن الـ <code dir="ltr">closure</code> تستعير <code dir="ltr">n</code>.</p>
+  <p>أضف <code dir="ltr">move</code> ثم انتظر بـ <code dir="ltr">join</code>:</p>
+  <pre class="snippet"><code dir="ltr">thread::spawn(move || println!("{n}"));</code></pre>
   <p>يُطبع 5.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
-  <p><code>join</code> يعيد قيمة واحدة إلى من ينتظر ذلك الـ thread، وبعد انتهائه فقط.</p>
+  <p><code dir="ltr">join</code> يعيد قيمة واحدة إلى من ينتظر ذلك الـ thread، وبعد انتهائه فقط.</p>
   <p>إن أراد عامل أن يسلّم قيمًا كثيرة أثناء العمل إلى عامل آخر، فالـ channel يمرّر كل قيمة حين تجهز.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>استبدل <code>use std::rc::Rc</code> بـ <code>use std::sync::Arc</code>.</p>
-  <p>واكتب <code>Arc::new(0)</code>، <code>Arc::clone</code>. بعدها يُطبع 0 من الـ thread، ثم 0 من <code>main</code>.</p>
+  <p>استبدل <code dir="ltr">use std::rc::Rc</code> بـ <code dir="ltr">use std::sync::Arc</code>.</p>
+  <p>واكتب <code dir="ltr">Arc::new(0)</code>، <code dir="ltr">Arc::clone</code>. بعدها يُطبع 0 من الـ thread، ثم 0 من <code dir="ltr">main</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p>اجعل الحلقة ترسل نصوصًا، وفي <code>main</code> اطبع كل قيمة تصل من <code>rx</code>.</p>
+  <p>اجعل الحلقة ترسل نصوصًا، وفي <code dir="ltr">main</code> اطبع كل قيمة تصل من <code dir="ltr">rx</code>.</p>
   <pre class="snippet"><code>for word in ["one", "two", "three"] {
     tx.send(String::from(word)).expect("receiver dropped");
 }
 for value in rx {
     println!("{value}");
 }</code></pre>
-  <p>يُطبع <code>one</code> ثم <code>two</code> ثم <code>three</code>، كل واحد في سطر.</p>
+  <p>يُطبع <code dir="ltr">one</code> ثم <code dir="ltr">two</code> ثم <code dir="ltr">three</code>، كل واحد في سطر.</p>
 </details>
 
 <details>
   <summary>حل التمرين الخامس: نصفان في مسارين</summary>
-  <p><code>split_at(3)</code> يقسم الـ <code>array</code> (المصفوفة) بعد ثلاثة عناصر. <code>array</code> هنا مجموعة ثابتة الطول. كل نصف يُجمع في thread داخل الـ <bdi>scope</bdi>. المجموع 21.</p>
+  <p><code dir="ltr">split_at(3)</code> يقسم الـ <code dir="ltr">array</code> (المصفوفة) بعد ثلاثة عناصر. <code dir="ltr">array</code> هنا مجموعة ثابتة الطول. كل نصف يُجمع في thread داخل الـ <bdi>scope</bdi>. المجموع 21.</p>
   <figure class="code" id="block-ex12-scope">
   <div class="code__bar"><span class="code__name">code/exercises/ex12-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::thread;
@@ -555,7 +555,7 @@ total: 21</div>
 
 <details>
   <summary>حل التمرين السادس: جمع النتائج ثم ترتيبها</summary>
-  <p>كل thread يضيف <code>n * 10</code>. الترتيب بعد الانتظار يطبع <code>[10, 20, 30]</code>، لأن ترتيب الوصول قد يختلف.</p>
+  <p>كل thread يضيف <code dir="ltr">n * 10</code>. الترتيب بعد الانتظار يطبع <code dir="ltr">[10, 20, 30]</code>، لأن ترتيب الوصول قد يختلف.</p>
   <figure class="code" id="block-ex13-mutex">
   <div class="code__bar"><span class="code__name">code/exercises/ex13-mutex.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::sync::{Arc, Mutex};
@@ -586,7 +586,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين السابع: المدة والوقت المنقضي</summary>
-  <p><code>Duration</code> مدة، و <code>Instant</code> لحظة. المجموع 1250، والمقارنة الأخيرة تطبع <code>true</code>.</p>
+  <p><code dir="ltr">Duration</code> مدة، و <code dir="ltr">Instant</code> لحظة. المجموع 1250، والمقارنة الأخيرة تطبع <code dir="ltr">true</code>.</p>
   <figure class="code" id="block-ex44-duration">
   <div class="code__bar"><span class="code__name">code/exercises/ex44-duration.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::thread;
@@ -619,19 +619,19 @@ waited at least 10ms: true</div>
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>شغّل ثلاثة مسارات. الأول يحسب مربع 2، والثاني مربع 3، والثالث مربع 4. كل مسار يرسل ناتجه في channel واحد.</p>
-  <p>في <code>main</code> اجمع المربعات، واطبع المجموع. يجب أن يُطبع 29، لأن 4 + 9 + 16 = 29. لا تستعمل <code>Mutex</code>.</p>
+  <p>في <code dir="ltr">main</code> اجمع المربعات، واطبع المجموع. يجب أن يُطبع 29، لأن 4 + 9 + 16 = 29. لا تستعمل <code dir="ltr">Mutex</code>.</p>
 </div>
 
-<h2 id="summary">9. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<h2 id="summary">القسم 9. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أي أداة تختار لكل شكل من أشكال العمل المشترك.</p>
 
 <ol class="rules">
-  <li><b><code>spawn</code> تبدأ thread، و <code>join</code> تنتظره.</b><span>بلا انتظار قد ينتهي البرنامج قبل العمل.</span></li>
-  <li><b><code>move</code> تنقل القيمة إلى الـ thread.</b><span>الـ <code>borrow</code> من <code>main</code> مرفوضة مع <code>spawn</code> العادي.</span></li>
+  <li><b><code dir="ltr">spawn</code> تبدأ thread، و <code dir="ltr">join</code> تنتظره.</b><span>بلا انتظار قد ينتهي البرنامج قبل العمل.</span></li>
+  <li><b><code dir="ltr">move</code> تنقل القيمة إلى الـ thread.</b><span>الـ <code dir="ltr">borrow</code> من <code dir="ltr">main</code> مرفوضة مع <code dir="ltr">spawn</code> العادي.</span></li>
   <li><b>الـ channel يسلّم القيم بلا ذاكرة مشتركة.</b><span>الاستقبال ينتهي حين تُغلق أطراف الإرسال.</span></li>
-  <li><b><code>Arc</code> يشارك القيمة بين المسارات.</b><span><code>Mutex</code> يسمح بالتعديل لواحد في كل مرة.</span></li>
-  <li><b><code>thread::scope</code> يسمح بالـ <code>borrow</code>.</b><span>لأن مساراته تنتهي قبل نهاية الـ <bdi>scope</bdi>.</span></li>
-  <li><b><code>Send</code>، <code>Sync</code> سؤالان يسألهما المترجم.</b><span><code>Rc</code>، <code>RefCell</code> لا يعبران إلى مسارات متعددة.</span></li>
+  <li><b><code dir="ltr">Arc</code> يشارك القيمة بين المسارات.</b><span><code dir="ltr">Mutex</code> يسمح بالتعديل لواحد في كل مرة.</span></li>
+  <li><b><code dir="ltr">thread::scope</code> يسمح بالـ <code dir="ltr">borrow</code>.</b><span>لأن مساراته تنتهي قبل نهاية الـ <bdi>scope</bdi>.</span></li>
+  <li><b><code dir="ltr">Send</code>، <code dir="ltr">Sync</code> سؤالان يسألهما المترجم.</b><span><code dir="ltr">Rc</code>، <code dir="ltr">RefCell</code> لا يعبران إلى مسارات متعددة.</span></li>
 </ol>
 
 <p>التالي: <a href="patterns.html">فصل patterns</a>.</p>

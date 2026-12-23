@@ -71,11 +71,11 @@
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
   <p>تحتاج الدالة من <a href="functions.html">فصل الدوال</a>: اسم، ومعاملات، وقيمة تُعاد.</p>
-  <p>وتحتاج <code>mod</code>، <code>use</code>، <code>super</code> من <a href="modules.html">فصل الوحدات</a>.</p>
-  <p>وكلمة <code>panic</code> عرفتها في <a href="error-handling.html">فصل معالجة الأخطاء</a>: توقف البرنامج عند حالة لا يصحّ أن يكمل فيها.</p>
+  <p>وتحتاج <code dir="ltr">mod</code>، <code dir="ltr">use</code>، <code dir="ltr">super</code> من <a href="modules.html">فصل الوحدات</a>.</p>
+  <p>وكلمة <code dir="ltr">panic</code> عرفتها في <a href="error-handling.html">فصل معالجة الأخطاء</a>: توقف البرنامج عند حالة لا يصحّ أن يكمل فيها.</p>
 </div>
 
-<h2 id="problem">1. المشكلة: تجربة تُنسى<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
+<h2 id="problem">القسم 1. المشكلة: تجربة تُنسى<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا يكفي أن تشغّل البرنامج وتنظر إلى الشاشة.</p>
 
 <p>كتبت دالة تجمع عددين. شغّلت البرنامج، وطبعت الناتج، فظهر 5. اطمأننت.</p>
@@ -84,10 +84,10 @@
 <p><b>الاختبار قطعة كود تشغّل دالة، وتقارن ناتجها بما تتوقّعه، وتخبرك إن اختلفا.</b></p>
 <p>تخيّله ورقة فحص: السؤال مكتوب، والجواب المتوقّع مكتوب، والنتيجة تُسجَّل بلا اعتماد على ذاكرتك.</p>
 
-<div class="ask"><strong>سؤال:</strong> ألا يكفي <code>println!</code> فأرى الناتج بعيني؟</div>
+<div class="ask"><strong>سؤال:</strong> ألا يكفي <code dir="ltr">println!</code> فأرى الناتج بعيني؟</div>
 <p>يكفي مرة واحدة، وأنت حاضر. الاختبار يبقى بعد أن تغلق الشاشة، ويعمل وأنت غائب.</p>
 
-<h2 id="first">2. أول اختبار<a class="anchor" href="#first" aria-hidden="true">#</a></h2>
+<h2 id="first">القسم 2. أول اختبار<a class="anchor" href="#first" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> شكل دالة الاختبار، وكيف تشغّلها، وماذا تطبع.</p>
 
 <p>الاختبار دالة عادية. فوقها سطر يخبر الأداة: شغّل هذه الدالة وحدها حين أطلب الاختبارات.</p>
@@ -106,15 +106,15 @@ fn adds_two_numbers() {
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>#[test]</code></td><td>علامة فوق الدالة. معناها: هذه دالة اختبار.</td></tr>
-    <tr><td><code>#</code> ثم <code>[ ]</code></td><td>شكل العلامة في Rust. الاسم داخل القوسين.</td></tr>
-    <tr><td><code>fn adds_two_numbers</code></td><td>اسم تختاره. يصف ما يفحصه الاختبار.</td></tr>
-    <tr><td><code>assert_eq!</code></td><td>ماكرو يقارن قيمتين. ستفهمه في الدرس التالي.</td></tr>
+    <tr><td><code dir="ltr">#[test]</code></td><td>علامة فوق الدالة. معناها: هذه دالة اختبار.</td></tr>
+    <tr><td><code dir="ltr">#</code> ثم <code dir="ltr">[ ]</code></td><td>شكل العلامة في Rust. الاسم داخل القوسين.</td></tr>
+    <tr><td><code dir="ltr">fn adds_two_numbers</code></td><td>اسم تختاره. يصف ما يفحصه الاختبار.</td></tr>
+    <tr><td><code dir="ltr">assert_eq!</code></td><td>ماكرو يقارن قيمتين. ستفهمه في الدرس التالي.</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>الماكرو (macro) عرفته في <a href="first-program.html">الفصل الأول</a> مع <code>println!</code>: أمر ينتهي بعلامة <code>!</code>.</p>
+<p>الماكرو (macro) عرفته في <a href="first-program.html">الفصل الأول</a> مع <code dir="ltr">println!</code>: أمر ينتهي بعلامة <code dir="ltr">!</code>.</p>
 <p>هذا ملف كامل. فيه دالة الجمع، ثم اختباران لها. اقرأه الآن، ثم سنمشي عليه سطرًا سطرًا.</p>
 
 <figure class="code" id="block-70-test-basic">
@@ -146,23 +146,23 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </figure>
 
 <ol>
-  <li>الدالة <code>add</code> تجمع عددين وتعيد الناتج. هذا ما نريد أن نتأكد منه.</li>
-  <li>السطران <code>#[cfg(test)]</code> ثم <code>mod tests</code> يجمعان الاختبارات في مكان واحد. شرحهما في الدرس <a href="#place">الخامس</a>.</li>
-  <li>السطر <code>use super::*;</code> يجلب أسماء الملف الأب، فتستطيع الاختبارات أن تنادي <code>add</code>.</li>
-  <li>الاختبار الأول ينادي <code>add(2, 3)</code>. الناتج 5، والمتوقّع 5، فينجح.</li>
-  <li>الاختبار الثاني ينادي <code>add(-2, -3)</code>. الناتج سالب 5، والمتوقّع سالب 5، فينجح أيضًا.</li>
+  <li>الدالة <code dir="ltr">add</code> تجمع عددين وتعيد الناتج. هذا ما نريد أن نتأكد منه.</li>
+  <li>السطران <code dir="ltr">#[cfg(test)]</code> ثم <code dir="ltr">mod tests</code> يجمعان الاختبارات في مكان واحد. شرحهما في الدرس <a href="#place">الخامس</a>.</li>
+  <li>السطر <code dir="ltr">use super::*;</code> يجلب أسماء الملف الأب، فتستطيع الاختبارات أن تنادي <code dir="ltr">add</code>.</li>
+  <li>الاختبار الأول ينادي <code dir="ltr">add(2, 3)</code>. الناتج 5، والمتوقّع 5، فينجح.</li>
+  <li>الاختبار الثاني ينادي <code dir="ltr">add(-2, -3)</code>. الناتج سالب 5، والمتوقّع سالب 5، فينجح أيضًا.</li>
 </ol>
 
-<p>انظر إلى المخرجات. السطر الأول يقول: أشغّل اختبارين. ثم يظهر اسم كل اختبار، وبعده <code>ok</code>.</p>
-<p>كلمة <code>ok</code> هنا معناها: نجح. والسطر الأخير يقول: نجح 2، وفشل 0.</p>
-<p>لم نكتب <code>println!</code> داخل الاختبار. المشغّل هو من طبع الأسماء والنتائج.</p>
+<p>انظر إلى المخرجات. السطر الأول يقول: أشغّل اختبارين. ثم يظهر اسم كل اختبار، وبعده <code dir="ltr">ok</code>.</p>
+<p>كلمة <code dir="ltr">ok</code> هنا معناها: نجح. والسطر الأخير يقول: نجح 2، وفشل 0.</p>
+<p>لم نكتب <code dir="ltr">println!</code> داخل الاختبار. المشغّل هو من طبع الأسماء والنتائج.</p>
 
 <div class="ask"><strong>سؤال:</strong> كيف أشغّل هذا الملف على جهازي؟</div>
-<p>حتى الآن شغّلت برامجك بـ <code>cargo run</code>. أمر <code>cargo test</code> يأتي في <a href="cargo.html">فصل cargo</a>.</p>
-<p>ملفات هذا الفصل تُترجم بالأمر <code>rustc --test</code>. احفظ الملف مثلًا باسم <code>add_test.rs</code>، ثم نفّذ أمرين:</p>
+<p>حتى الآن شغّلت برامجك بـ <code dir="ltr">cargo run</code>. أمر <code dir="ltr">cargo test</code> يأتي في <a href="cargo.html">فصل cargo</a>.</p>
+<p>ملفات هذا الفصل تُترجم بالأمر <code dir="ltr">rustc --test</code>. احفظ الملف مثلًا باسم <code dir="ltr">add_test.rs</code>، ثم نفّذ أمرين:</p>
 <pre class="snippet"><code>rustc --edition 2021 --test add_test.rs -o add_test
 ./add_test</code></pre>
-<p>الأمر الأول يبني برنامج الاختبارات. والثاني يشغّله. إن ظهر <code>ok</code> بجانب كل اسم، فقد نجحت. وإن ظهر <code>FAILED</code>، فقد فشل اختبار.</p>
+<p>الأمر الأول يبني برنامج الاختبارات. والثاني يشغّله. إن ظهر <code dir="ltr">ok</code> بجانب كل اسم، فقد نجحت. وإن ظهر <code dir="ltr">FAILED</code>، فقد فشل اختبار.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
@@ -170,22 +170,22 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: كم اختبارًا يشغّل الملف في <a class="ref-block" href="#block-70-test-basic">(انظر الكتلة <code>code/tests/70-test-basic.rs</code>&#8288;)</a>، ولماذا هذا العدد؟</p>
+  <p class="q">توقّع: كم اختبارًا يشغّل الملف في <a class="ref-block" href="#block-70-test-basic">(انظر الكتلة <code dir="ltr">code/tests/70-test-basic.rs</code>&#8288;)</a>، ولماذا هذا العدد؟</p>
   <details>
-    <summary>اختبار واحد، لأن الدالة <code>add</code> واحدة.</summary>
-    <p>لا. عدد الاختبارات هو عدد الدوال التي فوقها <code>#[test]</code>، لا عدد الدوال التي نفحصها.</p>
+    <summary>اختبار واحد، لأن الدالة <code dir="ltr">add</code> واحدة.</summary>
+    <p>لا. عدد الاختبارات هو عدد الدوال التي فوقها <code dir="ltr">#[test]</code>، لا عدد الدوال التي نفحصها.</p>
   </details>
   <details>
-    <summary>اختباران، لأن في الملف دالتين عليهما <code>#[test]</code>.</summary>
+    <summary>اختباران، لأن في الملف دالتين عليهما <code dir="ltr">#[test]</code>.</summary>
     <p>نعم. الأولى تفحص جمع عددين موجبين، والثانية تفحص جمع عددين سالبين.</p>
   </details>
   <details>
-    <summary>ثلاثة، لأن <code>main</code> تُحسب اختبارًا أيضًا.</summary>
-    <p>لا. في هذا الملف لا توجد <code>main</code>. وحتى لو وُجدت، فالمشغّل يعدّ دوال <code>#[test]</code> فقط.</p>
+    <summary>ثلاثة، لأن <code dir="ltr">main</code> تُحسب اختبارًا أيضًا.</summary>
+    <p>لا. في هذا الملف لا توجد <code dir="ltr">main</code>. وحتى لو وُجدت، فالمشغّل يعدّ دوال <code dir="ltr">#[test]</code> فقط.</p>
   </details>
 </div>
 
-<h2 id="assert">3. أداتا التحقق: assert ثم assert_eq<a class="anchor" href="#assert" aria-hidden="true">#</a></h2>
+<h2 id="assert">القسم 3. أداتا التحقق: assert ثم assert_eq<a class="anchor" href="#assert" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب التحقق، ولماذا يعرض أحدهما الرقمين عند الفشل.</p>
 
 <p>داخل الاختبار تحتاج جملة تقول: هذا يجب أن يكون صحيحًا. إن لم يكن، يفشل الاختبار.</p>
@@ -195,31 +195,31 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 assert_eq!(add(2, 3), 5);</code></pre>
 
 <div class="two">
-  <div><b><code>assert!</code></b><span>يأخذ شرطًا. إن كان <code>true</code> يمضي. وإن كان <code>false</code> يفشل الاختبار.</span></div>
-  <div><b><code>assert_eq!</code></b><span>يأخذ قيمتين. يفشل إن اختلفتا، ويعرض القيمتين معًا.</span></div>
+  <div><b><code dir="ltr">assert!</code></b><span>يأخذ شرطًا. إن كان <code dir="ltr">true</code> يمضي. وإن كان <code dir="ltr">false</code> يفشل الاختبار.</span></div>
+  <div><b><code dir="ltr">assert_eq!</code></b><span>يأخذ قيمتين. يفشل إن اختلفتا، ويعرض القيمتين معًا.</span></div>
 </div>
 
-<p>في السطر الأول الشرط هو <code>add(2, 3) == 5</code>. العلامة <code>==</code> سؤال: هل الطرفان متساويان؟</p>
-<p>في السطر الثاني لا تكتب <code>==</code>. الماكرو نفسه يقارن القيمة الأولى بالقيمة الثانية.</p>
+<p>في السطر الأول الشرط هو <code dir="ltr">add(2, 3) == 5</code>. العلامة <code dir="ltr">==</code> سؤال: هل الطرفان متساويان؟</p>
+<p>في السطر الثاني لا تكتب <code dir="ltr">==</code>. الماكرو نفسه يقارن القيمة الأولى بالقيمة الثانية.</p>
 <p>القيمة الأولى هي ما أعادته الدالة. والقيمة الثانية هي ما تتوقّعه أنت.</p>
 
 <div class="ask"><strong>سؤال:</strong> ماذا أرى إن كتبت التوقّع 6 بدل 5؟</div>
-<p>يفشل الاختبار. ومع <code>assert_eq!</code> تظهر كلمتان: <code>left</code>، ثم <code>right</code>.</p>
-<p><code>left</code> معناها اليسار، وهي القيمة التي جاءت من الدالة: 5. أما <code>right</code> فمعناها اليمين، وهي ما توقّعته: 6.</p>
-<p>أما <code>assert!</code> فيقول فقط إن الشرط فشل، ولا يعرض الرقمين. لذلك يكون <code>assert_eq!</code> أوضح حين تقارن ناتجًا.</p>
+<p>يفشل الاختبار. ومع <code dir="ltr">assert_eq!</code> تظهر كلمتان: <code dir="ltr">left</code>، ثم <code dir="ltr">right</code>.</p>
+<p><code dir="ltr">left</code> معناها اليسار، وهي القيمة التي جاءت من الدالة: 5. أما <code dir="ltr">right</code> فمعناها اليمين، وهي ما توقّعته: 6.</p>
+<p>أما <code dir="ltr">assert!</code> فيقول فقط إن الشرط فشل، ولا يعرض الرقمين. لذلك يكون <code dir="ltr">assert_eq!</code> أوضح حين تقارن ناتجًا.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>حين تقارن قيمتين، استخدم <code>assert_eq!</code>. وحين تفحص شرطًا ليس مقارنة مباشرة، استخدم <code>assert!</code>.</p>
+  <p>حين تقارن قيمتين، استخدم <code dir="ltr">assert_eq!</code>. وحين تفحص شرطًا ليس مقارنة مباشرة، استخدم <code dir="ltr">assert!</code>.</p>
 </div>
 
-<p>في الملف الأول استُخدم <code>assert_eq!</code> في الاختبارين، فيظهر الرقمان إن فشل أحدهما.</p>
+<p>في الملف الأول استُخدم <code dir="ltr">assert_eq!</code> في الاختبارين، فيظهر الرقمان إن فشل أحدهما.</p>
 
 <div class="predict" data-kind="concept" data-value="none">
-  <p class="q">الملف المعروض يتوقع أن <code>add(2, 3)</code> تساوي 5، فينجح. توقّع: ماذا يحدث لو صار المتوقع 6؟ <a class="ref-block" href="#block-70-test-basic">(انظر الكتلة <code>code/tests/70-test-basic.rs</code>&#8288;)</a></p>
+  <p class="q">الملف المعروض يتوقع أن <code dir="ltr">add(2, 3)</code> تساوي 5، فينجح. توقّع: ماذا يحدث لو صار المتوقع 6؟ <a class="ref-block" href="#block-70-test-basic">(انظر الكتلة <code dir="ltr">code/tests/70-test-basic.rs</code>&#8288;)</a></p>
   <details>
     <summary>يفشل، ويعرض القيمة التي جاءت والقيمة المتوقّعة.</summary>
-    <p>نعم. الدالة تعيد 5، والاختبار طلب 6. <code>assert_eq!</code> يعرض الرقمين، فتعرف أين الخلاف.</p>
+    <p>نعم. الدالة تعيد 5، والاختبار طلب 6. <code dir="ltr">assert_eq!</code> يعرض الرقمين، فتعرف أين الخلاف.</p>
   </details>
   <details>
     <summary>ينجح، لأن البرنامج لم ينهر.</summary>
@@ -227,17 +227,17 @@ assert_eq!(add(2, 3), 5);</code></pre>
   </details>
   <details>
     <summary>يرفض المترجم الملف، لأن 2 و 3 ليستا 6.</summary>
-    <p>لا. المترجم لا يحسب <code>add(2, 3)</code> وقت الترجمة. المقارنة تحدث حين يعمل الاختبار.</p>
+    <p>لا. المترجم لا يحسب <code dir="ltr">add(2, 3)</code> وقت الترجمة. المقارنة تحدث حين يعمل الاختبار.</p>
   </details>
 </div>
 
-<h2 id="panic">4. اختبار ينتظر panic<a class="anchor" href="#panic" aria-hidden="true">#</a></h2>
+<h2 id="panic">القسم 4. اختبار ينتظر panic<a class="anchor" href="#panic" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تختبر أن دالة تتوقف حين يجب أن تتوقف.</p>
 
-<p>القسمة على صفر ليست ناتجًا نعيده. هي طلب لا معنى له. بعض الدوال تتوقف عند مثل هذا الطلب بـ <code>panic</code>.</p>
-<p>إن كتبت اختبارًا عاديًا ونادت الدالة <code>panic</code>، يفشل الاختبار لأن البرنامج توقف.</p>
-<p>لكن هنا التوقف هو السلوك الصحيح. لذلك نحتاج علامة تقول: هذا الاختبار ينجح إن حدث <code>panic</code>.</p>
-<p>العلامة هي <code>#[should_panic]</code>. معناها: يجب أن يحدث <code>panic</code>.</p>
+<p>القسمة على صفر ليست ناتجًا نعيده. هي طلب لا معنى له. بعض الدوال تتوقف عند مثل هذا الطلب بـ <code dir="ltr">panic</code>.</p>
+<p>إن كتبت اختبارًا عاديًا ونادت الدالة <code dir="ltr">panic</code>، يفشل الاختبار لأن البرنامج توقف.</p>
+<p>لكن هنا التوقف هو السلوك الصحيح. لذلك نحتاج علامة تقول: هذا الاختبار ينجح إن حدث <code dir="ltr">panic</code>.</p>
+<p>العلامة هي <code dir="ltr">#[should_panic]</code>. معناها: يجب أن يحدث <code dir="ltr">panic</code>.</p>
 
 <pre class="snippet"><code>#[test]
 #[should_panic]
@@ -249,8 +249,8 @@ fn panics_on_zero() {
 
 <pre class="snippet"><code>#[should_panic(expected = "لا قسمة على صفر")]</code></pre>
 
-<p><code>expected</code> معناها: المتوقّع. هنا نطلب أن تحتوي رسالة الـ <code>panic</code> هذا النص.</p>
-<p>إن حدث <code>panic</code> برسالة أخرى، يفشل الاختبار. هذا يمنع نجاحًا كاذبًا: توقف لسبب غير الذي تقصده.</p>
+<p><code dir="ltr">expected</code> معناها: المتوقّع. هنا نطلب أن تحتوي رسالة الـ <code dir="ltr">panic</code> هذا النص.</p>
+<p>إن حدث <code dir="ltr">panic</code> برسالة أخرى، يفشل الاختبار. هذا يمنع نجاحًا كاذبًا: توقف لسبب غير الذي تقصده.</p>
 
 <figure class="code" id="block-71-test-should-panic">
   <div class="code__bar"><span class="code__name">code/tests/71-test-should-panic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -285,23 +285,23 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </figure>
 
 <ol>
-  <li>الدالة <code>divide</code> تفحص القاسم. إن كان صفرًا، تنادي <code>panic</code> برسالة عربية.</li>
-  <li>إن لم يكن صفرًا، تعيد حاصل القسمة. <code>divide(10, 2)</code> تعيد 5، وهذا ما يفحصه الاختبار الأول.</li>
-  <li>الاختبار الثاني عليه علامتان: <code>#[test]</code> ثم <code>#[should_panic]</code> مع النص المتوقّع.</li>
-  <li>ينادي <code>divide(1, 0)</code>. يحدث <code>panic</code>، والرسالة تحتوي النص، فينجح الاختبار.</li>
+  <li>الدالة <code dir="ltr">divide</code> تفحص القاسم. إن كان صفرًا، تنادي <code dir="ltr">panic</code> برسالة عربية.</li>
+  <li>إن لم يكن صفرًا، تعيد حاصل القسمة. <code dir="ltr">divide(10, 2)</code> تعيد 5، وهذا ما يفحصه الاختبار الأول.</li>
+  <li>الاختبار الثاني عليه علامتان: <code dir="ltr">#[test]</code> ثم <code dir="ltr">#[should_panic]</code> مع النص المتوقّع.</li>
+  <li>ينادي <code dir="ltr">divide(1, 0)</code>. يحدث <code dir="ltr">panic</code>، والرسالة تحتوي النص، فينجح الاختبار.</li>
 </ol>
 
-<p>في المخرجات يظهر بجانب الاسم: <code>should panic ... ok</code>. معناها: كان مطلوبًا أن يحدث <code>panic</code>، وقد حدث.</p>
+<p>في المخرجات يظهر بجانب الاسم: <code dir="ltr">should panic ... ok</code>. معناها: كان مطلوبًا أن يحدث <code dir="ltr">panic</code>، وقد حدث.</p>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>إن نسيت <code>#[should_panic]</code>، ثم حدث <code>panic</code>، يفشل الاختبار. الأداة تظن أن التوقف خطأ، لأنك لم تخبرها أنه مقصود.</p>
+  <p>إن نسيت <code dir="ltr">#[should_panic]</code>، ثم حدث <code dir="ltr">panic</code>، يفشل الاختبار. الأداة تظن أن التوقف خطأ، لأنك لم تخبرها أنه مقصود.</p>
 </div>
 
-<div class="ask"><strong>سؤال:</strong> ماذا لو لم يحدث <code>panic</code> أصلًا؟</div>
+<div class="ask"><strong>سؤال:</strong> ماذا لو لم يحدث <code dir="ltr">panic</code> أصلًا؟</div>
 <p>يفشل الاختبار أيضًا. العلامة تطلب التوقف. إن أكملت الدالة عملها بهدوء، فالسلوك ليس ما طلبته.</p>
 
-<h2 id="place">5. أين تُكتب الاختبارات<a class="anchor" href="#place" aria-hidden="true">#</a></h2>
+<h2 id="place">القسم 5. أين تُكتب الاختبارات<a class="anchor" href="#place" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا توضع الاختبارات داخل وحدة خاصة، ولماذا لا تدخل البرنامج الذي يشغّله المستخدم.</p>
 
 <p>لو بقيت دوال الاختبار داخل البرنامج دائمًا، لحملها المستخدم معه بلا حاجة.</p>
@@ -313,28 +313,28 @@ mod tests {
 }</code></pre>
 
 <ol>
-  <li><code>cfg</code> اختصار configuration، أي إعداد الترجمة. هنا الإعداد اسمه <code>test</code>.</li>
-  <li><code>#[cfg(test)]</code> معناها: أدخل ما بعدي فقط حين نبني الاختبارات.</li>
-  <li><code>mod tests</code> وحدة اسمها <code>tests</code>. الاسم شائع، ويمكنك اختيار غيره.</li>
-  <li><code>use super::*;</code> تجلب أسماء الوحدة الأب. <code>super</code> تعني الأب، كما في <a href="modules.html">فصل الوحدات</a>.</li>
-  <li>النجمة <code>*</code> معناها: كل الأسماء المتاحة من هناك، ومنها <code>add</code>.</li>
+  <li><code dir="ltr">cfg</code> اختصار configuration، أي إعداد الترجمة. هنا الإعداد اسمه <code dir="ltr">test</code>.</li>
+  <li><code dir="ltr">#[cfg(test)]</code> معناها: أدخل ما بعدي فقط حين نبني الاختبارات.</li>
+  <li><code dir="ltr">mod tests</code> وحدة اسمها <code dir="ltr">tests</code>. الاسم شائع، ويمكنك اختيار غيره.</li>
+  <li><code dir="ltr">use super::*;</code> تجلب أسماء الوحدة الأب. <code dir="ltr">super</code> تعني الأب، كما في <a href="modules.html">فصل الوحدات</a>.</li>
+  <li>النجمة <code dir="ltr">*</code> معناها: كل الأسماء المتاحة من هناك، ومنها <code dir="ltr">add</code>.</li>
 </ol>
 
-<p>حين تشغّل البرنامج تشغيلًا عاديًا، لا تُترجم وحدة <code>tests</code>. المستخدم لا يحمل دوال الفحص.</p>
-<p>وحين تبني بوضع الاختبار، تُترجم الوحدة، ويعمل المشغّل كل دالة عليها <code>#[test]</code>.</p>
+<p>حين تشغّل البرنامج تشغيلًا عاديًا، لا تُترجم وحدة <code dir="ltr">tests</code>. المستخدم لا يحمل دوال الفحص.</p>
+<p>وحين تبني بوضع الاختبار، تُترجم الوحدة، ويعمل المشغّل كل دالة عليها <code dir="ltr">#[test]</code>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>ضع اختبارات الملف في <code>mod tests</code>، وفوقها <code>#[cfg(test)]</code>، حتى لا تدخل برنامج المستخدم.</p>
+  <p>ضع اختبارات الملف في <code dir="ltr">mod tests</code>، وفوقها <code dir="ltr">#[cfg(test)]</code>، حتى لا تدخل برنامج المستخدم.</p>
 </div>
 
 <p>كل اختبار دالة مستقلة. نجاح واحد لا يعتمد على أن يعمل الآخر قبله.</p>
-<p>والاختبار داخل الوحدة الابن يرى الدوال الخاصة في الملف. لا تحتاج أن تعلن <code>add</code> بـ <code>pub</code> حتى تفحصها.</p>
+<p>والاختبار داخل الوحدة الابن يرى الدوال الخاصة في الملف. لا تحتاج أن تعلن <code dir="ltr">add</code> بـ <code dir="ltr">pub</code> حتى تفحصها.</p>
 
-<div class="ask"><strong>سؤال:</strong> لماذا نرى في المخرجات أسماء مثل <code>tests::adds_two_numbers</code>؟</div>
-<p>لأن الدالة داخل وحدة اسمها <code>tests</code>. المسار يذكر الوحدة، ثم اسم الدالة، كما تعلّمت في المسارات.</p>
+<div class="ask"><strong>سؤال:</strong> لماذا نرى في المخرجات أسماء مثل <code dir="ltr">tests::adds_two_numbers</code>؟</div>
+<p>لأن الدالة داخل وحدة اسمها <code dir="ltr">tests</code>. المسار يذكر الوحدة، ثم اسم الدالة، كما تعلّمت في المسارات.</p>
 
-<h2 id="what">6. ماذا تختبر<a class="anchor" href="#what" aria-hidden="true">#</a></h2>
+<h2 id="what">القسم 6. ماذا تختبر<a class="anchor" href="#what" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ما يستحق اختبارًا، وما الذي يجعل الاختبار عبئًا.</p>
 
 <p>تخيّل دالة تبحث عن كلمة في نص. يهمّك ناتجها: هل وجدت الكلمة؟ هل أعادت قائمة فارغة؟</p>
@@ -343,7 +343,7 @@ mod tests {
 
 <div class="two">
   <div><b>اختبار مفيد</b><span>بحث عن كلمة غير موجودة يعيد قائمة فارغة.</span></div>
-  <div><b>اختبار هشّ</b><span>الدالة تستخدم حلقة <code>for</code> واحدة. هذا يصف الداخل، لا الناتج.</span></div>
+  <div><b>اختبار هشّ</b><span>الدالة تستخدم حلقة <code dir="ltr">for</code> واحدة. هذا يصف الداخل، لا الناتج.</span></div>
 </div>
 
 <p>الحالة الحدّية حالة عند الطرف: صفر، أو نص فارغ، أو قائمة بلا عناصر. الأخطاء تختبئ هناك كثيرًا.</p>
@@ -354,17 +354,17 @@ mod tests {
   <p>كتابة اختبار يكرر الكود نفسه حرفيًا. إن أخطأ الاثنان بالطريقة نفسها، ينجح الاختبار ويبقى الخطأ.</p>
 </div>
 
-<h2 id="exercises">7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<h2 id="exercises">القسم 7. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> خمسة تمارين، من قراءة المخرجات إلى كتابة اختبار لدالتك.</p>
 
-<p>حاول أولًا دون أن تفتح الحلول. سمِّ الملف مثلًا <code>tests.rs</code>، ثم شغّله بـ <code>rustc --test</code>.</p>
+<p>حاول أولًا دون أن تفتح الحلول. سمِّ الملف مثلًا <code dir="ltr">tests.rs</code>، ثم شغّله بـ <code dir="ltr">rustc --test</code>.</p>
 
 <ol class="ladder">
   <li><b>توقّع</b><span>كم اختبارًا يشغّل الملف الأول، ولماذا هذا العدد؟</span></li>
-  <li><b>اشرح</b><span>لماذا لا تظهر دوال <code>mod tests</code> في البرنامج الذي يشغّله المستخدم؟ أجب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>اختبار يتوقّع أن <code>add(2, 3)</code> تساوي 6. أصلح التوقّع أو الدالة، وقل لماذا اخترت.</span></li>
-  <li><b>عدّل</b><span>أضف إلى الملف الأول اختبارًا يتأكد أن <code>add(0, 0)</code> تعيد 0. وأضف اختبارًا يتأكد أن <code>add(5, -2)</code> تعيد 3. يجب أن ينجح الجميع.</span></li>
-  <li><b>ابنِ</b><span>اكتب دالة <code>first_word</code> تأخذ نصًا وتعيد أول كلمة. اختبر ثلاث حالات: جملة من كلمتين، وكلمة واحدة، ونص فارغ. في الفراغ يجب أن تعيد الدالة <code>None</code>.</span></li>
+  <li><b>اشرح</b><span>لماذا لا تظهر دوال <code dir="ltr">mod tests</code> في البرنامج الذي يشغّله المستخدم؟ أجب بجملة من عندك.</span></li>
+  <li><b>أصلح</b><span>اختبار يتوقّع أن <code dir="ltr">add(2, 3)</code> تساوي 6. أصلح التوقّع أو الدالة، وقل لماذا اخترت.</span></li>
+  <li><b>عدّل</b><span>أضف إلى الملف الأول اختبارًا يتأكد أن <code dir="ltr">add(0, 0)</code> تعيد 0. وأضف اختبارًا يتأكد أن <code dir="ltr">add(5, -2)</code> تعيد 3. يجب أن ينجح الجميع.</span></li>
+  <li><b>ابنِ</b><span>اكتب دالة <code dir="ltr">first_word</code> تأخذ نصًا وتعيد أول كلمة. اختبر ثلاث حالات: جملة من كلمتين، وكلمة واحدة، ونص فارغ. في الفراغ يجب أن تعيد الدالة <code dir="ltr">None</code>.</span></li>
 </ol>
 
 <details class="hint">
@@ -373,33 +373,33 @@ mod tests {
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: ما نوع النتيجة؟</summary>
-  <p>النوع <code>Option&lt;&amp;str&gt;</code> من <a href="enums.html">فصل enum</a> يعبّر عن الحالتين: <code>Some</code> إن وُجدت كلمة، و <code>None</code> إن لم توجد.</p>
+  <p>النوع <code dir="ltr">Option&lt;&amp;str&gt;</code> من <a href="enums.html">فصل enum</a> يعبّر عن الحالتين: <code dir="ltr">Some</code> إن وُجدت كلمة، و <code dir="ltr">None</code> إن لم توجد.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول</summary>
-  <p>يشغّل اختبارين. في الملف دالتان، وفوق كل منهما <code>#[test]</code>.</p>
+  <p>يشغّل اختبارين. في الملف دالتان، وفوق كل منهما <code dir="ltr">#[test]</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
-  <p>لأن فوق الوحدة <code>#[cfg(test)]</code>. هذا الجزء يُترجم في وضع الاختبار فقط، فلا يدخل برنامج المستخدم.</p>
+  <p>لأن فوق الوحدة <code dir="ltr">#[cfg(test)]</code>. هذا الجزء يُترجم في وضع الاختبار فقط، فلا يدخل برنامج المستخدم.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>الدالة صحيحة: <code>add(2, 3)</code> تعيد 5. الخطأ في التوقّع. غيّر 6 إلى 5، فيصير التحقق <code>assert_eq!(add(2, 3), 5);</code>.</p>
+  <p>الدالة صحيحة: <code dir="ltr">add(2, 3)</code> تعيد 5. الخطأ في التوقّع. غيّر 6 إلى 5، فيصير التحقق <code dir="ltr">assert_eq!(add(2, 3), 5);</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p>أضف داخل <code>mod tests</code> دالتين جديدتين، فوق كل منهما <code>#[test]</code>.</p>
-  <p>الأولى: <code>assert_eq!(add(0, 0), 0);</code></p>
-  <p>والثانية: <code>assert_eq!(add(5, -2), 3);</code></p>
+  <p>أضف داخل <code dir="ltr">mod tests</code> دالتين جديدتين، فوق كل منهما <code dir="ltr">#[test]</code>.</p>
+  <p>الأولى: <code dir="ltr">assert_eq!(add(0, 0), 0);</code></p>
+  <p>والثانية: <code dir="ltr">assert_eq!(add(5, -2), 3);</code></p>
 </details>
 <details class="hint">
   <summary>حل التمرين الخامس</summary>
-  <p>هذا حل يعمل مع الحالات الثلاث. <code>split_whitespace</code> تفصل الكلمات عند الفراغ، و <code>next</code> تأخذ الأولى.</p>
+  <p>هذا حل يعمل مع الحالات الثلاث. <code dir="ltr">split_whitespace</code> تفصل الكلمات عند الفراغ، و <code dir="ltr">next</code> تأخذ الأولى.</p>
   <pre class="snippet"><code>fn first_word(text: &amp;str) -&gt; Option&lt;&amp;str&gt; {
     text.split_whitespace().next()
 }</code></pre>
-  <p><code>next</code> هنا تأخذ أول كلمة. سنشرح المرور على العناصر واحدًا واحدًا في فصل لاحق.</p>
+  <p><code dir="ltr">next</code> هنا تأخذ أول كلمة. سنشرح المرور على العناصر واحدًا واحدًا في فصل لاحق.</p>
   <p>ثم ثلاثة اختبارات بهذه الأسطر:</p>
   <pre class="snippet"><code>assert_eq!(first_word("hello rust"), Some("hello"));
 assert_eq!(first_word("hello"), Some("hello"));
@@ -409,19 +409,19 @@ assert_eq!(first_word(""), None);</code></pre>
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>اكتب دالة تبحث عن كلمة في نص، أو انتظر دالة البحث في الفصل القادم. اكتب لها ثلاثة اختبارات: كلمة موجودة، وكلمة غير موجودة، ونص فارغ.</p>
-  <p>ثم اكتب دالة تنادي <code>panic</code> على مدخل خاطئ، واختبارًا عليه <code>#[should_panic]</code> مع جزء من رسالة الـ <code>panic</code>.</p>
-  <p>إن نسيت مكان <code>mod tests</code>، فارجع إلى الدرس <a href="#place">الخامس</a> ثم أكمل. الرجوع إلى الدرس ليس غشًّا.</p>
+  <p>ثم اكتب دالة تنادي <code dir="ltr">panic</code> على مدخل خاطئ، واختبارًا عليه <code dir="ltr">#[should_panic]</code> مع جزء من رسالة الـ <code dir="ltr">panic</code>.</p>
+  <p>إن نسيت مكان <code dir="ltr">mod tests</code>، فارجع إلى الدرس <a href="#place">الخامس</a> ثم أكمل. الرجوع إلى الدرس ليس غشًّا.</p>
 </div>
 
-<h2 id="summary">8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<h2 id="summary">القسم 8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> جمل قصيرة تحمل الفصل كله.</p>
 
 <ol class="rules">
   <li><b>الاختبار تجربة مكتوبة.</b><span>يعيد الحاسوب تشغيلها، ويقارن الناتج بما تتوقّعه.</span></li>
-  <li><b><code>#[test]</code> تعلّم دالة الاختبار.</b><span>والمشغّل يطبع اسمها ونتيجتها.</span></li>
-  <li><b><code>assert_eq!</code> يقارن قيمتين.</b><span>وعند الفشل يعرض ما جاء وما توقّعته.</span></li>
-  <li><b><code>#[should_panic]</code> يطلب توقفًا مقصودًا.</b><span>وينجح الاختبار إن حدث <code>panic</code>.</span></li>
-  <li><b><code>#[cfg(test)]</code> يخفي الاختبارات عن المستخدم.</b><span>تبقى في الملف، ولا تدخل البرنامج العادي.</span></li>
+  <li><b><code dir="ltr">#[test]</code> تعلّم دالة الاختبار.</b><span>والمشغّل يطبع اسمها ونتيجتها.</span></li>
+  <li><b><code dir="ltr">assert_eq!</code> يقارن قيمتين.</b><span>وعند الفشل يعرض ما جاء وما توقّعته.</span></li>
+  <li><b><code dir="ltr">#[should_panic]</code> يطلب توقفًا مقصودًا.</b><span>وينجح الاختبار إن حدث <code dir="ltr">panic</code>.</span></li>
+  <li><b><code dir="ltr">#[cfg(test)]</code> يخفي الاختبارات عن المستخدم.</b><span>تبقى في الملف، ولا تدخل البرنامج العادي.</span></li>
 </ol>
 
 <p>في الفصل القادم نبني برنامجًا صغيرًا قطعة قطعة: أداة تبحث عن كلمة في نص. الاختبارات التي تعلّمتها هنا تحرس تلك القطع. <a href="project.html">مشروع صغير</a>.</p>

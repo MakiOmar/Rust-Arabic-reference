@@ -70,16 +70,16 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج من <a href="variables.html">فصل المتغيّرات</a> أن <code>let mut</code> تسمح بتغيير القيمة، وأن <code>bool</code> قيمة منطقية: <code>true</code> أو <code>false</code>.</p>
-  <p>وتحتاج من <a href="functions.html">فصل الدوال</a> أن الكتلة ما بين <code>{</code>، <code>}</code>، وأن آخر تعبير فيها يعطي قيمة.</p>
+  <p>تحتاج من <a href="variables.html">فصل المتغيّرات</a> أن <code dir="ltr">let mut</code> تسمح بتغيير القيمة، وأن <code dir="ltr">bool</code> قيمة منطقية: <code dir="ltr">true</code> أو <code dir="ltr">false</code>.</p>
+  <p>وتحتاج من <a href="functions.html">فصل الدوال</a> أن الكتلة ما بين <code dir="ltr">{</code>، <code dir="ltr">}</code>، وأن آخر تعبير فيها يعطي قيمة.</p>
 </div>
 
-<h2 id="if">1. الشرط: إن وإلا<a class="anchor" href="#if" aria-hidden="true">#</a></h2>
+<h2 id="if">القسم 1. الشرط: إن وإلا<a class="anchor" href="#if" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب شرطًا، وما النوع الوحيد الذي يقبله الشرط، وكيف تفرّق بين فرعين.</p>
 
 <p>تخيّل برنامجًا يطبع «زوجي» أو «فردي» حسب العدد. لا يكفي سطر طباعة واحد، لأن النتيجة تتغيّر مع العدد.</p>
 <p>تحتاج أن يسأل البرنامج سؤالًا، ثم يختار طريقًا. هذا هو الشرط.</p>
-<p>الشرط (condition) سؤال جوابه نعم أو لا. <b>في Rust جواب الشرط قيمة منطقية فقط: <code>true</code> أو <code>false</code>.</b> ورأيت النوع <code>bool</code> في فصل المتغيّرات.</p>
+<p>الشرط (condition) سؤال جوابه نعم أو لا. <b>في Rust جواب الشرط قيمة منطقية فقط: <code dir="ltr">true</code> أو <code dir="ltr">false</code>.</b> ورأيت النوع <code dir="ltr">bool</code> في فصل المتغيّرات.</p>
 
 <p>المقارنة تصنع هذا الجواب. وهذه أشهر علاماتها:</p>
 
@@ -89,18 +89,18 @@
     <tr><th>العلامة</th><th>معناها</th><th>مثال، ونتيجته</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>==</code></td><td>هل الطرفان متساويان؟</td><td><code>7 == 7</code> تعطي <code>true</code></td></tr>
-    <tr><td><code>!=</code></td><td>هل الطرفان مختلفان؟</td><td><code>7 != 2</code> تعطي <code>true</code></td></tr>
-    <tr><td><code>&gt;</code></td><td>هل الأيسر أكبر؟</td><td><code>7 &gt; 5</code> تعطي <code>true</code></td></tr>
-    <tr><td><code>&lt;</code></td><td>هل الأيسر أصغر؟</td><td><code>7 &lt; 5</code> تعطي <code>false</code></td></tr>
-    <tr><td><code>&gt;=</code></td><td>أكبر أو يساوي</td><td><code>7 &gt;= 7</code> تعطي <code>true</code></td></tr>
-    <tr><td><code>&lt;=</code></td><td>أصغر أو يساوي</td><td><code>5 &lt;= 7</code> تعطي <code>true</code></td></tr>
+    <tr><td><code dir="ltr">==</code></td><td>هل الطرفان متساويان؟</td><td><code dir="ltr">7 == 7</code> تعطي <code dir="ltr">true</code></td></tr>
+    <tr><td><code dir="ltr">!=</code></td><td>هل الطرفان مختلفان؟</td><td><code dir="ltr">7 != 2</code> تعطي <code dir="ltr">true</code></td></tr>
+    <tr><td><code dir="ltr">&gt;</code></td><td>هل الأيسر أكبر؟</td><td><code dir="ltr">7 &gt; 5</code> تعطي <code dir="ltr">true</code></td></tr>
+    <tr><td><code dir="ltr">&lt;</code></td><td>هل الأيسر أصغر؟</td><td><code dir="ltr">7 &lt; 5</code> تعطي <code dir="ltr">false</code></td></tr>
+    <tr><td><code dir="ltr">&gt;=</code></td><td>أكبر أو يساوي</td><td><code dir="ltr">7 &gt;= 7</code> تعطي <code dir="ltr">true</code></td></tr>
+    <tr><td><code dir="ltr">&lt;=</code></td><td>أصغر أو يساوي</td><td><code dir="ltr">5 &lt;= 7</code> تعطي <code dir="ltr">true</code></td></tr>
   </tbody>
 </table>
 </div>
 
-<p>علامة <code>==</code> سؤال عن التساوي. وهي غير علامة <code>=</code> التي عرفتها مع <code>let</code>، فتلك تحفظ قيمة ولا تسأل.</p>
-<p>وعلامة <code>!=</code> هي <code>!</code> ثم <code>=</code>. وعلامة <code>&gt;=</code> هي <code>&gt;</code> ثم <code>=</code>، بلا مسافة بينهما.</p>
+<p>علامة <code dir="ltr">==</code> سؤال عن التساوي. وهي غير علامة <code dir="ltr">=</code> التي عرفتها مع <code dir="ltr">let</code>، فتلك تحفظ قيمة ولا تسأل.</p>
+<p>وعلامة <code dir="ltr">!=</code> هي <code dir="ltr">!</code> ثم <code dir="ltr">=</code>. وعلامة <code dir="ltr">&gt;=</code> هي <code dir="ltr">&gt;</code> ثم <code dir="ltr">=</code>، بلا مسافة بينهما.</p>
 
 <p>هذا برنامج يسأل عن عدد، ثم يطبع كلمة:</p>
 
@@ -122,14 +122,14 @@
 label = big</div>
 </figure>
 
-<p>النتيجة سطران: <code>odd</code> ثم <code>label = big</code>. سطر <code>label = big</code> يأتي من شرط يحفظ قيمة، وسنشرحه في الدرس التالي. هنا نقرأ الشرط الأول فقط.</p>
+<p>النتيجة سطران: <code dir="ltr">odd</code> ثم <code dir="ltr">label = big</code>. سطر <code dir="ltr">label = big</code> يأتي من شرط يحفظ قيمة، وسنشرحه في الدرس التالي. هنا نقرأ الشرط الأول فقط.</p>
 
-<p>العدد المحفوظ هو 7. والسؤال هو <code>number % 2 == 0</code>.</p>
+<p>العدد المحفوظ هو 7. والسؤال هو <code dir="ltr">number % 2 == 0</code>.</p>
 <ol>
-  <li>العلامة <code>%</code> تعطي باقي القسمة. 7 قسمة 2 يعطي باقيًا هو 1، لأن 6 تدخل في 7 ويبقى 1.</li>
-  <li>ثم تسأل <code>==</code>: هل هذا الباقي يساوي 0؟ الجواب <code>false</code>، لأن الباقي 1.</li>
-  <li>لأن الجواب <code>false</code>، لم يدخل البرنامج كتلة <code>if</code>، ودخل كتلة <code>else</code>.</li>
-  <li>لذلك طُبع <code>odd</code>، ومعناها «فردي». ولو كان العدد 8، لكان الباقي 0، ولطُبع <code>even</code>، أي «زوجي».</li>
+  <li>العلامة <code dir="ltr">%</code> تعطي باقي القسمة. 7 قسمة 2 يعطي باقيًا هو 1، لأن 6 تدخل في 7 ويبقى 1.</li>
+  <li>ثم تسأل <code dir="ltr">==</code>: هل هذا الباقي يساوي 0؟ الجواب <code dir="ltr">false</code>، لأن الباقي 1.</li>
+  <li>لأن الجواب <code dir="ltr">false</code>، لم يدخل البرنامج كتلة <code dir="ltr">if</code>، ودخل كتلة <code dir="ltr">else</code>.</li>
+  <li>لذلك طُبع <code dir="ltr">odd</code>، ومعناها «فردي». ولو كان العدد 8، لكان الباقي 0، ولطُبع <code dir="ltr">even</code>، أي «زوجي».</li>
 </ol>
 
 <p>اقرأ شكل الشرط:</p>
@@ -146,17 +146,17 @@ label = big</div>
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>if</code></td><td>إن كان الشرط صحيحًا، فنفّذ الكتلة التالية.</td></tr>
-    <tr><td><code>number % 2 == 0</code></td><td>الشرط نفسه. بلا أقواس حوله في Rust.</td></tr>
-    <tr><td><code>{ ... }</code></td><td>العمل الذي يتم إن صدق الشرط.</td></tr>
-    <tr><td><code>else</code></td><td>وإلا، أي إن لم يصدق الشرط.</td></tr>
+    <tr><td><code dir="ltr">if</code></td><td>إن كان الشرط صحيحًا، فنفّذ الكتلة التالية.</td></tr>
+    <tr><td><code dir="ltr">number % 2 == 0</code></td><td>الشرط نفسه. بلا أقواس حوله في Rust.</td></tr>
+    <tr><td><code dir="ltr">{ ... }</code></td><td>العمل الذي يتم إن صدق الشرط.</td></tr>
+    <tr><td><code dir="ltr">else</code></td><td>وإلا، أي إن لم يصدق الشرط.</td></tr>
   </tbody>
 </table>
 </div>
 
-<p>كتلة <code>else</code> اختيارية. إن حذفتها، ولم يصدق الشرط، فلن يحدث شيء من هذا الشرط، ويكمل البرنامج ما بعده.</p>
+<p>كتلة <code dir="ltr">else</code> اختيارية. إن حذفتها، ولم يصدق الشرط، فلن يحدث شيء من هذا الشرط، ويكمل البرنامج ما بعده.</p>
 
-<p>أحيانًا لا يكفي طريقان. قد تريد ثلاثة: العدد يساوي 7، أو هو أصغر، أو هو أكبر. عندها تكتب <code>else if</code> بين فرع <code>if</code> وفرع <code>else</code>:</p>
+<p>أحيانًا لا يكفي طريقان. قد تريد ثلاثة: العدد يساوي 7، أو هو أصغر، أو هو أكبر. عندها تكتب <code dir="ltr">else if</code> بين فرع <code dir="ltr">if</code> وفرع <code dir="ltr">else</code>:</p>
 
 <pre class="snippet"><code>let guess = 3;
 if guess == 7 {
@@ -167,57 +167,57 @@ if guess == 7 {
     println!("high");
 }</code></pre>
 
-<p>هنا قيمة <code>guess</code> هي 3. الشرط الأول <code>3 == 7</code> خطأ. والشرط الثاني <code>3 &lt; 7</code> صحيح، فيُطبع <code>low</code>، ولا يُفحص فرع <code>else</code>.</p>
-<p>البرنامج يفحص الشروط من أعلى. وأول شرط يصدق ينفّذ كتلته، ثم يترك الباقي. أما <code>else</code> الأخيرة فتعمل إن لم يصدق أي شرط قبلها.</p>
+<p>هنا قيمة <code dir="ltr">guess</code> هي 3. الشرط الأول <code dir="ltr">3 == 7</code> خطأ. والشرط الثاني <code dir="ltr">3 &lt; 7</code> صحيح، فيُطبع <code dir="ltr">low</code>، ولا يُفحص فرع <code dir="ltr">else</code>.</p>
+<p>البرنامج يفحص الشروط من أعلى. وأول شرط يصدق ينفّذ كتلته، ثم يترك الباقي. أما <code dir="ltr">else</code> الأخيرة فتعمل إن لم يصدق أي شرط قبلها.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>شرط <code>if</code> يجب أن يكون من نوع <code>bool</code>. والعدد وحده ليس شرطًا، حتى لو كان أكبر من صفر.</p>
+  <p>شرط <code dir="ltr">if</code> يجب أن يكون من نوع <code dir="ltr">bool</code>. والعدد وحده ليس شرطًا، حتى لو كان أكبر من صفر.</p>
 </div>
 
 <div class="predict" data-kind="concept" data-value="none">
-  <p class="q">توقّع: كتبت <code>if number</code> بدل مقارنة، و <code>number</code> عدد قيمته 7. ماذا يحدث؟</p>
+  <p class="q">توقّع: كتبت <code dir="ltr">if number</code> بدل مقارنة، و <code dir="ltr">number</code> عدد قيمته 7. ماذا يحدث؟</p>
   <details>
     <summary>يعمل، لأن العدد غير صفر فيُعامل على أنه نعم.</summary>
-    <p>لا. Rust لا تحوّل العدد إلى <code>true</code> أو <code>false</code> من نفسها. والشرط يطلب قيمة منطقية صريحة.</p>
+    <p>لا. Rust لا تحوّل العدد إلى <code dir="ltr">true</code> أو <code dir="ltr">false</code> من نفسها. والشرط يطلب قيمة منطقية صريحة.</p>
   </details>
   <details>
-    <summary>يرفض المترجم الملف، لأن الشرط ليس <code>bool</code>.</summary>
-    <p>نعم. المترجم يرى عددًا مكان الشرط، فيتوقف. اكتب مقارنة، مثل <code>number != 0</code>، إن كان هذا هو قصدك.</p>
+    <summary>يرفض المترجم الملف، لأن الشرط ليس <code dir="ltr">bool</code>.</summary>
+    <p>نعم. المترجم يرى عددًا مكان الشرط، فيتوقف. اكتب مقارنة، مثل <code dir="ltr">number != 0</code>، إن كان هذا هو قصدك.</p>
   </details>
   <details>
     <summary>يعمل فقط إذا كان العدد أكبر من صفر.</summary>
-    <p>لا. حجم العدد لا يغيّر نوعه. والعدد 7 يبقى عددًا، وليس <code>bool</code>.</p>
+    <p>لا. حجم العدد لا يغيّر نوعه. والعدد 7 يبقى عددًا، وليس <code dir="ltr">bool</code>.</p>
   </details>
 </div>
 
 <div class="note note--warn">
   <span class="note__label">غلطة شائعة</span>
-  <p>كتابة <code>if number = 7</code> لا تسأل عن التساوي. علامة واحدة للحفظ، وعلامتان للسؤال. والسؤال هنا يُكتب <code>number == 7</code>.</p>
+  <p>كتابة <code dir="ltr">if number = 7</code> لا تسأل عن التساوي. علامة واحدة للحفظ، وعلامتان للسؤال. والسؤال هنا يُكتب <code dir="ltr">number == 7</code>.</p>
 </div>
 
-<h2 id="if-expr">2. if تعبير يعطي قيمة<a class="anchor" href="#if-expr" aria-hidden="true">#</a></h2>
+<h2 id="if-expr">القسم 2. if تعبير يعطي قيمة<a class="anchor" href="#if-expr" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تأخذ قيمة من فرعين، ولماذا يجب أن يتفق الفرعان في النوع.</p>
 
 <p>في الدرس السابق طبع كل فرع كلمة. وأحيانًا لا تريد الطباعة فورًا. تريد أن تحفظ كلمة في اسم، ثم تطبعها لاحقًا.</p>
-<p>في فصل الدوال عرفت أن الكتلة تعبير، وأن آخر سطر فيها يعطي قيمة. كذلك <code>if</code> تعبير. <b>تستطيع أن تحفظ نتيجة <code>if</code> في متغيّر، إن أعطى الفرعان قيمة.</b></p>
+<p>في فصل الدوال عرفت أن الكتلة تعبير، وأن آخر سطر فيها يعطي قيمة. كذلك <code dir="ltr">if</code> تعبير. <b>تستطيع أن تحفظ نتيجة <code dir="ltr">if</code> في متغيّر، إن أعطى الفرعان قيمة.</b></p>
 
 <p>هذا السطر من البرنامج السابق:</p>
 
-<pre class="snippet"><code>let label = if number &gt; 5 { "big" } else { "small" };</code></pre>
+<pre class="snippet"><code dir="ltr">let label = if number &gt; 5 { "big" } else { "small" };</code></pre>
 
-<p>العدد <code>number</code> هو 7. والمقارنة <code>7 &gt; 5</code> تعطي <code>true</code>. لذلك أخذ البرنامج فرع <code>if</code>، وقيمته النص <code>"big"</code>.</p>
-<p>حُفظ هذا النص في <code>label</code>، ثم طُبع <code>label = big</code>. ولو كان العدد 3، لصارت المقارنة <code>false</code>، ولحُفظ <code>"small"</code>.</p>
-<p>لاحظ أن آخر السطر كله ينتهي بفاصلة منقوطة، لأن <code>let</code> تعليمة. وداخل كل فرع، النص بلا فاصلة، لأنه قيمة الفرع.</p>
+<p>العدد <code dir="ltr">number</code> هو 7. والمقارنة <code dir="ltr">7 &gt; 5</code> تعطي <code dir="ltr">true</code>. لذلك أخذ البرنامج فرع <code dir="ltr">if</code>، وقيمته النص <code dir="ltr">"big"</code>.</p>
+<p>حُفظ هذا النص في <code dir="ltr">label</code>، ثم طُبع <code dir="ltr">label = big</code>. ولو كان العدد 3، لصارت المقارنة <code dir="ltr">false</code>، ولحُفظ <code dir="ltr">"small"</code>.</p>
+<p>لاحظ أن آخر السطر كله ينتهي بفاصلة منقوطة، لأن <code dir="ltr">let</code> تعليمة. وداخل كل فرع، النص بلا فاصلة، لأنه قيمة الفرع.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
-  <p>إن حفظت نتيجة <code>if</code>، فيجب أن يعطي الفرعان النوع نفسه. ولا يجوز أن يعطي فرع نصًا ويعطي الآخر عددًا.</p>
+  <p>إن حفظت نتيجة <code dir="ltr">if</code>، فيجب أن يعطي الفرعان النوع نفسه. ولا يجوز أن يعطي فرع نصًا ويعطي الآخر عددًا.</p>
 </div>
 
-<p>السبب أن الاسم <code>label</code> نوعه واحد. والمترجم يجب أن يعرف هذا النوع قبل أن يعمل البرنامج. فإن اختلف الفرعان، لم يستطع أن يختار نوعًا واحدًا.</p>
+<p>السبب أن الاسم <code dir="ltr">label</code> نوعه واحد. والمترجم يجب أن يعرف هذا النوع قبل أن يعمل البرنامج. فإن اختلف الفرعان، لم يستطع أن يختار نوعًا واحدًا.</p>
 
-<p>الملف الذي أنتج الرسالة التالية يحفظ نتيجة شرط. الفرع الأول يعطي النص <code>"big"</code>، والفرع الثاني يعطي العدد <code>0</code>. والعدد في ذلك الملف هو 4.</p>
+<p>الملف الذي أنتج الرسالة التالية يحفظ نتيجة شرط. الفرع الأول يعطي النص <code dir="ltr">"big"</code>، والفرع الثاني يعطي العدد <code dir="ltr">0</code>. والعدد في ذلك الملف هو 4.</p>
 
 <div class="errbox">
   <div class="head">error[E0308]: `if` and `else` have incompatible types</div>
@@ -236,23 +236,23 @@ For more information about this error, try `rustc --explain E0308`.</div>
     <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
     <dl>
       <dt>معنى الرسالة</dt>
-      <dd>أول سطر يقول: فرع <code>if</code> وفرع <code>else</code> نوعاهما غير متوافقين. وكلمة incompatible معناها «غير متوافق».</dd>
+      <dd>أول سطر يقول: فرع <code dir="ltr">if</code> وفرع <code dir="ltr">else</code> نوعاهما غير متوافقين. وكلمة incompatible معناها «غير متوافق».</dd>
       <dt>أين الخطأ</dt>
-      <dd>الموضع <code>src/main.rs:3:43</code> يشير إلى السطر 3. والسهم يقف عند <code>0</code> في فرع <code>else</code>.</dd>
+      <dd>الموضع <code dir="ltr">src/main.rs:3:43</code> يشير إلى السطر 3. والسهم يقف عند <code dir="ltr">0</code> في فرع <code dir="ltr">else</code>.</dd>
       <dt>ماذا كان ينتظر، وماذا وجد</dt>
-      <dd>توقّع <code>&amp;str</code>، أي نصًا، لأن الفرع الأول أعطى نصًا. ووجد عددًا صحيحًا، هو <code>0</code>.</dd>
+      <dd>توقّع <code dir="ltr">&amp;str</code>، أي نصًا، لأن الفرع الأول أعطى نصًا. ووجد عددًا صحيحًا، هو <code dir="ltr">0</code>.</dd>
       <dt>لماذا هذا النوع</dt>
-      <dd>الجملة expected because of this معناها «متوقع بسبب هذا». والمترجم يشير إلى <code>"big"</code> ويقول: هذا الفرع حدّد النوع، فيجب أن يتبعه الفرع الآخر.</dd>
+      <dd>الجملة expected because of this معناها «متوقع بسبب هذا». والمترجم يشير إلى <code dir="ltr">"big"</code> ويقول: هذا الفرع حدّد النوع، فيجب أن يتبعه الفرع الآخر.</dd>
       <dt>كيف تصلحه</dt>
-      <dd>اجعل الفرعين من نوع واحد. مثلًا اكتب <code>"small"</code> مكان <code>0</code>، أو اطبع داخل كل فرع بدل أن تحفظ النتيجة.</dd>
+      <dd>اجعل الفرعين من نوع واحد. مثلًا اكتب <code dir="ltr">"small"</code> مكان <code dir="ltr">0</code>، أو اطبع داخل كل فرع بدل أن تحفظ النتيجة.</dd>
     </dl>
   </div>
 </div>
 
-<div class="ask"><strong>سؤال:</strong> هل أحتاج <code>else</code> دائمًا حين أكتب <code>if</code>؟</div>
-<p>لا، إن كنت تطبع أو تغيّر شيئًا داخل الفرع فقط. نعم، إن كنت تحفظ نتيجة <code>if</code>. بلا <code>else</code> قد لا يعطي الشرط قيمة حين يكون الجواب <code>false</code>.</p>
+<div class="ask"><strong>سؤال:</strong> هل أحتاج <code dir="ltr">else</code> دائمًا حين أكتب <code dir="ltr">if</code>؟</div>
+<p>لا، إن كنت تطبع أو تغيّر شيئًا داخل الفرع فقط. نعم، إن كنت تحفظ نتيجة <code dir="ltr">if</code>. بلا <code dir="ltr">else</code> قد لا يعطي الشرط قيمة حين يكون الجواب <code dir="ltr">false</code>.</p>
 
-<h2 id="loops">3. الحلقات: ثلاث طرق للتكرار<a class="anchor" href="#loops" aria-hidden="true">#</a></h2>
+<h2 id="loops">القسم 3. الحلقات: ثلاث طرق للتكرار<a class="anchor" href="#loops" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ثلاث طرق لتكرار كتلة، ومتى تختار كل واحدة، وكيف تخرج من التكرار.</p>
 
 <p>تخيّل أنك تريد طباعة الأعداد من 1 إلى 3. تستطيع أن تكتب ثلاثة أسطر طباعة. وإن صارت الأعداد مئة، صارت الأسطر مئة.</p>
@@ -300,57 +300,57 @@ i = 3
 total = 7</div>
 </figure>
 
-<p>النتيجة ثمانية أسطر. أولها <code>count = 3</code>.</p>
-<p>ثم ثلاثة أسطر للعدّ التنازلي: <code>n = 3</code>، ثم <code>n = 2</code>، ثم <code>n = 1</code>.</p>
-<p>ثم ثلاثة أسطر للمدى: <code>i = 1</code>، ثم <code>i = 2</code>، ثم <code>i = 3</code>.</p>
-<p>وآخرها <code>total = 7</code>.</p>
+<p>النتيجة ثمانية أسطر. أولها <code dir="ltr">count = 3</code>.</p>
+<p>ثم ثلاثة أسطر للعدّ التنازلي: <code dir="ltr">n = 3</code>، ثم <code dir="ltr">n = 2</code>، ثم <code dir="ltr">n = 1</code>.</p>
+<p>ثم ثلاثة أسطر للمدى: <code dir="ltr">i = 1</code>، ثم <code dir="ltr">i = 2</code>، ثم <code dir="ltr">i = 3</code>.</p>
+<p>وآخرها <code dir="ltr">total = 7</code>.</p>
 
 <h3>loop: تكرار حتى تطلب الخروج</h3>
-<p><code>loop</code> تعيد كتلتها بلا شرط في رأسها. والخروج منها بكلمة <code>break</code>، ومعناها «اكسر الحلقة».</p>
+<p><code dir="ltr">loop</code> تعيد كتلتها بلا شرط في رأسها. والخروج منها بكلمة <code dir="ltr">break</code>، ومعناها «اكسر الحلقة».</p>
 <ol>
-  <li>بدأت <code>count</code> من 0، وهي <code>mut</code> حتى تتغيّر.</li>
-  <li>في كل دورة، <code>count += 1</code> تزيد واحدًا. فصارت 1، ثم 2، ثم 3.</li>
-  <li>حين صارت 3، صدق الشرط <code>count == 3</code>، فعملت <code>break</code>.</li>
-  <li>بعد الخروج طُبع <code>count = 3</code>. ولم تطبع الحلقة شيئًا أثناء الدورات، لأن الطباعة كانت بعد <code>loop</code>.</li>
+  <li>بدأت <code dir="ltr">count</code> من 0، وهي <code dir="ltr">mut</code> حتى تتغيّر.</li>
+  <li>في كل دورة، <code dir="ltr">count += 1</code> تزيد واحدًا. فصارت 1، ثم 2، ثم 3.</li>
+  <li>حين صارت 3، صدق الشرط <code dir="ltr">count == 3</code>، فعملت <code dir="ltr">break</code>.</li>
+  <li>بعد الخروج طُبع <code dir="ltr">count = 3</code>. ولم تطبع الحلقة شيئًا أثناء الدورات، لأن الطباعة كانت بعد <code dir="ltr">loop</code>.</li>
 </ol>
-<p>لو نسيت <code>break</code>، أو لم يصدق شرط الخروج أبدًا، لبقيت الحلقة تعمل بلا توقف. وهذا خطأ يجب أن تنتبه له.</p>
+<p>لو نسيت <code dir="ltr">break</code>، أو لم يصدق شرط الخروج أبدًا، لبقيت الحلقة تعمل بلا توقف. وهذا خطأ يجب أن تنتبه له.</p>
 
 <h3>while: تكرار ما دام الشرط صحيحًا</h3>
-<p><code>while</code> تفحص شرطًا قبل كل دورة. فإن كان <code>true</code> دخلت الكتلة، وإن صار <code>false</code> توقفت.</p>
+<p><code dir="ltr">while</code> تفحص شرطًا قبل كل دورة. فإن كان <code dir="ltr">true</code> دخلت الكتلة، وإن صار <code dir="ltr">false</code> توقفت.</p>
 <ol>
-  <li>بدأت <code>n</code> من 3. والشرط <code>n &gt; 0</code> صحيح، فطُبع <code>n = 3</code>، ثم نقصت <code>n</code> فصارت 2.</li>
-  <li>الشرط ما زال صحيحًا، فطُبع <code>n = 2</code>، ثم صارت <code>n</code> تساوي 1.</li>
-  <li>طُبع <code>n = 1</code>، ثم صارت <code>n</code> تساوي 0.</li>
-  <li>الآن <code>0 &gt; 0</code> خطأ، فتوقفت الحلقة. لذلك لم يُطبع صفر.</li>
+  <li>بدأت <code dir="ltr">n</code> من 3. والشرط <code dir="ltr">n &gt; 0</code> صحيح، فطُبع <code dir="ltr">n = 3</code>، ثم نقصت <code dir="ltr">n</code> فصارت 2.</li>
+  <li>الشرط ما زال صحيحًا، فطُبع <code dir="ltr">n = 2</code>، ثم صارت <code dir="ltr">n</code> تساوي 1.</li>
+  <li>طُبع <code dir="ltr">n = 1</code>، ثم صارت <code dir="ltr">n</code> تساوي 0.</li>
+  <li>الآن <code dir="ltr">0 &gt; 0</code> خطأ، فتوقفت الحلقة. لذلك لم يُطبع صفر.</li>
 </ol>
-<p>السطر <code>n -= 1</code> ينقص واحدًا من القيمة الحالية. وهو عكس <code>+=</code>.</p>
+<p>السطر <code dir="ltr">n -= 1</code> ينقص واحدًا من القيمة الحالية. وهو عكس <code dir="ltr">+=</code>.</p>
 
 <h3>for: المرور على مدى أو قائمة</h3>
-<p><code>for</code> تأخذ قيمة بعد قيمة من مجموعة، وتضع كل قيمة في اسم. هنا الاسم <code>i</code>.</p>
-<p>المدى <code>1..=3</code> يعني: من 1 إلى 3، والطرف الأخير داخل المدى. لذلك طُبع <code>i = 1</code> ثم <code>i = 2</code> ثم <code>i = 3</code>.</p>
-<p>أما <code>1..3</code> بنقطتين فقط، فتنتهي قبل 3. وستجرّب هذا الفرق في التمارين.</p>
-<p>كلمة <code>in</code> معناها «داخل». والسطر <code>for i in 1..=3</code> معناه: لكل قيمة من هذا المدى، سمّها <code>i</code>، ثم نفّذ الكتلة.</p>
+<p><code dir="ltr">for</code> تأخذ قيمة بعد قيمة من مجموعة، وتضع كل قيمة في اسم. هنا الاسم <code dir="ltr">i</code>.</p>
+<p>المدى <code dir="ltr">1..=3</code> يعني: من 1 إلى 3، والطرف الأخير داخل المدى. لذلك طُبع <code dir="ltr">i = 1</code> ثم <code dir="ltr">i = 2</code> ثم <code dir="ltr">i = 3</code>.</p>
+<p>أما <code dir="ltr">1..3</code> بنقطتين فقط، فتنتهي قبل 3. وستجرّب هذا الفرق في التمارين.</p>
+<p>كلمة <code dir="ltr">in</code> معناها «داخل». والسطر <code dir="ltr">for i in 1..=3</code> معناه: لكل قيمة من هذا المدى، سمّها <code dir="ltr">i</code>، ثم نفّذ الكتلة.</p>
 
-<p>الحلقة الأخيرة تمرّ على قائمة أعداد بين قوسين مربعين: <code>[1, 2, 3, 4]</code>. اسم هذه القائمة <code>array</code> (المصفوفة)، وسيأتي شرحها في فصل المجموعات. يكفيك هنا أن <code>for</code> تأخذ كل عدد منها بالترتيب.</p>
-<p>حين يكون العدد 3، تعمل <code>continue</code>. ومعناها: اترك بقية هذه الدورة، وانتقل إلى العدد التالي. لذلك لم يُجمع 3.</p>
-<p>جُمع 1 ثم 2 ثم 4. والمجموع 7، وهذا ما طُبع في <code>total = 7</code>. ولو جُمعت الأعداد الأربعة لصار المجموع 10.</p>
+<p>الحلقة الأخيرة تمرّ على قائمة أعداد بين قوسين مربعين: <code dir="ltr">[1, 2, 3, 4]</code>. اسم هذه القائمة <code dir="ltr">array</code> (المصفوفة)، وسيأتي شرحها في فصل المجموعات. يكفيك هنا أن <code dir="ltr">for</code> تأخذ كل عدد منها بالترتيب.</p>
+<p>حين يكون العدد 3، تعمل <code dir="ltr">continue</code>. ومعناها: اترك بقية هذه الدورة، وانتقل إلى العدد التالي. لذلك لم يُجمع 3.</p>
+<p>جُمع 1 ثم 2 ثم 4. والمجموع 7، وهذا ما طُبع في <code dir="ltr">total = 7</code>. ولو جُمعت الأعداد الأربعة لصار المجموع 10.</p>
 
 <div class="two">
-  <div><b><code>loop</code></b><span>تكرّر بلا شرط في رأسها، وتخرج بـ <code>break</code>.</span></div>
-  <div><b><code>while</code></b><span>تكرّر ما دام الشرط <code>true</code>، وتفحصه قبل كل دورة.</span></div>
+  <div><b><code dir="ltr">loop</code></b><span>تكرّر بلا شرط في رأسها، وتخرج بـ <code dir="ltr">break</code>.</span></div>
+  <div><b><code dir="ltr">while</code></b><span>تكرّر ما دام الشرط <code dir="ltr">true</code>، وتفحصه قبل كل دورة.</span></div>
 </div>
 
-<p>اختر <code>for</code> حين تعرف المجموعة أو عدد الدورات. واختر <code>while</code> حين يتوقف التكرار بشرط. واختر <code>loop</code> حين تريد التكرار حتى تصل إلى <code>break</code> من داخل الكتلة.</p>
+<p>اختر <code dir="ltr">for</code> حين تعرف المجموعة أو عدد الدورات. واختر <code dir="ltr">while</code> حين يتوقف التكرار بشرط. واختر <code dir="ltr">loop</code> حين تريد التكرار حتى تصل إلى <code dir="ltr">break</code> من داخل الكتلة.</p>
 
 <div class="predict" data-value="none">
-  <p class="q">توقّع: في المثال، لماذا صار <code>total</code> يساوي 7، لا 10؟ <a class="ref-block" href="#block-04-loops">(انظر الكتلة <code>code/chapters/04-loops.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: في المثال، لماذا صار <code dir="ltr">total</code> يساوي 7، لا 10؟ <a class="ref-block" href="#block-04-loops">(انظر الكتلة <code dir="ltr">code/chapters/04-loops.rs</code>&#8288;)</a></p>
   <details>
     <summary>لأن الحلقة توقفت عند 3، فجُمع 1 و 2 فقط.</summary>
     <p>لا. الحلقة أكملت إلى 4. ولو توقفت عند 3 قبل جمع أي شيء بعده، لما دخل 4 في المجموع، ولكان الناتج 3 لا 7.</p>
   </details>
   <details>
-    <summary>لأن <code>continue</code> تخطّت الجمع حين كان العدد 3.</summary>
-    <p>نعم. تخطّت السطر <code>total += i</code> في تلك الدورة. فصار المجموع 1 + 2 + 4، أي 7.</p>
+    <summary>لأن <code dir="ltr">continue</code> تخطّت الجمع حين كان العدد 3.</summary>
+    <p>نعم. تخطّت السطر <code dir="ltr">total += i</code> في تلك الدورة. فصار المجموع 1 + 2 + 4، أي 7.</p>
   </details>
   <details>
     <summary>لأن 1 + 2 + 3 + 4 يساوي 7.</summary>
@@ -358,33 +358,33 @@ total = 7</div>
   </details>
 </div>
 
-<h2 id="exercises">4. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
+<h2 id="exercises">القسم 4. تمارين على سلّم واحد<a class="anchor" href="#exercises" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ستة تمارين، من التوقّع إلى كتابة حلقات.</p>
 
 <p>حاول أولًا دون أن تفتح الحلول.</p>
-<p><code>print!</code> تطبع بلا سطر جديد. أما <code>println!</code>، التي رأيتها من قبل، فتنهي السطر بعد الطباعة.</p>
+<p><code dir="ltr">print!</code> تطبع بلا سطر جديد. أما <code dir="ltr">println!</code>، التي رأيتها من قبل، فتنهي السطر بعد الطباعة.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>ماذا يطبع هذا السطر؟ <code>for i in 1..4 { print!("{i}"); }</code> ثم لماذا؟</span></li>
-  <li><b>اشرح</b><span>لماذا يرفض المترجم شرطًا ليس من نوع <code>bool</code>؟ أجب بجملة من عندك.</span></li>
+  <li><b>توقّع</b><span>ماذا يطبع هذا السطر؟ <code dir="ltr">for i in 1..4 { print!("{i}"); }</code> ثم لماذا؟</span></li>
+  <li><b>اشرح</b><span>لماذا يرفض المترجم شرطًا ليس من نوع <code dir="ltr">bool</code>؟ أجب بجملة من عندك.</span></li>
   <li><b>أصلح</b><span>أصلح مثال الفرعين المختلفين في رسالة الخطأ. أقل تغيير يجعل النوعين نصًا، أو يجعلهما عددين.</span></li>
-  <li><b>عدّل</b><span>اكتب حلقة <code>for</code> تطبع الأعداد الزوجية من 2 إلى 10، كل عدد في سطر. لا تطبع 1 ولا 11.</span></li>
-  <li><b>ابنِ</b><span>اكتب برنامجًا يطبع العدّ من 10 إلى 1، كل عدد في سطر، ثم يطبع <code>done</code> في سطر أخير.</span></li>
-  <li><b>انقل</b><span>اكتب <code>loop</code> تعيد قيمة بـ <code>break</code>، واكتب حلقة داخل حلقة تخرج من الاثنتين بـ <code>break</code> ومعها اسم.</span></li>
+  <li><b>عدّل</b><span>اكتب حلقة <code dir="ltr">for</code> تطبع الأعداد الزوجية من 2 إلى 10، كل عدد في سطر. لا تطبع 1 ولا 11.</span></li>
+  <li><b>ابنِ</b><span>اكتب برنامجًا يطبع العدّ من 10 إلى 1، كل عدد في سطر، ثم يطبع <code dir="ltr">done</code> في سطر أخير.</span></li>
+  <li><b>انقل</b><span>اكتب <code dir="ltr">loop</code> تعيد قيمة بـ <code dir="ltr">break</code>، واكتب حلقة داخل حلقة تخرج من الاثنتين بـ <code dir="ltr">break</code> ومعها اسم.</span></li>
 </ol>
 
 <details class="hint">
   <summary>تلميح أول: أين ينتهي المدى في التمرين الأول؟</summary>
-  <p>قارن <code>1..4</code> بـ <code>1..=4</code>. إحداهما تشمل آخر رقم، والأخرى تقف قبله.</p>
+  <p>قارن <code dir="ltr">1..4</code> بـ <code dir="ltr">1..=4</code>. إحداهما تشمل آخر رقم، والأخرى تقف قبله.</p>
 </details>
 <details class="hint">
   <summary>تلميح ثانٍ: ما الأعداد التي يمرّ عليها المدى؟</summary>
-  <p><code>1..4</code> تعطي 1 ثم 2 ثم 3، وتتوقف قبل 4.</p>
+  <p><code dir="ltr">1..4</code> تعطي 1 ثم 2 ثم 3، وتتوقف قبل 4.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الأول</summary>
-  <p>يطبع <code>123</code> في سطر واحد، لأن <code>print!</code> لا تنتقل إلى سطر جديد بعد كل عدد. والمدى <code>1..4</code> لا يشمل 4.</p>
-  <p>ولو كان المدى <code>1..=4</code> لطُبع <code>1234</code>.</p>
+  <p>يطبع <code dir="ltr">123</code> في سطر واحد، لأن <code dir="ltr">print!</code> لا تنتقل إلى سطر جديد بعد كل عدد. والمدى <code dir="ltr">1..4</code> لا يشمل 4.</p>
+  <p>ولو كان المدى <code dir="ltr">1..=4</code> لطُبع <code dir="ltr">1234</code>.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الثاني</summary>
@@ -392,20 +392,20 @@ total = 7</div>
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>اكتب مثلًا <code>"small"</code> مكان <code>0</code>. أو اكتب عددًا مكان <code>"big"</code>، مثل <code>1</code>. المهم أن يتفق الفرعان.</p>
+  <p>اكتب مثلًا <code dir="ltr">"small"</code> مكان <code dir="ltr">0</code>. أو اكتب عددًا مكان <code dir="ltr">"big"</code>، مثل <code dir="ltr">1</code>. المهم أن يتفق الفرعان.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p>أحد الأشكال: <code>for i in 2..=10</code>، ثم داخل الحلقة تطبع <code>i</code> إن كان <code>i % 2 == 0</code>.</p>
+  <p>أحد الأشكال: <code dir="ltr">for i in 2..=10</code>، ثم داخل الحلقة تطبع <code dir="ltr">i</code> إن كان <code dir="ltr">i % 2 == 0</code>.</p>
   <p>المطبوع: 2 ثم 4 ثم 6 ثم 8 ثم 10، كل عدد في سطر.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الخامس</summary>
-  <p>ابدأ بـ <code>let mut n = 10;</code> ثم <code>while n &gt;= 1</code>. اطبع <code>n</code>، ثم انقصها بـ <code>n -= 1</code>. بعد الحلقة اطبع <code>done</code>.</p>
+  <p>ابدأ بـ <code dir="ltr">let mut n = 10;</code> ثم <code dir="ltr">while n &gt;= 1</code>. اطبع <code dir="ltr">n</code>، ثم انقصها بـ <code dir="ltr">n -= 1</code>. بعد الحلقة اطبع <code dir="ltr">done</code>.</p>
 </details>
 <details>
   <summary>حل التمرين السادس: قيمة من loop، وخروج باسم</summary>
-  <p>في هذا الحل أشياء لم تُشرح كلها بعد، مثل <code>None</code>، <code>Some</code>. لا تقلق إن لم تفهمها الآن. والمطلوب منك هنا رؤية <code>break</code> وهي تعيد قيمة، ورؤية الخروج من حلقتين معًا.</p>
+  <p>في هذا الحل أشياء لم تُشرح كلها بعد، مثل <code dir="ltr">None</code>، <code dir="ltr">Some</code>. لا تقلق إن لم تفهمها الآن. والمطلوب منك هنا رؤية <code dir="ltr">break</code> وهي تعيد قيمة، ورؤية الخروج من حلقتين معًا.</p>
   <figure class="code" id="block-ex32-flow">
   <div class="code__bar"><span class="code__name">code/exercises/ex32-flow.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
@@ -451,31 +451,32 @@ odd: 5</div>
 </figure>
   <p>أهم ثلاثة مواضع:</p>
   <ol>
-    <li><code>break counter * 6</code> تخرج من <code>loop</code>، وتعيد 42. لذلك طُبع <code>value: 42</code>، لأن العداد وصل إلى 7، و 7 × 6 = 42.</li>
-    <li><code>'outer</code> اسم للحلقة الخارجية. والأمر <code>break 'outer</code> يخرج من الحلقتين معًا حين يصير حاصل ضرب <code>row</code> في <code>column</code> يساوي 4. وأول مرة يحدث هذا حين يكون كل منهما 2.</li>
-    <li>باقي البرنامج يعيد ما رأيته في الدرس <a href="#loops">الثالث</a>: <code>while</code> تعدّ حتى 3، و <code>continue</code> تطبع الأفراد فقط.</li>
+    <li><code dir="ltr">break counter * 6</code> تخرج من <code dir="ltr">loop</code>، وتعيد 42. لذلك طُبع <code dir="ltr">value: 42</code>، لأن العداد وصل إلى 7، و 7 × 6 = 42.</li>
+    <li><code dir="ltr">'outer</code> اسم للحلقة الخارجية. والأمر <code dir="ltr">break 'outer</code> يخرج من الحلقتين معًا حين يصير حاصل ضرب <code dir="ltr">row</code> في <code dir="ltr">column</code> يساوي 4. وأول مرة يحدث هذا حين يكون كل منهما 2.</li>
+    <li>باقي البرنامج يعيد ما رأيته في الدرس <a href="#loops">الثالث</a>: <code dir="ltr">while</code> تعدّ حتى 3، و <code dir="ltr">continue</code> تطبع الأفراد فقط.</li>
   </ol>
 </details>
 
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
-  <p>اكتب برنامجًا يمرّ على الأعداد من 1 إلى 20. اطبع العدد، إلا في ثلاث حالات. إن كان يقبل القسمة على 3 وعلى 5 معًا، فاطبع <code>three-five</code>. وإن كان يقبل القسمة على 3 فقط، فاطبع <code>three</code>. وإن كان يقبل القسمة على 5 فقط، فاطبع <code>five</code>.</p>
-  <p>افحص حالة القسمة على الاثنين أولًا، قبل أن تفحص كل شرط وحده. وإلا طُبعت <code>three</code> للعدد 15، ولن تصل إلى الحالة المشتركة.</p>
+  <p>اكتب برنامجًا يمرّ على الأعداد من 1 إلى 20. اطبع العدد، إلا في ثلاث حالات. إن كان يقبل القسمة على 3 وعلى 5 معًا، فاطبع <code dir="ltr">three-five</code>. وإن كان يقبل القسمة على 3 فقط، فاطبع <code dir="ltr">three</code>. وإن كان يقبل القسمة على 5 فقط، فاطبع <code dir="ltr">five</code>.</p>
+  <p>افحص حالة القسمة على الاثنين أولًا، قبل أن تفحص كل شرط وحده. وإلا طُبعت <code dir="ltr">three</code> للعدد 15، ولن تصل إلى الحالة المشتركة.</p>
   <p>إن نسيت علامة الباقي، فارجع إلى الدرس <a href="#if">الأول</a>.</p>
 </div>
 
-<h2 id="summary">5. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<h2 id="summary">القسم 5. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> جمل قصيرة تحمل الفصل كله.</p>
 
 <ol class="rules">
-  <li><b>شرط <code>if</code> قيمته <code>bool</code>.</b><span>والمقارنة، مثل <code>==</code> أو <code>&gt;</code>، تصنع هذه القيمة.</span></li>
-  <li><b><code>else if</code> تفحص سؤالًا ثانيًا.</b><span>أما <code>else</code> فتعمل إن لم يصدق ما قبلها.</span></li>
-  <li><b><code>if</code> تعبير إن حفظت نتيجته.</b><span>وعندها يجب أن يتفق الفرعان في النوع.</span></li>
-  <li><b>الحلقات ثلاث.</b><span><code>loop</code> تخرج بـ <code>break</code>. وتتبع <code>while</code> شرطًا. وتمرّ <code>for</code> على مدى.</span></li>
-  <li><b><code>continue</code> تترك بقية الدورة.</b><span>والحلقة تكمل من الدورة التالية.</span></li>
+  <li><b>شرط <code dir="ltr">if</code> قيمته <code dir="ltr">bool</code>.</b><span>والمقارنة، مثل <code dir="ltr">==</code> أو <code dir="ltr">&gt;</code>، تصنع هذه القيمة.</span></li>
+  <li><b><code dir="ltr">else if</code> تفحص سؤالًا ثانيًا.</b><span>أما <code dir="ltr">else</code> فتعمل إن لم يصدق ما قبلها.</span></li>
+  <li><b><code dir="ltr">if</code> تعبير إن حفظت نتيجته.</b><span>وعندها يجب أن يتفق الفرعان في النوع.</span></li>
+  <li><b>الحلقات ثلاث.</b><span><code dir="ltr">loop</code> تخرج بـ <code dir="ltr">break</code>. وتتبع <code dir="ltr">while</code> شرطًا. وتمرّ <code dir="ltr">for</code> على مدى.</span></li>
+  <li><b><code dir="ltr">continue</code> تترك بقية الدورة.</b><span>والحلقة تكمل من الدورة التالية.</span></li>
 </ol>
 
 <p>في الفصل القادم تجمع ما تعلمته في برنامج واحد: يقرأ تخمينك، ويقارنه بعدد، ويعيد السؤال حتى تصيب.</p>
+<p>بعد هذا الفصل تستطيع أن تجعل البرنامج يقرّر، وأن تكرّر عملًا حتى شرط، وأن تخرج من حلقة باختيارك.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="functions.html"><small>السابق</small><strong>الدوال والكتل</strong></a>
