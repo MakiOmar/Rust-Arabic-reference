@@ -236,14 +236,23 @@ kbd { font-family: var(--font-code); font-size: .8em; }
 /* an English term is one word: never break it across two lines */
 bdi, code, .lbl { word-break: keep-all; overflow-wrap: normal; hyphens: none; }
 
-/* On a narrow screen an inline snippet wraps instead of pushing the page sideways.
-   Code blocks keep their own scrolling, so they are left alone. */
+/* An inline chip is a token, never prose: it does not break at a hyphen or
+   anywhere else, at any width. A chip that cannot fit is a content problem and
+   tools/check-chips.py names it; long code belongs in the pre blocks, which
+   scroll. */
 @media (max-width: 620px) {
   main :not(pre) > code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: normal;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: keep-all;
     hyphens: none;
+    /* A chip wider than the line scrolls inside itself instead of pushing the
+       page sideways. The chip is never cut and never broken; tools/check-chips.py
+       lists any chip that needs this so the text can be fixed instead. */
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: bottom;
   }
 }
 
@@ -380,7 +389,7 @@ td code { white-space: nowrap; }
   border-radius: 999px; padding: .2rem .65rem; margin-bottom: .9rem;
 }
 .meta { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: .8rem; color: var(--muted); margin-top: 1rem; }
-.meta span { display: inline-flex; align-items: center; gap: .35rem; }
+.meta span { display: inline-flex; align-items: center; gap: .35rem; min-width: 0; }
 
 /* ---------- terms used on a page ---------- */
 .terms {
