@@ -5,7 +5,10 @@ fn main() {
     for word in "a b a c a".split_whitespace() {
         *counts.entry(word).or_insert(0) += 1;
     }
-    let mut pairs: Vec<(&str, i32)> = counts.into_iter().collect();
+    let mut pairs: Vec<(&str, i32)> = Vec::new();
+    for (word, n) in &counts {
+        pairs.push((*word, *n));
+    }
     pairs.sort_unstable();
     println!("{pairs:?}");
 

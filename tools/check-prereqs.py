@@ -82,7 +82,11 @@ CONSTRUCTS = [
     ("an impl for a type", r"(?m)^\s*impl\b.*\bfor\b", "traits"),
     ("a lifetime annotation", r"&'[a-z]\b|\bstruct\s+\w+<'\w+", "lifetimes"),
     ("a closure", r"\.(map|filter|map_err|and_then|unwrap_or_else)\(\s*\|", "iterators"),
-    ("an iterator chain", r"\.(map|filter|collect|fold)\(", "iterators"),
+    # a chain needs an iterator to start from: `.map(str::len)` on an Option is a
+    # method call, not an iterator chain, and counting it as one was a false alarm
+    ("an iterator chain",
+     r"(iter\(\)|into_iter\(\)|split_whitespace\(\)|split\(|chars\(\))[^\n;]{0,90}\.(map|filter|collect|fold)\(",
+     "iterators"),
     ("Box", r"\bBox<", "smart-pointers"),
     ("Rc or RefCell", r"\b(Rc|RefCell)<", "smart-pointers"),
     ("Drop", r"\bDrop\b", "smart-pointers"),
@@ -162,11 +166,42 @@ def strip_comments(src):
     return re.sub(r"//[^\n]*", "", src)
 
 
+FWD = re.compile(r'data-fwd="([^"]*)"')
+
+
+def declared(path, stem):
+    """Constructs a page declares as taught later, named in its own prose.
+
+    A declared forward reference is a teaching device: the page says what the
+    construct is and where it is taught, and the exercise is doable without it.
+    It has to be visible on the page, it has to be counted, and an undeclared
+    one is still a fault.
+    """
+    found = set()
+    if not path.exists():
+        return found
+    text = path.read_text(encoding="utf-8")
+    # a declaration belongs to the block it sits on, so it covers only the samples
+    # shown in that block - not everything else the page happens to show
+    for m in re.finditer(r'<details[^>]*data-fwd="([^"]*)"[^>]*>(.*?)</details>', text, re.S):
+        stems = set(re.findall(r"\{\{CODE:([^}|]+)", m.group(2)))
+        stems |= set(re.findall(r"\{\{ERRTEXT:([a-z0-9-]+)\}\}", m.group(2)))
+        if stem in {pathlib.Path(x).stem for x in stems}:
+            found |= {part.strip() for part in m.group(1).split(",") if part.strip()}
+    return found
+
+
 def main():
+    if not SRC.is_dir():
+        # without the sources there are no declarations to read, and an empty set
+        # would look exactly like "nothing declared" - say so and fail instead
+        print("check-prereqs: no source tree beside this copy (%s); cannot check" % SRC)
+        return 2
     owner = samples_by_chapter()
     problems = []
     unattributed = []
     known = set()
+    fwd = set()
     for stem, slug in sorted(owner.items()):
         for folder in ("chapters", "errors", "exercises", "tests", "panics"):
             path = ROOT / "code" / folder / (stem + ".rs")
@@ -180,6 +215,9 @@ def main():
             if taught not in SLUGS:
                 continue
             if re.search(pattern, src) and here < SLUGS.index(taught):
+                if name in declared(SRC / ("%s.body.html" % slug), stem):
+                    fwd.add((stem, name, slug))
+                    continue
                 if stem in KNOWN:
                     known.add((stem, KNOWN[stem]))
                     continue
@@ -210,6 +248,10 @@ def main():
         return 1
 
     print("check-prereqs: %d samples, none uses a construct before its chapter." % len(owner))
+    if fwd:
+        print("check-prereqs: %d declared forward reference(s), named on the page that "
+              "shows them: %s" % (len(fwd), ", ".join("%s -> %s (%s)" % (s_, n, c)
+                                                      for s_, n, c in sorted(fwd))))
     if known:
         print("check-prereqs: %d known sample(s) scheduled for a later batch: %s"
               % (len(known), ", ".join("%s in %s" % (s_, c) for s_, c in sorted(known))))

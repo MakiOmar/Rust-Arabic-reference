@@ -8,7 +8,10 @@ fn main() {
     println!("bytes: {}", text.len());
     println!("first: {:?}", text.chars().next());
 
-    let parts: Vec<&str> = text.split(' ').collect();
+    let mut parts: Vec<&str> = Vec::new();
+    for part in text.split(' ') {
+        parts.push(part);
+    }
     println!("parts: {parts:?}");
 
     let upper = text.to_uppercase();

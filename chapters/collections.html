@@ -411,7 +411,10 @@ fn main() {
     for word in "a b a c a".split_whitespace() {
         *counts.entry(word).or_insert(0) += 1;
     }
-    let mut pairs: Vec&lt;(&amp;str, i32)&gt; = counts.into_iter().collect();
+    let mut pairs: Vec&lt;(&amp;str, i32)&gt; = Vec::new();
+    for (word, n) in &amp;counts {
+        pairs.push((*word, *n));
+    }
     pairs.sort_unstable();
     println!("{pairs:?}");
 
@@ -454,7 +457,10 @@ replaced: alpha gamma</div>
     println!("bytes: {}", text.len());
     println!("first: {:?}", text.chars().next());
 
-    let parts: Vec&lt;&amp;str&gt; = text.split(' ').collect();
+    let mut parts: Vec&lt;&amp;str&gt; = Vec::new();
+    for part in text.split(' ') {
+        parts.push(part);
+    }
     println!("parts: {parts:?}");
 
     let upper = text.to_uppercase();
