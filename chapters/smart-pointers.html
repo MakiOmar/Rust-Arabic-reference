@@ -194,7 +194,7 @@ let owned: String = borrowed;   // لا يعمل</code></pre>
 <p class="learn"><b>ماذا ستتعلّم:</b> ترتيب الموت في Rust، وكيف تكتب تنظيفًا خاصًا بنوعك.</p>
 
 <p>كل قيمة تُحرَّر عند خروجها من نطاقها، بترتيب معاكس لولادتها.</p>
-<p>أما <code>Drop</code> فيسمح لك أن تضع كودًا يعمل في تلك اللحظة: إغلاق ملف، أو طباعة، أو تسجيل.</p>
+<p>أما <code>Drop</code> فيعطيك تلك اللحظة لتضع فيها كودًا: إغلاق ملف، أو طباعة، أو تسجيل.</p>
 
 <figure class="code">
   <div class="code__bar"><span class="code__name">code/chapters/102-drop.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -222,6 +222,29 @@ dropping outer</div>
 
 <p>لاحظ الترتيب: <code>inner</code> مات عند قوس الإغلاق، أما <code>outer</code> فمات في نهاية <code>main</code>.</p>
 <p>وهذا هو نفسه ما يحرّر الـ <bdi>heap</bdi> في <code>Box</code> والـ <code>Vec</code>، لكنه مكتوب لك لا بقلمك.</p>
+
+<p>وهذا المثال يطبع الترتيب صريحًا: قيمتان في النطاق نفسه، والأحدث تموت أولًا.</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/chapters/103-drop-order.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>struct Noisy(&amp;'static str);
+
+impl Drop for Noisy {
+    fn drop(&amp;mut self) {
+        println!("dropping {}", self.0);
+    }
+}
+
+fn main() {
+    let first = Noisy("first");
+    let second = Noisy("second");
+
+    println!("end of main: {} {}", first.0, second.0);
+}</code></pre>
+  <div class="code__out">end of main: first second
+dropping second
+dropping first</div>
+</figure>
 
 <p>المثال التالي يعرّف نوعًا صغيرًا اسمه <code>Holder</code> يطبّق <code>Drop</code>، ليظهر منع السحب من نوع يحرّر نفسه.</p>
 

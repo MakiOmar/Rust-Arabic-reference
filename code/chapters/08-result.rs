@@ -14,6 +14,9 @@ fn main() {
         Err(error) => println!("could not read: {error}"),
     }
 
-    let name = result.unwrap_or_else(|_| String::from("unknown"));
+    let name = match result {
+        Ok(name) => name,
+        Err(_) => String::from("unknown"),
+    };
     println!("final name = {name}");
 }

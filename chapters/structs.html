@@ -391,46 +391,6 @@ For more information about this error, try `rustc --explain E0560`.</div>
   </div>
 </div>
 
-<p>هذا المثال يعرّف نوعًا صغيرًا جديدًا اسمه <code>Holder</code>، لأن سحب field من نوع يحرّر نفسه لا يظهر في <code>User</code>.</p>
-
-<div class="errbox">
-  <div class="head">error[E0509]: cannot <bdi>move</bdi> out of type `Holder`, which implements the `Drop` <bdi>trait</bdi></div>
-  <div class="body">
-    <div class="out rust"><span class="e-code">error[E0509]</span>: cannot <bdi>move</bdi> out of type `Holder`, which implements the `Drop` <bdi>trait</bdi>
-  --&gt; src/main.rs:15:17
-   |
-15 |     let taken = holder.value;
-   |                 ^^^^^^^^^^^^
-   |                 |
-   |                 cannot <bdi>move</bdi> out of here
-   |                 <bdi>move</bdi> occurs because `holder.value` has type `<bdi>String</bdi>`, which does not implement the `<bdi>Copy</bdi>` <bdi>trait</bdi>
-   |
-help: consider borrowing here
-   |
-15 |     let taken = &amp;holder.value;
-   |                 +
-help: consider cloning the value if the performance cost is acceptable
-   |
-15 |     let taken = holder.value.<bdi>clone</bdi>();
-   |                             ++++++++
-
-error: aborting due to 1 previous error
-
-For more information about this error, try `rustc --explain E0509`.</div>
-    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
-    <dl>
-      <dt>الدرس الذي يشرحه</dt>
-      <dd>الـ <bdi>ownership</bdi> على الـ fields في الدرس الخامس.</dd>
-      <dt>القاعدة التي كُسرت</dt>
-      <dd>النوع الذي يطبّق <code>Drop</code> يُحرَّر كاملًا، فلا يجوز سحب field منه وترك الباقي.</dd>
-      <dt>متى تصطدم به</dt>
-      <dd>حين تحاول أخذ <code>String</code> من كائن يحرّر نفسه بنفسه.</dd>
-      <dt>كيف تتجنّبه</dt>
-      <dd>خذ الـ field بـ <code>clone</code> إن كان صغيرًا، أو أعِد تصميم النوع ليُعيد الـ field بدالة تأخذ <code>self</code>.</dd>
-    </dl>
-  </div>
-</div>
-
 <div class="errbox">
   <div class="head">error[E0599]: no <bdi>method</bdi> named `increment` found for <bdi>struct</bdi> `Counter`</div>
   <div class="body">

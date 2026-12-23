@@ -11,7 +11,12 @@ the text's centre, and requires the text's rendered width to fit inside that
 rect with a little room. Text that sits outside every rect (a column heading) is
 measured against the SVG viewBox instead.
 
-Exit code 1 means at least one label is clipped.
+It also holds the labels to one spelling: a term written in full in one diagram
+must not be shortened in another, and a label that is a prefix of a word the page
+writes in full is an abbreviation, not a label. (Width measurement cannot see
+that; «addr» fits its box perfectly and still states the wrong word.)
+
+Exit code 1 means at least one label is clipped or abbreviated.
 """
 import pathlib
 import re
@@ -52,7 +57,34 @@ f.addEventListener('load', function () {{
       }}
     }});
   }});
-  document.title = 'TEXTS=' + texts + ' BAD=' + bad.slice(0, 5).join(' ;; ');
+  // abbreviations: a label that is a strict prefix of a term the page spells in
+  // full. Compared against the page's own term line and the labels of every
+  // diagram, which are the places a term is named deliberately. The conventional
+  // short cell labels are allowed, and so is a label that matches a term once
+  // punctuation is stripped («str» against «&str»).
+  // owner is its own term, not a shortening of ownership; ptr/len/cap are the
+  // established cell labels.
+  var SHORT_OK = {{ptr: 1, len: 1, cap: 1, owner: 1}};
+  var full = {{}};
+  d.querySelectorAll('p.terms code').forEach(function (e) {{
+    var w = (e.textContent || '').trim();
+    if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(w)) {{ full[w] = 1; }}
+  }});
+  var labels = [];
+  d.querySelectorAll('figure.diagram svg text').forEach(function (t) {{
+    (t.textContent || '').trim().split(/[^A-Za-z_]+/).forEach(function (w) {{
+      if (w.length > 2) {{ labels.push(w); full[w] = 1; }}
+    }});
+  }});
+  var short = [];
+  labels.forEach(function (w) {{
+    if (SHORT_OK[w]) {{ return; }}
+    for (var u in full) {{
+      if (u !== w && u.indexOf(w) === 0 && u.length > w.length + 1) {{ short.push(w + '→' + u); break; }}
+    }}
+  }});
+  document.title = 'TEXTS=' + texts + ' BAD=' + bad.slice(0, 5).join(' ;; ')
+    + ' ABBR=' + short.slice(0, 5).join(' ;; ');
 }});
 </script></body></html>"""
 
@@ -73,8 +105,9 @@ for page in PAGES:
     title = m.group(1) if m else "NO MEASUREMENT"
     texts = re.search(r"TEXTS=(\d+)", title)
     total += int(texts.group(1)) if texts else 0
-    badfield = re.search(r"BAD=(.*)$", title)
-    if not badfield or badfield.group(1).strip():
+    badfield = re.search(r"BAD=(.*?) ABBR=", title + " ABBR=")
+    abbr = re.search(r"ABBR=(.*)$", title)
+    if not badfield or badfield.group(1).strip() or (abbr and abbr.group(1).strip()):
         print("CLIPPED  %-34s %s" % (page, title))
         bad.append(page)
 
@@ -83,4 +116,4 @@ if bad:
     print("%d page(s) have a clipped diagram label: %s" % (len(bad), ", ".join(bad)))
     print("«text width/holder width»: widen the box or shorten the label.")
     sys.exit(1)
-print("check-diagrams: %d labels in diagrams, all fit their boxes." % total)
+print("check-diagrams: %d labels in diagrams, all fit their boxes, none abbreviated." % total)

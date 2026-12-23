@@ -86,7 +86,7 @@
 }
 
 fn main() {
-    let inbox = vec![
+    let inbox = [
         Message::Quit,
         Message::Move { x: 3, y: 4 },
         Message::Write(String::from("hello")),
@@ -226,7 +226,10 @@ For more information about this error, try `rustc --explain E0004`.</div>
         println!("nothing to show");
     }
 
-    let len = first_word("hello").map(str::len).unwrap_or(0);
+    let len = match first_word("hello") {
+        Some(word) =&gt; word.len(),
+        None =&gt; 0,
+    };
     println!("len = {len}");
 }
 

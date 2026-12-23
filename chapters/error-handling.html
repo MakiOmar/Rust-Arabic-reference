@@ -114,7 +114,10 @@ fn main() {
         Err(error) =&gt; println!("could not read: {error}"),
     }
 
-    let name = result.unwrap_or_else(|_| String::from("unknown"));
+    let name = match result {
+        Ok(name) =&gt; name,
+        Err(_) =&gt; String::from("unknown"),
+    };
     println!("final name = {name}");
 }</code></pre>
   <div class="code__out">name = Omar
@@ -127,7 +130,7 @@ final name = Omar</div>
 <h2 id="question">3. علامة الاستفهام<a class="anchor" href="#question" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تُمرّر الخطأ إلى الأعلى بسطر واحد بدل سلسلة من <code>match</code>.</p>
 
-<p>داخل دالة تعيد <code>Result</code>، يمكنك أن تكتب <code>?</code> بعد أي تعبير قد يفشل.</p>
+<p>داخل دالة تعيد <code>Result</code>، تكتب <code>?</code> بعد أي تعبير قد يفشل.</p>
 <p>معناها: إن كان نجاحًا فخذ القيمة وامضِ، وإن كان فشلًا فأعد الخطأ من هنا فورًا.</p>
 
 <div class="two">

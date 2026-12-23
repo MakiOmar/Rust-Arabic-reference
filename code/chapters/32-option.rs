@@ -10,7 +10,10 @@ fn main() {
         println!("nothing to show");
     }
 
-    let len = first_word("hello").map(str::len).unwrap_or(0);
+    let len = match first_word("hello") {
+        Some(word) => word.len(),
+        None => 0,
+    };
     println!("len = {len}");
 }
 

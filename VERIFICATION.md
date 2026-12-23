@@ -11,7 +11,6 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/01-comments.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/01-hello.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/01-scope.rs` | rustfmt + clippy + rustc + run | pass |
-| `code/chapters/02-drop-order.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/02-types.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/02-variables.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/03-blocks.rs` | rustfmt + clippy + rustc + run | pass |
@@ -36,6 +35,7 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/100-box.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/101-deref.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/102-drop.rs` | rustfmt + clippy + rustc + run | pass |
+| `code/chapters/103-drop-order.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/103-rc.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/104-refcell.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/105-rc-refcell.rs` | rustfmt + clippy + rustc + run | pass |

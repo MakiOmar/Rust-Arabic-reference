@@ -7,8 +7,8 @@ impl Drop for Noisy {
 }
 
 fn main() {
-    let _first = Noisy("first");
-    let _second = Noisy("second");
+    let first = Noisy("first");
+    let second = Noisy("second");
 
-    println!("end of main");
+    println!("end of main: {} {}", first.0, second.0);
 }

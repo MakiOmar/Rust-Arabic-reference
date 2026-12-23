@@ -517,28 +517,7 @@ after the block</div>
   </details>
 </div>
 
-<figure class="code">
-  <div class="code__bar"><span class="code__name">code/chapters/02-drop-order.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>struct Noisy(&amp;'static str);
-
-impl Drop for Noisy {
-    fn drop(&amp;mut self) {
-        println!("dropping {}", self.0);
-    }
-}
-
-fn main() {
-    let _first = Noisy("first");
-    let _second = Noisy("second");
-
-    println!("end of main");
-}</code></pre>
-  <div class="code__out">end of main
-dropping second
-dropping first</div>
-</figure>
-
-<p><code>second</code> حُرِّرت قبل <code>first</code> رغم أنهما خرجا من البلوك في اللحظة نفسها.</p>
+<p>ولهذا يُحرَّر آخر ما أُنشئ أولًا: الأحدث قد يعتمد على الأقدم، ولو سبقه إلى الحرية لبقي ما يعتمد عليه يشير إلى لا شيء.</p>
 
 <h2 id="clone-copy">9. <bdi>clone</bdi>، <bdi>Copy</bdi>: متى تُنسخ القيمة فعلًا؟<a class="anchor" href="#clone-copy" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تطلب نسخة مستقلة بيدك، وأي الأنواع تُنسخ وحدها بلا طلب.</p>
@@ -964,57 +943,13 @@ whole  = 150</div>
 <p>في المثال الثاني مرّرنا <code>&amp;[i32; 5]</code> إلى دالة تطلب <code>&amp;[i32]</code>، فقبلها المترجم بتحويل تلقائي.</p>
 <p>الدالة لا تحتاج أن تعرف إن كان ما تمرّره <code>array</code> (مصفوفة) ثابتة أم <code>Vec</code>، يكفي أن يكون شيئًا يمكن تقطيعه.</p>
 
-<h2 id="struct">15. <bdi>struct</bdi>: من يملك الحقول؟<a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> كيف تسري القواعد على الحقول، وكيف يختار كل <bdi>method</bdi> ما تأخذه من الكائن.</p>
+<h2 id="struct">15. القاعدة نفسها في بقية الأنواع<a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> أن ما بنيته هنا لا يبقى هنا: الحقول والأنواع تحمل القاعدة نفسها.</p>
 
-<p>وتسري القواعد نفسها على الـ <code>field</code>: من يملكه يملك ما فيه.</p>
-<p>الـ <code>struct</code> (الهيكل) الذي يحمل <code>String</code> يملك تلك النصوص، فإذا خرج من نطاقه حُرِّرت معه.</p>
-
-<figure class="code">
-  <div class="code__bar"><span class="code__name">code/chapters/15-struct-ownership.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
-  <pre><code>struct Article {
-    title: String,
-    words: usize,
-}
-
-impl Article {
-    fn new(title: &amp;str, words: usize) -&gt; Self {
-        Self {
-            title: title.to_string(),
-            words,
-        }
-    }
-
-    fn title(&amp;self) -&gt; &amp;str {
-        &amp;self.title
-    }
-
-    fn rename(&amp;mut self, title: &amp;str) {
-        self.title = title.to_string();
-    }
-
-    fn is_short(&amp;self) -&gt; bool {
-        self.words &lt; 500
-    }
-}
-
-fn main() {
-    let mut article = Article::new("ownership", 320);
-    println!("{} ({} words)", article.title(), article.words);
-
-    if article.is_short() {
-        article.rename("ownership, revisited");
-    }
-
-    println!("{}", article.title());
-}</code></pre>
-  <div class="code__out"><bdi>ownership</bdi> (320 words)
-<bdi>ownership</bdi>, revisited</div>
-</figure>
-
-<p>الدوال التابعة تختار: <code>&amp;self</code> للقراءة، و <code>&amp;mut self</code> للتعديل، و <code>self</code> للاستهلاك.</p>
-<p><code>rename</code> تأخذ <code>&amp;mut self</code>، و <code>title</code> تأخذ <code>&amp;self</code>.</p>
-<p>ولو أخذت <code>title</code> الـ <code>self</code> كاملة لاستهلكت الكائن كله من أجل قراءة نص.</p>
+<p>القواعد الثلاث لا تتغيّر حين ينتقل الحديث إلى الأنواع التي تبنيها بنفسك.</p>
+<p>كل ما تحمله قيمة تملكه، وكل ما تملكه يُحرَّر معها حين تخرج من نطاقها.</p>
+<p>الـ <code>field</code> ليس استثناءً: من يملك الحقل يملك ما فيه، ومن يأخذ الحقل من صاحبه ينقله.</p>
+<p>والفصل السابع (<bdi>struct</bdi>) يبني على هذه القاعدة كلها، لأن الـ <code>struct</code> ليس إلا حقولًا لها مالك واحد.</p>
 
 <h2 id="errors">16. الأخطاء التسعة التي ستصطدم بها هنا<a class="anchor" href="#errors" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أي خطأ ينتظرك في كل درس، وكيف تصل إلى صفحته.</p>
@@ -1223,7 +1158,7 @@ fn main() {
     <li><a href="#mut-borrow"><span class="rail__n">12.</span><span class="rail__t">لماذا reference واحد فقط في كل لحظة؟</span></a></li>
     <li><a href="#dangling"><span class="rail__n">13.</span><span class="rail__t">لماذا لا تُعيد reference إلى متغيّر محلي؟</span></a></li>
     <li><a href="#slices"><span class="rail__n">14.</span><span class="rail__t">الـ slice: قراءة جزء دون نسخ</span></a></li>
-    <li><a href="#struct"><span class="rail__n">15.</span><span class="rail__t">struct: من يملك الحقول؟</span></a></li>
+    <li><a href="#struct"><span class="rail__n">15.</span><span class="rail__t">القاعدة نفسها في بقية الأنواع</span></a></li>
     <li><a href="#errors"><span class="rail__n">16.</span><span class="rail__t">الأخطاء التسعة التي ستصطدم بها هنا</span></a></li>
     <li><a href="#exercises"><span class="rail__n">17.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
     <li><a href="#summary"><span class="rail__n">18.</span><span class="rail__t">كيف تختار: move أم clone أم borrow؟</span></a></li>

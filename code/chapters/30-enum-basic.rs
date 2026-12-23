@@ -6,7 +6,7 @@ enum Message {
 }
 
 fn main() {
-    let inbox = vec![
+    let inbox = [
         Message::Quit,
         Message::Move { x: 3, y: 4 },
         Message::Write(String::from("hello")),
