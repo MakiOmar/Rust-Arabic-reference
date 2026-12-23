@@ -91,7 +91,7 @@
 <p><code>thread::spawn</code> يأخذ <code>closure</code> ويشغّله في خيط جديد.</p>
 <p>أما <code>join</code> فينتظر انتهاءه ويعيد ما أعاده الـ <code>closure</code>، أو خطأً إن سقط الخيط.</p>
 
-<figure class="code">
+<figure class="code" id="block-110-thread">
   <div class="code__bar"><span class="code__name">code/chapters/110-thread.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::thread;
 use std::time::Duration;
@@ -114,7 +114,7 @@ answer: 42</div>
 <p>ولو حذفت <code>join</code> لكان الخيط قد يموت مع نهاية البرنامج قبل أن يكمل عمله.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو أزلت <code>join</code> من هذا المثال؟ (انظر الكتلة <code>code/chapters/110-thread.rs</code>)</p>
+  <p class="q">توقّع: ماذا يحدث لو أزلت <code>join</code> من هذا المثال؟ <a class="ref-block" href="#block-110-thread">(انظر الكتلة <code>code/chapters/110-thread.rs</code>&#8288;)</a></p>
   <details>
     <summary>لا تُطبع النتيجة أبدًا، أو تُطبع أحيانًا.</summary>
     <p>نعم. بلا <code>join</code> لا أحد يضمن أن الخيط أكمل قبل أن ينتهي البرنامج.</p>
@@ -149,7 +149,7 @@ handle.join().unwrap();</code></pre>
 <p>بدل أن يتقاسم الخيطان متغيّرًا، يمرّر أحدهما رسالة إلى الآخر.</p>
 <p><code>mpsc::channel</code> يعطيك طرفين: <code>tx</code> للإرسال، والـ <code>rx</code> للاستقبال.</p>
 
-<figure class="code">
+<figure class="code" id="block-111-channel">
   <div class="code__bar"><span class="code__name">code/chapters/111-channel.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::sync::mpsc;
 use std::thread;
@@ -191,7 +191,7 @@ fn main() {
 <p>بديله <code>Arc</code>: العدّ الذرّي الذي يتحمّل التعديل من أكثر من خيط.</p>
 <p>أما <code>Mutex</code> فيعطي حق التعديل لواحد في كل مرة: من يأخذ الـ <code>lock</code> يملك القيمة حتى يخرج من الـ <code>scope</code>.</p>
 
-<figure class="code">
+<figure class="code" id="block-112-mutex">
   <div class="code__bar"><span class="code__name">code/chapters/112-mutex.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::sync::{Arc, Mutex};
 use std::thread;
@@ -240,7 +240,7 @@ fn main() {
 <p>حين تشغّل خيوطًا وتنتظرها كلها داخل <code>scope</code> واحد، تعرف أنها لن تعيش بعدك.</p>
 <p><code>thread::scope</code> يستغل هذه المعرفة: يسمح للخيوط أن تستعير متغيّراتك بلا <code>move</code> ولا <code>Arc</code>.</p>
 
-<figure class="code">
+<figure class="code" id="block-113-scoped">
   <div class="code__bar"><span class="code__name">code/chapters/113-scoped.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::thread;
 
@@ -319,7 +319,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين الخامس: نصفان في خيطين</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex12-scope">
   <div class="code__bar"><span class="code__name">code/exercises/ex12-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::thread;
 
@@ -347,7 +347,7 @@ total: 21</div>
 
 <details>
   <summary>حل التمرين السادس: جمع النتائج في <code>Vec</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex13-mutex">
   <div class="code__bar"><span class="code__name">code/exercises/ex13-mutex.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::sync::{Arc, Mutex};
 use std::thread;
@@ -377,7 +377,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين السابع: <code>Duration</code> والـ <code>Instant</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex44-duration">
   <div class="code__bar"><span class="code__name">code/exercises/ex44-duration.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::thread;
 use std::time::{Duration, Instant};

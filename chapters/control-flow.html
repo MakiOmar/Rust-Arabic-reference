@@ -74,7 +74,7 @@
 <p>الشرط (condition) تعبير قيمته <code>true</code> أو <code>false</code>. هذا النوع يسمى boolean (قيمة منطقية).</p>
 <p>والمقارنات هي التي تعطيك هذه القيمة: <code>==</code> يساوي، <code>!=</code> لا يساوي، <code>&gt;</code> أكبر، <code>&lt;</code> أصغر.</p>
 
-<figure class="code">
+<figure class="code" id="block-04-if">
   <div class="code__bar"><span class="code__name">code/chapters/04-if.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let number = 7;
@@ -148,7 +148,7 @@ For more information about this error, try `rustc --explain E0308`.</div>
 
 <p>الحلقة (loop) تكرار لكتلة من التعليمات. وفي Rust ثلاث صيغ.</p>
 
-<figure class="code">
+<figure class="code" id="block-04-loops">
   <div class="code__bar"><span class="code__name">code/chapters/04-loops.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut count = 0;
@@ -198,7 +198,7 @@ total = 7</div>
 <p><b>continue</b> تتخطّى بقية هذه الدورة وتنتقل إلى التي بعدها.</p>
 
 <div class="predict" data-value="7">
-  <p class="q">توقّع: في المثال، لماذا صار <code>total</code> سبعة وليس عشرة؟ (انظر الكتلة <code>code/chapters/04-loops.rs</code>)</p>
+  <p class="q">توقّع: في المثال، لماذا صار <code>total</code> سبعة وليس عشرة؟ <a class="ref-block" href="#block-04-loops">(انظر الكتلة <code>code/chapters/04-loops.rs</code>&#8288;)</a></p>
   <details>
     <summary>لأن الحلقة توقفت عند ثلاثة، فلم يبقَ في المجموع إلا 1+2+4.</summary>
     <p>لا. الحلقة أكملت إلى أربعة، والشاهد أن <code>total</code> صار سبعة لا ستة.</p>
@@ -238,7 +238,7 @@ total = 7</div>
 
 <details>
   <summary>حل التمرين السابع: <code>loop</code> يعيد قيمة وتسمية الحلقات</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex32-flow">
   <div class="code__bar"><span class="code__name">code/exercises/ex32-flow.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut counter = 0;

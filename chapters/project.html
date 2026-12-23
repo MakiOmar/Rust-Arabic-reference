@@ -89,7 +89,7 @@
 <p>القراءة من الإدخال تُعيد <code>Result</code> لكل سطر، لأن السطر قد يصل وقد يفشل.</p>
 <p>فنجمع الناجح في قائمة، ونطبع الخطأ ونخرج عند أول فشل.</p>
 
-<figure class="code">
+<figure class="code" id="block-80-read-lines">
   <div class="code__bar"><span class="code__name">code/chapters/80-read-lines.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::io::{self, BufRead};
 
@@ -120,7 +120,7 @@ fn main() {
 
 <p>البحث لا يحتاج أن يملك النصّ، بل أن يشير إلى الأسطر التي وجدها. وهذا ما تكتبه الـ <bdi>lifetime</bdi> التي تعلّمتها في الفصل الرابع عشر (<bdi>lifetime</bdi>).</p>
 
-<figure class="code">
+<figure class="code" id="block-81-search-fn">
   <div class="code__bar"><span class="code__name">code/chapters/81-search-fn.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn search&lt;'a&gt;(query: &amp;str, lines: &amp;'a [&amp;'a str]) -&gt; Vec&lt;&amp;'a str&gt; {
     let mut found = Vec::new();
@@ -158,7 +158,7 @@ fn main() {
 
 <p>الآن نجمع: قراءة، ثم أخذ كلمة البحث من السطر الأول، ثم بحث، ثم طبع مرقّم.</p>
 
-<figure class="code">
+<figure class="code" id="block-82-project">
   <div class="code__bar"><span class="code__name">code/chapters/82-project.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::io::{self, BufRead};
 

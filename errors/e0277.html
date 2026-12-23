@@ -77,7 +77,7 @@
 <ol class="steps">
   <li>
     <h3>الشيفرة التي يرفضها المترجم</h3>
-    <figure class="code">
+    <figure class="code" id="block-e0277-bad">
   <div class="code__bar"><span class="code__name">code/errors/e0277-bad.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Summary {
     fn summarize(&amp;self) -&gt; String;
@@ -147,7 +147,7 @@ For more information about this error, try `rustc --explain E0277`.</pre>
   </li>
   <li>
     <h3>الإصلاح</h3>
-    <figure class="code">
+    <figure class="code" id="block-e0277-good">
   <div class="code__bar"><span class="code__name">code/errors/e0277-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Summary {
     fn summarize(&amp;self) -&gt; String;

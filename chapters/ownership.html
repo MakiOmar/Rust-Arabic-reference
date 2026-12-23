@@ -226,7 +226,7 @@ For more information about this error, try `rustc --explain E0382`.</div>
 </div><p>فلماذا لا تسكن كل القيم الـ <code>stack</code>؟ لأن الحجم فيه يجب أن يُعرف قبل التشغيل، والنص الذي ينمو لا حجم ثابت له.</p>
 <p>لذلك تذهب الحروف إلى الـ <code>heap</code>، ويبقى في الـ <code>stack</code> ما يصفها: <code>address</code> أول حرف، والطول، والسعة.</p>
 
-<figure class="code">
+<figure class="code" id="block-03-memory-layout">
   <div class="code__bar"><span class="code__name">code/chapters/03-memory-layout.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::mem::size_of;
 
@@ -373,7 +373,7 @@ i32      = 4 bytes</div>
 <p>لماذا هذا الانفصال؟ لأن <code>String</code> تنمو.</p>
 <p>ولو كانت الحروف داخل البنية نفسها، لتغيّر حجم البنية، وحجمها يجب أن يبقى ثابتًا على الـ <bdi>stack</bdi>.</p>
 
-<figure class="code">
+<figure class="code" id="block-04-string-heap">
   <div class="code__bar"><span class="code__name">code/chapters/04-string-heap.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut s = String::from("ownership");
@@ -428,7 +428,7 @@ after push: len = 17, capacity = 18</div>
   <figcaption>سهم واحد فقط يبقى صالحًا بعد النقل. ولو بقي سهمان، لحرّر الاثنان نفس الذاكرة مرتين.</figcaption>
 </figure>
 
-<figure class="code">
+<figure class="code" id="block-05-move">
   <div class="code__bar"><span class="code__name">code/chapters/05-move.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let s1 = String::from("hello");
@@ -487,7 +487,7 @@ For more information about this error, try `rustc --explain E0505`.</div>
 <p>لكل قيمة بلوك كُتبت فيه. تبدأ عند التعريف وتنتهي عند القوس الأخير.</p>
 <p>في تلك اللحظة ينادي المترجم <code>drop</code> (التحرير التلقائي)، فتُحرَّر الذاكرة التي كانت مملوكة.</p>
 
-<figure class="code">
+<figure class="code" id="block-01-scope">
   <div class="code__bar"><span class="code__name">code/chapters/01-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     {
@@ -525,7 +525,7 @@ after the block</div>
 <p>هذه نسخة عميقة: تطلب ذاكرة جديدة، وتنسخ البيانات إليها، ويعود لك <code>owner</code> لكل نسخة.</p>
 <p>الثمن مكتوب في مكانه، لأنك كتبته بيدك.</p>
 
-<figure class="code">
+<figure class="code" id="block-06-clone">
   <div class="code__bar"><span class="code__name">code/chapters/06-clone.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let s1 = String::from("hello");
@@ -539,7 +539,7 @@ after the block</div>
 <p>وفي المقابل أنواع لا تحتاج هذا كله: تسكن الـ <bdi>stack</bdi> بالكامل وحجمها ثابت، مثل الأعداد والمنطقي والحرف والـ pointers.</p>
 <p>هذه تطبّق <code>Copy</code> (النسخ التلقائي)، ومعناها أن النسخ عملية تافهة لا تحتاج إلى <code>owner</code>: النسخة مستقلة، والأصل يبقى صالحًا.</p>
 
-<figure class="code">
+<figure class="code" id="block-07-copy">
   <div class="code__bar"><span class="code__name">code/chapters/07-copy.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let x = 5;
@@ -576,7 +576,7 @@ after the block</div>
 
 <p>القواعد نفسها تنطبق على الدوال بلا استثناء: تمرير متغيّر إلى دالة ينقل ملكيته، لأن معامل الدالة متغيّر جديد.</p>
 
-<figure class="code">
+<figure class="code" id="block-08-ownership-functions">
   <div class="code__bar"><span class="code__name">code/chapters/08-ownership-functions.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let s = String::from("hello");
@@ -664,7 +664,7 @@ from the function has 17 bytes</div>
   <figcaption>سهمان إلى البيانات نفسها: سهم الـ owner، وسهم مستعير يقرأ ولا يحرّر.</figcaption>
 </figure>
 
-<figure class="code">
+<figure class="code" id="block-09-borrow">
   <div class="code__bar"><span class="code__name">code/chapters/09-borrow.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let s1 = String::from("hello");
@@ -693,7 +693,7 @@ fn calculate_length(s: &amp;String) -&gt; usize {
 <p>القراءة وحدها لا تكفي. أحيانًا تريد أن تعدّل قيمة يملكها غيرك، فتمرّر <code>&amp;mut T</code>.</p>
 <p>الشرط أن يكون المتغيّر نفسه معلَنًا بـ <code>mut</code>، وأن يكون الـ <bdi>reference</bdi> <code>&amp;mut</code> أيضًا؛ الاثنان معًا، لا واحد منهما.</p>
 
-<figure class="code">
+<figure class="code" id="block-10-mutable-borrow">
   <div class="code__bar"><span class="code__name">code/chapters/10-mutable-borrow.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut s = String::from("hello");
@@ -771,7 +771,7 @@ For more information about this error, try `rustc --explain E0499`.</div>
 <p>لكن القاعدة ليست «ممنوع أن تكتب اثنين من الـ references في الصفحة نفسها»، بل «ممنوع أن يكونا مستخدمين في اللحظة نفسها».</p>
 <p>الـ <bdi>reference</bdi> ينتهي عند آخر سطر يستخدمه، لا عند آخر قوس. هذا ما يسمى <code>non-lexical lifetimes</code>، وهو الذي يجعل الكود التالي مشروعًا.</p>
 
-<figure class="code">
+<figure class="code" id="block-11-borrow-scope">
   <div class="code__bar"><span class="code__name">code/chapters/11-borrow-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut s = String::from("hello");
@@ -797,7 +797,7 @@ hello!</div>
 <p>في لغات أخرى يمكن أن تُعيد من دالة <bdi>address</bdi> إلى متغيّر محلي، فيصبح صالحًا لحظة الإرجاع وغير صالح بعدها.</p>
 <p>هذه هي الذاكرة المعلّقة، وهي من أشهر مصادر الانهيار. في Rust لا تحدث، لأن المترجم يعرف أن المتغيّر المحلي يُحرَّر عند نهاية الدالة.</p>
 
-<figure class="code">
+<figure class="code" id="block-e0106-bad">
   <div class="code__bar"><span class="code__name">code/errors/e0106-bad.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn dangle() -&gt; &amp;String {
     let s = String::from("hello");
@@ -813,7 +813,7 @@ fn main() {
 <p>محاولة ترجمة هذا الملف تُنتج الخطأ <a href="../errors/e0106.html">E0106</a>: الدالة تعد بإرجاع <bdi>reference</bdi>، ولا يوجد شيء يملك البيانات التي يشير إليها بعد نهاية الدالة.</p>
 <p><code>lifetime</code> (مدة الصلاحية) هنا ليست كلمة رنانة: هي جواب سؤال «إلى متى يظل هذا الـ <bdi>reference</bdi> صالحًا؟»، والمترجم يقول إنه لا يستطيع أن يجد جوابًا.</p>
 
-<figure class="code">
+<figure class="code" id="block-e0106-good">
   <div class="code__bar"><span class="code__name">code/errors/e0106-good.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn no_dangle() -&gt; String {
     String::from("hello")
@@ -827,7 +827,7 @@ fn main() {
 </figure>
 
 <div class="predict">
-  <p class="q">توقّع: ما الحل الصحيح لهذه الدالة؟ (انظر الكتلة <code>code/errors/e0106-good.rs</code>)</p>
+  <p class="q">توقّع: ما الحل الصحيح لهذه الدالة؟ <a class="ref-block" href="#block-e0106-good">(انظر الكتلة <code>code/errors/e0106-good.rs</code>&#8288;)</a></p>
   <details>
     <summary>أن تُعيد الـ <bdi>address</bdi> نفسه مع عمر أطول.</summary>
     <p>لا. العمر لا يُطال بالكتابة: البيانات نفسها تُحرَّر عند نهاية الدالة.</p>
@@ -878,7 +878,7 @@ fn main() {
 
 <p>وهذا برنامج صغير يقطع نصًا عربيًا في منتصف أول حرف. جرّبه:</p>
 
-<figure class="code">
+<figure class="code" id="block-slice-boundary">
   <div class="code__bar"><span class="code__name">code/panics/slice-boundary.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let text = String::from("سلام");
@@ -903,7 +903,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</d
 </div>
 <p>وحين تعيد دالة جزءًا من نص، يصير هذا الزوج هو الفرق بين نتيجة تبقى صالحة ونتيجة تنفصل عن نصها.</p>
 
-<figure class="code">
+<figure class="code" id="block-12-first-word">
   <div class="code__bar"><span class="code__name">code/chapters/12-first-word.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let s = String::from("hello world");
@@ -938,7 +938,7 @@ fn first_word(s: &amp;str) -&gt; &amp;str {
   </p>
 </div>
 
-<figure class="code">
+<figure class="code" id="block-13-string-slice">
   <div class="code__bar"><span class="code__name">code/chapters/13-string-slice.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let s = String::from("  rust in arabic  ");
@@ -953,7 +953,7 @@ first four bytes: rust
 ascii only: true</div>
 </figure>
 
-<figure class="code">
+<figure class="code" id="block-14-array-slice">
   <div class="code__bar"><span class="code__name">code/chapters/14-array-slice.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let numbers = [10, 20, 30, 40, 50];
@@ -1059,7 +1059,7 @@ fn greet(who: String) {
 
 <details>
   <summary>حل التمرين الرابع: <code>add_tag</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex2-append">
   <div class="code__bar"><span class="code__name">code/exercises/ex2-append.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn add_tag(tags: &amp;mut String, tag: &amp;str) {
     if tags.contains(tag) {
@@ -1087,7 +1087,7 @@ rust, <bdi>ownership</bdi></div>
 
 <details>
   <summary>حل التمرين الخامس: <code>Cart</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex4-cart">
   <div class="code__bar"><span class="code__name">code/exercises/ex4-cart.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn read_it(text: &amp;String) {
     println!("read: {text}");
@@ -1114,7 +1114,7 @@ took: <bdi>ownership</bdi></div>
 
 <details>
   <summary>حل التمرين السادس: <code>longest_word</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex3-longest-word">
   <div class="code__bar"><span class="code__name">code/exercises/ex3-longest-word.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first_word(text: &amp;str) -&gt; &amp;str {
     let mut end = text.len();

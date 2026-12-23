@@ -90,7 +90,7 @@
 <p>الـ <code>raw pointer</code> مثل <code>*const T</code> أو <code>*mut T</code>: <code>address</code> لا يضمن أن ما يشير إليه حيّ.</p>
 <p>ولهذا لا يُقرأ إلا داخل <code>unsafe</code>، ولا يمنعك المترجم من أن تشير إلى قيمة ميتة.</p>
 
-<figure class="code">
+<figure class="code" id="block-170-unsafe-raw">
   <div class="code__bar"><span class="code__name">code/chapters/170-unsafe-raw.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let value = 41;
@@ -117,7 +117,7 @@ number: 2</div>
 <p>وهذا هو الفرق بين <code>unsafe</code> مسؤول والـ <code>unsafe</code> المتهوّر: الأول يشرح، والثاني يرجو.</p>
 
 <div class="predict" data-value="41">
-  <p class="q">توقّع: ماذا تُطبع قراءة <code>*pointer</code> في هذا المثال؟ (انظر الكتلة <code>code/chapters/170-unsafe-raw.rs</code>)</p>
+  <p class="q">توقّع: ماذا تُطبع قراءة <code>*pointer</code> في هذا المثال؟ <a class="ref-block" href="#block-170-unsafe-raw">(انظر الكتلة <code>code/chapters/170-unsafe-raw.rs</code>&#8288;)</a></p>
   <details>
     <summary><code>address</code> في الذاكرة.</summary>
     <p>لا. علامة <code>*</code> تقرأ القيمة التي في الـ <code>address</code>، لا الـ <code>address</code> نفسه.</p>
@@ -136,7 +136,7 @@ number: 2</div>
 <p>الدالة في Rust لها نوع: <code>fn(i32) -&gt; i32</code>، وهو غير نوع الـ <code>closure</code>.</p>
 <p>فتمرّرها كوسيط، وتضعها في <code>array</code>، وتختار واحدة بحسب شرط.</p>
 
-<figure class="code">
+<figure class="code" id="block-171-fn-pointer">
   <div class="code__bar"><span class="code__name">code/chapters/171-fn-pointer.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn double(n: i32) -&gt; i32 {
     n * 2
@@ -174,7 +174,7 @@ op 1: 9</div>
 <p>ثلاثة <code>traits</code> تصف الـ <code>closure</code>: <code>Fn</code> للقراءة، والـ <code>FnMut</code> للتعديل، والـ <code>FnOnce</code> للاستهلاك.</p>
 <p>وإعادة <code>closure</code> من دالة تحتاج <code>Box&lt;dyn Fn&gt;</code> أو <code>impl Fn</code>، لأن حجمه غير معروف.</p>
 
-<figure class="code">
+<figure class="code" id="block-172-closure-trait">
   <div class="code__bar"><span class="code__name">code/chapters/172-closure-trait.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn apply_twice&lt;F&gt;(f: F, n: i32) -&gt; i32
 where
@@ -258,7 +258,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين الخامس: غلاف آمن حول <code>unsafe</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex24-unsafe">
   <div class="code__bar"><span class="code__name">code/exercises/ex24-unsafe.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn split_two(slice: &amp;mut [i32]) -&gt; (&amp;mut [i32], &amp;mut [i32]) {
     let len = slice.len();
@@ -290,7 +290,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين السادس: <code>closure</code> يعيد <code>closure</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex25-closures">
   <div class="code__bar"><span class="code__name">code/exercises/ex25-closures.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn make_counter(start: i32) -&gt; impl FnMut() -&gt; i32 {
     let mut current = start;

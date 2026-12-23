@@ -73,7 +73,7 @@
 <p class="learn"><b>ماذا ستتعلّم:</b> 1 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/variables.html">المتغيّرات والأنواع</a></p>
 <h3>حل التمرين السابع: التحويل والحدود</h3>
-<figure class="code">
+<figure class="code" id="block-ex28-primitives">
   <div class="code__bar"><span class="code__name">code/exercises/ex28-primitives.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let big: i64 = 300;
@@ -108,7 +108,7 @@ rounded: 3</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 1 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/control-flow.html">التحكّم في المسار</a></p>
 <h3>حل التمرين السابع: loop يعيد قيمة وتسمية الحلقات</h3>
-<figure class="code">
+<figure class="code" id="block-ex32-flow">
   <div class="code__bar"><span class="code__name">code/exercises/ex32-flow.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut counter = 0;
@@ -156,7 +156,7 @@ odd: 5</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/ownership.html">الملكية: من يملك البيانات، ومتى تُحرَّر</a></p>
 <h3>حل التمرين الرابع: add_tag</h3>
-<figure class="code">
+<figure class="code" id="block-ex2-append">
   <div class="code__bar"><span class="code__name">code/exercises/ex2-append.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn add_tag(tags: &amp;mut String, tag: &amp;str) {
     if tags.contains(tag) {
@@ -181,7 +181,7 @@ fn main() {
 rust, <bdi>ownership</bdi></div>
 </figure>
 <h3>حل التمرين الخامس: Cart</h3>
-<figure class="code">
+<figure class="code" id="block-ex4-cart">
   <div class="code__bar"><span class="code__name">code/exercises/ex4-cart.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn read_it(text: &amp;String) {
     println!("read: {text}");
@@ -205,7 +205,7 @@ after read_it: <bdi>ownership</bdi>
 took: <bdi>ownership</bdi></div>
 </figure>
 <h3>حل التمرين السادس: longest_word</h3>
-<figure class="code">
+<figure class="code" id="block-ex3-longest-word">
   <div class="code__bar"><span class="code__name">code/exercises/ex3-longest-word.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first_word(text: &amp;str) -&gt; &amp;str {
     let mut end = text.len();
@@ -234,7 +234,7 @@ fn main() {
 <p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/structs.html">struct: بيانات لها اسم واحد</a></p>
 <h3>حل التمرين الخامس: Inventory</h3>
-<figure class="code">
+<figure class="code" id="block-ex6-inventory">
   <div class="code__bar"><span class="code__name">code/exercises/ex6-inventory.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Inventory {
     items: Vec&lt;String&gt;,
@@ -275,7 +275,7 @@ missing: None
 count = 1</div>
 </figure>
 <h3>حل التمرين السادس: can_hold</h3>
-<figure class="code">
+<figure class="code" id="block-ex5-rectangle">
   <div class="code__bar"><span class="code__name">code/exercises/ex5-rectangle.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
 struct Rectangle {
@@ -315,7 +315,7 @@ fn main() {
 small holds big: false</div>
 </figure>
 <h3>حل التمرين الرابع: derive والبناء المختصر</h3>
-<figure class="code">
+<figure class="code" id="block-ex36-derive">
   <div class="code__bar"><span class="code__name">code/exercises/ex36-derive.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, Clone, PartialEq, Default)]
 struct Settings {
@@ -359,7 +359,7 @@ Marker { note: "kept" }</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/enums.html">enum، match: قيمة من عدة احتمالات</a></p>
 <h3>حل التمرين الخامس: Shape</h3>
-<figure class="code">
+<figure class="code" id="block-ex7-traffic">
   <div class="code__bar"><span class="code__name">code/exercises/ex7-traffic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, PartialEq)]
 enum Light {
@@ -398,7 +398,7 @@ Green for 25s
 Yellow for 3s</div>
 </figure>
 <h3>حل التمرين السادس: first_open</h3>
-<figure class="code">
+<figure class="code" id="block-ex8-find">
   <div class="code__bar"><span class="code__name">code/exercises/ex8-find.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
 struct Task {
@@ -440,7 +440,7 @@ open tasks: 1</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/modules.html">الحزم والوحدات</a></p>
 <h3>حل التمرين الرابع: store</h3>
-<figure class="code">
+<figure class="code" id="block-ex9-modules">
   <div class="code__bar"><span class="code__name">code/exercises/ex9-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod store {
     pub mod items {
@@ -462,7 +462,7 @@ fn main() {
 count = 2</div>
 </figure>
 <h3>حل التمرين السابع: super والـ pub use</h3>
-<figure class="code">
+<figure class="code" id="block-ex40-modules">
   <div class="code__bar"><span class="code__name">code/exercises/ex40-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod outer {
     pub mod inner {
@@ -496,7 +496,7 @@ doubled: 42
 direct: 7</div>
 </figure>
 <h3>حل التمرين الثامن: تقسيم إلى وحدتين</h3>
-<figure class="code">
+<figure class="code" id="block-ex41-crate">
   <div class="code__bar"><span class="code__name">code/exercises/ex41-crate.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod app {
     pub mod storage {
@@ -542,7 +542,7 @@ items: ["first", "second"]</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/collections.html">المجموعات: Vec، String، HashMap</a></p>
 <h3>حل التمرين الرابع: عدّ الكلمات</h3>
-<figure class="code">
+<figure class="code" id="block-ex30-map">
   <div class="code__bar"><span class="code__name">code/exercises/ex30-map.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
 
@@ -573,7 +573,7 @@ contains: true
 replaced: alpha gamma</div>
 </figure>
 <h3>حل التمرين الخامس: <bdi>String</bdi> والـ &str</h3>
-<figure class="code">
+<figure class="code" id="block-ex33-strings">
   <div class="code__bar"><span class="code__name">code/exercises/ex33-strings.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut text = String::from("alpha");
@@ -611,7 +611,7 @@ joined: alpha-beta!</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/error-handling.html">معالجة الأخطاء</a></p>
 <h3>حل التمرين السابع: تركيبات Option</h3>
-<figure class="code">
+<figure class="code" id="block-ex29-options">
   <div class="code__bar"><span class="code__name">code/exercises/ex29-options.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first_word(text: &amp;str) -&gt; Option&lt;&amp;str&gt; {
     text.split_whitespace().next()
@@ -652,7 +652,7 @@ after: None
 result: Err("no word")</div>
 </figure>
 <h3>حل التمرين الثامن: نوع خطأ من عندك</h3>
-<figure class="code">
+<figure class="code" id="block-ex38-errors">
   <div class="code__bar"><span class="code__name">code/exercises/ex38-errors.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::num::ParseIntError;
 
@@ -692,7 +692,7 @@ bad number: number too large to fit in target type</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/iterators.html">iterators، closures: حلقة مكتوبة في سطر</a></p>
 <h3>حل التمرين الرابع: عمليات على <bdi>Vec</bdi></h3>
-<figure class="code">
+<figure class="code" id="block-ex34-vec">
   <div class="code__bar"><span class="code__name">code/exercises/ex34-vec.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut numbers = vec![3, 1, 2, 2, 5];
@@ -726,7 +726,7 @@ extended: [2, 3, 5, 8, 9]
 contains 9: true</div>
 </figure>
 <h3>حل التمرين الخامس: collect إلى HashMap</h3>
-<figure class="code">
+<figure class="code" id="block-ex37-map2">
   <div class="code__bar"><span class="code__name">code/exercises/ex37-map2.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
 
@@ -768,7 +768,7 @@ alpha length: 5</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 5 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/cargo.html">cargo: من ملف إلى مشروع</a></p>
 <h3>حل التمرين الخامس: قراءة من stdin</h3>
-<figure class="code">
+<figure class="code" id="block-ex31-stdin">
   <div class="code__bar"><span class="code__name">code/exercises/ex31-stdin.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::io::{self, BufRead};
 
@@ -798,7 +798,7 @@ lines: 4
 total: 12</div>
 </figure>
 <h3>حل التمرين السادس: ملف على القرص</h3>
-<figure class="code">
+<figure class="code" id="block-ex35-fs">
   <div class="code__bar"><span class="code__name">code/exercises/ex35-fs.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::fs;
 use std::path::PathBuf;
@@ -822,7 +822,7 @@ contains: true
 removed: true</div>
 </figure>
 <h3>حل التمرين السابع: عملية خارجية</h3>
-<figure class="code">
+<figure class="code" id="block-ex39-process">
   <div class="code__bar"><span class="code__name">code/exercises/ex39-process.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::process::Command;
 
@@ -849,7 +849,7 @@ empty stderr: true
 false status: false</div>
 </figure>
 <h3>حل التمرين الثامن: متغيّرات البيئة</h3>
-<figure class="code">
+<figure class="code" id="block-ex42-env">
   <div class="code__bar"><span class="code__name">code/exercises/ex42-env.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::env;
 
@@ -876,7 +876,7 @@ args at least one: true
 temp is absolute: true</div>
 </figure>
 <h3>حل التمرين التاسع: المسارات</h3>
-<figure class="code">
+<figure class="code" id="block-ex43-paths">
   <div class="code__bar"><span class="code__name">code/exercises/ex43-paths.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::path::{Path, PathBuf};
 
@@ -910,7 +910,7 @@ ends with: true</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/smart-pointers.html">smart pointers: قيمة معها سلوك</a></p>
 <h3>حل التمرين الخامس: شجرة الحساب</h3>
-<figure class="code">
+<figure class="code" id="block-ex10-box">
   <div class="code__bar"><span class="code__name">code/exercises/ex10-box.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
 enum Expr {
@@ -942,7 +942,7 @@ fn main() {
 value: 14</div>
 </figure>
 <h3>حل التمرين السادس: Config مشترك</h3>
-<figure class="code">
+<figure class="code" id="block-ex11-rc">
   <div class="code__bar"><span class="code__name">code/exercises/ex11-rc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::rc::Rc;
 
@@ -976,7 +976,7 @@ after: 2</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/concurrency.html">concurrency: خطوتان في الوقت نفسه</a></p>
 <h3>حل التمرين الخامس: نصفان في خيطين</h3>
-<figure class="code">
+<figure class="code" id="block-ex12-scope">
   <div class="code__bar"><span class="code__name">code/exercises/ex12-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::thread;
 
@@ -1001,7 +1001,7 @@ second half: [4, 5, 6]
 total: 21</div>
 </figure>
 <h3>حل التمرين السادس: جمع النتائج في <bdi>Vec</bdi></h3>
-<figure class="code">
+<figure class="code" id="block-ex13-mutex">
   <div class="code__bar"><span class="code__name">code/exercises/ex13-mutex.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::sync::{Arc, Mutex};
 use std::thread;
@@ -1028,7 +1028,7 @@ fn main() {
   <div class="code__out">collected: [10, 20, 30]</div>
 </figure>
 <h3>حل التمرين السابع: Duration والـ Instant</h3>
-<figure class="code">
+<figure class="code" id="block-ex44-duration">
   <div class="code__bar"><span class="code__name">code/exercises/ex44-duration.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::thread;
 use std::time::{Duration, Instant};
@@ -1060,7 +1060,7 @@ waited at least 10ms: true</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/patterns.html">patterns: تفكيك القيمة وقراءة شكلها</a></p>
 <h3>حل التمرين الخامس: تفكيك نوع مركّب</h3>
-<figure class="code">
+<figure class="code" id="block-ex14-patterns">
   <div class="code__bar"><span class="code__name">code/exercises/ex14-patterns.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Point {
     x: i32,
@@ -1104,7 +1104,7 @@ home at 5,2
 work on floor 3 at 1,1</div>
 </figure>
 <h3>حل التمرين السادس: تفريغ VecDeque</h3>
-<figure class="code">
+<figure class="code" id="block-ex15-while-let">
   <div class="code__bar"><span class="code__name">code/exercises/ex15-while-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::VecDeque;
 
@@ -1127,7 +1127,7 @@ left: 0</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/advanced-traits.html">traits متقدّمة: النوع المرتبط والعمليات والـ newtype</a></p>
 <h3>حل التمرين الخامس: Area بنوع مرتبط</h3>
-<figure class="code">
+<figure class="code" id="block-ex16-assoc">
   <div class="code__bar"><span class="code__name">code/exercises/ex16-assoc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Area {
     type Unit;
@@ -1184,7 +1184,7 @@ fn main() {
 squares: 13</div>
 </figure>
 <h3>حل التمرين السادس: newtype يطبع قائمة</h3>
-<figure class="code">
+<figure class="code" id="block-ex17-newtype">
   <div class="code__bar"><span class="code__name">code/exercises/ex17-newtype.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::fmt;
 
@@ -1216,7 +1216,7 @@ fn main() {
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/macros.html">macros: كود يكتب كودًا</a></p>
 <h3>حل التمرين الخامس: HashMap من أزواج</h3>
-<figure class="code">
+<figure class="code" id="block-ex18-macro">
   <div class="code__bar"><span class="code__name">code/exercises/ex18-macro.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
 
@@ -1237,7 +1237,7 @@ fn main() {
 entries: 2</div>
 </figure>
 <h3>حل التمرين السادس: جمع بأي عدد</h3>
-<figure class="code">
+<figure class="code" id="block-ex19-macro">
   <div class="code__bar"><span class="code__name">code/exercises/ex19-macro.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>macro_rules! total {
     ($($n:expr),+ $(,)?) =&gt; {
@@ -1257,7 +1257,7 @@ fn main() {
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/oop.html">OOP في Rust: التغليف والـ dyn وما سقط من الوراثة</a></p>
 <h3>حل التمرين الخامس: قائمة أنواع مختلفة</h3>
-<figure class="code">
+<figure class="code" id="block-ex20-trait-object">
   <div class="code__bar"><span class="code__name">code/exercises/ex20-trait-object.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Summary {
     fn title(&amp;self) -&gt; &amp;'static str;
@@ -1314,7 +1314,7 @@ note: 1
 total lines: 4</div>
 </figure>
 <h3>حل التمرين السادس: آلة حالات</h3>
-<figure class="code">
+<figure class="code" id="block-ex21-state">
   <div class="code__bar"><span class="code__name">code/exercises/ex21-state.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Phase {
     fn next(&amp;self) -&gt; Box&lt;dyn Phase&gt;;
@@ -1378,7 +1378,7 @@ steps: 2</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/async.html">async: انتظار بلا خيط إضافي</a></p>
 <h3>تمرين</h3>
-<figure class="code">
+<figure class="code" id="block-ex23-async-result">
   <div class="code__bar"><span class="code__name">code/exercises/ex23-async-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::future::Future;
 use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1423,7 +1423,7 @@ Err("bad: no")
 Err("empty")</div>
 </figure>
 <h3>حل التمرين الخامس: جمع قائمة</h3>
-<figure class="code">
+<figure class="code" id="block-ex22-async">
   <div class="code__bar"><span class="code__name">code/exercises/ex22-async.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::future::Future;
 use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1461,7 +1461,7 @@ fn main() {
   <div class="code__out">total: 12</div>
 </figure>
 <h3>حل التمرين السادس: Result داخل async</h3>
-<figure class="code">
+<figure class="code" id="block-ex23-async-result">
   <div class="code__bar"><span class="code__name">code/exercises/ex23-async-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::future::Future;
 use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -1510,7 +1510,7 @@ Err("empty")</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/unsafe.html">unsafe، closures متقدّمة: ما بعد القواعد</a></p>
 <h3>حل التمرين الخامس: غلاف آمن حول unsafe</h3>
-<figure class="code">
+<figure class="code" id="block-ex24-unsafe">
   <div class="code__bar"><span class="code__name">code/exercises/ex24-unsafe.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn split_two(slice: &amp;mut [i32]) -&gt; (&amp;mut [i32], &amp;mut [i32]) {
     let len = slice.len();
@@ -1539,7 +1539,7 @@ fn main() {
   <div class="code__out">[10, 2, 40, 4, 5]</div>
 </figure>
 <h3>حل التمرين السادس: closure يعيد closure</h3>
-<figure class="code">
+<figure class="code" id="block-ex25-closures">
   <div class="code__bar"><span class="code__name">code/exercises/ex25-closures.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn make_counter(start: i32) -&gt; impl FnMut() -&gt; i32 {
     let mut current = start;
@@ -1564,7 +1564,7 @@ fn main() {
 <p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/final-project.html">المشروع الأخير: خادم ويب متعدد الـ threads</a></p>
 <h3>حل التمرين الخامس: pool بعاملين</h3>
-<figure class="code">
+<figure class="code" id="block-ex26-pool">
   <div class="code__bar"><span class="code__name">code/exercises/ex26-pool.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::sync::mpsc;
 use std::thread;
@@ -1600,7 +1600,7 @@ fn main() {
   <div class="code__out">total: 10</div>
 </figure>
 <h3>حل التمرين السادس: parser يعيد Result</h3>
-<figure class="code">
+<figure class="code" id="block-ex27-request">
   <div class="code__bar"><span class="code__name">code/exercises/ex27-request.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Request {
     method: String,

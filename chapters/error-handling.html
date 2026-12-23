@@ -94,7 +94,7 @@
 <p><code>Result&lt;T, E&gt;</code> نوع له صيغتان: <code>Ok(T)</code> عند النجاح، و <code>Err(E)</code> عند الفشل.</p>
 <p>وهو <code>enum</code> كأي <code>enum</code>، فكل ما تعلّمته في الفصل الثامن (<bdi>enum</bdi>، match) يعمل عليه.</p>
 
-<figure class="code">
+<figure class="code" id="block-08-result">
   <div class="code__bar"><span class="code__name">code/chapters/08-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::io::{self, Read};
 
@@ -229,7 +229,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
 
 <details>
   <summary>حل التمرين السابع: تركيبات <code>Option</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex29-options">
   <div class="code__bar"><span class="code__name">code/exercises/ex29-options.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first_word(text: &amp;str) -&gt; Option&lt;&amp;str&gt; {
     text.split_whitespace().next()
@@ -273,7 +273,7 @@ result: Err("no word")</div>
 
 <details>
   <summary>حل التمرين الثامن: نوع خطأ من عندك</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex38-errors">
   <div class="code__bar"><span class="code__name">code/exercises/ex38-errors.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::num::ParseIntError;
 

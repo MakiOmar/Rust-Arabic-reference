@@ -81,7 +81,7 @@
 <p>الأمر <code>cargo new search-tool</code> ينشئ مجلدًا فيه ملف الإعداد، ومجلد <code>src</code> فيه <code>main.rs</code>.</p>
 <p><code>cargo</code> يسمّي هذا الشيء package، ويسمّي ما يُبنى منه crate، وهذا ما تعلّمته في فصل الوحدات.</p>
 
-<figure class="code">
+<figure class="code" id="block-Cargo">
   <div class="code__bar"><span class="code__name">code/cargo/Cargo.toml</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>[package]
 name = "search-tool"
@@ -126,7 +126,7 @@ edition = "2021"
 <p>هنا تكتمل أداة البحث: تقرأ المسار من سطر الأوامر، وتفتح الملف، وتطبع عدد أسطره وأولها.</p>
 <p><code>env::args()</code> تعطي الكلمات التي كُتبت مع الأمر، أولها اسم البرنامج نفسه، ولهذا نأخذ العنصر الثاني.</p>
 
-<figure class="code">
+<figure class="code" id="block-94-read-file">
   <div class="code__bar"><span class="code__name">code/chapters/94-read-file.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::env;
 use std::fs;
@@ -212,7 +212,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين الخامس: قراءة من <code>stdin</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex31-stdin">
   <div class="code__bar"><span class="code__name">code/exercises/ex31-stdin.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::io::{self, BufRead};
 
@@ -245,7 +245,7 @@ total: 12</div>
 
 <details>
   <summary>حل التمرين السادس: ملف على القرص</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex35-fs">
   <div class="code__bar"><span class="code__name">code/exercises/ex35-fs.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::fs;
 use std::path::PathBuf;
@@ -272,7 +272,7 @@ removed: true</div>
 
 <details>
   <summary>حل التمرين السابع: عملية خارجية</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex39-process">
   <div class="code__bar"><span class="code__name">code/exercises/ex39-process.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::process::Command;
 
@@ -302,7 +302,7 @@ false status: false</div>
 
 <details>
   <summary>حل التمرين الثامن: متغيّرات البيئة</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex42-env">
   <div class="code__bar"><span class="code__name">code/exercises/ex42-env.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::env;
 
@@ -332,7 +332,7 @@ temp is absolute: true</div>
 
 <details>
   <summary>حل التمرين التاسع: المسارات</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex43-paths">
   <div class="code__bar"><span class="code__name">code/exercises/ex43-paths.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::path::{Path, PathBuf};
 

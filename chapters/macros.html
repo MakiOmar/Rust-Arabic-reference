@@ -90,7 +90,7 @@
 <p><code>macro_rules!</code> يعرّف <code>macro</code> بقواعد: كل قاعدة <code>pattern</code> على اليسار، والكود الذي يُكتب مكانه على اليمين.</p>
 <p><code>$n:expr</code> يعني «أي تعبير، وسمّه <code>n</code>»، والـ <code>$name:ident</code> يعني «اسم واحد».</p>
 
-<figure class="code">
+<figure class="code" id="block-140-macro-rule">
   <div class="code__bar"><span class="code__name">code/chapters/140-macro-rule.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>macro_rules! square_all {
     ($($n:expr),*) =&gt; {
@@ -132,7 +132,7 @@ fn main() {
 <p>كل قاعدة تبدأ بصيغة مختلفة، والمترجم يجرّبها من الأعلى إلى الأسفل ويأخذ أول قاعدة تنطبق.</p>
 <p>وهكذا يقبل <code>macro</code> واحد صيغتين مختلفتين في الكتابة.</p>
 
-<figure class="code">
+<figure class="code" id="block-141-macro-multi">
   <div class="code__bar"><span class="code__name">code/chapters/141-macro-multi.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>macro_rules! describe {
     (number $n:expr) =&gt; {
@@ -171,7 +171,7 @@ text hi</div>
 <p>الـ <code>macro</code> لا يقف عند التعبيرات: يستطيع أن يكتب <code>struct</code> والـ <code>impl</code> كاملين.</p>
 <p>أما <code>$name:ident</code> فيجعله يسمّي ما يولّده بالاسم الذي تعطيه.</p>
 
-<figure class="code">
+<figure class="code" id="block-142-macro-scope">
   <div class="code__bar"><span class="code__name">code/chapters/142-macro-scope.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>macro_rules! make_counter {
     ($name:ident) =&gt; {
@@ -249,7 +249,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين الخامس: <code>HashMap</code> من أزواج</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex18-macro">
   <div class="code__bar"><span class="code__name">code/exercises/ex18-macro.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
 
@@ -273,7 +273,7 @@ entries: 2</div>
 
 <details>
   <summary>حل التمرين السادس: جمع بأي عدد</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex19-macro">
   <div class="code__bar"><span class="code__name">code/exercises/ex19-macro.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>macro_rules! total {
     ($($n:expr),+ $(,)?) =&gt; {

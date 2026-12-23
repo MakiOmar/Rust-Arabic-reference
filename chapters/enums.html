@@ -76,7 +76,7 @@
 <p>رسالة في برنامج ليست شيئًا واحدًا: قد تكون خروجًا، أو حركة، أو نصًا، أو لونًا.</p>
 <p>الـ <code>enum</code> يجمع هذه الأشكال في نوع واحد، وكل شكل يسمى <code>variant</code> (صيغة).</p>
 
-<figure class="code">
+<figure class="code" id="block-30-enum-basic">
   <div class="code__bar"><span class="code__name">code/chapters/30-enum-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>enum Message {
     Quit,
@@ -115,7 +115,7 @@ color 120,40,19</div>
 <p>لاحظ أن الـ variants ليست متشابهة: واحدة بلا بيانات، وواحدة بـ fields مسمّاة، وواحدة بـ <code>String</code>، وواحدة بثلاثة أرقام.</p>
 
 <div class="predict">
-  <p class="q">توقّع: كم حجم <code>Message</code> في الذاكرة؟ (انظر الكتلة <code>code/chapters/30-enum-basic.rs</code>)</p>
+  <p class="q">توقّع: كم حجم <code>Message</code> في الذاكرة؟ <a class="ref-block" href="#block-30-enum-basic">(انظر الكتلة <code>code/chapters/30-enum-basic.rs</code>&#8288;)</a></p>
   <details>
     <summary>حجم أكبر variant فيه.</summary>
     <p>نعم، مع مساحة صغيرة إضافية للتمييز بين الـ variants. النوع الواحد يجب أن يتسع لأي variant.</p>
@@ -134,7 +134,7 @@ color 120,40,19</div>
 <p>الـ <code>match</code> يأخذ قيمة، ويقارنها بالـ patterns واحدًا واحدًا.</p>
 <p>والفرق عن سلسلة <code>if</code>: المترجم يتحقق أنك غطّيت كل شيء.</p>
 
-<figure class="code">
+<figure class="code" id="block-31-match-basic">
   <div class="code__bar"><span class="code__name">code/chapters/31-match-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     for n in [0, 1, 2, 7, 42] {
@@ -210,7 +210,7 @@ For more information about this error, try `rustc --explain E0004`.</div>
 <p>في لغات أخرى تعود الدالة بـ <code>null</code> حين لا تجد شيئًا، وينسى المتصل أن يفحصه.</p>
 <p>Rust تجعل الغياب نوعًا: <code>Option&lt;T&gt;</code>، وهو <code>enum</code> بصيغتين: <code>Some(T)</code>، <code>None</code>.</p>
 
-<figure class="code">
+<figure class="code" id="block-32-option">
   <div class="code__bar"><span class="code__name">code/chapters/32-option.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     match first_word("hello world") {
@@ -242,7 +242,7 @@ len = 5</div>
 <p>المثال يوضّح ثلاث طرق للتعامل معه: <code>match</code> كامل، و <code>if let</code> حين يهمّك احتمال واحد، و <code>map</code>، <code>unwrap_or</code> حين تريد قيمة بديلة.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو نسيت حالة <code>None</code> في <code>match</code>؟ (انظر الكتلة <code>code/chapters/32-option.rs</code>)</p>
+  <p class="q">توقّع: ماذا يحدث لو نسيت حالة <code>None</code> في <code>match</code>؟ <a class="ref-block" href="#block-32-option">(انظر الكتلة <code>code/chapters/32-option.rs</code>&#8288;)</a></p>
   <details>
     <summary>يعمل البرنامج، ويُطبع لا شيء.</summary>
     <p>لا. Rust لا تترك حالة بلا جواب.</p>
@@ -261,7 +261,7 @@ len = 5</div>
 <p>الـ <code>pattern</code> (النمط) قد يحمل شرطًا: <code>if</code> بعده يسمى حارسًا.</p>
 <p><code>@</code> تلتقط القيمة وتختبرها في الوقت نفسه.</p>
 
-<figure class="code">
+<figure class="code" id="block-33-match-guards">
   <div class="code__bar"><span class="code__name">code/chapters/33-match-guards.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>enum Shape {
     Circle(f64),
@@ -322,7 +322,7 @@ fn area(shape: &amp;Shape) -&gt; f64 {
 <p>الـ <code>enum</code> يقبل <code>impl</code> كما يقبل الـ <code>struct</code>.</p>
 <p>وهذا يجعل الـ <code>match</code> في مكان واحد بدل أن يتكرر في كل مكان.</p>
 
-<figure class="code">
+<figure class="code" id="block-34-enum-methods">
   <div class="code__bar"><span class="code__name">code/chapters/34-enum-methods.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, Clone, PartialEq)]
 enum State {
@@ -403,7 +403,7 @@ done? true</div>
 
 <details>
   <summary>حل التمرين الخامس: <code>Shape</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex7-traffic">
   <div class="code__bar"><span class="code__name">code/exercises/ex7-traffic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, PartialEq)]
 enum Light {
@@ -445,7 +445,7 @@ Yellow for 3s</div>
 
 <details>
   <summary>حل التمرين السادس: <code>first_open</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex8-find">
   <div class="code__bar"><span class="code__name">code/exercises/ex8-find.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
 struct Task {

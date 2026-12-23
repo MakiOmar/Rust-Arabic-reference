@@ -91,7 +91,7 @@
 <p><code>Box&lt;T&gt;</code> يضع قيمة واحدة على الـ <bdi>heap</bdi>، ويحمل على الـ <bdi>stack</bdi> الـ <code>address</code> الخاص بها فقط.</p>
 <p>والحجم على الـ <bdi>stack</bdi> صار معروفًا: حجم <code>address</code> واحد. وهذا يحلّ مشكلة النوع الذي لا يعرف حجمه.</p>
 
-<figure class="code">
+<figure class="code" id="block-100-box">
   <div class="code__bar"><span class="code__name">code/chapters/100-box.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
 enum List {
@@ -126,7 +126,7 @@ total: 3
 <p>الـ <code>Box</code> يقطع هذه السلسلة: الحجم صار <code>address</code> واحدًا، والقيمة نفسها على الـ <bdi>heap</bdi>.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو حذفت <code>Box</code> من تعريف <code>List</code>؟ (انظر الكتلة <code>code/chapters/100-box.rs</code>)</p>
+  <p class="q">توقّع: ماذا يحدث لو حذفت <code>Box</code> من تعريف <code>List</code>؟ <a class="ref-block" href="#block-100-box">(انظر الكتلة <code>code/chapters/100-box.rs</code>&#8288;)</a></p>
   <details>
     <summary>يعمل البرنامج، ويكون الحجم أصغر.</summary>
     <p>لا. الحجم لا يمكن أن يكون أصغر مما يحتويه. الـ <code>enum</code> يتسع لأكبر <code>variant</code>، وهذا الـ <code>variant</code> يحتوي نفسه.</p>
@@ -145,7 +145,7 @@ total: 3
 <p>الـ <code>Box</code> لا يعرف بنفسه كيف يُقرأ. الذي يعلّمه ذلك هو <code>Deref</code>.</p>
 <p>وحين ينفّذ النوع <code>Deref</code>، يبحث المترجم عنه تلقائيًا عند الحاجة، وهذا ما يسمى <bdi>deref coercion</bdi>.</p>
 
-<figure class="code">
+<figure class="code" id="block-101-deref">
   <div class="code__bar"><span class="code__name">code/chapters/101-deref.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::ops::Deref;
 
@@ -194,7 +194,7 @@ let owned: String = borrowed;   // لا يعمل</code></pre>
 <p>كل قيمة تُحرَّر عند خروجها من نطاقها، بترتيب معاكس لولادتها.</p>
 <p>أما <code>Drop</code> فيعطيك تلك اللحظة لتضع فيها كودًا: إغلاق ملف، أو طباعة، أو تسجيل.</p>
 
-<figure class="code">
+<figure class="code" id="block-102-drop">
   <div class="code__bar"><span class="code__name">code/chapters/102-drop.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Noisy(&amp;'static str);
 
@@ -223,7 +223,7 @@ dropping outer</div>
 
 <p>وهذا المثال يطبع الترتيب صريحًا: قيمتان في النطاق نفسه، والأحدث تموت أولًا.</p>
 
-<figure class="code">
+<figure class="code" id="block-103-drop-order">
   <div class="code__bar"><span class="code__name">code/chapters/103-drop-order.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Noisy(&amp;'static str);
 
@@ -290,7 +290,7 @@ For more information about this error, try `rustc --explain E0509`.</div>
 <p>حتى الآن لكل قيمة <code>owner</code> (مالك) واحد. الـ <code>Rc&lt;T&gt;</code> يسمح بعدة <code>owners</code>، ويحتفظ بعددهم.</p>
 <p>العدّ يزيد مع كل <code>Rc::clone</code>، وينقص عند موت كل نسخة. وآخر نسخة تموت هي التي تحرّر القيمة.</p>
 
-<figure class="code">
+<figure class="code" id="block-104-rc">
   <div class="code__bar"><span class="code__name">code/chapters/104-rc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::rc::Rc;
 
@@ -313,7 +313,7 @@ shared text / shared text / shared text</div>
 <p>والـ <code>Rc</code> ليس للخيوط المتوازية: عدّاده ليس آمنًا بينها. لذلك يبقى في خيط واحد حتى تصل إلى فصل الـ concurrency.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا تُطبع <code>Rc::strong_count</code> بعد خروج <code>a</code> من نطاقها؟ (انظر الكتلة <code>code/chapters/104-rc.rs</code>)</p>
+  <p class="q">توقّع: ماذا تُطبع <code>Rc::strong_count</code> بعد خروج <code>a</code> من نطاقها؟ <a class="ref-block" href="#block-104-rc">(انظر الكتلة <code>code/chapters/104-rc.rs</code>&#8288;)</a></p>
   <details>
     <summary>تبقى 3.</summary>
     <p>لا. العدّاد يتبع النسخ الحيّة، وموت نسخة ينقصه.</p>
@@ -332,7 +332,7 @@ shared text / shared text / shared text</div>
 <p>قاعدة الفصل السادس (الملكية) صارمة: إما <code>&amp;</code> واحد أو أكثر، وإما <code>&amp;mut</code> وحده.</p>
 <p><code>RefCell&lt;T&gt;</code> ينقل هذه القاعدة من وقت الترجمة إلى وقت التشغيل: يقبل الشيفرة، ويفحص عند التنفيذ.</p>
 
-<figure class="code">
+<figure class="code" id="block-105-refcell">
   <div class="code__bar"><span class="code__name">code/chapters/105-refcell.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::cell::RefCell;
 
@@ -374,7 +374,7 @@ println!("{first} {second}");</code></pre>
 <p>المشكلة التي يظهر بها هذا الجمع: أكثر من <code>owner</code>، وأحدهم يريد أن يعدّل.</p>
 <p>الـ <code>Rc&lt;T&gt;</code> يعطي <code>ownership</code> مشتركة لكنه للقراءة، أما <code>RefCell&lt;T&gt;</code> فيعطي تعديلًا لكنه لـ <code>owner</code> واحد. فنجمعهما.</p>
 
-<figure class="code">
+<figure class="code" id="block-106-rc-refcell">
   <div class="code__bar"><span class="code__name">code/chapters/106-rc-refcell.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::cell::RefCell;
 use std::rc::Rc;
@@ -407,7 +407,7 @@ line: second</div>
 <p>فلا يصل عدّاد أي منهما إلى صفر، وتبقى الذاكرة محجوزة إلى نهاية البرنامج. هذا يسمى <code>reference cycle</code> (دورة مراجع).</p>
 <p>والحل <code>Weak&lt;T&gt;</code>: <code>reference</code> لا يملك، ولا يزيد عدّاد الـ <code>strong</code>. والـ <code>upgrade</code> يحوّله إلى <code>Rc</code> إن كانت القيمة حيّة.</p>
 
-<figure class="code">
+<figure class="code" id="block-107-weak">
   <div class="code__bar"><span class="code__name">code/chapters/107-weak.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::cell::RefCell;
 use std::rc::{Rc, Weak};
@@ -455,7 +455,7 @@ child sees parent</div>
 <p>أما <code>upgrade</code> فتعيد <code>Option</code>: الـ <code>Some</code> ما دامت القيمة حيّة، والـ <code>None</code> بعد موتها. وهذا هو الفرق بين <code>ownership</code> مشتركة وإشارة عابرة.</p>
 
 <div class="predict" data-value="1">
-  <p class="q">توقّع: كم يكون عدّاد الـ <code>strong</code> في الطرفين لو استعملت <code>Rc</code> بدل <code>Weak</code> للإشارة الراجعة؟ (انظر الكتلة <code>code/chapters/107-weak.rs</code>)</p>
+  <p class="q">توقّع: كم يكون عدّاد الـ <code>strong</code> في الطرفين لو استعملت <code>Rc</code> بدل <code>Weak</code> للإشارة الراجعة؟ <a class="ref-block" href="#block-107-weak">(انظر الكتلة <code>code/chapters/107-weak.rs</code>&#8288;)</a></p>
   <details>
     <summary>يبقى واحدًا، لأن الإشارة الراجعة لا تُحسب.</summary>
     <p>لا. كل <code>Rc</code> يزيد العدّاد، ومن هنا تأتي الدورة.</p>
@@ -514,7 +514,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين الخامس: شجرة الحساب</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex10-box">
   <div class="code__bar"><span class="code__name">code/exercises/ex10-box.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
 enum Expr {
@@ -554,7 +554,7 @@ value: 14</div>
 
 <details>
   <summary>حل التمرين السادس: <code>Config</code> مشترك</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex11-rc">
   <div class="code__bar"><span class="code__name">code/exercises/ex11-rc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::rc::Rc;
 

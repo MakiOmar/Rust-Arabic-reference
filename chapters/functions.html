@@ -74,7 +74,7 @@
 <p>الدالة (function) مجموعة تعليمات لها اسم. تكتبها مرة، وتناديها كلما احتجتها.</p>
 <p>رأيت واحدة في الفصل الأول (أول برنامج، سطرًا سطرًا): <code>main</code>. والآن تكتب دوالك.</p>
 
-<figure class="code">
+<figure class="code" id="block-03-functions">
   <div class="code__bar"><span class="code__name">code/chapters/03-functions.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let sum = add(2, 3);
@@ -106,7 +106,7 @@ hello Omar</div>
 <p><code>main</code> هي التي تناديهن، بالترتيب الذي كُتبت فيه النداءات.</p>
 
 <div class="predict">
-  <p class="q">توقّع: هل يمكن أن ينادي <code>add</code> نفسه قبل أن تُكتب؟ أي هل ترتيب الدوال في الملف مهم؟ (انظر الكتلة <code>code/chapters/03-functions.rs</code>)</p>
+  <p class="q">توقّع: هل يمكن أن ينادي <code>add</code> نفسه قبل أن تُكتب؟ أي هل ترتيب الدوال في الملف مهم؟ <a class="ref-block" href="#block-03-functions">(انظر الكتلة <code>code/chapters/03-functions.rs</code>&#8288;)</a></p>
   <details>
     <summary>مهم، ولا بد أن تُكتب الدالة قبل استعمالها.</summary>
     <p>لا. الـ compiler يقرأ الملف كله أولًا، فترتيب الدوال لا يهمّ.</p>
@@ -139,7 +139,7 @@ hello Omar</div>
 <p>الكتلة (block) هي ما بين قوسين <code>{ }</code>، وقيمتها هي قيمة آخر تعبير فيها.</p>
 <p>والتعبير (expression) شيء يعطي قيمة. والتعليمة (statement) أمر لا يعطي قيمة.</p>
 
-<figure class="code">
+<figure class="code" id="block-03-blocks">
   <div class="code__bar"><span class="code__name">code/chapters/03-blocks.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let x = {

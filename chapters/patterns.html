@@ -91,7 +91,7 @@
 <p>حين يكون الاسم هو نفسه، يكتب التفكيك مرة واحدة: <code>Point { x, y }</code>.</p>
 <p>أما <code>..</code> فتعني «الباقي لا يهمّني»، فتحل محل ما لا تريد تسميته.</p>
 
-<figure class="code">
+<figure class="code" id="block-120-destructure">
   <div class="code__bar"><span class="code__name">code/chapters/120-destructure.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Point {
     x: i32,
@@ -146,7 +146,7 @@ first: 3</div>
   <p>الحل <code>if let</code>، لأنه يقبل الفشل، أو <code>let else</code> الذي يخرج من الدالة عند الفشل.</p>
 </div>
 
-<figure class="code">
+<figure class="code" id="block-121-if-let">
   <div class="code__bar"><span class="code__name">code/chapters/121-if-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>enum Shape {
     Circle(f64),
@@ -189,7 +189,7 @@ value: 14</div>
 <p>حين يعيد الاستدعاء <code>Option</code>، فأنت تكرّر حتى يعيد <code>None</code>.</p>
 <p><code>while let</code> يكتب ذلك بلا <code>loop</code> ولا <code>match</code>.</p>
 
-<figure class="code">
+<figure class="code" id="block-122-while-let">
   <div class="code__bar"><span class="code__name">code/chapters/122-while-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut stack = vec![1, 2, 3];
@@ -215,7 +215,7 @@ left: 0</div>
 <p>المدى <code>1..=9</code> يقبل ما بين 1 و 9.</p>
 <p>أما <code>@</code> فيربط القيمة باسم في الوقت نفسه، فتستعملها في الجواب.</p>
 
-<figure class="code">
+<figure class="code" id="block-123-at-binding">
   <div class="code__bar"><span class="code__name">code/chapters/123-at-binding.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn describe(n: i32) -&gt; String {
     match n {
@@ -246,7 +246,7 @@ big: 1000</div>
 <p>العلامة <code>|</code> تعني «هذه أو تلك»، وتعمل في أي <code>pattern</code>.</p>
 <p>وتختصر الأذرع التي تعطي الجواب نفسه.</p>
 
-<figure class="code">
+<figure class="code" id="block-124-or-pattern">
   <div class="code__bar"><span class="code__name">code/chapters/124-or-pattern.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     for code in [200, 301, 404, 500] {
@@ -301,7 +301,7 @@ println!("{n}");</code></pre>
 
 <details>
   <summary>حل التمرين الخامس: تفكيك نوع مركّب</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex14-patterns">
   <div class="code__bar"><span class="code__name">code/exercises/ex14-patterns.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Point {
     x: i32,
@@ -348,7 +348,7 @@ work on floor 3 at 1,1</div>
 
 <details>
   <summary>حل التمرين السادس: تفريغ <code>VecDeque</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex15-while-let">
   <div class="code__bar"><span class="code__name">code/exercises/ex15-while-let.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::VecDeque;
 

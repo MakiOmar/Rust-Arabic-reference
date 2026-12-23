@@ -83,7 +83,7 @@
 <p>كل شيء خاص افتراضيًا في Rust، إلا ما علّمته بـ <code>pub</code>.</p>
 <p>والـ <code>field</code> الخاص لا يُقرأ من خارج الـ <code>module</code>، ولو كان الـ <code>struct</code> نفسه عامًّا.</p>
 
-<figure class="code">
+<figure class="code" id="block-151-encapsulation">
   <div class="code__bar"><span class="code__name">code/chapters/151-encapsulation.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod bank {
     pub struct Account {
@@ -125,7 +125,7 @@ fn main() {
 <p>وكل تغيير يمرّ عبر <code>deposit</code>، وهذا هو معنى التغليف: الشكل الداخلي حرّ، والعقد الخارجي ثابت.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو حاولت قراءة <code>account.balance</code> في <code>main</code>؟ (انظر الكتلة <code>code/chapters/151-encapsulation.rs</code>)</p>
+  <p class="q">توقّع: ماذا يحدث لو حاولت قراءة <code>account.balance</code> في <code>main</code>؟ <a class="ref-block" href="#block-151-encapsulation">(انظر الكتلة <code>code/chapters/151-encapsulation.rs</code>&#8288;)</a></p>
   <details>
     <summary>يعمل، لأن الـ <code>struct</code> عام.</summary>
     <p>لا. الـ <code>pub</code> على النوع لا ينزل إلى الـ <code>fields</code>.</p>
@@ -144,7 +144,7 @@ fn main() {
 <p><code>Vec&lt;Circle&gt;</code> يقبل دوائر فقط. والـ <code>Vec&lt;Box&lt;dyn Shape&gt;&gt;</code> يقبل كل ما ينفّذ <code>Shape</code>.</p>
 <p><code>dyn</code> تعني أن النوع الحقيقي غير معروف وقت الترجمة، ويُعرف وقت التشغيل.</p>
 
-<figure class="code">
+<figure class="code" id="block-150-trait-object">
   <div class="code__bar"><span class="code__name">code/chapters/150-trait-object.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Shape {
     fn area(&amp;self) -&gt; f64;
@@ -224,7 +224,7 @@ square: 4.00</div>
 <p>في اللغات الكائنية يكتب هذا بـ <code>class</code> لكل حالة، وكل واحدة تعرف الحالة التالية.</p>
 <p>وفي Rust يكتب بـ <code>trait</code> لكل حالة، والـ <code>Box&lt;dyn State&gt;</code> يحمل الحالة الحالية.</p>
 
-<figure class="code">
+<figure class="code" id="block-152-state-pattern">
   <div class="code__bar"><span class="code__name">code/chapters/152-state-pattern.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait State {
     fn next(&amp;self) -&gt; Box&lt;dyn State&gt;;
@@ -357,7 +357,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين الخامس: قائمة أنواع مختلفة</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex20-trait-object">
   <div class="code__bar"><span class="code__name">code/exercises/ex20-trait-object.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Summary {
     fn title(&amp;self) -&gt; &amp;'static str;
@@ -417,7 +417,7 @@ total lines: 4</div>
 
 <details>
   <summary>حل التمرين السادس: آلة حالات</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex21-state">
   <div class="code__bar"><span class="code__name">code/exercises/ex21-state.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Phase {
     fn next(&amp;self) -&gt; Box&lt;dyn Phase&gt;;

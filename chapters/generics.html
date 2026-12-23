@@ -95,7 +95,7 @@
 <p>تُكتب الزاوية بعد اسم الدالة، وفيها اسم حرّ، وغالبًا <code>T</code>، وهو اختصار متعارف عليه لكلمة type.</p>
 <p>ثم تستخدم <code>T</code> كما تستخدم أي نوع: في المعاملات، وفي القيمة المُعادة.</p>
 
-<figure class="code">
+<figure class="code" id="block-40-generic-first">
   <div class="code__bar"><span class="code__name">code/chapters/40-generic-first.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first&lt;T&gt;(list: &amp;[T]) -&gt; Option&lt;&amp;T&gt; {
     if list.is_empty() {
@@ -128,7 +128,7 @@ None</div>
 
 <p>النوع المفتوح لا يخصّ الدوال. يمكن أن يكون في <code>struct</code>، فيصير الـ field من النوع <code>T</code>.</p>
 
-<figure class="code">
+<figure class="code" id="block-41-generic-struct">
   <div class="code__bar"><span class="code__name">code/chapters/41-generic-struct.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Point&lt;T&gt; {
     x: T,
@@ -174,7 +174,7 @@ fn main() {
 
 <p>الـ <code>enum</code> يقبل النوع المفتوح كذلك، وتحمل الـ variant القيمة من ذلك النوع.</p>
 
-<figure class="code">
+<figure class="code" id="block-42-generic-enum">
   <div class="code__bar"><span class="code__name">code/chapters/42-generic-enum.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>enum Maybe&lt;T&gt; {
     Nothing,

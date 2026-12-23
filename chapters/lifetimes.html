@@ -94,7 +94,7 @@
 <p>القاعدة في الكتابة: تُعلن بعد اسم الدالة، وتُلحق بعلامة اقتباس مفردة: <code>&lt;'a&gt;</code>.</p>
 <p>ثم تضعها بعد <code>&amp;</code> في كل موضع تريد ربطه.</p>
 
-<figure class="code">
+<figure class="code" id="block-60-lifetime-longest">
   <div class="code__bar"><span class="code__name">code/chapters/60-lifetime-longest.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
     if x.len() &gt; y.len() {
@@ -136,7 +136,7 @@ fn main() {
 <p>الـ <code>struct</code> الذي يحمل <bdi>reference</bdi> يحمل عمره معه، مكتوبًا في تعريفه.</p>
 <p>ومعنى ذلك أن النسخة لا تعيش أطول من النص الذي تشير إليه.</p>
 
-<figure class="code">
+<figure class="code" id="block-61-lifetime-struct">
   <div class="code__bar"><span class="code__name">code/chapters/61-lifetime-struct.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Excerpt&lt;'a&gt; {
     part: &amp;'a str,
@@ -254,7 +254,7 @@ For more information about this error, try `rustc --explain E0597`.</div>
 
 <p>القاعدة الثالثة هي سبب وجود هذا الفصل: حين لا تكفي القواعد، يُسأل الكاتب.</p>
 
-<figure class="code">
+<figure class="code" id="block-190-elision">
   <div class="code__bar"><span class="code__name">code/chapters/190-elision.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first_word(text: &amp;str) -&gt; &amp;str {
     match text.find(' ') {
@@ -308,7 +308,7 @@ longest: longer</div>
 <p>حين تأخذ دالة <code>closure</code> يعيد <code>reference</code>، فعمر الـ <code>reference</code> يعتمد على ما مرّره المتصل.</p>
 <p>أما <code>for&lt;'a&gt; Fn(&amp;'a str) -&gt; &amp;'a str</code> تعني: تعمل مع أي عمر، لا مع عمر ثابت اخترناه نحن.</p>
 
-<figure class="code">
+<figure class="code" id="block-191-hrtb">
   <div class="code__bar"><span class="code__name">code/chapters/191-hrtb.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn apply&lt;F&gt;(text: &amp;str, f: F) -&gt; String
 where
@@ -375,7 +375,7 @@ where
 
 <details>
   <summary>حل التمرين السادس: <code>for&lt;'a&gt;</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-191-hrtb">
   <div class="code__bar"><span class="code__name">code/chapters/191-hrtb.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn apply&lt;F&gt;(text: &amp;str, f: F) -&gt; String
 where

@@ -76,7 +76,7 @@
 <p>في الفصل الثالث عشر (<bdi>trait</bdi>) كان الـ <code>trait</code> يعرف الدوال. وهنا يعرف نوعًا أيضًا.</p>
 <p><code>type Item;</code> داخل الـ <code>trait</code> يسمى <code>associated type</code> (نوع مرتبط): مكان محجوز، والنوع المنفّذ يملأه.</p>
 
-<figure class="code">
+<figure class="code" id="block-130-assoc-type">
   <div class="code__bar"><span class="code__name">code/chapters/130-assoc-type.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Store {
     type Item;
@@ -139,7 +139,7 @@ fn main() {
 <p>العمليات في Rust <code>traits</code> في المكتبة القياسية: <code>Add</code> لـ <code>+</code>، والـ <code>PartialEq</code> لـ <code>==</code>.</p>
 <p>فتحميل العملية ليس سحرًا: هو تنفيذ <code>trait</code> موجود.</p>
 
-<figure class="code">
+<figure class="code" id="block-131-operator">
   <div class="code__bar"><span class="code__name">code/chapters/131-operator.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::ops::Add;
 
@@ -191,7 +191,7 @@ let sum = a + b;   // a moved into add</code></pre>
 <p><code>trait Named: fmt::Display</code> تعني: من ينفّذ <code>Named</code> يجب أن ينفّذ <code>Display</code> قبله.</p>
 <p>والفائدة أن دوالك الافتراضية تستطيع استعمال ما يضمنه الـ <code>supertrait</code>.</p>
 
-<figure class="code">
+<figure class="code" id="block-133-supertrait">
   <div class="code__bar"><span class="code__name">code/chapters/133-supertrait.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::fmt;
 
@@ -231,7 +231,7 @@ fn main() {
 <p>قاعدة الـ <code>orphan rule</code>: تنفّذ <code>trait</code> إن كان هو أو النوع من عندك.</p>
 <p>وإن كان الاثنان غريبين، فالحل <code>newtype</code> (نوع جديد): <code>struct Wrapper(Vec&lt;String&gt;)</code>.</p>
 
-<figure class="code">
+<figure class="code" id="block-132-newtype">
   <div class="code__bar"><span class="code__name">code/chapters/132-newtype.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::fmt;
 
@@ -315,7 +315,7 @@ impl Add for Point {
 
 <details>
   <summary>حل التمرين الخامس: <code>Area</code> بنوع مرتبط</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex16-assoc">
   <div class="code__bar"><span class="code__name">code/exercises/ex16-assoc.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Area {
     type Unit;
@@ -375,7 +375,7 @@ squares: 13</div>
 
 <details>
   <summary>حل التمرين السادس: <code>newtype</code> يطبع قائمة</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex17-newtype">
   <div class="code__bar"><span class="code__name">code/exercises/ex17-newtype.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::fmt;
 

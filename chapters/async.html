@@ -91,7 +91,7 @@
 <p>حين تكتب <code>async fn double(n: u32) -&gt; u32</code>، فالنداء لا يعيد <code>u32</code>، بل <code>Future</code> قيمته <code>u32</code>.</p>
 <p>والـ <code>Future</code> لا يعمل حتى يُسأل: هذه أول فكرة يجب أن تستقر.</p>
 
-<figure class="code">
+<figure class="code" id="block-160-async-first">
   <div class="code__bar"><span class="code__name">code/chapters/160-async-first.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::future::Future;
 use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -136,7 +136,7 @@ value: 42</div>
 <p>هذا هو الفرق بين <code>double(21)</code> والـ <code>double(21).await</code>: الأول يبني العمل، والثاني يشغّله وينتظر نتيجته.</p>
 
 <div class="predict" data-value="42">
-  <p class="q">توقّع: ماذا تُطبع في هذا المثال، وهل يُنفَّذ <code>double</code> قبل <code>block_on</code>؟ (انظر الكتلة <code>code/chapters/160-async-first.rs</code>)</p>
+  <p class="q">توقّع: ماذا تُطبع في هذا المثال، وهل يُنفَّذ <code>double</code> قبل <code>block_on</code>؟ <a class="ref-block" href="#block-160-async-first">(انظر الكتلة <code>code/chapters/160-async-first.rs</code>&#8288;)</a></p>
   <details>
     <summary>يُطبع 42 قبل السطر الأول، لأن <code>async</code> يعمل فورًا.</summary>
     <p>لا. الـ <code>async</code> لا يعمل فورًا، والسطر الأول يُطبع قبل أي حساب.</p>
@@ -155,7 +155,7 @@ value: 42</div>
 <p>المشغّل حلقة: يسأل الـ <code>Future</code> بـ <code>poll</code>، فإن كان <code>Poll::Ready</code> أخذ القيمة وانتهى، وإن كان <code>Poll::Pending</code> انتظر وأعاد السؤال.</p>
 <p>أما <code>poll</code> فيحتاج <code>Context</code>، والـ <code>Context</code> يحتاج <code>Waker</code>: من ينبّه المشغّل حين يجهز العمل.</p>
 
-<figure class="code">
+<figure class="code" id="block-161-async-await">
   <div class="code__bar"><span class="code__name">code/chapters/161-async-await.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::future::Future;
 use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -240,7 +240,7 @@ fn main() {
 <p>الـ <code>async fn</code> قد تعيد <code>Result&lt;T, E&gt;</code>، فتصير قيمة الـ <code>Future</code> هي <code>Result</code> نفسها.</p>
 <p>أما <code>?</code> فيعمل في الداخل كما تعوّدت: يخرج من الدالة عند الخطأ، ويعيد القيمة عند النجاح.</p>
 
-<figure class="code">
+<figure class="code" id="block-ex23-async-result">
   <div class="code__bar"><span class="code__name">code/exercises/ex23-async-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::future::Future;
 use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -331,7 +331,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين الخامس: جمع قائمة</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex22-async">
   <div class="code__bar"><span class="code__name">code/exercises/ex22-async.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::future::Future;
 use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
@@ -372,7 +372,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين السادس: <code>Result</code> داخل <code>async</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex23-async-result">
   <div class="code__bar"><span class="code__name">code/exercises/ex23-async-result.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::future::Future;
 use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};

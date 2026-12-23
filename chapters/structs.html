@@ -75,7 +75,7 @@
 <p>بدون <code>struct</code> تُمرّر الاسم والعمر والحالة كثلاثة وسائط.</p>
 <p>لا أحد يمنعك من تمريرها بترتيب خاطئ، والمترجم لا يعرف أنها شيء واحد.</p>
 
-<figure class="code">
+<figure class="code" id="block-20-struct-basic">
   <div class="code__bar"><span class="code__name">code/chapters/20-struct-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct User {
     name: String,
@@ -114,7 +114,7 @@ Sara is 33</div>
 <p>الآن للبيانات اسم: <code>User</code>. والدالة تأخذ نوعًا واحدًا وتعيد نوعًا واحدًا.</p>
 
 <div class="predict" data-value="none">
-  <p class="q">توقّع: ماذا يحدث لو نسيت field واحدًا عند إنشاء قيمة <code>User</code>؟ (انظر الكتلة <code>code/chapters/20-struct-basic.rs</code>)</p>
+  <p class="q">توقّع: ماذا يحدث لو نسيت field واحدًا عند إنشاء قيمة <code>User</code>؟ <a class="ref-block" href="#block-20-struct-basic">(انظر الكتلة <code>code/chapters/20-struct-basic.rs</code>&#8288;)</a></p>
   <details>
     <summary>يُعطى الـ field قيمة افتراضية تلقائيًا.</summary>
     <p>لا. Rust لا تخترع قيمة افتراضية بالخفاء. لا بد أن تقول لكل field ما هو.</p>
@@ -132,7 +132,7 @@ Sara is 33</div>
 
 <p>كتابة كل الـ fields من جديد متعب، و Rust تعطيك اختصارًا.</p>
 
-<figure class="code">
+<figure class="code" id="block-24-struct-update">
   <div class="code__bar"><span class="code__name">code/chapters/24-struct-update.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, Clone)]
 struct Settings {
@@ -186,7 +186,7 @@ bigger: dark / 18 / true</div>
 
 <p>أحيانًا لا تحتاج أسماء للـ fields، بل نوعًا جديدًا يميّز قيمة عن غيرها.</p>
 
-<figure class="code">
+<figure class="code" id="block-22-struct-tuple">
   <div class="code__bar"><span class="code__name">code/chapters/22-struct-tuple.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Point(f64, f64);
 
@@ -210,7 +210,7 @@ point = (3, 4)</div>
 <p>والـ <code>unit struct</code> لا يحمل بيانات أصلًا، ووجوده وحده معناه.</p>
 
 <div class="predict">
-  <p class="q">توقّع: لماذا لا نستخدم <code>(f64, f64)</code> مباشرة بدل <code>Point(f64, f64)</code>؟ (انظر الكتلة <code>code/chapters/22-struct-tuple.rs</code>)</p>
+  <p class="q">توقّع: لماذا لا نستخدم <code>(f64, f64)</code> مباشرة بدل <code>Point(f64, f64)</code>؟ <a class="ref-block" href="#block-22-struct-tuple">(انظر الكتلة <code>code/chapters/22-struct-tuple.rs</code>&#8288;)</a></p>
   <details>
     <summary>لأن الصفّ لا يمكن طباعته.</summary>
     <p>لا، الصفّ يُطبع لو أضفت الـ derive المناسب. المشكلة ليست في الطباعة.</p>
@@ -229,7 +229,7 @@ point = (3, 4)</div>
 <p>الدوال التي تعمل على النوع تُكتب في <code>impl</code>.</p>
 <p>وكل واحدة تختار ما تأخذه: قراءة، أو تعديلًا، أو استهلاكًا كاملًا.</p>
 
-<figure class="code">
+<figure class="code" id="block-21-struct-methods">
   <div class="code__bar"><span class="code__name">code/chapters/21-struct-methods.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Rectangle {
     width: u32,
@@ -301,7 +301,7 @@ square = 8x8</div>
 <p>الـ <code>struct</code> الذي يحمل <code>String</code> يملك ذلك النص.</p>
 <p>فإذا خرج من نطاقه حُرِّر معه، وإذا استُهلك انتهى معه.</p>
 
-<figure class="code">
+<figure class="code" id="block-23-struct-ownership">
   <div class="code__bar"><span class="code__name">code/chapters/23-struct-ownership.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Article {
     title: String,
@@ -450,7 +450,7 @@ For more information about this error, try `rustc --explain E0599`.</div>
 
 <details>
   <summary>حل التمرين الخامس: <code>Inventory</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex6-inventory">
   <div class="code__bar"><span class="code__name">code/exercises/ex6-inventory.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Inventory {
     items: Vec&lt;String&gt;,
@@ -494,7 +494,7 @@ count = 1</div>
 
 <details>
   <summary>حل التمرين السادس: <code>can_hold</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex5-rectangle">
   <div class="code__bar"><span class="code__name">code/exercises/ex5-rectangle.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug)]
 struct Rectangle {
@@ -537,7 +537,7 @@ small holds big: false</div>
 
 <details>
   <summary>حل التمرين الرابع: <code>derive</code> والبناء المختصر</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex36-derive">
   <div class="code__bar"><span class="code__name">code/exercises/ex36-derive.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>#[derive(Debug, Clone, PartialEq, Default)]
 struct Settings {

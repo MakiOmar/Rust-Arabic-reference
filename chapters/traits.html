@@ -82,7 +82,7 @@
 <p>التعريف يشبه تعريف <code>struct</code> في الشكل، لكنه لا يحتوي بيانات، بل توقيعات دوال.</p>
 <p>كل توقيع ينتهي بفاصلة منقوطة، لأن الجسم يأتي عند النوع الذي ينفّذ، لا هنا.</p>
 
-<figure class="code">
+<figure class="code" id="block-50-trait-basic">
   <div class="code__bar"><span class="code__name">code/chapters/50-trait-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Summary {
     fn summarize(&amp;self) -&gt; String;
@@ -143,7 +143,7 @@ omar: أول <bdi>trait</bdi></div>
 <p>يمكن أن تحمل الـ <bdi>trait</bdi> جسمًا جاهزًا لدالة، فيأخذه كل نوع لم يكتبه.</p>
 <p>والنوع الذي يريد سلوكًا مختلفًا يكتب الدالة من جديد، فيغلب جسمه جسم الـ <bdi>trait</bdi>.</p>
 
-<figure class="code">
+<figure class="code" id="block-51-trait-default">
   <div class="code__bar"><span class="code__name">code/chapters/51-trait-default.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Summary {
     fn headline(&amp;self) -&gt; String;
@@ -201,7 +201,7 @@ fn main() {
 <p>هنا يلتقي الفصلان: القيد الذي رآه المترجم في الفصل الماضي هو اسم <bdi>trait</bdi>.</p>
 <p>تكتبه بطريقتين، ومعناهما واحد: في الزاوية <code>&lt;T: Summary&gt;</code>، أو أمام المعامل <code>impl Summary</code>.</p>
 
-<figure class="code">
+<figure class="code" id="block-52-trait-bound">
   <div class="code__bar"><span class="code__name">code/chapters/52-trait-bound.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>trait Summary {
     fn summarize(&amp;self) -&gt; String;
@@ -263,7 +263,7 @@ fn main() {
 
 <p>والآن عُد إلى دالة «الأكبر» التي رفضها المترجم في الفصل الماضي، وقد صار إصلاحها سطرًا مفهومًا.</p>
 
-<figure class="code">
+<figure class="code" id="block-53-trait-bound-largest">
   <div class="code__bar"><span class="code__name">code/chapters/53-trait-bound-largest.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn largest&lt;T: PartialOrd&gt;(list: &amp;[T]) -&gt; &amp;T {
     let mut largest = &amp;list[0];

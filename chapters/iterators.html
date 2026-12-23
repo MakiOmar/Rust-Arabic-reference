@@ -82,7 +82,7 @@
 <p>الـ closure تُكتب بين خطّين عموديين، وتُسند إلى متغيّر كأنها قيمة.</p>
 <p>وما يميّزها عن الدالة العادية أنها ترى المتغيّرات المحيطة بها بلا أن تُمرَّر لها.</p>
 
-<figure class="code">
+<figure class="code" id="block-90-closures">
   <div class="code__bar"><span class="code__name">code/chapters/90-closures.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let add = |a: i32, b: i32| a + b;
@@ -120,7 +120,7 @@ true
 <p><code>iter()</code> تعيد iterator: شيئًا يعرف كيف يعطيك العنصر التالي حتى ينتهي.</p>
 <p>وعليه دوال جاهزة: <code>map</code> تحوّل كل عنصر، و <code>filter</code> تُبقي بعضها، و <code>sum</code> تجمع.</p>
 
-<figure class="code">
+<figure class="code" id="block-91-iterators">
   <div class="code__bar"><span class="code__name">code/chapters/91-iterators.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let numbers = [1, 2, 3, 4, 5, 6];
@@ -149,7 +149,7 @@ true
 <p>يمكن ربط ما تريد: <code>enumerate</code> يعطي الرقم مع العنصر، ثم <code>filter</code>، ثم <code>map</code>.</p>
 <p>والقراءة من أعلى إلى أسفل: من المجموعة، إلى الترقيم، إلى التصفية، إلى الشكل النهائي.</p>
 
-<figure class="code">
+<figure class="code" id="block-92-iterator-chain">
   <div class="code__bar"><span class="code__name">code/chapters/92-iterator-chain.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let lines = [
@@ -179,7 +179,7 @@ true
 <p>ولو كتبت هذا بحلقة لاحتجت متغيّرًا للرقم، وشرطًا، وقائمة، وخمسة أسطر.</p>
 
 <div class="predict">
-  <p class="q">توقّع: سلسلة فيها <code>map</code> يطبع شيئًا، ولم يُطلب منها <code>collect</code>. هل يُطبع شيء؟ (انظر الكتلة <code>code/chapters/92-iterator-chain.rs</code>)</p>
+  <p class="q">توقّع: سلسلة فيها <code>map</code> يطبع شيئًا، ولم يُطلب منها <code>collect</code>. هل يُطبع شيء؟ <a class="ref-block" href="#block-92-iterator-chain">(انظر الكتلة <code>code/chapters/92-iterator-chain.rs</code>&#8288;)</a></p>
   <details>
     <summary>نعم، <code>map</code> تنفّذ فورًا.</summary>
     <p>لا. الـ iterators كسولة: لا تعمل حتى يُطلب منها العنصر.</p>
@@ -198,7 +198,7 @@ true
 <p>سلسلة الـ iterators لا تعمل عند كتابتها، بل عند طلب النتيجة.</p>
 <p>ولهذا يستطيع المترجم أن يحذف خطوات لم تُطلب، وأن يتوقف عند أول عنصر تحتاجه.</p>
 
-<figure class="code">
+<figure class="code" id="block-93-lazy">
   <div class="code__bar"><span class="code__name">code/chapters/93-lazy.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let numbers = [1, 2, 3];
@@ -249,7 +249,7 @@ true
 
 <details>
   <summary>حل التمرين الرابع: عمليات على <code>Vec</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex34-vec">
   <div class="code__bar"><span class="code__name">code/exercises/ex34-vec.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut numbers = vec![3, 1, 2, 2, 5];
@@ -286,7 +286,7 @@ contains 9: true</div>
 
 <details>
   <summary>حل التمرين الخامس: <code>collect</code> إلى <code>HashMap</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex37-map2">
   <div class="code__bar"><span class="code__name">code/exercises/ex37-map2.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
 

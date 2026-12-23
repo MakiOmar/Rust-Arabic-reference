@@ -74,7 +74,7 @@
 <p>الـ <code>Vec</code> قائمة مرتّبة من قيم من النوع نفسه. حجمها يتغيّر: تضيف وتحذف.</p>
 <p>وتنشئها بطريقتين: <code>Vec::new()</code> فارغة، أو <code>vec![10, 20, 30]</code> بقيمها.</p>
 
-<figure class="code">
+<figure class="code" id="block-07-vec">
   <div class="code__bar"><span class="code__name">code/chapters/07-vec.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut numbers = vec![10, 20, 30];
@@ -129,7 +129,7 @@ no ninth item</div>
 
 <p>رأيت <code>&amp;str</code> في الفصل الثاني (المتغيّرات والأنواع): نص ثابت. أما <code>String</code> فحجمها يتغيّر.</p>
 
-<figure class="code">
+<figure class="code" id="block-07-string">
   <div class="code__bar"><span class="code__name">code/chapters/07-string.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut text = String::from("hello");
@@ -175,7 +175,7 @@ word = world!</div>
 
 <p>الـ <code>HashMap</code> جدول يربط مفتاحًا بقيمة. تبحث بالمفتاح فتجد القيمة.</p>
 
-<figure class="code">
+<figure class="code" id="block-07-hashmap">
   <div class="code__bar"><span class="code__name">code/chapters/07-hashmap.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
 
@@ -287,7 +287,7 @@ For more information about this error, try `rustc --explain E0502`.</div>
 
 <details>
   <summary>حل التمرين الرابع: عدّ الكلمات</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex30-map">
   <div class="code__bar"><span class="code__name">code/exercises/ex30-map.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::collections::HashMap;
 
@@ -321,7 +321,7 @@ replaced: alpha gamma</div>
 
 <details>
   <summary>حل التمرين الخامس: <code>String</code> والـ <code>&amp;str</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex33-strings">
   <div class="code__bar"><span class="code__name">code/exercises/ex33-strings.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn main() {
     let mut text = String::from("alpha");

@@ -92,7 +92,7 @@
 </div><h2 id="module">2. الوحدة الأولى<a class="anchor" href="#module" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تكتب وحدة داخل ملف واحد، وكيف تنادي ما بداخلها.</p>
 
-<figure class="code">
+<figure class="code" id="block-06-modules">
   <div class="code__bar"><span class="code__name">code/chapters/06-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod front_of_house {
     pub mod hosting {
@@ -125,7 +125,7 @@ fn main() {
 <p>المسار يبدأ من <code>crate</code> أي من أصل هذا الـ crate، ثم ينزل درجة درجة.</p>
 <p><code>super</code> تعني الوحدة الأب، و <code>self</code> تعني الوحدة الحالية.</p>
 
-<figure class="code">
+<figure class="code" id="block-06-paths">
   <div class="code__bar"><span class="code__name">code/chapters/06-paths.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod kitchen {
     pub fn cook() {
@@ -151,7 +151,7 @@ staff = 3</div>
 <p><code>crate::kitchen::staff::count()</code> مسار كامل: من الأصل، إلى المطبخ، إلى الطاقم، ثم الدالة.</p>
 
 <div class="predict">
-  <p class="q">توقّع: لو نسيت <code>pub</code> على وحدة <code>staff</code> وحدها، ماذا يحدث؟ (انظر الكتلة <code>code/chapters/06-paths.rs</code>)</p>
+  <p class="q">توقّع: لو نسيت <code>pub</code> على وحدة <code>staff</code> وحدها، ماذا يحدث؟ <a class="ref-block" href="#block-06-paths">(انظر الكتلة <code>code/chapters/06-paths.rs</code>&#8288;)</a></p>
   <details>
     <summary>يعمل، لأن الدالة داخلها معلنة <code>pub</code>.</summary>
     <p>لا. الباب الأول مغلق، فلا يصل المسار إلى ما بعده.</p>
@@ -230,7 +230,7 @@ For more information about this error, try `rustc --explain E0603`.</div>
 
 <details>
   <summary>حل التمرين الرابع: <code>store</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex9-modules">
   <div class="code__bar"><span class="code__name">code/exercises/ex9-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod store {
     pub mod items {
@@ -255,7 +255,7 @@ count = 2</div>
 
 <details>
   <summary>حل التمرين السابع: <code>super</code> والـ <code>pub use</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex40-modules">
   <div class="code__bar"><span class="code__name">code/exercises/ex40-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod outer {
     pub mod inner {
@@ -292,7 +292,7 @@ direct: 7</div>
 
 <details>
   <summary>حل التمرين الثامن: تقسيم إلى وحدتين</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex41-crate">
   <div class="code__bar"><span class="code__name">code/exercises/ex41-crate.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod app {
     pub mod storage {

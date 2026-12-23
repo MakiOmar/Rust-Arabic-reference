@@ -80,7 +80,7 @@
 <p>الاختبار دالة عادية، لكن فوقها سطر <code>#[test]</code> يخبر الأداة أن هذه دالة تُشغَّل وحدها.</p>
 <p>والشرط داخلها تحقّق: إن كان صحيحًا نجح الاختبار، وإن كان خاطئًا فشل ومعه سطر يقول أين.</p>
 
-<figure class="code">
+<figure class="code" id="block-70-test-basic">
   <div class="code__bar"><span class="code__name">code/tests/70-test-basic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn add(a: i32, b: i32) -&gt; i32 {
     a + b
@@ -123,7 +123,7 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <p>وفي الاختبار الأول استُخدم في الموضعين، فلو تغيّر جمع الأعداد لظهر الفرق في سطر واحد.</p>
 
 <div class="predict" data-value="none">
-  <p class="q">توقّع: اختبار يتحقق من أن <code>add(2, 3)</code> تساوي 6. ماذا يحدث حين يُشغَّل؟ (انظر الكتلة <code>code/tests/70-test-basic.rs</code>)</p>
+  <p class="q">توقّع: اختبار يتحقق من أن <code>add(2, 3)</code> تساوي 6. ماذا يحدث حين يُشغَّل؟ <a class="ref-block" href="#block-70-test-basic">(انظر الكتلة <code>code/tests/70-test-basic.rs</code>&#8288;)</a></p>
   <details>
     <summary>يفشل، ويعرض القيمة التي جاءت والقيمة المتوقّعة.</summary>
     <p>نعم. وهذا هو الفرق بين اختبار وتجربة: الفشل يصل إليك بنفسه.</p>
@@ -142,7 +142,7 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <p>بعض الدوال صحيحة حين تنهار: القسمة على صفر ليست نتيجة تُعاد، بل خطأ في الاستخدام.</p>
 <p>لمثل هذه الحالة تكتب <code>#[should_panic]</code>، ومعناها: هذا الاختبار ينجح إن انهار البرنامج.</p>
 
-<figure class="code">
+<figure class="code" id="block-71-test-should-panic">
   <div class="code__bar"><span class="code__name">code/tests/71-test-should-panic.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn divide(a: i32, b: i32) -&gt; i32 {
     if b == 0 {

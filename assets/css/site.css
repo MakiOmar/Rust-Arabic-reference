@@ -704,6 +704,11 @@ pre.snippet code {
   padding: 1rem 1.1rem .6rem;
   max-width: 42rem;
 }
+/* a pointer at a block wraps as a unit: the parenthesis never sits alone and
+   the chip inside it never breaks */
+.ref-block { white-space: normal; }
+.ref-block code { white-space: nowrap; }
+
 .predict .q {
   font-weight: 600;
   margin: 0 0 .9rem;

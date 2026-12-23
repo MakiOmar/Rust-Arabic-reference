@@ -91,7 +91,7 @@
 <p>بدل أن تنشئ <code>thread</code> لكل اتصال، تنشئ عددًا ثابتًا مرة واحدة، وتضع العمل في قناة.</p>
 <p>وكل عامل يأخذ مهمة من القناة حين يفرغ، ويعود لينتظر.</p>
 
-<figure class="code">
+<figure class="code" id="block-180-thread-pool">
   <div class="code__bar"><span class="code__name">code/chapters/180-thread-pool.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::sync::mpsc;
 use std::sync::{Arc, Mutex};
@@ -186,7 +186,7 @@ fn main() {
 <p>الطلب يصل نصًّا: سطر أول فيه ثلاثة أجزاء، ثم <bdi>headers</bdi>، ثم سطر فارغ.</p>
 <p>والسطر الأول وحده يكفي لتعرف ماذا يريد المتصل: <code>method</code> والـ <code>path</code>.</p>
 
-<figure class="code">
+<figure class="code" id="block-181-request">
   <div class="code__bar"><span class="code__name">code/chapters/181-request.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Request {
     method: String,
@@ -251,7 +251,7 @@ let method = line.split_whitespace().next().unwrap();</code></pre>
 <p><code>TcpListener::bind</code> يحجز <code>address</code>، والـ <code>accept</code> ينتظر اتصالًا ويعيد <code>stream</code>.</p>
 <p>والاختبار هنا يفتح الاتصال من خيط آخر إلى الـ <code>address</code> نفسه، فيصير البرنامج مستقلًا بلا شبكة خارجية.</p>
 
-<figure class="code">
+<figure class="code" id="block-182-server">
   <div class="code__bar"><span class="code__name">code/chapters/182-server.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
@@ -356,7 +356,7 @@ body: hello</div>
 
 <details>
   <summary>حل التمرين الخامس: <code>pool</code> بعاملين</summary>
-  <figure class="code">
+  <figure class="code" id="block-ex26-pool">
   <div class="code__bar"><span class="code__name">code/exercises/ex26-pool.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>use std::sync::mpsc;
 use std::thread;
@@ -395,7 +395,7 @@ fn main() {
 
 <details>
   <summary>حل التمرين السادس: <code>parser</code> يعيد <code>Result</code></summary>
-  <figure class="code">
+  <figure class="code" id="block-ex27-request">
   <div class="code__bar"><span class="code__name">code/exercises/ex27-request.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Request {
     method: String,
