@@ -47,8 +47,13 @@ def names(text):
 
 
 def source_for(stem):
-    path = CODE / (stem + ".rs")
-    return path.read_text(encoding="utf-8") if path.exists() else None
+    """The sample behind a demo: compiler errors live in code/errors, panics in
+    code/panics."""
+    for folder in (CODE, ROOT / "code" / "panics"):
+        path = folder / (stem + ".rs")
+        if path.exists():
+            return path.read_text(encoding="utf-8")
+    return None
 
 
 def check_block(label, heading, stem, problems, exempt):

@@ -883,7 +883,33 @@ fn main() {
 <div class="note note--rule">
   <span class="note__label">حدّ الـ <bdi>slice</bdi></span>
   <p>الـ <code>slice</code> يقطع بالبايت لا بالحرف. الحرف العربي بايتان في الترميز، فـ <code>&amp;s[..1]</code> على نص عربي يقع في منتصف حرف.</p>
-  <p>وحين يقع القطع في منتصف حرف، يرفض البرنامج ويطبع <code>byte index 1 is not a char boundary</code> بدل أن يعمل بخطأ صامت. هذا سلوك مقصود: نص مقطوع في منتصفه ليس نصًا.</p>
+  <p>وحين يقع القطع في منتصف حرف، يتوقف البرنامج بدل أن يعمل بخطأ صامت. هذا سلوك مقصود: نص مقطوع في منتصفه ليس نصًا.</p>
+</div>
+
+<p>وهذا برنامج صغير يقطع نصًا عربيًا في منتصف أول حرف. جرّبه:</p>
+
+<figure class="code">
+  <div class="code__bar"><span class="code__name">code/panics/slice-boundary.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn main() {
+    let text = String::from("سلام");
+    println!("{}", &amp;text[..1]);
+}</code></pre>
+</figure>
+
+<div class="errbox">
+  <div class="head">thread 'main' panicked: end byte index is not a char boundary</div>
+  <div class="body">
+    <div class="out rust">thread 'main' panicked at src/main.rs:3:25:
+end byte index 1 is not a char boundary; it is inside 'س' (bytes 0..2 of string)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace</div>
+    <p class="stamp">rustc 1.100.1 (20ddd0171 2026-11-25) · 2021 · --edition 2021</p>
+    <dl>
+      <dt>متى تصطدم به</dt>
+      <dd>حين تقطع نصًا غير إنجليزي بفهرس حسبته بالحروف وهو بالبايتات.</dd>
+      <dt>كيف تتجنّبه</dt>
+      <dd>اقطع عند حدّ تعرفه من الدالة نفسها، لا بفهرس تحسبه بنفسك.</dd>
+    </dl>
+  </div>
 </div>
 <p>وحين تعيد دالة جزءًا من نص، يصير هذا الزوج هو الفرق بين نتيجة تبقى صالحة ونتيجة تنفصل عن نصها.</p>
 
@@ -964,8 +990,8 @@ whole  = 150</div>
 <p>الـ <code>field</code> ليس استثناءً: من يملك الحقل يملك ما فيه، ومن يأخذ الحقل من صاحبه ينقله.</p>
 <p>والفصل السابع (<bdi>struct</bdi>) يبني على هذه القاعدة كلها، لأن الـ <code>struct</code> ليس إلا حقولًا لها مالك واحد.</p>
 
-<h2 id="errors">16. الأخطاء التسعة التي ستصطدم بها هنا<a class="anchor" href="#errors" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> أي خطأ ينتظرك في كل درس، وكيف تصل إلى صفحته.</p>
+<h2 id="errors">16. الأخطاء التي تصطدم بها هنا<a class="anchor" href="#errors" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> 7 أخطاء من هذا الفصل، وكيف تصل إلى صفحة كل واحد منها.</p>
 
 <p>كل خطأ في هذا الفصل ناتج عن خرق واحدة من القواعد الثلاث، ولكل واحد صفحة كاملة: الشيفرة الخاطئة، ورسالة المترجم الحقيقية، والمعنى بالعربية، والإصلاح.</p>
 
@@ -1193,7 +1219,7 @@ fn main() {
     <li><a href="#dangling"><span class="rail__n">13.</span><span class="rail__t">لماذا لا تُعيد reference إلى متغيّر محلي؟</span></a></li>
     <li><a href="#slices"><span class="rail__n">14.</span><span class="rail__t">الـ slice: قراءة جزء دون نسخ</span></a></li>
     <li><a href="#struct"><span class="rail__n">15.</span><span class="rail__t">القاعدة نفسها في بقية الأنواع</span></a></li>
-    <li><a href="#errors"><span class="rail__n">16.</span><span class="rail__t">الأخطاء التسعة التي ستصطدم بها هنا</span></a></li>
+    <li><a href="#errors"><span class="rail__n">16.</span><span class="rail__t">الأخطاء التي تصطدم بها هنا</span></a></li>
     <li><a href="#exercises"><span class="rail__n">17.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
     <li><a href="#summary"><span class="rail__n">18.</span><span class="rail__t">كيف تختار: move أم clone أم borrow؟</span></a></li>
   </ol>

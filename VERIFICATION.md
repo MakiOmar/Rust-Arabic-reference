@@ -60,7 +60,6 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/140-macro-rule.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/141-macro-multi.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/142-macro-scope.rs` | rustfmt + clippy + rustc + run | pass |
-| `code/chapters/15-struct-ownership.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/150-trait-object.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/151-encapsulation.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/152-state-pattern.rs` | rustfmt + clippy + rustc + run | pass |
@@ -101,7 +100,6 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/chapters/92-iterator-chain.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/93-lazy.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/chapters/94-read-file.rs` | rustfmt + clippy + rustc + run | pass |
-| `code/exercises/ex1-count-words.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex10-box.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex11-rc.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/exercises/ex12-scope.rs` | rustfmt + clippy + rustc + run | pass |
@@ -163,6 +161,7 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0716-good.rs` | rustfmt + clippy + rustc + run | pass |
 | `code/tests/70-test-basic.rs` | rustfmt + clippy + rustc --test + run | pass |
 | `code/tests/71-test-should-panic.rs` | rustfmt + clippy + rustc --test + run | pass |
+| `code/panics/slice-boundary.rs` | panics at run time, message recorded | pass |
 | `code/errors/01-missing-semi-bad.rs` | must fail to compile | pass |
 | `code/errors/02-type-mismatch-bad.rs` | must fail to compile | pass |
 | `code/errors/03-tail-semi-bad.rs` | must fail to compile | pass |
@@ -191,4 +190,4 @@ Each compiling sample is formatted, linted with `-D warnings`, compiled, and exe
 | `code/errors/e0599-bad.rs` | must fail with E0599 | pass |
 | `code/errors/e0716-bad.rs` | must fail with E0716 | pass |
 
-Total: 182 files, 182 passing, 0 failing.
+Total: 181 files, 181 passing, 0 failing.

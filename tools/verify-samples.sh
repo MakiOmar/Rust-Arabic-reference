@@ -74,6 +74,27 @@ for f in "$root"/code/tests/*.rs; do
 done
 
 echo
+# samples that compile and then panic: the panic is the point, so the run must
+# fail and its message is recorded where the pages can quote it
+for f in "$root"/code/panics/*.rs; do
+    [ -e "$f" ] || continue
+    rel="${f#"$root"/}"
+    stem="$(basename "$f" .rs)"
+    if ! rustfmt --edition $edition --check "$f" >"$out/fmt.txt" 2>&1; then
+        echo "FMT   $rel"; cat "$out/fmt.txt"; rows+=("| \`$rel\` | rustfmt | **fail** |"); fail=1; continue
+    fi
+    if ! rustc $flags "$f" -o "$out/bin" >"$out/rustc.txt" 2>&1; then
+        echo "BUILD $rel"; cat "$out/rustc.txt"; rows+=("| \`$rel\` | rustc | **fail** |"); fail=1; continue
+    fi
+    if "$out/bin" >"$out/panic.txt" 2>&1; then
+        echo "FAIL  $rel ran without panicking"; rows+=("| \`$rel\` | must panic | **fail** |"); fail=1; continue
+    fi
+    sed -E "s/thread 'main' \([0-9]+\)/thread 'main'/" "$out/panic.txt" | sed '/^$/d' >"$build/errors/$stem.txt"
+    rows+=("| \`$rel\` | panics at run time, message recorded | pass |")
+    echo "ok     $rel panics as intended"
+done
+
+echo
 for f in "$root"/code/errors/*-bad.rs; do
     rel="${f#"$root"/}"
     stem="$(basename "$f" .rs)"

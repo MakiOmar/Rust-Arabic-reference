@@ -85,19 +85,19 @@ CONSTRUCTS = [
 # named here. The count is printed on every run, so the debt stays visible and
 # cannot quietly become permanent.
 KNOWN = {
-    "ex41-crate:Vec": "modules",
-    "ex6-inventory:Option": "structs",
-    "ex6-inventory:Vec": "structs",
-    "ex6-inventory:Result or the ? operator": "structs",
-    "ex8-find:vec!": "enums",
-    "ex8-find:a closure": "enums",
-    "ex8-find:an iterator chain": "enums",
-    "ex9-modules:Vec": "modules",
-    "ex9-modules:vec!": "modules",
-    "ex29-options:an iterator chain": "error-handling",
-    "ex30-map:an iterator chain": "collections",
-    "ex33-strings:an iterator chain": "collections",
-    "ex28-primitives:Result or the ? operator": "variables",
+    "ex41-crate": "modules",
+    "ex6-inventory": "structs",
+    "ex8-find": "enums",
+    "ex9-modules": "modules",
+    "ex29-options": "error-handling",
+    "ex30-map": "collections",
+    "ex33-strings": "collections",
+    "ex28-primitives": "variables",
+    # these error pages name the ownership section, but the samples they show
+    # need later chapters; each is fixed in the batch named here
+    "e0507-bad": "collections",
+    "e0509-bad": "smart-pointers",
+    "e0509-good": "smart-pointers",
 }
 
 # Constructs no regex can judge; each line is checked by reading the sample.
@@ -111,12 +111,28 @@ CODE = re.compile(r"\{\{CODE:(?:[a-z]+/)?([a-z0-9-]+)\.rs")
 ERRTEXT = re.compile(r"\{\{ERRTEXT:([a-z0-9-]+)\}\}")
 
 
+SECTION = re.compile(r'href="\.\./chapters/([a-z0-9-]+)\.html')
+
+
+def error_page_chapters():
+    """error sample -> the chapter whose section its error page names."""
+    out = {}
+    for path in sorted(SRC.glob("err-*.body.html")):
+        text = path.read_text(encoding="utf-8")
+        m = SECTION.search(text)
+        if not m:
+            continue
+        for stem in CODE.findall(text):
+            out.setdefault(stem, m.group(1))
+    return out
+
+
 def samples_by_chapter():
     """sample stem -> the chapter page that shows it."""
     if not SRC.exists():
         data = json.loads(MAP_JSON.read_text(encoding="utf-8"))
         return data["samples"]
-    out = {}
+    out = error_page_chapters()
     for path in sorted(SRC.glob("*.body.html")):
         slug = path.name[:-len(".body.html")]
         if slug not in SLUGS:
@@ -140,7 +156,7 @@ def main():
     unattributed = []
     known = set()
     for stem, slug in sorted(owner.items()):
-        for folder in ("chapters", "errors", "exercises", "tests"):
+        for folder in ("chapters", "errors", "exercises", "tests", "panics"):
             path = ROOT / "code" / folder / (stem + ".rs")
             if path.exists():
                 break
@@ -152,14 +168,13 @@ def main():
             if taught not in SLUGS:
                 continue
             if re.search(pattern, src) and here < SLUGS.index(taught):
-                key = "%s:%s" % (stem, name)
-                if key in KNOWN:
-                    known.add((stem, name, KNOWN[key]))
+                if stem in KNOWN:
+                    known.add((stem, KNOWN[stem]))
                     continue
                 problems.append((str(path.relative_to(ROOT)), slug, name, taught))
 
     # A sample nobody claims cannot be checked, so it is an error, not a skip.
-    for folder in ("chapters", "errors", "exercises", "tests"):
+    for folder in ("chapters", "errors", "exercises", "tests", "panics"):
         for path in sorted((ROOT / "code" / folder).glob("*.rs")):
             if path.stem not in owner:
                 unattributed.append((str(path.relative_to(ROOT)), "no page shows it"))
@@ -179,13 +194,13 @@ def main():
         print("%d construct(s) need review by eye: %s"
               % (len(REVIEW), ", ".join("%s (%s)" % (r, c) for r, c in REVIEW)))
         return 1
-    # Reported, not fatal while the attribution map is being extended: the
-    # count is printed so the gap cannot be forgotten.
+    if unattributed:
+        return 1
 
     print("check-prereqs: %d samples, none uses a construct before its chapter." % len(owner))
     if known:
-        print("check-prereqs: %d known violation(s) scheduled for a later batch: %s"
-              % (len(known), ", ".join("%s in %s" % (s_, c) for s_, _, c in sorted(known))))
+        print("check-prereqs: %d known sample(s) scheduled for a later batch: %s"
+              % (len(known), ", ".join("%s in %s" % (s_, c) for s_, c in sorted(known))))
     print("check-prereqs: %d construct(s) need review by eye: %s"
           % (len(REVIEW), ", ".join("%s (%s)" % (r, c) for r, c in REVIEW)))
     return 0

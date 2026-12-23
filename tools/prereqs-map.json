@@ -156,6 +156,7 @@
   "ex6-inventory": "structs",
   "ex7-traffic": "enums",
   "ex8-find": "enums",
-  "ex9-modules": "modules"
+  "ex9-modules": "modules",
+  "slice-boundary": "ownership"
  }
 }
