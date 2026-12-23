@@ -247,6 +247,17 @@ bdi, code, .lbl { word-break: keep-all; overflow-wrap: normal; hyphens: none; }
   }
 }
 
+/* Inside a table a chip is a value, not prose: a type name that breaks mid-word
+   reads as a typo in the name itself («Strin / g»). The wrapper scrolls
+   instead, and tools/check-table-chips.py holds this rule at 390px. */
+@media (max-width: 620px) {
+  .table-wrap :not(pre) > code {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+}
+
 /* ---------- code blocks ---------- */
 .code {
   direction: ltr; text-align: left;
