@@ -313,7 +313,7 @@ For more information about this error, try `rustc --explain E0004`.</div>
 <p>طلبت أول كلمة من جملة. إن كانت الجملة <code>hello world</code> فالجواب <code>hello</code>. وإن كانت الجملة فارغة، فلا كلمة أصلًا.</p>
 <p>في بعض اللغات تعود الدالة بقيمة فارغة اسمها <code>null</code>. وينسى من استدعاها أن يفحصها، فيتوقّف البرنامج لاحقًا.</p>
 <p>تجعل Rust الغياب جزءًا من النوع. اسم النوع <code>Option</code>: <b>قيمة إمّا أن تحمل شيئًا، وإمّا أن تقول إن الشيء غير موجود.</b></p>
-<p><code>Option</code> نفسه <code>enum</code> له شكلان. <code>Some</code> يحمل قيمة، و <code>None</code> يعني لا قيمة. والكتابة <code>Option&lt;T&gt;</code> تعني: الغياب أو الحضور يخص نوعًا سنسمّيه لاحقًا. القوسان <code>&lt;T&gt;</code> من فصل قادم. هنا اقرأ <code>Option&lt;&amp;str&gt;</code>: إمّا نص، وإمّا لا شيء.</p>
+<p><code>Option</code> نفسه <code>enum</code> له شكلان. <code>Some</code> يحمل قيمة، و <code>None</code> يعني لا قيمة. والكتابة <code>Option&lt;T&gt;</code> تعني: الغياب أو الحضور يخص نوعًا سنسمّيه لاحقًا. القوسان <code>&lt;T&gt;</code> من <a href="generics.html">الفصل الثالث عشر: generics</a>. هنا اقرأ <code>Option&lt;&amp;str&gt;</code>: إمّا نص، وإمّا لا شيء.</p>
 
 <figure class="code" id="block-32-option" data-sample="chapters/32-option.rs">
   <div class="code__bar"><span class="code__name">32-option.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
@@ -375,7 +375,7 @@ len = 5</div>
 </ol>
 
 <div class="ask"><strong>سؤال:</strong> متى أستخدم <code>if let</code> بدل <code>match</code> الكاملة؟</div>
-<p>حين يهمّك شكل واحد، والشكل الآخر طريق قصير أو لا شيء. وإن احتجت جوابًا مختلفًا لكل شكل، فـ <code>match</code> أوضح، والمترجم يطالبك بها كلها.</p>
+<p>استخدم <code>if let</code> حين يهمّك شكل واحد، والشكل الآخر لا يحتاج عملًا. وإن احتجت جوابًا مختلفًا لكل شكل، فـ <code>match</code> أوضح، والمترجم يطالبك بها كلها.</p>
 
 <div class="predict">
   <p class="q">توقّع: ماذا يحدث لو نسيت حالة <code>None</code> في <code>match</code> على نتيجة <code>first_word</code>؟ <a class="ref-block" href="#block-32-option">(انظر الكتلة <code>code/chapters/32-option.rs</code>&#8288;)</a></p>
@@ -451,7 +451,7 @@ Shape::Circle(r) =&gt; std::f64::consts::PI * r * r,</code></pre>
 <ol>
   <li>الذراع الأولى تلتقط دائرة، وتضع نصف القطر في <code>r</code>.</li>
   <li>بعد الشكل كُتب <code>if *r &lt;= 0.0</code>. هذا الشرط اسمه حارس. الذراع لا تُختار إلا إذا صدق الشرط.</li>
-  <li>علامة <code>*</code> هنا تقرأ القيمة التي يشير إليها <code>r</code>. لأن <code>shape</code> جاء بـ <code>borrow</code>، فـ <code>r</code> ليس العدد نفسه، بل إشارة إليه. تفصيل الإشارة تعلّمته مع <code>reference</code> في فصل <code>ownership</code>.</li>
+  <li>علامة <code>*</code> هنا تقرأ القيمة التي يشير إليها <code>r</code>. لأن <code>shape</code> جاء بـ <code>borrow</code>، فـ <code>r</code> ليس العدد نفسه، بل إشارة إليه. تفصيل الإشارة تعلّمته مع <code>reference</code> في <a href="ownership.html">الفصل السادس: ownership</a>.</li>
   <li>الدائرة الأولى في البرنامج نصف قطرها 2.0، والشرط لا يصدق. فانتقلت <code>match</code> إلى الذراع التالية.</li>
   <li>الذراع الثانية تحسب المساحة: النسبة الثابتة <code>PI</code> ضرب 2 ضرب 2. لذلك طُبع <code>12.566370614359172</code>.</li>
   <li>المربع ضلعه 3، فطُبع 9. والمستطيل 2 ضرب 5، فطُبع 10.</li>
@@ -522,7 +522,7 @@ fn main() {
 done? true</div>
 </figure>
 
-<p>السطر <code>#[derive(Debug, Clone, PartialEq)]</code> يطلب قدرات جاهزة، كما رأيت في فصل <code>struct</code>. هنا نستخدم <code>Debug</code> حتى تطبع <code>{state:?}</code> شكل القيمة. أما <code>PartialEq</code> فللمقارنة، ولا تظهر في طباعة هذا البرنامج.</p>
+<p>السطر <code>#[derive(Debug, Clone, PartialEq)]</code> يطلب قدرات جاهزة، كما رأيت في <a href="structs.html">الفصل الثامن: struct</a>. هنا نستخدم <code>Debug</code> حتى تطبع <code>{state:?}</code> شكل القيمة. أما <code>PartialEq</code> فللمقارنة، ولا تظهر في طباعة هذا البرنامج.</p>
 
 <p>الدالة <code>start</code> تأخذ <code>&amp;mut self</code> لأنها تغيّر الحالة. تذكّر: <code>borrow</code> مع التعديل تحتاج متغيّرًا كُتب <code>mut</code>.</p>
 <ol>

@@ -88,11 +88,12 @@
     println!("2.7 as i32 = {}", f as i32);
     println!("2.7 rounded = {}", f.round() as i32);
 }</code></pre>
-  <div class="code__out">cast: 300
-overflow safe: None
-wrapping: -2147483648
-trunc: 2
-rounded: 3</div>
+  <div class="code__out">300 as i32 = 300
+i32::MAX = 2147483647
+wrapping_add = -2147483648
+checked_add works = false
+2.7 as i32 = 2
+2.7 rounded = 3</div>
 </figure>
 
 <h2 id="control-flow">القسم 2. التحكّم في المسار<a class="anchor" href="#control-flow" aria-hidden="true">#</a></h2>

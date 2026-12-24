@@ -64,3 +64,20 @@ flags one by one, what it writes, and how to undo it.
 3. Run the guards. A guard that cannot find its input exits 2; that is not a
    pass.
 4. Report the measurement: pages read, items found, items fixed, guards run.
+
+## Open gap, closed by the 09-plus passes
+
+The promise guard (`tools/check-promises.py`) holds nine promises to their
+answers, and its verb set does not yet include «يأتي في». Widening it surfaced a
+dozen more promises across chapters 09 to 29, each linked but with no manifest
+entry, and the build failed on them, which is the guard working.
+
+So the widening is part of the pass on those chapters, not a separate chore: for
+each chapter from 09 on, when the pass reaches it, add «يأتي» to `VERB` in the
+guard and write the manifest entries for that chapter's promises in the same
+change, with the words that prove the target chapter answers them. The manifest
+already carries entries written this way (`testing->cargo`, `structs->traits`,
+`traits->advanced-traits`, `variables->enums`), waiting for the wider verb set.
+
+Until then, promises phrased with «يأتي في» are unchecked. That is a known hole,
+written here so it closes with the work rather than with someone's memory.

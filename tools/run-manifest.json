@@ -147,7 +147,7 @@
 "ex25-closures": "11\n12\n13\n",
 "ex26-pool": "total: 10\n",
 "ex27-request": "GET /hello\nrejected: empty\nrejected: no path\nrejected: no version\nrejected: bad version: SMTP/1.1\n",
-"ex28-primitives": "cast: 300\noverflow safe: None\nwrapping: -2147483648\ntrunc: 2\nrounded: 3\n",
+"ex28-primitives": "300 as i32 = 300\ni32::MAX = 2147483647\nwrapping_add = -2147483648\nchecked_add works = false\n2.7 as i32 = 2\n2.7 rounded = 3\n",
 "ex29-options": "Some(\"alpha\")\nSome(5)\nNone\n0\nflattened: Some(5)\ninside: Some(\"value\")\nafter: None\nresult: Err(\"no word\")\n",
 "ex3-longest-word": "ownership\nسلام\n",
 "ex30-map": "[(\"a\", 3), (\"b\", 1), (\"c\", 1)]\ntrimmed: \"alpha beta\"\nparts: [\"alpha\", \"beta\"]\nupper: ALPHA BETA\ncontains: true\nreplaced: alpha gamma\n",

@@ -33,7 +33,7 @@ if not pages:
     print("check-promises: found no pages; refusing to report clean")
     raise SystemExit(2)
 
-VERB = r"(?:سنشرح|سنتعلّم|ستفهم|ستراه|ستراها|سنعود|يُشرح|تُشرح|شرحها|شرحه|سيأتي|ستجد)[هها]{0,2}"
+VERB = r"(?:سنشرح|سنتعلّم|ستفهم|ستراه|ستراها|سنعود|يُشرح|تُشرح|شرحها|شرحه|سيأتي|يأتي|ستجد)[هها]{0,2}"
 PROMISE = re.compile(VERB + r"\s*(?:كلها|كاملًا|بالتفصيل)?\s*في")
 # «بعد قليل» is a promise the same page keeps a few paragraphs later, not a
 # deferred one: it names no chapter because it needs none.

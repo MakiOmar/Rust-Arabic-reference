@@ -60,6 +60,21 @@
       "must_contain": [
         "trait"
       ]
+    },
+    "collections->iterators": {
+      "must_contain": [
+        "iterator"
+      ]
+    },
+    "guessing-game->modules": {
+      "must_contain": [
+        "module"
+      ]
+    },
+    "modules->cargo": {
+      "must_contain": [
+        "cargo"
+      ]
     }
   }
 }
