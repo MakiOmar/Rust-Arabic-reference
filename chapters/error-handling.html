@@ -70,8 +70,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج <code>Option</code> ثم <code>match</code> من <a href="enums.html"><a href="enums.html">الفصل التاسع: enum، match</a></a>. وتحتاج <code>expect</code> كما ظهرت في <a href="guessing-game.html">لعبة التخمين</a>.</p>
-  <p>وتحتاج تمرير <code>&amp;mut</code> إلى دالة، كما في <a href="ownership.html"><a href="ownership.html">الفصل السادس: ownership</a></a>.</p>
+  <p>تحتاج <code>Option</code> ثم <code>match</code> من <a href="enums.html">الفصل التاسع: enum، match</a>. وتحتاج <code>expect</code> كما ظهرت في <a href="guessing-game.html">لعبة التخمين</a>.</p>
+  <p>وتحتاج تمرير <code>&amp;mut</code> إلى دالة، كما في <a href="ownership.html">الفصل السادس: ownership</a>.</p>
 </div>
 
 <h2 id="two">القسم 1. نوعان من الخطأ<a class="anchor" href="#two" aria-hidden="true">#</a></h2>
@@ -115,7 +115,7 @@
 <p><b><code>Result</code> قيمة لها حالتان: نجحت العملية، أو فشلت ومعها سبب الفشل.</b></p>
 <p>تخيّلها ظرفًا مغلقًا. تجد فيه الجواب، أو ورقة تقول لماذا غاب الجواب.</p>
 
-<p><code>Result</code> نوع من أنواع <code>enum</code> في <a href="enums.html"><a href="enums.html">الفصل التاسع: enum، match</a></a>. لذلك تعمل عليها <code>match</code> كما عملت على <code>Option</code>.</p>
+<p><code>Result</code> نوع من أنواع <code>enum</code> في <a href="enums.html">الفصل التاسع: enum، match</a>. لذلك تعمل عليها <code>match</code> كما عملت على <code>Option</code>.</p>
 <p><code>Option</code> تقول إن القيمة وُجدت أو لم توجد. أما <code>Result</code> فتقول إن العمل نجح، أو فشل ولهذا السبب.</p>
 
 <pre class="snippet"><code>fn half(n: i32) -&gt; Result&lt;i32, String&gt; {
@@ -192,7 +192,7 @@ final name = Omar</div>
   <li><code>self</code> هنا تجلب الوحدة <code>io</code>، حتى نكتب <code>io::stdin</code>.</li>
   <li><code>Read</code> اسم قائمة أعمال. بدون جلبها لا يعرف المترجم <code>read_to_string</code>.</li>
 </ol>
-<p>كلمة <code>trait</code> (السمة) تُشرح في <a href="traits.html"><a href="traits.html">الفصل الرابع عشر: trait</a></a>. هنا يكفي أن <code>Read</code> يجب أن تُجلب.</p>
+<p>كلمة <code>trait</code> (السمة) تُشرح في <a href="traits.html">الفصل الرابع عشر: trait</a>. هنا يكفي أن <code>Read</code> يجب أن تُجلب.</p>
 
 <p>ثم الدالة <code>read_name</code>:</p>
 <ol>
@@ -345,7 +345,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
     .map_err(|e| e.to_string())?;</code></pre>
 <ol>
   <li><code>map_err</code> تعمل إن كانت النتيجة <code>Err</code>. عند النجاح تترك القيمة كما هي.</li>
-  <li>الجزء <code>|e|</code> يستقبل الخطأ. هذا شكل دالة بلا اسم، ويُشرح في <a href="iterators.html"><a href="iterators.html">الفصل الثامن عشر: iterators، closures</a></a>.</li>
+  <li>الجزء <code>|e|</code> يستقبل الخطأ. هذا شكل دالة بلا اسم، ويُشرح في <a href="iterators.html">الفصل الثامن عشر: iterators، closures</a>.</li>
   <li><code>to_string</code> تصنع نصًا من رسالة الخطأ، فيصير نوع الخطأ <code>String</code>.</li>
   <li>بعدها تجد <code>?</code> النوع الذي وعد به التوقيع، فتقبله.</li>
 </ol>
@@ -363,7 +363,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
 </div>
 
 <p>قراءة ملف قد يغيب: أعد <code>Result</code>، فقد يُكتب اسم آخر. أما فهرس خارج القائمة، والفهرس مكتوب في الكود، فالتوقف يكشف الغلطة.</p>
-<p>ويمكن قراءة الفهرس بلا توقف بـ <code>get</code> من <a href="collections.html"><a href="collections.html">الفصل الحادي عشر: المجموعات</a></a>، لأنها تعيد <code>Option</code>.</p>
+<p>ويمكن قراءة الفهرس بلا توقف بـ <code>get</code> من <a href="collections.html">الفصل الحادي عشر: المجموعات</a>، لأنها تعيد <code>Option</code>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
@@ -398,7 +398,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
   <li><b>اشرح</b><span>لماذا لا يكفي <code>expect</code> في برنامج يستعمله شخص غيرك كل يوم؟ أجب بجملتين.</span></li>
   <li><b>أصلح</b><span>دالة القسم <a href="#error">الرابع</a> تعيد خطأً نصّيًا، وتستخدم <code>?</code> على قراءة ملف. اجعلها تُترجم، وأبق نوع الخطأ نصًا.</span></li>
   <li><b>ابنِ</b><span>دالة تأخذ نصًا. إن كان عددًا صحيحًا غير سالب فأعده داخل نجاح. وإلا فأعد فشلًا فيه «هذا ليس عددًا». اطبع نتيجة <code>42</code> ونتيجة <code>سبعة</code>.</span></li>
-  <li><b>اكتب</b><span>دالة تعيد طول أول كلمة، أو تعلن الغياب. ثم حوّل الغياب إلى فشل فيه سبب مفهوم. اطبع النتيجة حين يكون النص فراغات فقط.</span></li>
+  <li><b>اكتب</b><span>دالة تعيد طول أول كلمة داخل نجاح، أو فشلًا فيه سبب مفهوم إن لم توجد كلمة. استخدم <code>match</code> على <code>split_whitespace().next()</code>، واطبع النتيجة حين يكون النص فراغات فقط.</span></li>
   <li><b>عرّف</b><span>نوعًا لأخطاء المنفذ: البادئة ناقصة، أو العدد غير صالح. اقرأ نصًا مثل <code>port=8080</code>، ثم افتح كل حالة واطبعها.</span></li>
 </ol>
 
@@ -436,15 +436,20 @@ println!("{:?}", parse_num("سبعة"));</code></pre>
 
 <details>
   <summary>حل التمرين الخامس: من Option إلى Result</summary>
-  <p>في الحل دوال بشكل <code>||</code>، أي دوال بلا اسم. شرحها في <a href="iterators.html">الفصل الثامن عشر: iterators، closures</a>.</p>
+  <p><code>first_word</code> تعيد <code>Option&lt;&amp;str&gt;</code>: أول كلمة، أو <code>None</code> إن لم توجد.</p>
+  <p>أما <code>length_of_first</code> فتفتح ذلك الـ <code>Option</code> بـ <code>match</code>: ذراع <code>Some(word)</code> تعيد <code>Ok(word.len())</code>، وذراع <code>None</code> تعيد <code>Err(String::from("no word"))</code>.</p>
+  <p>لذلك صار الغياب فشلًا يحمل سببًا يقرأه من ناداك، بدل صفر يخفي السبب.</p>
   <figure class="code" id="block-ex29-options" data-sample="exercises/ex29-options.rs">
   <div class="code__bar"><span class="code__name">ex29-options.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>fn first_word(text: &amp;str) -&gt; Option&lt;&amp;str&gt; {
     text.split_whitespace().next()
 }
 
-fn length_of_first(text: &amp;str) -&gt; Option&lt;usize&gt; {
-    first_word(text).map(str::len)
+fn length_of_first(text: &amp;str) -&gt; Result&lt;usize, String&gt; {
+    match first_word(text) {
+        Some(word) =&gt; Ok(word.len()),
+        None =&gt; Err(String::from("no word")),
+    }
 }
 
 fn main() {
@@ -453,37 +458,19 @@ fn main() {
     println!("{:?}", length_of_first(sentence));
 
     let empty = "   ";
+    println!("{:?}", first_word(empty));
     println!("{:?}", length_of_first(empty));
-    println!("{}", length_of_first(empty).unwrap_or(0));
-
-    let nested: Option&lt;Option&lt;i32&gt;&gt; = Some(Some(5));
-    println!("flattened: {:?}", nested.flatten());
-
-    let mut taken = Some(String::from("value"));
-    let inside = taken.take();
-    println!("inside: {inside:?}");
-    println!("after: {taken:?}");
-
-    let result =
-        length_of_first(empty).ok_or_else(|| String::from("no word"));
-    println!("result: {result:?}");
 }</code></pre>
   <div class="code__out">Some("alpha")
-Some(5)
+Ok(5)
 None
-0
-flattened: Some(5)
-inside: Some("value")
-after: None
-result: Err("no word")</div>
+Err("no word")</div>
 </figure>
   <ol>
-    <li><code>first_word</code> تعيد أول كلمة، أو تعلن الغياب إن لم تجد كلمة.</li>
-    <li><code>map</code> تحسب الطول فقط إن وُجدت الكلمة. لذلك طبعت الفراغات غيابًا.</li>
-    <li><code>unwrap_or(0)</code> تعطي صفرًا عند الغياب. هذا بديل، وليس شرحًا للسبب.</li>
-    <li><code>ok_or_else</code> تحوّل الغياب إلى فشل فيه <code>no word</code>.</li>
+    <li>النص <code>"alpha beta"</code> أعطى <code>Some("alpha")</code>، وطوله 5 داخل <code>Ok</code>.</li>
+    <li>النص الفراغات أعطى <code>None</code>، فصار فشلًا: <code>Err("no word")</code>.</li>
+    <li>لم نحتج <code>unwrap_or</code> ولا <code>ok_or_else</code>؛ <code>match</code> تكفي، وهي أوضح لمن يقرأ أول مرة.</li>
   </ol>
-  <p><code>flatten</code> تفتح طبقة زائدة. أما <code>take</code> فتسحب القيمة وتترك الغياب مكانها.</p>
 </details>
 
 <details>
@@ -532,7 +519,7 @@ bad number: number too large to fit in target type</div>
     <li>النص <code>port=abc</code> فشل عدده، فطبعت <code>is_err</code> القيمة <code>true</code>.</li>
     <li>النص <code>port=99999</code> أكبر من حدّ <code>u16</code>، فطُبعت رسالة التحويل.</li>
   </ol>
-  <p><code>#[derive(Debug)]</code> تسمح بالطباعة بـ <code>{:?}</code>، كما في <a href="structs.html"><a href="structs.html">الفصل الثامن: struct</a></a>.</p>
+  <p><code>#[derive(Debug)]</code> تسمح بالطباعة بـ <code>{:?}</code>، كما في <a href="structs.html">الفصل الثامن: struct</a>.</p>
 </details>
 
 <div class="mastery">

@@ -62,7 +62,7 @@
     مُتحقَّق منها، ومعه ما تطبعه فعلًا، لا ما يُفترض أن تطبعه.
   </p>
   <div class="meta">
-    <span>العدد: 43 تمرينًا</span>
+    <span>العدد: 44 تمرينًا</span>
     <span>الطريقة: كل ملف يُنسَّق ويُفحص ويُترجم ويُشغَّل قبل النشر</span>
   </div>
 </header>
@@ -619,8 +619,11 @@ joined: alpha-beta!</div>
     text.split_whitespace().next()
 }
 
-fn length_of_first(text: &amp;str) -&gt; Option&lt;usize&gt; {
-    first_word(text).map(str::len)
+fn length_of_first(text: &amp;str) -&gt; Result&lt;usize, String&gt; {
+    match first_word(text) {
+        Some(word) =&gt; Ok(word.len()),
+        None =&gt; Err(String::from("no word")),
+    }
 }
 
 fn main() {
@@ -629,29 +632,13 @@ fn main() {
     println!("{:?}", length_of_first(sentence));
 
     let empty = "   ";
+    println!("{:?}", first_word(empty));
     println!("{:?}", length_of_first(empty));
-    println!("{}", length_of_first(empty).unwrap_or(0));
-
-    let nested: Option&lt;Option&lt;i32&gt;&gt; = Some(Some(5));
-    println!("flattened: {:?}", nested.flatten());
-
-    let mut taken = Some(String::from("value"));
-    let inside = taken.take();
-    println!("inside: {inside:?}");
-    println!("after: {taken:?}");
-
-    let result =
-        length_of_first(empty).ok_or_else(|| String::from("no word"));
-    println!("result: {result:?}");
 }</code></pre>
   <div class="code__out">Some("alpha")
-Some(5)
+Ok(5)
 None
-0
-flattened: Some(5)
-inside: Some("value")
-after: None
-result: Err("no word")</div>
+Err("no word")</div>
 </figure>
 <h3>حل التمرين الخامس عشر: نوع خطأ من عندك</h3>
 <figure class="code" id="block-ex38-errors" data-sample="exercises/ex38-errors.rs">
@@ -691,8 +678,49 @@ bad number: number too large to fit in target type</div>
 </figure>
 
 <h2 id="iterators">القسم 9. iterators، closures: حلقة مكتوبة في سطر<a class="anchor" href="#iterators" aria-hidden="true">#</a></h2>
-<p class="learn"><b>ماذا ستتعلّم:</b> 2 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
+<p class="learn"><b>ماذا ستتعلّم:</b> 3 تمرينًا من هذا الفصل، كل واحد بشيفرته ومخرجاته.</p>
 <p>الفصل: <a href="chapters/iterators.html">iterators، closures: حلقة مكتوبة في سطر</a></p>
+<h3>تمرين</h3>
+<figure class="code" id="block-ex29b-options-chains" data-sample="exercises/ex29b-options-chains.rs">
+  <div class="code__bar"><span class="code__name">ex29b-options-chains.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn first_word(text: &amp;str) -&gt; Option&lt;&amp;str&gt; {
+    text.split_whitespace().next()
+}
+
+fn length_of_first(text: &amp;str) -&gt; Option&lt;usize&gt; {
+    first_word(text).map(str::len)
+}
+
+fn main() {
+    let sentence = "alpha beta";
+    println!("{:?}", first_word(sentence));
+    println!("{:?}", length_of_first(sentence));
+
+    let empty = "   ";
+    println!("{:?}", length_of_first(empty));
+    println!("{}", length_of_first(empty).unwrap_or(0));
+
+    let nested: Option&lt;Option&lt;i32&gt;&gt; = Some(Some(5));
+    println!("flattened: {:?}", nested.flatten());
+
+    let mut taken = Some(String::from("value"));
+    let inside = taken.take();
+    println!("inside: {inside:?}");
+    println!("after: {taken:?}");
+
+    let result =
+        length_of_first(empty).ok_or_else(|| String::from("no word"));
+    println!("result: {result:?}");
+}</code></pre>
+  <div class="code__out">Some("alpha")
+Some(5)
+None
+0
+flattened: Some(5)
+inside: Some("value")
+after: None
+result: Err("no word")</div>
+</figure>
 <h3>حل التمرين السادس عشر: ترتيب القائمة ونوافذها</h3>
 <figure class="code" id="block-ex34-vec" data-sample="exercises/ex34-vec.rs">
   <div class="code__bar"><span class="code__name">ex34-vec.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>

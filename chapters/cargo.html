@@ -71,8 +71,8 @@
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
   <p>استخدمت <code>cargo new</code>، <code>cargo run</code> في <a href="first-program.html">الفصل الأول</a>. هنا نفتح ما كان مخفيًا خلف هذين الأمرين.</p>
-  <p>وتحتاج الاختبار من <a href="testing.html"><a href="testing.html">الفصل السادس عشر: الاختبارات</a></a>، وقراءة المدخل من <a href="project.html"><a href="final-project.html">الفصل الثامن والعشرين: المشروع الأخير</a></a>.</p>
-  <p>و <code>Result</code> من <a href="error-handling.html"><a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a></a> ستظهر عند قراءة ملف قد لا يوجد.</p>
+  <p>وتحتاج الاختبار من <a href="testing.html">الفصل السادس عشر: الاختبارات</a>، وقراءة المدخل من <a href="final-project.html">الفصل الثامن والعشرين: المشروع الأخير</a>.</p>
+  <p>و <code>Result</code> من <a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a> ستظهر عند قراءة ملف قد لا يوجد.</p>
 </div>
 
 <h2 id="problem">القسم 1. المشكلة: ملف واحد لا يكفي<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
@@ -161,7 +161,7 @@ rand = "0.8"</code></pre>
 <h2 id="files">القسم 5. الملفات ومعاملات سطر الأوامر<a class="anchor" href="#files" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تقرأ مسارًا من الأمر، وكيف تفتح ملفًا وتعالج فشله.</p>
 
-<p>أداة البحث في <a href="project.html"><a href="final-project.html">الفصل الثامن والعشرين: المشروع الأخير</a></a> كانت تقرأ من لوحة المفاتيح. الآن نريد مسار ملف: نفتحه، ونطبع عدد أسطره وأول سطر.</p>
+<p>أداة البحث في <a href="final-project.html">الفصل الثامن والعشرين: المشروع الأخير</a> كانت تقرأ من لوحة المفاتيح. الآن نريد مسار ملف: نفتحه، ونطبع عدد أسطره وأول سطر.</p>
 <p>المسار قد يأتي مع أمر التشغيل. الكلمات التي تكتبها بعد اسم البرنامج اسمها معاملات سطر الأوامر.</p>
 <p><code>env::args()</code> تعطيك هذه الكلمات. أول كلمة هي اسم البرنامج نفسه، لذلك نأخذ الكلمة الثانية.</p>
 

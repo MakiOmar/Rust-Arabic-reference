@@ -72,8 +72,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>من <a href="traits.html"><a href="traits.html">الفصل الرابع عشر: trait</a></a>: الـ <code>trait</code> (السمة) قائمة أعمال، و <code>impl Trait for Type</code> يعطي الجسم.</p>
-  <p>ومن <a href="generics.html"><a href="generics.html">الفصل الثالث عشر: generics</a></a> (التعميم): الحرف بين زاويتين مكان لنوع. ومن <a href="ownership.html"><a href="ownership.html">الفصل السادس: ownership</a></a> (الملكية): بعض القيم تنتقل، وبعضها يُنسخ.</p>
+  <p>من <a href="traits.html">الفصل الرابع عشر: trait</a>: الـ <code>trait</code> (السمة) قائمة أعمال، و <code>impl Trait for Type</code> يعطي الجسم.</p>
+  <p>ومن <a href="generics.html">الفصل الثالث عشر: generics</a> (التعميم): الحرف بين زاويتين مكان لنوع. ومن <a href="ownership.html">الفصل السادس: ownership</a> (الملكية): بعض القيم تنتقل، وبعضها يُنسخ.</p>
 </div>
 
 <h2 id="assoc">القسم 1. associated type: نوع يُترك للتنفيذ<a class="anchor" href="#assoc" aria-hidden="true">#</a></h2>
@@ -147,7 +147,7 @@ fn main() {
 
 <ol>
   <li><code>type Item = String;</code> يملأ الخانة. من هنا عنصر <code>Names</code> هو <code>String</code>.</li>
-  <li><code>put</code> تضيف النص إلى <code>Vec</code>. القائمة من <a href="collections.html"><a href="collections.html">الفصل الحادي عشر: المجموعات</a></a>.</li>
+  <li><code>put</code> تضيف النص إلى <code>Vec</code>. القائمة من <a href="collections.html">الفصل الحادي عشر: المجموعات</a>.</li>
   <li>بعد <code>"first"</code> ثم <code>"second"</code> صار العدد 2، فطُبع <code>count: 2</code> ثم القائمة.</li>
   <li><code>{:?}</code> يطلب شكل التشخيص، لا شكل القراءة. لذلك ظهرت الأقواس وعلامات النص.</li>
 </ol>
@@ -160,7 +160,7 @@ fn main() {
 <p>يجوز. مع المعامل يقبل النوع الواحد <code>Store&lt;String&gt;</code>، ثم <code>Store&lt;i32&gt;</code> أيضًا. جرّبنا ذلك، وقبله المترجم.</p>
 <p>مع <code>associated type</code> للتنفيذ الواحد جواب واحد. اختر المعامل إن احتجت أكثر من نسخة، واختر الخانة إن كان الجواب واحدًا.</p>
 
-<p>الـ <code>Iterator</code> (المكرِّر) تستعمل هذا الشكل. كل واحد يعطي عناصر من نوع واحد اسمه <code>Item</code>. رأيت <code>iter</code> في <a href="iterators.html"><a href="iterators.html">الفصل الثامن عشر: iterators، closures</a></a>.</p>
+<p>الـ <code>Iterator</code> (المكرِّر) تستعمل هذا الشكل. كل واحد يعطي عناصر من نوع واحد اسمه <code>Item</code>. رأيت <code>iter</code> في <a href="iterators.html">الفصل الثامن عشر: iterators، closures</a>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
@@ -353,8 +353,8 @@ fn main() {
   <tbody>
     <tr><td><code>fn fmt</code></td><td>الدالة الوحيدة التي تطلبها <code>Display</code>.</td></tr>
     <tr><td><code>Formatter</code></td><td>مكان تجميع النص قبل خروجه. <code>&amp;mut</code> لأنه يتغيّر أثناء الكتابة.</td></tr>
-    <tr><td><code>&lt;'_&gt;</code></td><td><code>lifetime</code> (مدة الصلاحية) يملؤها المترجم. انظر <a href="lifetimes.html"><a href="lifetimes.html">الفصل الخامس عشر: lifetime</a></a>.</td></tr>
-    <tr><td><code>fmt::Result</code></td><td>نجاح الكتابة أو فشلها. <code>Result</code> من <a href="error-handling.html"><a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a></a>.</td></tr>
+    <tr><td><code>&lt;'_&gt;</code></td><td><code>lifetime</code> (مدة الصلاحية) يملؤها المترجم. انظر <a href="lifetimes.html">الفصل الخامس عشر: lifetime</a>.</td></tr>
+    <tr><td><code>fmt::Result</code></td><td>نجاح الكتابة أو فشلها. <code>Result</code> من <a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a>.</td></tr>
     <tr><td><code>write!</code></td><td>يكتب في <code>f</code>، ولا يطبع على الشاشة.</td></tr>
   </tbody>
 </table>
@@ -395,7 +395,7 @@ fn main() {
 <p>تريد طباعة <code>Vec&lt;String&gt;</code> بـ <code>{}</code>. تكتب التنفيذ على القائمة، فيرفض المترجم.</p>
 <p><code>Display</code> من المكتبة، و <code>Vec</code> من المكتبة. برنامجك لا يملك أي طرف. الخطأ <code>E0117</code>.</p>
 <p><b>الـ <code>orphan rule</code> (قاعدة اليتيم): تنفّذ <bdi>trait</bdi> على نوع فقط إن كانت الـ <bdi>trait</bdi> من برنامجك، أو كان النوع من برنامجك.</b></p>
-<p>البرنامج هنا هو الـ crate الذي يبنيه <code>cargo</code>. رأيت الاسم في <a href="cargo.html"><a href="cargo.html">الفصل التاسع عشر: cargo</a></a>.</p>
+<p>البرنامج هنا هو الـ crate الذي يبنيه <code>cargo</code>. رأيت الاسم في <a href="cargo.html">الفصل التاسع عشر: cargo</a>.</p>
 <p>لو سُمح بالتنفيذ حين يكون الطرفان غريبين، لتعارض تنفيذك مع تنفيذ يضيفه صاحب المكتبة لاحقًا.</p>
 
 <p><b>الـ <code>newtype</code> (نوع جديد) نوع من برنامجك، داخله نوع آخر، حتى تصير أنت صاحب الغلاف.</b></p>
@@ -403,7 +403,7 @@ fn main() {
 
 <pre class="snippet"><code>struct Wrapper(Vec&lt;String&gt;);</code></pre>
 
-<p>هذا <code>tuple struct</code> (الهيكل الصفّي) من <a href="structs.html"><a href="structs.html">الفصل الثامن: struct</a></a>. تصل إلى الداخل بـ <code>self.0</code>، لأن الموضع مرقّم.</p>
+<p>هذا <code>tuple struct</code> (الهيكل الصفّي) من <a href="structs.html">الفصل الثامن: struct</a>. تصل إلى الداخل بـ <code>self.0</code>، لأن الموضع مرقّم.</p>
 
 <figure class="code" id="block-132-newtype" data-sample="chapters/132-newtype.rs">
   <div class="code__bar"><span class="code__name">132-newtype.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>

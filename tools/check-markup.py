@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Fails when a built page has an unclosed inline tag.
+"""Fails when a built page has an unclosed inline tag, or a link inside a link.
 
 An unclosed <code> does not break the text, because the browser closes it at the
 end of the block: it silently swallows everything after it, so the rest of the
 page inherits the code styling, the LTR direction and the nowrap rule. That is
 how the contents rail started rendering its numbers at the wrong end.
+
+The same guard catches a nested anchor. A {{REFG}} token dropped inside an
+existing <a> produces <a href="x"><a href="x">label</a></a>: the page still
+reads, because the browser keeps the inner link, but the markup is invalid and
+the chapter-mention check stops seeing the text as a mention at all.
 
 Exit code 1 means at least one page is unbalanced.
 """
@@ -48,6 +53,17 @@ def main():
                     break
             if depth > 0:
                 bad.append((page, tag, "%d left open" % depth, 0))
+        # a link inside a link: the inner one wins, the outer one silently dies
+        depth = 0
+        for m in re.finditer(r"<a\b[^>]*>|</a>", text):
+            if m.group(0).startswith("</"):
+                depth = max(0, depth - 1)
+            else:
+                depth += 1
+                if depth > 1:
+                    line = text.count("\n", 0, m.start()) + 1
+                    bad.append((page, "a", "nested anchor", line))
+                    break
     if bad:
         print("markup check: %d problem(s)" % len(bad))
         for page, tag, why, line in bad[:20]:

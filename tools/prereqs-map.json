@@ -158,6 +158,7 @@
   "ex27-request": "final-project",
   "ex28-primitives": "variables",
   "ex29-options": "error-handling",
+  "ex29b-options-chains": "iterators",
   "ex3-longest-word": "ownership",
   "ex30-map": "collections",
   "ex31-stdin": "cargo",

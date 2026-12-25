@@ -71,8 +71,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج ثلاثة أشياء. الأول: <code>thread</code>، ثم <code>channel</code>، ثم <code>Mutex</code>، وكلها من <a href="concurrency.html"><a href="concurrency.html">الفصل الحادي والعشرين: concurrency</a></a>.</p>
-  <p>الثاني: <code>Drop</code> من <a href="smart-pointers.html"><a href="smart-pointers.html">الفصل العشرين: smart pointers</a></a>، أي ما يحدث حين ينتهي عمر القيمة.</p>
+  <p>تحتاج ثلاثة أشياء. الأول: <code>thread</code>، ثم <code>channel</code>، ثم <code>Mutex</code>، وكلها من <a href="concurrency.html">الفصل الحادي والعشرين: concurrency</a>.</p>
+  <p>الثاني: <code>Drop</code> من <a href="smart-pointers.html">الفصل العشرين: smart pointers</a>، أي ما يحدث حين ينتهي عمر القيمة.</p>
   <p>الثالث: <code>FnOnce</code> من <a href="unsafe.html">الفصل السابق</a>، ثم علامة <code>?</code> مع <code>Option</code> من <a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a><code>enum</code>.</p>
 </div>
 
@@ -97,7 +97,7 @@
 
 <div class="ask"><strong>سؤال:</strong> لماذا لا نبدأ بفتح الباب واستقبال الطلبات؟</div>
 <p>لأن الباب والمحادثة يحتاجان شبكة، والشبكة تضيف أسباب فشل كثيرة. إن فشل البرنامج يومها، فلن تعرف أي قطعة أخطأت.</p>
-<p>نبدأ بالعمال، لأن فكرتهم من <a href="concurrency.html"><a href="concurrency.html">الفصل الحادي والعشرين: concurrency</a></a>، ونختبرهم بأعداد صغيرة بلا شبكة.</p>
+<p>نبدأ بالعمال، لأن فكرتهم من <a href="concurrency.html">الفصل الحادي والعشرين: concurrency</a>، ونختبرهم بأعداد صغيرة بلا شبكة.</p>
 
 <div class="predict" data-kind="concept">
   <p class="q">توقّع: لماذا نختبر قطعة قراءة النص قبل أن نفتح باب الشبكة؟</p>
@@ -701,7 +701,7 @@ rejected: bad version: SMTP/1.1</div>
   <li><b>النص القادم من طرف آخر يُفحص.</b><span>والنقص يعيد خطأ، ولا يوقف البرنامج بـ <code>unwrap</code>.</span></li>
 </ol>
 
-<p>هذا آخر فصل في ترتيب القراءة. بقي خارج هذه الصفحات ما لا يكفي له مثال واحد: حماية الخادم، ومكتبة تشغيل مثل <code>tokio</code> إن أردت انتظارًا بأسلوب <a href="async.html"><a href="async.html">الفصل السادس والعشرين: async</a></a>.</p>
+<p>هذا آخر فصل في ترتيب القراءة. بقي خارج هذه الصفحات ما لا يكفي له مثال واحد: حماية الخادم، ومكتبة تشغيل مثل <code>tokio</code> إن أردت انتظارًا بأسلوب <a href="async.html">الفصل السادس والعشرين: async</a>.</p>
 
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">

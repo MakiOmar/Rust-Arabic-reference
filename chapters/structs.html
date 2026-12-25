@@ -72,8 +72,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج ثلاثة أشياء من فصول سابقة. من <a href="variables.html"><a href="variables.html">الفصل الثاني: المتغيّرات والأنواع</a></a>: <code>let</code>، و <code>mut</code>، وأنواع مثل <code>String</code>، <code>u32</code>، <code>bool</code>.</p>
-  <p>من <a href="functions.html"><a href="functions.html">الفصل الثالث: الدوال والكتل</a></a>: كيف تكتب دالة، وكيف تعيد قيمة. ومن <a href="ownership.html"><a href="ownership.html">الفصل السادس: ownership</a> (الملكية)</a>: أن <code>move</code> (نقل الملكية) يعطي <code>String</code> اسمًا جديدًا ويوقف القديم، وأن <code>borrow</code> (الاستعارة) تقرأ القيمة دون أن تأخذها.</p>
+  <p>تحتاج ثلاثة أشياء من فصول سابقة. من <a href="variables.html">الفصل الثاني: المتغيّرات والأنواع</a>: <code>let</code>، و <code>mut</code>، وأنواع مثل <code>String</code>، <code>u32</code>، <code>bool</code>.</p>
+  <p>من <a href="functions.html">الفصل الثالث: الدوال والكتل</a>: كيف تكتب دالة، وكيف تعيد قيمة. ومن <a href="ownership.html">الفصل السادس: ownership</a> (الملكية): أن <code>move</code> (نقل الملكية) يعطي <code>String</code> اسمًا جديدًا ويوقف القديم، وأن <code>borrow</code> (الاستعارة) تقرأ القيمة دون أن تأخذها.</p>
 </div>
 
 <h2 id="why">القسم 1. من بيانات متفرقة إلى نوع واحد<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
@@ -547,7 +547,7 @@ fn main() {
 
 <div class="note">
   <span class="note__label">من درس سابق</span>
-  <p>تذكّر من <a href="ownership.html"><a href="ownership.html">الفصل السادس: ownership</a></a>: لكل قيمة <code>owner</code> (المالك) واحد. الـ <code>field</code> ليس استثناءً. حين تأخذ <code>into_title</code> القيمة كلها، ينتقل <code>title</code> إلى ما تعيده الدالة.</p>
+  <p>تذكّر من <a href="ownership.html">الفصل السادس: ownership</a>: لكل قيمة <code>owner</code> (المالك) واحد. الـ <code>field</code> ليس استثناءً. حين تأخذ <code>into_title</code> القيمة كلها، ينتقل <code>title</code> إلى ما تعيده الدالة.</p>
 </div>
 
 <div class="ask"><strong>سؤال:</strong> لماذا أعادت <code>title</code> قيمة من نوع <code>reference</code>، ولم تُعد <code>String</code>؟</div>
@@ -704,7 +704,7 @@ println!("{}", a.name);</code></pre>
 
 <details data-fwd="Vec, Option, Result or the ? operator">
   <summary>حل التمرين الخامس: <code>Inventory</code></summary>
-  <p>في هذا الحل أشياء من فصول لاحقة: <code>Vec</code> في <a href="collections.html"><a href="collections.html">الفصل الحادي عشر: المجموعات</a></a>، و <code>Option</code> في <a href="enums.html">الفصل التاسع: enum، match</a>، وعلامة <code>?</code> في <a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a>. المطلوب الآن أن ترى شكل النوع ودواله، لا أن تحفظ كل سطر.</p>
+  <p>في هذا الحل أشياء من فصول لاحقة: <code>Vec</code> في <a href="collections.html">الفصل الحادي عشر: المجموعات</a>، و <code>Option</code> في <a href="enums.html">الفصل التاسع: enum، match</a>، وعلامة <code>?</code> في <a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a>. المطلوب الآن أن ترى شكل النوع ودواله، لا أن تحفظ كل سطر.</p>
   <figure class="code" id="block-ex6-inventory" data-sample="exercises/ex6-inventory.rs">
   <div class="code__bar"><span class="code__name">ex6-inventory.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>struct Inventory {
@@ -854,7 +854,7 @@ Marker { note: "kept" }</div>
 <div class="mastery">
   <span class="tag">اختبار الإتقان · بلا تلميحات</span>
   <p>ابنِ نوعًا اسمه <code>Library</code> يحمل قائمة كتب. وكل كتاب نوع فيه <code>title</code> واسم مؤلف. أضف دالة تضيف كتابًا، ودالة تجمع <code>reference</code> إلى كتب مؤلف معيّن، ودالة تأخذ كتابًا من المكتبة وتعطيه للمستدعي.</p>
-  <p>القائمة نفسها نوعها <code>Vec</code>، وستتعلّمه في <a href="collections.html"><a href="collections.html">الفصل الحادي عشر: المجموعات</a></a>. إن وصلت إلى اختيار <code>self</code> فارجع إلى القسم <a href="#methods">الرابع</a> ثم عُد.</p>
+  <p>القائمة نفسها نوعها <code>Vec</code>، وستتعلّمه في <a href="collections.html">الفصل الحادي عشر: المجموعات</a>. إن وصلت إلى اختيار <code>self</code> فارجع إلى القسم <a href="#methods">الرابع</a> ثم عُد.</p>
 </div>
 
 <h2 id="summary">القسم 8. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>

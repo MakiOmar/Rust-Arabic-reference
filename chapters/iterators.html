@@ -70,8 +70,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج الحلقة <code>for</code> من <a href="control-flow.html">فصل التحكم في المسار</a>، والدالة من <a href="functions.html"><a href="functions.html">الفصل الثالث: الدوال والكتل</a></a>.</p>
-  <p>وتحتاج <code>Vec</code> من <a href="collections.html"><a href="collections.html">الفصل الحادي عشر: المجموعات</a></a>. وحلقة البحث في <a href="project.html">الفصل السابق</a> مثال جاهز لما سنختصره.</p>
+  <p>تحتاج الحلقة <code>for</code> من <a href="control-flow.html">فصل التحكم في المسار</a>، والدالة من <a href="functions.html">الفصل الثالث: الدوال والكتل</a>.</p>
+  <p>وتحتاج <code>Vec</code> من <a href="collections.html">الفصل الحادي عشر: المجموعات</a>. وحلقة البحث في <a href="project.html">الفصل السابق</a> مثال جاهز لما سنختصره.</p>
 </div>
 
 <h2 id="problem">القسم 1. المشكلة: حلقة لعمل واحد<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
@@ -251,6 +251,49 @@ for n in numbers {
   <span class="note__label">القاعدة</span>
   <p><code>map</code>، <code>filter</code> تحددان العمل. <code>collect</code> أو <code>sum</code> أو حلقة <code>for</code> هي التي تطلب النتيجة.</p>
 </div>
+
+<p>وقبل السلسلة، هذا برنامج يجمع الخطوات على <code>Option</code> بدل قائمة: يحوّل الغياب إلى فشل، ويترك الطبقة الزائدة، ويسحب القيمة من مكانها.</p>
+<figure class="code" id="block-ex29b-options-chains" data-sample="exercises/ex29b-options-chains.rs">
+  <div class="code__bar"><span class="code__name">ex29b-options-chains.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>fn first_word(text: &amp;str) -&gt; Option&lt;&amp;str&gt; {
+    text.split_whitespace().next()
+}
+
+fn length_of_first(text: &amp;str) -&gt; Option&lt;usize&gt; {
+    first_word(text).map(str::len)
+}
+
+fn main() {
+    let sentence = "alpha beta";
+    println!("{:?}", first_word(sentence));
+    println!("{:?}", length_of_first(sentence));
+
+    let empty = "   ";
+    println!("{:?}", length_of_first(empty));
+    println!("{}", length_of_first(empty).unwrap_or(0));
+
+    let nested: Option&lt;Option&lt;i32&gt;&gt; = Some(Some(5));
+    println!("flattened: {:?}", nested.flatten());
+
+    let mut taken = Some(String::from("value"));
+    let inside = taken.take();
+    println!("inside: {inside:?}");
+    println!("after: {taken:?}");
+
+    let result =
+        length_of_first(empty).ok_or_else(|| String::from("no word"));
+    println!("result: {result:?}");
+}</code></pre>
+  <div class="code__out">Some("alpha")
+Some(5)
+None
+0
+flattened: Some(5)
+inside: Some("value")
+after: None
+result: Err("no word")</div>
+</figure>
+<p>خمس خطوات في سطور قليلة: أما <code>map</code> فتعمل إن وُجدت القيمة، و <code>unwrap_or</code> تعطي بديلًا عند الغياب، و <code>ok_or_else</code> تحوّل الغياب إلى خطأ، و <code>flatten</code> تفتح طبقة <code>Option</code> داخل <code>Option</code>، و <code>take</code> تسحب القيمة وتترك <code>None</code> مكانها.</p>
 
 <h2 id="chain">القسم 4. السلسلة: خطوات مربوطة<a class="anchor" href="#chain" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تحوّل حلقة بحث مرقّمة إلى سلسلة، خطوة بعد خطوة.</p>

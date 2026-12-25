@@ -71,9 +71,9 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>من <a href="smart-pointers.html"><a href="smart-pointers.html">الفصل العشرين: smart pointers</a></a>: <code>Rc</code> يعدّ من يشارك القيمة، ثم <code>RefCell</code> يفحص التعديل عند التشغيل.</p>
-  <p>من <a href="iterators.html"><a href="iterators.html">الفصل الثامن عشر: iterators، closures</a></a>: الـ <code>closure</code> (الدالة المُغلَقة) دالة بلا اسم، تُكتب بين خطّين <code>||</code>.</p>
-  <p>من <a href="ownership.html"><a href="ownership.html">الفصل السادس: ownership</a></a>: القيمة لها <code>owner</code> واحد، والـ <code>reference</code> لا يعيش أطول من صاحبه.</p>
+  <p>من <a href="smart-pointers.html">الفصل العشرين: smart pointers</a>: <code>Rc</code> يعدّ من يشارك القيمة، ثم <code>RefCell</code> يفحص التعديل عند التشغيل.</p>
+  <p>من <a href="iterators.html">الفصل الثامن عشر: iterators، closures</a>: الـ <code>closure</code> (الدالة المُغلَقة) دالة بلا اسم، تُكتب بين خطّين <code>||</code>.</p>
+  <p>من <a href="ownership.html">الفصل السادس: ownership</a>: القيمة لها <code>owner</code> واحد، والـ <code>reference</code> لا يعيش أطول من صاحبه.</p>
 </div>
 
 <h2 id="why">القسم 1. لماذا يصير العمل المتوازي خطرًا<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
@@ -284,7 +284,7 @@ fn main() {
 <h2 id="mutex">القسم 5. Arc مع Mutex: قيمة واحدة يعدّلها أكثر من thread<a class="anchor" href="#mutex" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا يُرفض <code>Rc</code> بين المسارات، وكيف يحمي <code>Mutex</code> التعديل.</p>
 
-<p>تريد أربعة مسارات، كل واحد يزيد عدّادًا مشتركًا مرة. بعد <a href="smart-pointers.html"><a href="smart-pointers.html">الفصل العشرين: smart pointers</a></a> قد تكتب <code>Rc</code>.</p>
+<p>تريد أربعة مسارات، كل واحد يزيد عدّادًا مشتركًا مرة. بعد <a href="smart-pointers.html">الفصل العشرين: smart pointers</a> قد تكتب <code>Rc</code>.</p>
 
 <pre class="snippet"><code>let counter = Rc::new(0);
 let copy = Rc::clone(&amp;counter);
@@ -634,7 +634,7 @@ waited at least 10ms: true</div>
   <li><b><code>Send</code>، <code>Sync</code> سؤالان يسألهما المترجم.</b><span><code>Rc</code>، <code>RefCell</code> لا يعبران إلى مسارات متعددة.</span></li>
 </ol>
 
-<p>التالي: <a href="patterns.html"><a href="patterns.html">الفصل الثاني والعشرين: patterns</a></a>.</p>
+<p>التالي: <a href="patterns.html">الفصل الثاني والعشرين: patterns</a>.</p>
 
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
