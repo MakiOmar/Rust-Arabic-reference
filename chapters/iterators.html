@@ -420,17 +420,19 @@ for line in lines {
 <p>اكتب الحلقة العادية أولًا إن احتجت. ثم حوّلها. الناتج يجب أن يطابق ناتج الحلقة.</p>
 
 <ol class="ladder">
-  <li><b>توقّع</b><span>على القائمة <code>[1, 12, 30]</code>، ماذا يعيد سطر الإبقاء والعدّ المكتوب بعد هذه القائمة؟ اكتب الرقم.</span></li>
+  <li><b>توقّع</b><span>على القائمة <code>[1, 12, 30]</code>، ماذا يعيد هذا السطر؟ اكتب الرقم.</span>
+    <pre class="snippet"><code>numbers.iter().filter(|n| **n &gt; 10).count()</code></pre>
+  </li>
   <li><b>اشرح</b><span>لماذا نكتب <code>collect</code> بعد <code>map</code> إن أردنا <code>Vec</code>؟ أجب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>السطر التالي يجمع الأعداد كما هي، والمطلوب قائمة نصوص. أضف التحويل في المكان الصحيح.</span></li>
+  <li><b>أصلح</b><span>هذا السطر يجمع الأعداد كما هي، والمطلوب قائمة نصوص. أضف التحويل في المكان الصحيح.</span>
+    <pre class="snippet"><code>let texts: Vec&lt;i32&gt; = numbers.iter().collect();</code></pre>
+  </li>
   <li><b>عدّل</b><span>في برنامج السلسلة، اطبع أرقام الأسطر التي فيها <code>ownership</code> فقط، بلا نصوصها. يجب أن يُطبع 1 ثم 3.</span></li>
   <li><b>ابنِ</b><span>اكتب دالة تأخذ قائمة أسطر، وحرفًا. تعيد عدد الكلمات التي تبدأ بذلك الحرف. استخدم سلسلة واحدة، وافصل كلمات كل سطر.</span></li>
   <li><b>انقل</b><span>رتّب قائمة أعداد، واحذف المتجاور المكرر، وأبقِ ما هو أكبر من 1، ثم اطبع النوافذ ذات العنصرين.</span></li>
   <li><b>انقل</b><span>عدّ تكرار كل كلمة في قائمة، واحفظ العدّ في <code>HashMap</code>، ثم اطبع المفاتيح مرتّبة مع أعدادها.</span></li>
 </ol>
 
-<pre class="snippet"><code>numbers.iter().filter(|n| **n &gt; 10).count()</code></pre>
-<pre class="snippet"><code>let texts: Vec&lt;i32&gt; = numbers.iter().collect();</code></pre>
 <details class="hint">
   <summary>تلميح أول: أين يبدأ التمرين الخامس؟</summary>
   <p>كل سطر قد يحمل كلمات كثيرة. افصل الكلمات أولًا، ثم أبقِ ما يبدأ بالحرف، ثم عدّ.</p>

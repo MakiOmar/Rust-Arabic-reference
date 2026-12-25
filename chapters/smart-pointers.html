@@ -176,7 +176,7 @@ total: 3
 
 <p>اقرأ التعريف والدالة قبل <code>main</code>:</p>
 <ol>
-  <li><code>#[derive(Debug)]</code> يسمح بطباعة القيمة بشكل تقريبي. رأيته في فصل سابق، ولا تحتاج كتابته من حفظك الآن.</li>
+  <li><code>#[derive(Debug)]</code> يسمح بطباعة القيمة بشكل تقريبي. طبعت بـ <code>{:?}</code> من قبل؛ وهذا السطر هو ما يجعل ذلك ممكنًا لنوع تكتبه أنت.</li>
   <li><code>Item(i32, Box&lt;List&gt;)</code> هي <code>variant</code> (الصيغة) تحمل رقمًا، ثم صندوقًا فيه بقية القائمة. <code>variant</code> تعني حالة واحدة من حالات النوع.</li>
   <li><code>End</code> <code>variant</code> بلا بيانات، وهي آخر القائمة.</li>
   <li><code>total</code> تأخذ <code>reference</code> إلى القائمة. إن رأت <code>Item</code> جمعت الرقم مع مجموع البقية. وإن رأت <code>End</code> أعادت 0.</li>
@@ -751,30 +751,30 @@ child sees parent</div>
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يقبل المترجم هذا السطر؟ <code>let n: i32 = Box::new(5);</code> إن رُفض، فما النوع الذي وُجد؟</span></li>
   <li><b>اشرح</b><span>لماذا يقبل المترجم <code>Box&lt;List&gt;</code> داخل <code>List</code>، ويرفض <code>List</code> وحدها داخل <code>List</code>؟ أجب بجملتين.</span></li>
-  <li><b>أصلح</b><span>الشيفرة بعد السلّم تنقل <code>field</code> من نوع ينفّذ <code>Drop</code>. أصلحها بلا <code>clone</code>، واطبع القيمة المنقولة. يجب أن تظهر <code>data</code>، ثم رسالة التحرير.</span></li>
+  <li><b>أصلح</b><span>هذه الشيفرة تنقل <code>field</code> من نوع ينفّذ <code>Drop</code>. لا تستعمل <code>clone</code>، واطبع القيمة المنقولة. يجب أن تظهر <code>data</code>، ثم رسالة التحرير.</span>
+    <pre class="snippet"><code>struct Holder {
+        value: String,
+    }
+    
+    impl Drop for Holder {
+        fn drop(&amp;mut self) {
+            println!("dropping {}", self.value);
+        }
+    }
+    
+    fn main() {
+        let holder = Holder { value: String::from("data") };
+        let taken = holder.value; // error[E0509]
+        println!("{taken}");
+    }</code></pre>
+  </li>
   <li><b>عدّل</b><span>في برنامج <code>Rc</code> اطبع العدد بعد <code>a</code>، <code>b</code>، ثم بعد تحرير <code>a</code>. يجب أن ترى 3 ثم 2.</span></li>
   <li><b>ابنِ</b><span>اكتب نوعًا لشجرة حساب: رقم، أو جمع فرعين، أو ضرب فرعين. ابنِ الشجرة 2 + (3 × 4)، واطبع قيمتها. يجب أن تُطبع 14.</span></li>
   <li><b>انقل</b><span>ضع <code>Config</code> في <code>Rc</code>. اطبع العدد بعد <code>clone</code>، ثم داخل كتلة، ثم بعدها. يجب أن ترى 2 ثم 3 ثم 2.</span></li>
   <li><b>انقل</b><span>اجعل نوعين يشير كل منهما إلى الآخر. اتجاه واحد <code>Rc</code>، والراجع <code>Weak</code>. اطبع عدّاد قيم <code>owner</code> في الطرفين. عدّاد الطرف الذي يملكه الطرف الآخر يصير 2. وعدّاد الطرف الآخر يبقى 1.</span></li>
 </ol>
 
-<p>التمرين الثالث، بالشيفرة المرفوضة:</p>
 
-<pre class="snippet"><code>struct Holder {
-    value: String,
-}
-
-impl Drop for Holder {
-    fn drop(&amp;mut self) {
-        println!("dropping {}", self.value);
-    }
-}
-
-fn main() {
-    let holder = Holder { value: String::from("data") };
-    let taken = holder.value; // error[E0509]
-    println!("{taken}");
-}</code></pre>
 
 <details class="hint">
   <summary>تلميح أول: من أين أبدأ في التمرين الثالث؟</summary>
@@ -901,6 +901,11 @@ after: 2</div>
 
 <p>إن كان <code>reference</code> يكفي، فلا حاجة إلى أدوات هذا الفصل.</p>
 <p>الفصل القادم <a href="concurrency.html">concurrency</a> يشغّل أكثر من عمل معًا، ولا يكفي فيه <code>Rc</code>.</p>
+
+<nav class="pager" aria-label="التنقل بين الصفحات">
+  <a href="cargo.html"><small>السابق</small><strong>cargo والمشروع الحقيقي</strong></a>
+  <a href="concurrency.html"><small>التالي</small><strong>concurrency</strong></a>
+</nav>
 
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">
