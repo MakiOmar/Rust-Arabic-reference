@@ -414,17 +414,17 @@ impl Counter {
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يقبل الماكرو <code>square_all!</code> النداء <code>square_all!(1, 2,)</code>؟ أجب بنعم أو لا، واذكر السبب.</span></li>
   <li><b>اشرح</b><span>لماذا يقبل <code>println!</code> عدد وسائط يتغيّر، ولا تقبل الدالة العادية ذلك؟</span></li>
-  <li><b>أصلح</b><span>الشيفرة تحت السلّم ترفض الترجمة. أصلحها حتى تطبع <code>number 3</code>.</span></li>
+  <li><b>أصلح</b><span>هذه الشيفرة ترفض الترجمة. غيّرها حتى تطبع <code>number 3</code>.</span>
+    <pre class="snippet"><code>macro_rules! describe {
+        (number $n:expr) =&gt; {
+            format!("number {n}")
+        };
+    }</code></pre>
+  </li>
   <li><b>عدّل</b><span>أضف إلى <code>describe</code> قاعدة ثالثة تطابق النداء <code>describe!(nothing)</code>، وتعيد النص <code>nothing</code>.</span></li>
   <li><b>ابنِ</b><span>اكتب ماكرو يبني <code>HashMap</code> من أزواج بالشكل <code>مفتاح =&gt; قيمة</code>. يجب أن يقبل فاصلة أخيرة. اطبع قيمة المفتاح <code>Omar</code> وعدد المدخلات.</span></li>
   <li><b>انقل</b><span>اكتب ماكرو يجمع أعدادًا مهما كان عددها، بشرط وجود عدد واحد على الأقل. يجب أن يعمل مع <code>1, 2, 3</code> فيطبع <code>6</code>، ومع <code>5</code> وحدها فيطبع <code>5</code>.</span></li>
 </ol>
-
-<pre class="snippet"><code>macro_rules! describe {
-    (number $n:expr) =&gt; {
-        format!("number {n}")
-    };
-}</code></pre>
 
 <details class="hint">
   <summary>تلميح أول للتمرين الثالث</summary>
@@ -521,8 +521,7 @@ fn main() {
   <li><b>أول قاعدة يوافقها النداء تفوز.</b><span>اكتب الشكل الأخص قبل الشكل الأعم.</span></li>
 </ol>
 
-<p>الفصل التالي يبدأ من معنى الكائن والتغليف والوراثة، ثم يقول ماذا تأخذ Rust من ذلك وماذا تترك.</p>
-<p><a href="oop.html">الفصل التالي: الكائنات في Rust</a></p>
+<p>في <a href="oop.html">الفصل الخامس والعشرين: OOP في Rust</a> تبدأ من معنى الكائن والتغليف والوراثة، ثم تقول ماذا تأخذ Rust من ذلك وماذا تترك.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="advanced-traits.html"><small>السابق</small><strong>traits متقدّمة</strong></a>

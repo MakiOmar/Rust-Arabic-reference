@@ -194,7 +194,7 @@ fn main() {
 <p>العددان <code>1 + 2</code> يُجمعان. ثم تصنع نقطة، وتكتب <code>a + b</code>، فيرفض المترجم.</p>
 <p>الرفض ليس منعًا للجمع. نوعك لم يقل بعد ماذا يعني <code>+</code> عنده. الرمز مربوط بـ <bdi>trait</bdi> جاهزة، وتنفيذها يعطيه المعنى.</p>
 <p><b>تحميل العملية (operator overloading) هو إعطاء رمز جاهز معنى على نوعك، بتنفيذ الـ <bdi>trait</bdi> الخاصة به.</b></p>
-<p>الرمز <code>+</code> مربوط بالـ <bdi>trait</bdi> <code>Add</code> في <code>std::ops</code>. لذلك يبدأ البرنامج باستيرادها، كما في <a href="modules.html">فصل الوحدات</a>.</p>
+<p>الرمز <code>+</code> مربوط بالـ <bdi>trait</bdi> <code>Add</code> في <code>std::ops</code>. لذلك يبدأ البرنامج باستيرادها، كما في <a href="modules.html">الفصل العاشر: الحزم والوحدات</a>.</p>
 
 <pre class="snippet"><code>use std::ops::Add;</code></pre>
 
@@ -447,7 +447,7 @@ fn main() {
 
 <div class="ask"><strong>سؤال:</strong> هل تضيع دوال <code>Vec</code> بعد اللف؟</div>
 <p>الغلاف ليس <code>Vec</code>، فلا تظهر <code>push</code> عليه وحدها. تمرّر الطلب بدالة منك، أو تنفّذ <code>Deref</code>.</p>
-<p>رأيت <code>Deref</code> مع <code>Box</code> في <a href="smart-pointers.html">فصل Box</a>. مثال هذا الدرس يحتاج العرض فقط، فلم ينفّذها.</p>
+<p>رأيت <code>Deref</code> مع <code>Box</code> في <a href="smart-pointers.html">الفصل العشرين: smart pointers</a>. مثال هذا الدرس يحتاج العرض فقط، فلم ينفّذها.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
@@ -478,21 +478,21 @@ fn main() {
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يُترجم تنفيذ واحد يملأ <code>type T</code> مرتين، مرة بـ <code>u8</code> ومرة بـ <code>u16</code>، على <code>i32</code>؟</span></li>
   <li><b>اشرح</b><span>لماذا لا تنفّذ <code>Display</code> على <code>Vec&lt;String&gt;</code> مباشرة؟ اذكر صاحب الـ <bdi>trait</bdi> وصاحب النوع.</span></li>
-  <li><b>أصلح</b><span>الشيفرة تحت السلّم تنقصها قطعة واحدة من تنفيذ <code>Add</code>. أضفها. لا طباعة مطلوبة.</span></li>
+  <li><b>أصلح</b><span>هذه الشيفرة تنقصها قطعة واحدة من تنفيذ <code>Add</code>. أضفها. لا طباعة مطلوبة.</span>
+    <pre class="snippet"><code>use std::ops::Add;
+    
+    struct Point { x: i32, y: i32 }
+    
+    impl Add for Point {
+        fn add(self, other: Point) -&gt; Point {
+            Point { x: self.x + other.x, y: self.y + other.y }
+        }
+    }</code></pre>
+  </li>
   <li><b>عدّل</b><span>أضف إلى مثال <code>Store</code> نوعًا <code>Scores</code> عنصره <code>i32</code>. ضع عددين، واطبع <code>count</code>. يجب أن يظهر <code>2</code>.</span></li>
   <li><b>ابنِ</b><span>اكتب <code>trait Area</code> بخانة <code>Unit</code> ودالة <code>area</code>. نفّذها على مستطيل ومربع بوحدة <code>f64</code>. اجمع مساحات كل نوع في دالة، واطبع المجموعين.</span></li>
   <li><b>انقل</b><span>لفّ قائمة نصوص في <code>newtype</code>. اطبع كل نص في سطر يسبقه <code>-</code>. النصوص: <code>start</code> ثم <code>load</code> ثم <code>done</code>.</span></li>
 </ol>
-
-<pre class="snippet"><code>use std::ops::Add;
-
-struct Point { x: i32, y: i32 }
-
-impl Add for Point {
-    fn add(self, other: Point) -&gt; Point {
-        Point { x: self.x + other.x, y: self.y + other.y }
-    }
-}</code></pre>
 
 <details class="hint">
   <summary>تلميح أول للتمرين الثالث</summary>
@@ -640,8 +640,7 @@ fn main() {
   <li><b>الـ newtype غلاف من برنامجك.</b><span>به تنفّذ على نوع كان طرفاه غريبين.</span></li>
 </ol>
 
-<p>الفصل التالي يشرح الماكرو: شيفرة تكتب شيفرة قبل الترجمة.</p>
-<p><a href="macros.html">الفصل التالي: الماكرو</a></p>
+<p>في <a href="macros.html">الفصل الرابع والعشرين: macros</a> تتعلم الماكرو: شيفرة تكتب شيفرة قبل الترجمة.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="patterns.html"><small>السابق</small><strong>patterns</strong></a>

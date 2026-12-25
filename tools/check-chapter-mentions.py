@@ -23,7 +23,11 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "tools" / "chapter-mentions-manifest.json"
 
-pages = list((ROOT / "chapters").glob("*.html"))
+# The homepage names chapters too, and a mention written in English («فصل
+# control flow») was invisible to this guard while it read 0: the names it knew
+# were the Arabic h1 heads plus a short hand-written list. Both halves are fixed
+# here — the homepage is scanned, and every chapter's slug is a name.
+pages = list((ROOT / "chapters").glob("*.html")) + [ROOT / "index.html"]
 if not pages:
     print("check-chapter-mentions: found no pages; refusing to report clean")
     raise SystemExit(2)
@@ -42,6 +46,9 @@ for page in pages:
         NAMES.add(head)
 NAMES |= {"ownership", "struct", "enum", "cargo", "traits", "lifetimes", "generics",
           "iterators", "modules", "collections", "concurrency", "macros", "async"}
+# Every slug, with its hyphens read as spaces: «control flow», «advanced traits».
+for _page in (ROOT / "chapters").glob("*.html"):
+    NAMES.add(_page.stem.replace("-", " "))
 
 MENTION = re.compile(r"فصل\s+([^<،.:؛]{2,30})")
 LINK = re.compile(r"<a\b[^>]*>.*?</a>", re.S)
