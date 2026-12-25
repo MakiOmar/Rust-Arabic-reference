@@ -263,7 +263,7 @@ WRAPPED!</div>
   </thead>
   <tbody>
     <tr><td><code>impl Deref for Wrapper</code></td><td>أضف قاعدة القراءة إلى <code>Wrapper</code>.</td></tr>
-    <tr><td><code>type Target = String</code></td><td>بعد القراءة نصل إلى <code>String</code>. شرح <code>type</code> داخل <code>impl</code> في <a href="advanced-traits.html">فصل advanced traits</a>.</td></tr>
+    <tr><td><code>type Target = String</code></td><td>بعد القراءة نصل إلى <code>String</code>. شرح <code>type</code> داخل <code>impl</code> في <a href="advanced-traits.html">الفصل الثالث والعشرين: traits متقدّمة</a>.</td></tr>
     <tr><td><code>fn deref(&amp;self)</code></td><td>الدالة تقرأ <code>Wrapper</code> ولا تملكه. <code>&amp;self</code> هو <code>reference</code> إلى القيمة الحالية.</td></tr>
     <tr><td><code>-&gt; &amp;String</code></td><td>الناتج <code>reference</code> إلى النص الداخلي.</td></tr>
     <tr><td><code>&amp;self.0</code></td><td><code>Wrapper</code> بلا أسماء أجزاء، فالجزء الأول رقمه 0. والعلامة <code>&amp;</code> تعطي <code>reference</code> إليه.</td></tr>

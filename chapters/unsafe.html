@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>unsafe، closures متقدّمة: ما بعد القواعد | مرجع Rust بالعربية</title>
+<title>unsafe، دوال كقيم: ما بعد القواعد | مرجع Rust بالعربية</title>
 <meta name="description" content="الفصل السابع والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="unsafe، closures متقدّمة: ما بعد القواعد | مرجع Rust بالعربية">
+<meta property="og:title" content="unsafe، دوال كقيم: ما بعد القواعد | مرجع Rust بالعربية">
 <meta property="og:description" content="الفصل السابع والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ar_AR">
@@ -15,10 +15,10 @@
 <meta property="og:site_name" content="مرجع Rust بالعربية">
 <meta property="og:image" content="https://rust.itqandev.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="unsafe، closures متقدّمة: ما بعد القواعد | مرجع Rust بالعربية">
+<meta name="twitter:title" content="unsafe، دوال كقيم: ما بعد القواعد | مرجع Rust بالعربية">
 <meta name="twitter:description" content="الفصل السابع والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.">
 <meta name="twitter:image" content="https://rust.itqandev.com/assets/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "unsafe، closures متقدّمة: ما بعد القواعد", "description": "الفصل السابع والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/unsafe.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "unsafe، دوال كقيم: ما بعد القواعد", "description": "الفصل السابع والعشرون: ما تسمح به unsafe وما لا تغيّره، والـ raw pointer، والـ fn pointer، والـ Fn والـ FnMut، والـ closures التي تعيد closures، بمخرجات تشغيل حقيقية.", "inLanguage": "ar", "url": "https://rust.itqandev.com/chapters/unsafe.html", "isPartOf": {"@type": "Book", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}, "publisher": {"@type": "Organization", "name": "مرجع Rust بالعربية", "url": "https://rust.itqandev.com/index.html"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -56,7 +56,7 @@
 <main id="main">
 <header class="chapter-head">
   <p class="eyebrow">الفصل 27 · من الكتاب الرسمي (فصل 20 في الكتاب)</p>
-  <h1>unsafe ودوال بلا اسم: حين تعرف أكثر مما يثبته المترجم</h1>
+  <h1>unsafe ودوال كقيم: حين تعرف أكثر مما يثبته المترجم</h1>
   <p class="lede">
     المترجم يرفض كل ما لا يستطيع إثباته. أحيانًا تعرف أنت أن العملية صحيحة، وهو لا يرى الدليل.
     هذا الفصل يريك الباب الذي تفتحه عندها، ثم يعطيك طريقتين لتمرير دالة كأنها قيمة.

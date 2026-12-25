@@ -72,7 +72,7 @@
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
   <p>من <a href="enums.html">الفصل التاسع: enum، match</a> — القيمة قد تكون واحدة من عدة حالات، و <code>match</code> تعطي جوابًا لكل حالة. ثم إن <code>Option</code> إمّا <code>Some</code> وإمّا <code>None</code>.</p>
-  <p>من <a href="structs.html">الفصل الثامن: struct</a> — الـ <code>struct</code> يجمع قيم <code>field</code> بأسماء. ومن <a href="variables.html">فصل variables</a>: <code>let</code> تنشئ متغيّرًا.</p>
+  <p>من <a href="structs.html">الفصل الثامن: struct</a> — الـ <code>struct</code> يجمع قيم <code>field</code> بأسماء. ومن <a href="variables.html">الفصل الثاني: المتغيّرات والأنواع</a> — <code>let</code> تنشئ متغيّرًا.</p>
 </div>
 
 <h2 id="idea">القسم 1. pattern في كل مكان<a class="anchor" href="#idea" aria-hidden="true">#</a></h2>
@@ -309,7 +309,7 @@ left: 0</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تفحص مدى العدد، وتحتفظ بالعدد نفسه في اسم.</p>
 
 <p>تريد جملة عن الرقم: صفر، أو رقم واحد، أو رقمان، أو عدد أكبر. وفي الجملة تريد طباعة الرقم نفسه.</p>
-<p>المدى <code>1..=9</code> يوافق كل عدد من 1 إلى 9، والطرفان داخل المدى. رأيته في فصل control flow.</p>
+<p>المدى <code>1..=9</code> يوافق كل عدد من 1 إلى 9، والطرفان داخل المدى. رأيته في <a href="control-flow.html">الفصل الرابع: التحكّم في المسار</a>.</p>
 <p><b>العلامة <code>@</code> تربط القيمة باسم، وفي الوقت نفسه تفحص شكلها أو مداها.</b></p>
 
 <figure class="code" id="block-123-at-binding" data-sample="chapters/123-at-binding.rs">
@@ -398,17 +398,17 @@ big: 1000</div>
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يقبل المترجم هذا السطر؟ <code>let (a, b) = (1, 2, 3);</code> إن رُفض، فكم جزءًا انتظر القالب، وكم وجد؟</span></li>
   <li><b>اشرح</b><span>لماذا يقبل <code>let</code> الاسم <code>x</code>، ويرفض <code>Some(x)</code>؟ أجب بجملتين.</span></li>
-  <li><b>أصلح</b><span>الشيفرة بعد السلّم تستعمل <code>let</code> مع قالب قد يفشل. أصلحها حتى يُطبع 3 إن وُجد العدد.</span></li>
+  <li><b>أصلح</b><span>هذه الشيفرة تستعمل <code>let</code> مع قالب قد يفشل. غيّرها حتى يُطبع 3 إن وُجد العدد.</span>
+    <pre class="snippet"><code>let maybe = Some(3);
+    let Some(n) = maybe; // rejected
+    println!("{n}");</code></pre>
+  </li>
   <li><b>عدّل</b><span>اجعل برنامج <code>while let</code> يجمع الأرقام بدل طباعة كل رقم. بعد الحلقة اطبع المجموع. يجب أن يُطبع 6.</span></li>
   <li><b>ابنِ</b><span>عرّف مكانًا: بيت يحمل نقطة، أو عمل يحمل طابقًا ونقطة. جرّب بيتًا عند النقطة 0 و 0، ثم بيتًا عند 5 و 2، ثم عملًا في الطابق 3 عند 1 و 1. اطبع <code>home at origin</code> ثم <code>home at 5,2</code> ثم <code>work on floor 3 at 1,1</code>.</span></li>
   <li><b>انقل</b><span>ضع 1 و 2 و 3 و 4 في <code>VecDeque</code>. هذا طابور يخرج من الأمام. فرّغه بـ <code>while let</code>، واجمع الأرقام. اطبع المجموع 10، ثم الطول 0.</span></li>
 </ol>
 
-<p>التمرين الثالث، بالشيفرة المرفوضة:</p>
 
-<pre class="snippet"><code>let maybe = Some(3);
-let Some(n) = maybe; // rejected
-println!("{n}");</code></pre>
 
 <details class="hint">
   <summary>تلميح أول: هل يضمن القالب وجود عدد؟</summary>
@@ -525,7 +525,7 @@ left: 0</div>
   <li><b><code>@</code> تسمّي القيمة وتفحصها معًا.</b><span>و <code>|</code> تجمع شكلين لهما الجواب نفسه.</span></li>
 </ol>
 
-<p>الفصل القادم يضيف قواعد أوسع على الأنواع والسمات. هذا <a href="advanced-traits.html">فصل advanced traits</a>.</p>
+<p>الفصل القادم يضيف قواعد أوسع على الأنواع والسمات. هذا <a href="advanced-traits.html">الفصل الثالث والعشرين: traits متقدّمة</a>.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="concurrency.html"><small>السابق</small><strong>concurrency</strong></a>
