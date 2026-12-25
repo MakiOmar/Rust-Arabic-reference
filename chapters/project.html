@@ -72,7 +72,7 @@
   <span class="note__label">قبل أن تبدأ</span>
   <p>تحتاج <code>Vec</code>، <code>String</code> من <a href="collections.html">الفصل الحادي عشر: المجموعات</a>. وتحتاج <code>Result</code> من <a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a>.</p>
   <p>وتحتاج <code>match</code> من <a href="enums.html">الفصل التاسع: enum، match</a>. وتحتاج الإشارة إلى قيمة بلا امتلاكها، كما في <a href="lifetimes.html">الفصل الخامس عشر: lifetime</a>.</p>
-  <p>والاختبار من <a href="testing.html">الفصل السادس عشر: الاختبارات</a> سيحرس القطع حين نغيّرها لاحقًا.</p>
+  <p>والاختبار من <a href="testing.html">الفصل السادس عشر: الاختبارات</a>، ليحرس القطع حين نغيّرها لاحقًا.</p>
 </div>
 
 <h2 id="spec">القسم 1. المواصفات قبل الشيفرة<a class="anchor" href="#spec" aria-hidden="true">#</a></h2>
@@ -329,7 +329,7 @@ fn main() {
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لو أرسلت سطرًا واحدًا فقط إلى البرنامج في <a class="ref-block" href="#block-82-project">(انظر الكتلة <code>82-project.rs</code>&#8288;)</a>، ماذا يحدث؟</p>
+  <p class="q">توقّع: لو أرسلت سطرًا واحدًا فقط إلى البرنامج، ماذا يحدث؟ <a class="ref-block" href="#block-82-project">(انظر الكتلة <code>82-project.rs</code>&#8288;)</a></p>
   <details>
     <summary>يبحث في نص فارغ، ويطبع أن العدد صفر.</summary>
     <p>لا. قبل البحث يفحص البرنامج عدد الأسطر. سطر واحد أقل من اثنين، فلا يصل إلى <code>search</code>.</p>
@@ -366,7 +366,7 @@ fn main() {
 <ol class="ladder">
   <li><b>توقّع</b><span>كلمة البحث <code>xyz</code>، والنص سطران لا يحتويانها. ماذا يطبع البرنامج بعد حلقة النتائج؟</span></li>
   <li><b>اشرح</b><span>لماذا تعيد <code>search</code> قائمة من <code>&amp;str</code>، ولا تعيد قائمة من <code>String</code>؟ أجب بجملتين من عندك.</span></li>
-  <li><b>أصلح</b><span>شغّل البرنامج بلا أي مدخل. يجب أن يطبع سطر الاستخدام، لا أن يصمت ولا أن ينهار. إن لم يفعل، فأصلح الشرط.</span></li>
+  <li><b>أصلح</b><span>نسخة تفحص عدد الأسطر بعد <code>lines.remove(0)</code>. على مدخل فارغ تنهار. انقل الفحص قبله، ثم شغّلها بلا مدخل.</span></li>
   <li><b>عدّل</b><span>اجعل البحث لا يفرّق بين الحرف اللاتيني الكبير والصغير. ابحث في نسخة محوّلة، واطبع السطر الأصلي كما كُتب.</span></li>
   <li><b>ابنِ</b><span>أضف في أعلى <code>main</code> متغيّرًا <code>numbers_only</code> قيمته <code>true</code>. إن كان <code>true</code>، اطبع أرقام النتائج فقط، بلا نصوص الأسطر. العدد وكلمة البحث يبقيان.</span></li>
 </ol>
@@ -389,7 +389,7 @@ fn main() {
 </details>
 <details class="hint">
   <summary>حل التمرين الثالث</summary>
-  <p>الشرط الحالي <code>lines.len() &lt; 2</code> يشمل الصفر أيضًا. المدخل الفارغ يطبع سطر الاستخدام ويخرج. لا تحتاج إصلاحًا إن كان هذا ما تراه.</p>
+  <p>الفحص يجب أن يسبق <code>remove</code>. على مدخل فارغ تكون <code>lines.len()</code> صفرًا، فيطبع الشرط سطر الاستخدام ويخرج قبل أن يُطلب السطر الأول. ولو بقي <code>remove</code> أولًا، لطلب عنصرًا غير موجود فانهار البرنامج.</p>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>

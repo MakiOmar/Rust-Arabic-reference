@@ -70,9 +70,9 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج الدالة من <a href="functions.html">الفصل الثالث: الدوال والكتل</a>: اسم، ومعاملات، وقيمة تُعاد.</p>
+  <p>تحتاج الدالة من <a href="functions.html">الفصل الثالث: الدوال والكتل</a> — اسم، ومعاملات، وقيمة تُعاد.</p>
   <p>وتحتاج <code>mod</code>، <code>use</code>، <code>super</code> من <a href="modules.html">فصل الوحدات</a>.</p>
-  <p>وكلمة <code>panic</code> عرفتها في <a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a>: توقف البرنامج عند حالة لا يصحّ أن يكمل فيها.</p>
+  <p>وكلمة <code>panic</code> عرفتها في <a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a> — توقف البرنامج عند حالة لا يصحّ أن يكمل فيها.</p>
 </div>
 
 <h2 id="problem">القسم 1. المشكلة: تجربة تُنسى<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
@@ -170,7 +170,7 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: كم اختبارًا يشغّل الملف في <a class="ref-block" href="#block-70-test-basic">(انظر الكتلة <code>70-test-basic.rs</code>&#8288;)</a>، ولماذا هذا العدد؟</p>
+  <p class="q">توقّع: كم اختبارًا يشغّل هذا الملف، ولماذا هذا العدد؟ <a class="ref-block" href="#block-70-test-basic">(انظر الكتلة <code>70-test-basic.rs</code>&#8288;)</a></p>
   <details>
     <summary>اختبار واحد، لأن الدالة <code>add</code> واحدة.</summary>
     <p>لا. عدد الاختبارات هو عدد الدوال التي فوقها <code>#[test]</code>، لا عدد الدوال التي نفحصها.</p>
@@ -362,7 +362,7 @@ mod tests {
 <ol class="ladder">
   <li><b>توقّع</b><span>كم اختبارًا يشغّل الملف الأول، ولماذا هذا العدد؟</span></li>
   <li><b>اشرح</b><span>لماذا لا تظهر دوال <code>mod tests</code> في البرنامج الذي يشغّله المستخدم؟ أجب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>اختبار يتوقّع أن <code>add(2, 3)</code> تساوي 6. أصلح التوقّع أو الدالة، وقل لماذا اخترت.</span></li>
+  <li><b>أصلح</b><span>اختبار يتوقّع أن <code>add(2, 3)</code> تساوي 6. غيّر التوقّع أو الدالة، وقل لماذا اخترت.</span></li>
   <li><b>عدّل</b><span>أضف إلى الملف الأول اختبارًا يتأكد أن <code>add(0, 0)</code> تعيد 0. وأضف اختبارًا يتأكد أن <code>add(5, -2)</code> تعيد 3. يجب أن ينجح الجميع.</span></li>
   <li><b>ابنِ</b><span>اكتب دالة <code>first_word</code> تأخذ نصًا وتعيد أول كلمة. اختبر ثلاث حالات: جملة من كلمتين، وكلمة واحدة، ونص فارغ. في الفراغ يجب أن تعيد الدالة <code>None</code>.</span></li>
 </ol>

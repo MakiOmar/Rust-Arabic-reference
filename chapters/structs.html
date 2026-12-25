@@ -72,8 +72,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج ثلاثة أشياء من فصول سابقة. من <a href="variables.html">الفصل الثاني: المتغيّرات والأنواع</a>: <code>let</code>، و <code>mut</code>، وأنواع مثل <code>String</code>، <code>u32</code>، <code>bool</code>.</p>
-  <p>من <a href="functions.html">الفصل الثالث: الدوال والكتل</a>: كيف تكتب دالة، وكيف تعيد قيمة. ومن <a href="ownership.html">الفصل السادس: ownership</a> (الملكية): أن <code>move</code> (نقل الملكية) يعطي <code>String</code> اسمًا جديدًا ويوقف القديم، وأن <code>borrow</code> (الاستعارة) تقرأ القيمة دون أن تأخذها.</p>
+  <p>تحتاج ثلاثة أشياء من فصول سابقة. من <a href="variables.html">الفصل الثاني: المتغيّرات والأنواع</a> — <code>let</code>، و <code>mut</code>، وأنواع مثل <code>String</code>، <code>u32</code>، <code>bool</code>.</p>
+  <p>من <a href="functions.html">الفصل الثالث: الدوال والكتل</a> — كيف تكتب دالة، وكيف تعيد قيمة. ومن <a href="ownership.html">الفصل السادس: ownership</a> (الملكية): أن <code>move</code> (نقل الملكية) يعطي <code>String</code> اسمًا جديدًا ويوقف القديم، وأن <code>borrow</code> (الاستعارة) تقرأ القيمة دون أن تأخذها.</p>
 </div>
 
 <h2 id="why">القسم 1. من بيانات متفرقة إلى نوع واحد<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
@@ -547,7 +547,7 @@ fn main() {
 
 <div class="note">
   <span class="note__label">من درس سابق</span>
-  <p>تذكّر من <a href="ownership.html">الفصل السادس: ownership</a>: لكل قيمة <code>owner</code> (المالك) واحد. الـ <code>field</code> ليس استثناءً. حين تأخذ <code>into_title</code> القيمة كلها، ينتقل <code>title</code> إلى ما تعيده الدالة.</p>
+  <p>تذكّر من <a href="ownership.html">الفصل السادس: ownership</a> — لكل قيمة <code>owner</code> (المالك) واحد. الـ <code>field</code> ليس استثناءً. حين تأخذ <code>into_title</code> القيمة كلها، ينتقل <code>title</code> إلى ما تعيده الدالة.</p>
 </div>
 
 <div class="ask"><strong>سؤال:</strong> لماذا أعادت <code>title</code> قيمة من نوع <code>reference</code>، ولم تُعد <code>String</code>؟</div>

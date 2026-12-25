@@ -71,8 +71,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>من <a href="enums.html">الفصل التاسع: enum، match</a>: القيمة قد تكون واحدة من عدة حالات، و <code>match</code> تعطي جوابًا لكل حالة. ثم إن <code>Option</code> إمّا <code>Some</code> وإمّا <code>None</code>.</p>
-  <p>من <a href="structs.html">الفصل الثامن: struct</a>: الـ <code>struct</code> يجمع قيم <code>field</code> بأسماء. ومن <a href="variables.html">فصل variables</a>: <code>let</code> تنشئ متغيّرًا.</p>
+  <p>من <a href="enums.html">الفصل التاسع: enum، match</a> — القيمة قد تكون واحدة من عدة حالات، و <code>match</code> تعطي جوابًا لكل حالة. ثم إن <code>Option</code> إمّا <code>Some</code> وإمّا <code>None</code>.</p>
+  <p>من <a href="structs.html">الفصل الثامن: struct</a> — الـ <code>struct</code> يجمع قيم <code>field</code> بأسماء. ومن <a href="variables.html">فصل variables</a>: <code>let</code> تنشئ متغيّرًا.</p>
 </div>
 
 <h2 id="idea">القسم 1. pattern في كل مكان<a class="anchor" href="#idea" aria-hidden="true">#</a></h2>
@@ -193,7 +193,7 @@ first: 3</div>
 let Some(n) = maybe; // rejected</code></pre>
 
 <p>يرفض المترجم السطر الثاني. الرسالة تقول إن القالب قابل للرفض، وإن الحالة <code>None</code> غير مغطاة. رقم الخطأ <code>E0005</code>.</p>
-<p>الحل أداة تقبل الفشل: <code>if let</code>، أو <code>match</code> كاملة. <code>if let</code> رأيتها في <a href="enums.html">الفصل التاسع: enum، match</a>: تنفّذ الجسم إن وافق الشكل، وتتجاهله إن فشل.</p>
+<p>الحل أداة تقبل الفشل: <code>if let</code>، أو <code>match</code> كاملة. <code>if let</code> رأيتها في <a href="enums.html">الفصل التاسع: enum، match</a> — تنفّذ الجسم إن وافق الشكل، وتتجاهله إن فشل.</p>
 
 <p>هذا برنامج كامل. يحسب مساحة شكل، ويطبع نصف القطر إن كان الشكل دائرة، ثم يضاعف عددًا داخل <code>Some</code>.</p>
 

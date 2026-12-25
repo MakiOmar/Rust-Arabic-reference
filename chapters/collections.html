@@ -71,8 +71,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج من <a href="ownership.html">الفصل السادس: ownership</a>: أن <code>move</code> (نقل الملكية) يعطي القيمة اسمًا جديدًا ويوقف القديم، وأن <code>borrow</code> (الاستعارة) تقرأ القيمة أو تعدّلها دون أن تأخذها.</p>
-  <p>وتحتاج <code>Option</code> من <a href="enums.html">الفصل التاسع: enum، match</a>: <code>Some</code> تحمل قيمة، و <code>None</code> تعني لا قيمة. وتحتاج الحلقة <code>for</code> من <a href="control-flow.html">الفصل الرابع: التحكّم في المسار</a>.</p>
+  <p>تحتاج من <a href="ownership.html">الفصل السادس: ownership</a> — أن <code>move</code> (نقل الملكية) يعطي القيمة اسمًا جديدًا ويوقف القديم، وأن <code>borrow</code> (الاستعارة) تقرأ القيمة أو تعدّلها دون أن تأخذها.</p>
+  <p>وتحتاج <code>Option</code> من <a href="enums.html">الفصل التاسع: enum، match</a> — <code>Some</code> تحمل قيمة، و <code>None</code> تعني لا قيمة. وتحتاج الحلقة <code>for</code> من <a href="control-flow.html">الفصل الرابع: التحكّم في المسار</a>.</p>
 </div>
 
 <h2 id="vec">القسم 1. <bdi>Vec</bdi>: قائمة تنمو<a class="anchor" href="#vec" aria-hidden="true">#</a></h2>
@@ -353,7 +353,7 @@ Sara: 85</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تعدّل القائمة وأنت ما زلت تمسك عنصرًا منها.</p>
 
 <p>قرأت أول عدد في القائمة، وتريد أن تطبعه بعد قليل. وفي السطر الذي بينهما أضفت عددًا جديدًا. الإضافة قد تنقل القائمة كلها إلى مكان أوسع في الذاكرة. عندها تصير القراءة القديمة إشارة إلى مكان لم يعد صالحًا.</p>
-<p>تذكّر من <a href="ownership.html">الفصل السادس: ownership</a>: لا تجتمع قراءة وكتابة على القيمة نفسها في اللحظة نفسها. الإضافة كتابة، والإمساك بالعنصر قراءة.</p>
+<p>تذكّر من <a href="ownership.html">الفصل السادس: ownership</a> — لا تجتمع قراءة وكتابة على القيمة نفسها في اللحظة نفسها. الإضافة كتابة، والإمساك بالعنصر قراءة.</p>
 
 <pre class="snippet"><code>let mut numbers = vec![1, 2, 3];
 let first = &amp;numbers[0];

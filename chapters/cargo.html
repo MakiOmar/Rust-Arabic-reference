@@ -210,7 +210,7 @@ fn main() {
 <p>إن مرّرت مسارًا غير موجود، يطبع البرنامج رسالة التعذّر، ويخرج بهدوء. لا ينهار.</p>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: الملف موجود، لكن نظام التشغيل يمنعك من قراءته. ماذا يفعل البرنامج في <a class="ref-block" href="#block-94-read-file">(انظر الكتلة <code>94-read-file.rs</code>&#8288;)</a>؟</p>
+  <p class="q">توقّع: الملف موجود، لكن نظام التشغيل يمنعك من قراءته. ماذا يفعل البرنامج؟ <a class="ref-block" href="#block-94-read-file">(انظر الكتلة <code>94-read-file.rs</code>&#8288;)</a></p>
   <details>
     <summary>ينهار، لأن القراءة فشلت.</summary>
     <p>لا. الفشل يعود داخل <code>Err</code>. البرنامج يطبع الرسالة ويخرج بـ <code>return</code>، بلا <code>panic</code>.</p>
