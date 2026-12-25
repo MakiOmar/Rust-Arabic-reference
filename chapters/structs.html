@@ -647,22 +647,22 @@ println!("{}", a.name);</code></pre>
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يعمل كود التمرين الأول؟ إن رفضه المترجم، فما السبب؟</span></li>
   <li><b>اشرح</b><span>لماذا بقي <code>base</code> صالحًا في برنامج القسم <a href="#update">الثاني</a> بعد إنشاء <code>bigger</code>؟ أجب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>الدالة في المقتطف التالي لا تستطيع التعديل. أصلحها بأقل تغيير، واجعل المتغيّر عند الاستدعاء يقبل التعديل.</span></li>
+  <li><b>أصلح</b><span>الدالة في المقتطف التالي لا تستطيع التعديل. أصلحها بأقل تغيير، واجعل المتغيّر عند الاستدعاء يقبل التعديل.</span>
+    <p>التمرين الثالث، بشيفرته التي لا تعدّل:</p>
+    
+    <pre class="snippet"><code>impl Rectangle {
+        fn grow(&amp;self) {
+            self.width += 1;
+        }
+    }</code></pre>
+    
+    <p>هذا المقتطف يُرفض. على المترجم المحلي تظهر رسالة رقمها <code>E0594</code>: لا يمكن الإسناد إلى <code>self.width</code> لأن <code>self</code> هنا قراءة فقط.</p>
+  </li>
   <li><b>عدّل</b><span>إلى <code>Rectangle</code> <code>associated function</code> اسمها <code>square</code>، تأخذ ضلعًا واحدًا من نوع <code>u32</code>، وتعيد مستطيلًا عرضه يساوي ارتفاعه. اطبع عرض الناتج وارتفاعه حين يكون الضلع 5.</span></li>
   <li><b>ابنِ</b><span>نوعًا اسمه <code>Inventory</code>. أضف إليه <code>add</code> لإضافة اسم، و <code>remove</code> لحذف اسم، و <code>count</code> لعدّ العناصر. اطبع العدد قبل الحذف وبعده، واطبع نتيجة حذف اسم موجود واسم غير موجود.</span></li>
   <li><b>اكتب</b><span><code>can_hold</code> تأخذ مستطيلًا آخر بـ <code>borrow</code>، وتعيد هل الأول يتسع للثاني في العرض والارتفاع معًا. لا تنسخ أي مستطيل. اطبع النتيجة لمستطيل كبير وصغير، ثم العكس.</span></li>
   <li><b>اكتب</b><span><code>Settings</code>، ثم اطلب <code>derive</code> للقدرات <code>Default</code>، <code>Clone</code>، <code>PartialEq</code>. ابنِ قيمة بـ <code>Default::default()</code>، ثم قيمة ثانية تغيّر جزءين وتأخذ الباقي بـ <code>..</code>. اطبع القيمتين، ثم قارن نسخة من <code>clone</code> بالأصل.</span></li>
 </ol>
-
-<p>التمرين الثالث، بشيفرته التي لا تعدّل:</p>
-
-<pre class="snippet"><code>impl Rectangle {
-    fn grow(&amp;self) {
-        self.width += 1;
-    }
-}</code></pre>
-
-<p>هذا المقتطف يُرفض. على المترجم المحلي تظهر رسالة رقمها <code>E0594</code>: لا يمكن الإسناد إلى <code>self.width</code> لأن <code>self</code> هنا قراءة فقط.</p>
 
 <details class="hint">
   <summary>تلميح أول: من أين أبدأ في التمرين الأول؟</summary>

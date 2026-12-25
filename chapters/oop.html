@@ -72,7 +72,7 @@
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
   <p>من <a href="structs.html">الفصل الثامن: struct</a> (الهيكل): النوع يجمع بيانات، والـ <code>method</code> (الدالة التابعة) تعيش في <code>impl</code>. ومن <a href="traits.html">الفصل الرابع عشر: trait</a> (السمة): قائمة أعمال ينفّذها أكثر من نوع.</p>
-  <p>ومن <a href="modules.html">فصل الوحدات</a>: <code>pub</code> يفتح الباب، وما دونه يبقى داخل وحدته. ومن <a href="smart-pointers.html">فصل Box</a>: <code>Box</code> يضع قيمة في مكان بحجم معروف.</p>
+  <p>ومن <a href="modules.html">الفصل العاشر: الحزم والوحدات</a> — <code>pub</code> يفتح الباب، وما دونه يبقى داخل وحدته. ومن <a href="smart-pointers.html">الفصل العشرين: smart pointers</a> — <code>Box</code> يضع قيمة في مكان بحجم معروف.</p>
 </div>
 
 <h2 id="objects">القسم 1. ما الكائن، قبل أي لغة<a class="anchor" href="#objects" aria-hidden="true">#</a></h2>
@@ -123,7 +123,7 @@
 <p>يشبه صرّافًا خلف زجاج: لا تمدّ يدك إلى الدرج. تطلب، والصرّاف يعدّل الدرج وفق قاعدة. إن تغيّر ترتيب الدرج في الداخل، يبقى طلبك كما هو.</p>
 <p>التشبيه يقف عند الموظف. هنا لا يوجد شخص. القاعدة يفرضها المترجم: الاسم المخفي لا يُقرأ من الخارج.</p>
 
-<p>في Rust، داخل الوحدة، يبقى الشيء خاصًا ما لم تكتب <code>pub</code>. هذا من فصل الوحدات. والجديد هنا أن الإخفاء يصل إلى أجزاء الـ <bdi>struct</bdi> أيضًا.</p>
+<p>في Rust، داخل الوحدة، يبقى الشيء خاصًا ما لم تكتب <code>pub</code>. هذا من <a href="modules.html">الفصل العاشر: الحزم والوحدات</a>. والجديد هنا أن الإخفاء يصل إلى أجزاء الـ <bdi>struct</bdi> أيضًا.</p>
 <p>جزء الـ <bdi>struct</bdi> اسمه <code>field</code> (الحقل). إن كان الـ <bdi>struct</bdi> عامًا والـ <code>field</code> بلا <code>pub</code>، يرى الخارج النوع، ولا يرى الـ <code>field</code>.</p>
 
 <figure class="code" id="block-151-encapsulation" data-sample="chapters/151-encapsulation.rs">
@@ -533,21 +533,23 @@ published</div>
 <ol class="ladder">
   <li><b>توقّع</b><span>هل تقبل <code>Vec&lt;dyn Shape&gt;</code> قيمة <code>Circle</code> مباشرة؟ أجب، واذكر سبب الحجم.</span></li>
   <li><b>اشرح</b><span>لماذا يكون النداء عبر <code>Box&lt;dyn Shape&gt;</code> أثقل قليلًا من النداء عبر قيد يعرف النوع؟</span></li>
-  <li><b>أصلح</b><span>الشيفرة تحت السلّم تبني حسابًا بذكر <code>field</code> خاص من خارج الوحدة. أصلحها بلا جعل الـ <code>field</code> <code>pub</code>. يكفي أن تصل إلى قيمة يمكن بناؤها.</span></li>
+  <li><b>أصلح</b><span>هذه الشيفرة تبني حسابًا بذكر <code>field</code> خاص من خارج الوحدة. أصلحها بلا جعل الـ <code>field</code> <code>pub</code>. يكفي أن تصل إلى قيمة يمكن بناؤها.</span>
+    <pre class="snippet"><code>mod bank {
+        pub struct Account {
+            balance: u32,
+        }
+    }
+    
+    fn main() {
+        let account = bank::Account { balance: 10 };
+    }</code></pre>
+  </li>
   <li><b>عدّل</b><span>أضف إلى مثال المنشور حالة رابعة اسمها <code>Archived</code>. بعد النشر ينتقل المنشور إليها. وبعد الأرشفة يبقى فيها. اطبع الأسماء بعد كل انتقال، حتى يظهر <code>archived</code> مرتين في الآخر.</span></li>
   <li><b>ابنِ</b><span>اكتب <bdi>trait</bdi> فيها اسم وعدد أسطر. نفّذها على نوعين. ضع قيمة من كل نوع في <code>Vec&lt;Box&lt;dyn ...&gt;&gt;</code>. اطبع الاسم وعدد الأسطر لكل عنصر، ثم مجموع الأسطر.</span></li>
   <li><b>انقل</b><span>اكتب ثلاث حالات: بداية، ووسط، ونهاية. انتقل حتى النهاية، واطبع اسم كل حالة قبل النهاية، ثم اسم النهاية وعدد الخطوات.</span></li>
 </ol>
 
-<pre class="snippet"><code>mod bank {
-    pub struct Account {
-        balance: u32,
-    }
-}
 
-fn main() {
-    let account = bank::Account { balance: 10 };
-}</code></pre>
 
 <details class="hint">
   <summary>تلميح أول للتمرين الثالث</summary>
@@ -723,8 +725,7 @@ steps: 2</div>
   <li><b>لا وراثة لقيم الـ <code>field</code> بين نوعين.</b><span>السلوك في الـ <bdi>trait</bdi>، والبيانات المشتركة <code>field</code> داخل النوع.</span></li>
 </ol>
 
-<p>الفصل التالي يشرح عملًا لا ينتظر نتيجته في السطر نفسه. هذا فصل العمل غير المتزامن.</p>
-<p><a href="async.html">الفصل التالي: العمل غير المتزامن</a></p>
+<p>في <a href="async.html">الفصل السادس والعشرين: async</a> ترى عملًا لا ينتظر نتيجته في السطر نفسه.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="macros.html"><small>السابق</small><strong>macros</strong></a>

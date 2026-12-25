@@ -33,7 +33,7 @@ if not pages:
 # <pre class="snippet">…</pre></li>» — and the first version of this pattern
 # demanded «</span></li>», so those items were never counted or checked. The
 # pre is optional here; the sentence is still what the stutter rule reads.
-EX = re.compile(r"<li><b>([^<]{1,20})</b><span>(.*?)</span>(?:\s*<pre[^>]*>.*?</pre>)?\s*</li>", re.S)
+EX = re.compile(r"<li><b>([^<]{1,20})</b><span>(.*?)</span>(?:\s*<(?:pre|p)\b[^>]*>.*?</(?:pre|p)>)*\s*</li>", re.S)
 WORD = re.compile(r"[\u0621-\u064A]+")
 DIACRITICS = dict.fromkeys(range(0x064B, 0x0653))
 

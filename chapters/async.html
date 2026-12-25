@@ -279,7 +279,7 @@ value: 42</div>
 <p>منبّه صامت يصلح لهذا المثال التعليمي. ولا يصلح لخادم ينتظر آلاف الاتصالات، لأنه لا يعرف متى يسأل من جديد بحق.</p>
 
 <p>بقيت في أعلى الملف أسطر تصنع المنبّه. فيها <code>unsafe</code>، ثم <code>RawWaker</code>، ثم جدول دوال.</p>
-<p>هذه الأسطر تقول للمكتبة: هذا المنبّه لا يفعل شيئًا عند النسخ أو الإيقاظ. معناها الكامل في <a href="unsafe.html">الفصل التالي</a>.</p>
+<p>هذه الأسطر تقول للمكتبة: هذا المنبّه لا يفعل شيئًا عند النسخ أو الإيقاظ. معناها الكامل في <a href="unsafe.html">الفصل السابع والعشرين: unsafe، دوال كقيم</a>.</p>
 <p>يكفيك الآن أن تعرف دورها: صنع <code>Waker</code> يقبله السؤال، حتى لو كان صامتًا.</p>
 
 <p>ولماذا <code>Box::pin</code>؟ بعد أن يبدأ السؤال، قد يحمل العمل إشارة إلى قيمة داخله هو.</p>
@@ -543,20 +543,20 @@ Err("empty")</div>
 <ol class="ladder">
   <li><b>توقّع</b><span>ما نوع القيمة التي يعيدها <code>work()</code> إن كان التوقيع <code>async fn work() -&gt; u32</code>؟</span></li>
   <li><b>اشرح</b><span>لماذا يحتاج السؤال عن الاكتمال تثبيت المكان، ولا تحتاج الدالة العادية هذا التثبيت؟</span></li>
-  <li><b>أصلح</b><span>الشيفرة تحت هذا السلّم تكتب <code>.await</code> داخل <code>main</code>. أصلحها حتى تُطبع 7.</span></li>
+  <li><b>أصلح</b><span>الشيفرة تحت هذا السلّم تكتب <code>.await</code> داخل <code>main</code>. أصلحها حتى تُطبع 7.</span>
+    <p>التمرين الثالث، بشيفرته المرفوضة:</p>
+    
+    <pre class="snippet"><code>async fn work() -&gt; u32 { 7 }
+    
+    fn main() {
+        let value = work().await;
+        println!("{value}");
+    }</code></pre>
+  </li>
   <li><b>عدّل</b><span>اجعل <code>report</code> تطبع كل نتيجة قبل أن تبدأ الانتظار التالي. اطبع <code>item 1</code> ثم <code>item 2</code> ثم <code>42</code>، ثم السطر المجموع.</span></li>
   <li><b>ابنِ</b><span>اكتب دالة <code>async</code> اسمها <code>total</code> تجمع قائمة أعداد. شغّلها على 3 ثم 4 ثم 5، واطبع <code>total: 12</code>.</span></li>
   <li><b>انقل</b><span>اكتب دالة تأخذ أول كلمة من نص وتحوّلها إلى عدد. أعد <code>Result</code>، واستعمل <code>?</code> داخل <code>async fn</code>. اطبع نجاحًا وخطأين كما في درس <code>Result</code>.</span></li>
 </ol>
-
-<p>التمرين الثالث، بشيفرته المرفوضة:</p>
-
-<pre class="snippet"><code>async fn work() -&gt; u32 { 7 }
-
-fn main() {
-    let value = work().await;
-    println!("{value}");
-}</code></pre>
 
 <details class="hint">
   <summary>تلميح أول: من أين أبدأ في التمرين الثالث؟</summary>
@@ -653,7 +653,7 @@ fn main() {
   <li><b>المكتبة القياسية لا تعطيك مشغّلًا جاهزًا.</b><span>العمل الحقيقي يحتاج مكتبة تشغيل.</span></li>
 </ol>
 
-<p>في الفصل القادم ترى بابًا يفتح حين يعجز المترجم عن إثبات ما تعرفه أنت. هذا الباب اسمه <code>unsafe</code>، وهو في <a href="unsafe.html">الفصل التالي</a>.</p>
+<p>في الفصل القادم ترى بابًا يفتح حين يعجز المترجم عن إثبات ما تعرفه أنت. هذا الباب اسمه <code>unsafe</code>، وهو في <a href="unsafe.html">الفصل السابع والعشرين: unsafe، دوال كقيم</a>.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="oop.html"><small>السابق</small><strong>OOP في Rust</strong></a>

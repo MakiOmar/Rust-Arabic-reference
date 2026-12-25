@@ -199,7 +199,7 @@ fn main() {
 
 <ol>
   <li><code>use std::env</code> يجلب أدوات البيئة، ومنها معاملات الأمر. ثم <code>use std::fs</code> يجلب قراءة الملفات.</li>
-  <li><code>unwrap_or_else</code> تقول: إن وُجد المسار فخذه. وإن غاب، فنفّذ العمل بين القوسين. الشكل <code>||</code> هو <code>closure</code> من <a href="iterators.html">الفصل السابق</a> — عمل بلا معاملات، يبني المسار الافتراضي.</li>
+  <li><code>unwrap_or_else</code> تقول: إن وُجد المسار فخذه. وإن غاب، فنفّذ العمل بين القوسين. الشكل <code>||</code> هو <code>closure</code> من <a href="iterators.html">الفصل الثامن عشر: iterators، closures</a> — عمل بلا معاملات، يبني المسار الافتراضي.</li>
   <li><code>fs::read_to_string</code> تقرأ الملف كله إلى <code>String</code>. تعيد <code>Result</code>، لأن الملف قد يغيب أو تُرفض قراءته.</li>
   <li>إن نجحت القراءة، نحفظ النص في <code>content</code> ثم في <code>text</code>. إن فشلت، نطبع السبب ونخرج بـ <code>return</code>.</li>
   <li><code>text.lines().count()</code> تعدّ الأسطر. في التشغيل المعروض كان العدد 3.</li>

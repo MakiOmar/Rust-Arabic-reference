@@ -753,7 +753,7 @@ fn main() {
 <h2 id="struct">القسم 13. القاعدة نفسها حين تجمع قيمًا في نوع واحد<a class="anchor" href="#struct" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أن قواعد هذا الفصل لا تتوقف عند المتغيّر المفرد.</p>
 
-<p>في <a href="structs.html">الفصل التالي</a> ستجمع عدة قيم في نوع واحد، اسمه <code>struct</code>. كل قيمة داخله تسمّى <code>field</code> (الحقل).</p>
+<p>في <a href="structs.html">الفصل الثامن: struct</a> ستجمع عدة قيم في نوع واحد، اسمه <code>struct</code>. كل قيمة داخله تسمّى <code>field</code> (الحقل).</p>
 <p>القواعد الثلاث لا تتغيّر. من يملك الـ <code>struct</code> يملك ما في حقوله. وحين ينتهي الـ <code>scope</code>، تُحرَّر الحقول معه.</p>
 <p>وإن أخذت حقلًا من نوع <code>String</code> وأعطيته لمتغيّر آخر، فهذه <code>ownership</code> انتقلت، مثل <code>let s2 = s1;</code>.</p>
 <p>لا تحتاج أن تحفظ شكل الـ <code>struct</code> الآن. يكفي أن تعرف أن <a href="memory.html">الفصل السابع: الذاكرة والـ slices</a> يطبّق ما قرأته هنا على نصّ وقائمة، ولا يبدأ قاعدة جديدة، وأن <a href="structs.html">الفصل الثامن</a> بعده يجمع القيم في نوع واحد.</p>
@@ -794,39 +794,41 @@ let m = n;
 println!("{n} {m}");</code></pre>
   </li>
   <li><b>اشرح</b><span>لماذا نجح التمرين الأول، بينما رُفض <code>let s2 = s1;</code> ثم طباعة <code>s1</code> في أول الفصل؟ اكتب السبب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>الدالة في الكود أدناه تأخذ الاسم، ثم يحاول <code>main</code> طباعته. أصلح البرنامج بأقل تغيير، بحيث يطبع سطرين: <code>hello Omar</code> ثم <code>still here: Omar</code>.</span></li>
-  <li><b>عدّل</b><span>الدالة <code>add_tag</code> أدناه تضيف الوسم حتى لو كان موجودًا. عدّلها بحيث تطبع <code>already there: ownership</code> عند التكرار، وتطبع في النهاية <code>rust, ownership</code> مرة واحدة.</span></li>
+  <li><b>أصلح</b><span>الدالة في الكود أدناه تأخذ الاسم، ثم يحاول <code>main</code> طباعته. أصلح البرنامج بأقل تغيير، بحيث يطبع سطرين: <code>hello Omar</code> ثم <code>still here: Omar</code>.</span>
+    <p>كود التمرين الثالث، قبل الإصلاح:</p>
+    
+    <pre class="snippet"><code>fn main() {
+        let name = String::from("Omar");
+        greet(name);
+        println!("still here: {name}"); // E0382
+    }
+    
+    fn greet(who: String) {
+        println!("hello {who}");
+    }</code></pre>
+  </li>
+  <li><b>عدّل</b><span>الدالة <code>add_tag</code> أدناه تضيف الوسم حتى لو كان موجودًا. عدّلها بحيث تطبع <code>already there: ownership</code> عند التكرار، وتطبع في النهاية <code>rust, ownership</code> مرة واحدة.</span>
+    <p>كود التمرين الرابع، قبل التعديل. وهو برنامج كامل، وله <code>main</code> خاص به: تشابه اسم <code>main</code> بين الأمثلة مقصود، فكل مثال يُترجم ويُشغَّل وحده.</p>
+    
+    <pre class="snippet"><code>fn add_tag(tags: &amp;mut String, tag: &amp;str) {
+        if !tags.is_empty() {
+            tags.push_str(", ");
+        }
+        tags.push_str(tag);
+    }
+    
+    fn main() {
+        let mut tags = String::from("rust");
+        add_tag(&amp;mut tags, "ownership");
+        add_tag(&amp;mut tags, "ownership");
+        println!("{tags}");
+    }</code></pre>
+  </li>
   <li><b>ابنِ</b><span>اكتب دالتين: <code>read_it</code> تأخذ <code>&amp;String</code> وتطبع النص، و <code>take_it</code> تأخذ <code>String</code> وتطبعه. في <code>main</code> نادِ الأولى ثم اطبع النص، ثم نادِ الثانية. بعد ذلك حاول طباعة النص مرة أخرى، واكتب في تعليق لماذا يُرفض هذا السطر.</span></li>
   <li><b>اكتب</b><span>دالة <code>compare_len</code> تأخذ <code>&amp;String</code>، و <code>&amp;str</code>، وتطبع أيّهما أطول، ولا تعيد شيئًا. ثم اطبع النصين في <code>main</code> بعد النداء، واكتب في تعليق لماذا بقي كل منهما صالحًا.</span></li>
 </ol>
 
-<p>كود التمرين الثالث، قبل الإصلاح:</p>
 
-<pre class="snippet"><code>fn main() {
-    let name = String::from("Omar");
-    greet(name);
-    println!("still here: {name}"); // E0382
-}
-
-fn greet(who: String) {
-    println!("hello {who}");
-}</code></pre>
-
-<p>كود التمرين الرابع، قبل التعديل. وهو برنامج كامل، وله <code>main</code> خاص به: تشابه اسم <code>main</code> بين الأمثلة مقصود، فكل مثال يُترجم ويُشغَّل وحده.</p>
-
-<pre class="snippet"><code>fn add_tag(tags: &amp;mut String, tag: &amp;str) {
-    if !tags.is_empty() {
-        tags.push_str(", ");
-    }
-    tags.push_str(tag);
-}
-
-fn main() {
-    let mut tags = String::from("rust");
-    add_tag(&amp;mut tags, "ownership");
-    add_tag(&amp;mut tags, "ownership");
-    println!("{tags}");
-}</code></pre>
 
 <details class="hint">
   <summary>تلميح أول للتمرين الثالث: ماذا تحتاج الدالة؟</summary>

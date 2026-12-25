@@ -411,7 +411,16 @@ second: 2</div>
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يقبل المترجم هذا السطرين؟ <code>let p = &amp;5 as *const i32;</code> ثم <code>let v = *p;</code></span></li>
   <li><b>اشرح</b><span>لماذا لا يكفي أن تكتب <code>unsafe</code> حتى يصير الكود الخاطئ صحيحًا؟ أجب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>الدالة تحت السلّم تعيد <code>closure</code> تقرأ <code>step</code>. أصلحها بأقل تغيير، حتى تطبع 6.</span></li>
+  <li><b>أصلح</b><span>هذه الدالة تعيد <code>closure</code> تقرأ <code>step</code>. أصلحها بأقل تغيير، حتى تطبع 6.</span>
+    <pre class="snippet"><code>fn make_adder(step: i32) -&gt; impl Fn(i32) -&gt; i32 {
+        |n| n + step
+    }
+    
+    fn main() {
+        let add = make_adder(1);
+        println!("{}", add(5));
+    }</code></pre>
+  </li>
   <li><b>عدّل</b><span>في مثال القسم <a href="#fn-pointer">الثالث</a>، اجعل <code>array</code> الدوال تحمل ثلاث عمليات. أضف دالة تزيد العدد واحدًا. على العدد 3 اطبع 6 ثم 9 ثم 4.</span></li>
   <li><b>ابنِ</b><span>اكتب دالة آمنة تقسم قائمة أعداد نصفين، وتعيد نصفين قابلين للتعديل. ضع <code>unsafe</code> في الداخل فقط. على <code>1 2 3 4 5</code> غيّر أول اليسار إلى 10 وأول اليمين إلى 40، ثم اطبع القائمة.</span></li>
   <li><b>انقل</b><span>اكتب دالة تعيد <code>closure</code> تعدّ من رقم تعطيه. ابدأ من 10، واستدع العدّاد ثلاث مرات، واطبع 11 ثم 12 ثم 13.</span></li>
@@ -419,14 +428,7 @@ second: 2</div>
 
 <p>التمرين الثالث، بشيفرته المرفوضة:</p>
 
-<pre class="snippet"><code>fn make_adder(step: i32) -&gt; impl Fn(i32) -&gt; i32 {
-    |n| n + step
-}
 
-fn main() {
-    let add = make_adder(1);
-    println!("{}", add(5));
-}</code></pre>
 
 <details class="hint">
   <summary>تلميح أول: من أين أبدأ في التمرين الثالث؟</summary>
@@ -532,7 +534,7 @@ fn main() {
   <li><b><code>move</code> تنقل ما تحتاجه الـ <code>closure</code>.</b><span>واستعملها حين تخرج الدالة الصغيرة من مكان ميلادها.</span></li>
 </ol>
 
-<p>في ال<a href="final-project.html">الفصل الثامن والعشرين: المشروع الأخير</a> — عمال ينتظرون عملًا، وطلب يصل نصًا، وردّ يُكتب. هذا في <a href="final-project.html">الفصل التالي</a>.</p>
+<p>في <a href="final-project.html">الفصل الثامن والعشرين: المشروع الأخير</a> — عمال ينتظرون عملًا، وطلب يصل نصًا، وردّ يُكتب.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="async.html"><small>السابق</small><strong>async</strong></a>
