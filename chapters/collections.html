@@ -71,8 +71,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج من <a href="ownership.html">فصل <code>ownership</code></a>: أن <code>move</code> (نقل الملكية) يعطي القيمة اسمًا جديدًا ويوقف القديم، وأن <code>borrow</code> (الاستعارة) تقرأ القيمة أو تعدّلها دون أن تأخذها.</p>
-  <p>وتحتاج <code>Option</code> من <a href="enums.html">فصل <code>enum</code></a>: <code>Some</code> تحمل قيمة، و <code>None</code> تعني لا قيمة. وتحتاج الحلقة <code>for</code> من <a href="control-flow.html">فصل التحكّم</a>.</p>
+  <p>تحتاج من <a href="ownership.html"><a href="ownership.html">الفصل السادس: ownership</a></a>: أن <code>move</code> (نقل الملكية) يعطي القيمة اسمًا جديدًا ويوقف القديم، وأن <code>borrow</code> (الاستعارة) تقرأ القيمة أو تعدّلها دون أن تأخذها.</p>
+  <p>وتحتاج <code>Option</code> من <a href="enums.html"><a href="enums.html">الفصل التاسع: enum، match</a></a>: <code>Some</code> تحمل قيمة، و <code>None</code> تعني لا قيمة. وتحتاج الحلقة <code>for</code> من <a href="control-flow.html"><a href="control-flow.html">الفصل الرابع: التحكّم في المسار</a></a>.</p>
 </div>
 
 <h2 id="vec">القسم 1. <bdi>Vec</bdi>: قائمة تنمو<a class="anchor" href="#vec" aria-hidden="true">#</a></h2>
@@ -159,10 +159,50 @@ no ninth item</div>
   </details>
 </div>
 
+<p>والشكل نفسه يعمل مع قائمة كائنات: تمرّ على القائمة، وتعيد <code>Option</code> يحمل إشارة إلى أول عنصر يوافق شرطًا، أو <code>None</code> إن لم يوجد. هذا برنامج كامل يبحث عن أول مهمّة غير منتهية:</p>
+<figure class="code" id="block-ex8-find" data-sample="exercises/ex8-find.rs">
+  <div class="code__bar"><span class="code__name">ex8-find.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
+  <pre><code>#[derive(Debug)]
+struct Task {
+    title: String,
+    done: bool,
+}
+
+fn first_open(tasks: &amp;[Task]) -&gt; Option&lt;&amp;Task&gt; {
+    tasks.iter().find(|task| !task.done)
+}
+
+fn main() {
+    let tasks = vec![
+        Task {
+            title: String::from("read"),
+            done: true,
+        },
+        Task {
+            title: String::from("write"),
+            done: false,
+        },
+    ];
+
+    match first_open(&amp;tasks) {
+        Some(task) =&gt; println!("next: {}", task.title),
+        None =&gt; println!("nothing left"),
+    }
+
+    println!(
+        "open tasks: {}",
+        tasks.iter().filter(|t| !t.done).count()
+    );
+}</code></pre>
+  <div class="code__out">next: write
+open tasks: 1</div>
+</figure>
+<p>الدالة تعيد <code>Option&lt;&amp;Task&gt;</code>، أي إشارة إلى المهمّة داخل القائمة، لا نسخة منها. فإن لم تجد شيئًا أعادت <code>None</code>، ولم تحتج إلى قيمة وهمية تدلّ على «لا شيء».</p>
+
 <h2 id="string">القسم 2. <bdi>String</bdi>: نص ينمو<a class="anchor" href="#string" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تطيل نصًّا، وكيف تفرّق بين عدد البايتات وعدد الحروف.</p>
 
-<p>في فصل المتغيّرات رأيت نوعين للنص. <code>&amp;str</code> نص تقرؤه، وغالبًا لا تغيّر طوله. أما <code>String</code> فنص تملكه، ويستطيع أن يطول.</p>
+<p>في <a href="variables.html">الفصل الثاني: المتغيّرات والأنواع</a>. <code>&amp;str</code> نص تقرؤه، وغالبًا لا تغيّر طوله. أما <code>String</code> فنص تملكه، ويستطيع أن يطول.</p>
 <p>تخيّل أنك تكتب رسالة على مراحل: تضيف كلمة، ثم علامة. تحتاج نصًّا يقبل الإضافة. <code>String</code> هو هذا النص.</p>
 
 <figure class="code" id="block-07-string" data-sample="chapters/07-string.rs">
@@ -313,7 +353,7 @@ Sara: 85</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تعدّل القائمة وأنت ما زلت تمسك عنصرًا منها.</p>
 
 <p>قرأت أول عدد في القائمة، وتريد أن تطبعه بعد قليل. وفي السطر الذي بينهما أضفت عددًا جديدًا. الإضافة قد تنقل القائمة كلها إلى مكان أوسع في الذاكرة. عندها تصير القراءة القديمة إشارة إلى مكان لم يعد صالحًا.</p>
-<p>تذكّر من فصل <code>ownership</code>: لا تجتمع قراءة وكتابة على القيمة نفسها في اللحظة نفسها. الإضافة كتابة، والإمساك بالعنصر قراءة.</p>
+<p>تذكّر من <a href="ownership.html">الفصل السادس: ownership</a>: لا تجتمع قراءة وكتابة على القيمة نفسها في اللحظة نفسها. الإضافة كتابة، والإمساك بالعنصر قراءة.</p>
 
 <pre class="snippet"><code>let mut numbers = vec![1, 2, 3];
 let first = &amp;numbers[0];
@@ -487,7 +527,7 @@ joined: alpha-beta!</div>
     <li>القسمة عند الفراغ أعطت <code>alpha</code>، <code>beta!</code>.</li>
     <li>الحروف الكبيرة <code>ALPHA BETA!</code>. وتحويل <code>42</code> ثم زيادة 1 أعطى 43. والوصل بشرطة أعطى <code>alpha-beta!</code>.</li>
   </ol>
-  <p><code>parse</code> تحاول تحويل النص إلى عدد. ثم <code>unwrap_or(0)</code> تقول: إن فشل التحويل فاستخدم 0. التفصيل في فصل معالجة الأخطاء. هنا النص <code>42</code> صالح، فالنتيجة 42 ثم 43.</p>
+  <p><code>parse</code> تحاول تحويل النص إلى عدد. ثم <code>unwrap_or(0)</code> تقول: إن فشل التحويل فاستخدم 0. التفصيل في <a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a>. هنا النص <code>42</code> صالح، فالنتيجة 42 ثم 43.</p>
 </details>
 
 <details>

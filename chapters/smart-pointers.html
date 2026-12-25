@@ -71,8 +71,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج ثلاث أفكار سابقة. من <a href="ownership.html">فصل ownership</a>: لكل قيمة <code>owner</code> واحد، والـ <code>reference</code> يستعير ولا يملك.</p>
-  <p>من <a href="enums.html">فصل enum</a> (التعداد): الـ <code>match</code> (المطابقة) تفرّق بين حالات النوع. ومن <a href="traits.html">فصل traits</a> (السمة): كلمة <code>impl</code> تضيف سلوكًا لنوع.</p>
+  <p>تحتاج ثلاث أفكار سابقة. من <a href="ownership.html"><a href="ownership.html">الفصل السادس: ownership</a></a>: لكل قيمة <code>owner</code> واحد، والـ <code>reference</code> يستعير ولا يملك.</p>
+  <p>من <a href="enums.html"><a href="enums.html">الفصل التاسع: enum، match</a></a> (التعداد): الـ <code>match</code> (المطابقة) تفرّق بين حالات النوع. ومن <a href="traits.html"><a href="traits.html">الفصل الرابع عشر: trait</a></a> (السمة): كلمة <code>impl</code> تضيف سلوكًا لنوع.</p>
   <p>جرّب كل مثال بنفسك: انسخه إلى <code>src/main.rs</code>، ثم شغّله بالأمر <code>cargo run</code>.</p>
 </div>
 
@@ -82,7 +82,7 @@
 <p>تخيّل ورقة فيها رقم بيت. الورقة تدلّك على البيت، لكنها لا تملك البيت.</p>
 <p>الـ <code>reference</code> (المرجع) يشبه هذه الورقة. <b>هو <code>address</code> (عنوان) في الذاكرة، يشير إلى قيمة يملكها غيره.</b></p>
 
-<p>في <a href="ownership.html">فصل ownership</a> رأيت مكانين للقيم. الـ <code>stack</code> (المكدس) يحفظ ما حجمه معلوم وثابت. والـ <code>heap</code> (الكومة) تحفظ ما قد يطول، مثل حروف <code>String</code>.</p>
+<p>في <a href="ownership.html"><a href="ownership.html">الفصل السادس: ownership</a></a> رأيت مكانين للقيم. الـ <code>stack</code> (المكدس) يحفظ ما حجمه معلوم وثابت. والـ <code>heap</code> (الكومة) تحفظ ما قد يطول، مثل حروف <code>String</code>.</p>
 
 <p>الـ <code>pointer</code> (المؤشر) اسم عام لأي قيمة تحمل <code>address</code>. والـ <code>reference</code> نوع من الـ <code>pointer</code>، لكنه لا يملك ما يشير إليه.</p>
 <p>الـ smart <bdi>pointer</bdi> نوع يستعمل كالـ <code>reference</code> في القراءة. ويزيد عليه أمرًا واحدًا: <b>يملك القيمة، ويعرف متى يحرّرها.</b></p>
@@ -132,7 +132,7 @@
 <p><code>Box&lt;T&gt;</code> يحلّ هذا الرفض وحده. <b><code>Box</code> يضع قيمة واحدة على الـ <code>heap</code>، ويحمل على الـ <code>stack</code> الـ <code>address</code> الخاص بها فقط.</b></p>
 <p>تخيّله ملصقًا على مكتبك، والصندوق في المخزن. الملصق حجمه ثابت. وحين ينتهي الملصق، يُحرَّر الصندوق معه.</p>
 
-<p>الحرف <code>T</code> مكان لأي نوع. رأيته في <a href="generics.html">فصل generics</a> (التعميم). هنا <code>Box&lt;List&gt;</code> يعني صندوقًا يحمل قيمة من نوع <code>List</code>.</p>
+<p>الحرف <code>T</code> مكان لأي نوع. رأيته في <a href="generics.html"><a href="generics.html">الفصل الثالث عشر: generics</a></a> (التعميم). هنا <code>Box&lt;List&gt;</code> يعني صندوقًا يحمل قيمة من نوع <code>List</code>.</p>
 
 <pre class="snippet"><code>enum List {
     Item(i32, Box&lt;List&gt;),
@@ -253,7 +253,7 @@ length: 7
 WRAPPED!</div>
 </figure>
 
-<p>السطر <code>use std::ops::Deref;</code> يجلب القاعدة من المكتبة. الكلمة <code>use</code> رأيتها في <a href="modules.html">فصل modules</a>.</p>
+<p>السطر <code>use std::ops::Deref;</code> يجلب القاعدة من المكتبة. الكلمة <code>use</code> رأيتها في <a href="modules.html"><a href="modules.html">الفصل العاشر: الحزم والوحدات</a></a>.</p>
 
 <p>اقرأ تنفيذ <code>Deref</code> لـ <code>Wrapper</code>:</p>
 <div class="table-wrap">
@@ -342,7 +342,7 @@ after the block
 dropping outer</div>
 </figure>
 
-<p><code>&amp;'static str</code> نص يعيش طول البرنامج. رأيته في <a href="lifetimes.html#static">فصل lifetimes</a>. والدالة <code>drop</code> تطبع <code>self.0</code>.</p>
+<p><code>&amp;'static str</code> نص يعيش طول البرنامج. رأيته في <a href="lifetimes.html#static"><a href="lifetimes.html">الفصل الخامس عشر: lifetime</a></a>. والدالة <code>drop</code> تطبع <code>self.0</code>.</p>
 
 <ol>
   <li>تُطبع <code>inside the block</code> والقيمتان موجودتان.</li>

@@ -70,8 +70,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج الدوال والتوقيع من <a href="functions.html">فصل الدوال</a>، وتحتاج <code>Option</code> من <a href="enums.html">فصل enum</a>.</p>
-  <p>وتحتاج <code>struct</code> ثم <code>impl</code> من <a href="structs.html">فصل struct</a>. وشكل <code>&amp;[T]</code> عرفته بعد <a href="ownership.html">فصل ownership</a>.</p>
+  <p>تحتاج الدوال والتوقيع من <a href="functions.html"><a href="functions.html">الفصل الثالث: الدوال والكتل</a></a>، وتحتاج <code>Option</code> من <a href="enums.html"><a href="enums.html">الفصل التاسع: enum، match</a></a>.</p>
+  <p>وتحتاج <code>struct</code> ثم <code>impl</code> من <a href="structs.html"><a href="structs.html">الفصل الثامن: struct</a></a>. وشكل <code>&amp;[T]</code> عرفته بعد <a href="ownership.html"><a href="ownership.html">الفصل السادس: ownership</a></a>.</p>
 </div>
 
 <h2 id="problem">القسم 1. لماذا يتكرر الجسم نفسه؟<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
@@ -163,7 +163,7 @@ None</div>
   <li>القائمة <code>empty</code> نوعها مكتوب <code>[i32; 0]</code> لأنها فارغة، ولا قيمة يستنتج منها المترجم النوع. طُبع <code>None</code>.</li>
 </ol>
 
-<p>الطباعة هنا بـ <code>{:?}</code> لأن <code>Option</code> تُعرض بهذا الشكل، كما في فصل <bdi>enum</bdi>. لذلك ظهرت <code>Some</code> ثم <code>None</code> على الشاشة.</p>
+<p>الطباعة هنا بـ <code>{:?}</code> لأن <code>Option</code> تُعرض بهذا الشكل، كما في <a href="enums.html">الفصل التاسع: enum، match</a>. لذلك ظهرت <code>Some</code> ثم <code>None</code> على الشاشة.</p>
 
 <div class="ask"><strong>سؤال:</strong> هل كتبت <code>first&lt;i32&gt;</code> عند الاستدعاء؟</div>
 <p>لا. المترجم رأى القائمة، فعرف النوع. تكتب النوع بنفسك فقط إن لم يستطع أن يستنتجه.</p>
@@ -246,7 +246,7 @@ fn main() {
 <h2 id="enum">القسم 4. نوع مفتوح داخل <bdi>enum</bdi><a class="anchor" href="#enum" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> أن <code>Option</code> ثم <code>Result</code> كانتا من هذا الباب، ولم تكونا استثناءً.</p>
 
-<p>في فصل <bdi>enum</bdi> رأيت <code>Option&lt;T&gt;</code> دون أن نشرح الزاوية. الآن تستطيع أن تكتب شكلها بنفسك.</p>
+<p>في <a href="enums.html">الفصل التاسع: enum، match</a><code>Option&lt;T&gt;</code> دون أن نشرح الزاوية. الآن تستطيع أن تكتب شكلها بنفسك.</p>
 <p><b>الـ <code>enum</code> يقبل اسم نوع مفتوحًا، وتحمل إحدى حالاته قيمة من ذلك النوع.</b></p>
 
 <figure class="code" id="block-42-generic-enum" data-sample="chapters/42-generic-enum.rs">
@@ -281,7 +281,7 @@ fn main() {
 </ol>
 
 <p>قارن هذا بـ <code>Option&lt;T&gt;</code>: <code>Some(T)</code> مثل <code>Just(T)</code>، و <code>None</code> مثل <code>Nothing</code>. الاسم اختلف، والفكرة واحدة.</p>
-<p>أما <code>Result&lt;T, E&gt;</code> من <a href="error-handling.html">فصل معالجة الأخطاء</a> ففيها اسمان مفتوحان: نوع النجاح، ونوع الخطأ.</p>
+<p>أما <code>Result&lt;T, E&gt;</code> من <a href="error-handling.html"><a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a></a> ففيها اسمان مفتوحان: نوع النجاح، ونوع الخطأ.</p>
 
 <div class="predict">
   <p class="q">توقّع: هل يقبل هذا التعريف عددًا في الطرف الأول ونصًا في الطرف الثاني؟</p>

@@ -71,8 +71,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>من <a href="functions.html">فصل الدوال</a>: الدالة تأخذ عددًا معروفًا من الوسائط. ومن <a href="collections.html">فصل المجموعات</a>: <code>vec!</code> تبني قائمة.</p>
-  <p>ومن <a href="first-program.html">فصل أول برنامج</a>: العلامة <code>!</code> بعد الاسم تعني أن النداء ليس دالة عادية.</p>
+  <p>من <a href="functions.html"><a href="functions.html">الفصل الثالث: الدوال والكتل</a></a>: الدالة تأخذ عددًا معروفًا من الوسائط. ومن <a href="collections.html"><a href="collections.html">الفصل الحادي عشر: المجموعات</a></a>: <code>vec!</code> تبني قائمة.</p>
+  <p>ومن <a href="first-program.html"><a href="first-program.html">الفصل الأول: أول برنامج، سطرًا سطرًا</a></a>: العلامة <code>!</code> بعد الاسم تعني أن النداء ليس دالة عادية.</p>
 </div>
 
 <h2 id="why">القسم 1. لماذا لا تكفي الدالة هنا<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
@@ -94,7 +94,7 @@ println!("{x}"); // macro: the ! marks it</code></pre>
 
 <div class="note">
   <span class="note__label">استعملته من قبل</span>
-  <p><code>vec!</code> في فصل المجموعات، و <code>format!</code>، و <code>assert_eq!</code> في <a href="testing.html">فصل الاختبار</a>: كلها ماكرو. كنت تناديها قبل أن تكتب واحدًا.</p>
+  <p><code>vec!</code> في <a href="collections.html">الفصل الحادي عشر: المجموعات</a>، و <code>format!</code>، و <code>assert_eq!</code> في <a href="testing.html"><a href="testing.html">الفصل السادس عشر: الاختبارات</a></a>: كلها ماكرو. كنت تناديها قبل أن تكتب واحدًا.</p>
 </div>
 
 <div class="ask"><strong>سؤال:</strong> لماذا لا نجعل كل شيء ماكرو، ما دام يقبل أي عدد؟</div>
@@ -137,7 +137,7 @@ println!("{x}"); // macro: the ! marks it</code></pre>
     <tr><th>القطعة</th><th>معناها</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>$n:expr</code></td><td>أي تعبير، وسمّه <code>n</code> داخل هذه القاعدة. التعبير قيمة أو حساب، من <a href="functions.html">فصل الدوال</a>.</td></tr>
+    <tr><td><code>$n:expr</code></td><td>أي تعبير، وسمّه <code>n</code> داخل هذه القاعدة. التعبير قيمة أو حساب، من <a href="functions.html"><a href="functions.html">الفصل الثالث: الدوال والكتل</a></a>.</td></tr>
     <tr><td><code>$( ... ),*</code></td><td>كرّر ما في الداخل صفر مرة أو أكثر، والفاصل فاصلة.</td></tr>
     <tr><td><code>=&gt;</code></td><td>إن طابق النداء اليسار، فاكتب اليمين مكانه.</td></tr>
     <tr><td><code>$n * $n</code></td><td>في الشيفرة الجديدة، ضع التعبير نفسه مرتين وبينهما ضرب.</td></tr>

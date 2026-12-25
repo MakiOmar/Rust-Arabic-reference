@@ -70,8 +70,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج من <a href="first-program.html">فصل أول برنامج</a> أن الدالة <code>main</code> هي نقطة البداية، وأن <code>println!</code> تطبع سطرًا.</p>
-  <p>وتحتاج من <a href="variables.html">فصل المتغيّرات</a> أن <code>let</code> تحفظ قيمة في اسم، وأن النوع <code>i32</code> عدد صحيح، وأن <code>&amp;str</code> نص.</p>
+  <p>تحتاج من <a href="first-program.html"><a href="first-program.html">الفصل الأول: أول برنامج، سطرًا سطرًا</a></a> أن الدالة <code>main</code> هي نقطة البداية، وأن <code>println!</code> تطبع سطرًا.</p>
+  <p>وتحتاج من <a href="variables.html"><a href="variables.html">الفصل الثاني: المتغيّرات والأنواع</a></a> أن <code>let</code> تحفظ قيمة في اسم، وأن النوع <code>i32</code> عدد صحيح، وأن <code>&amp;str</code> نص.</p>
 </div>
 
 <h2 id="what">القسم 1. الدالة: قطعة عمل لها اسم<a class="anchor" href="#what" aria-hidden="true">#</a></h2>
@@ -211,7 +211,7 @@ hello Omar</div>
     println!("hello {name}");
 }</code></pre>
 
-<p>المعامل <code>name</code> نوعه <code>&amp;str</code>، أي نص، كما رأيت في فصل المتغيّرات. وعند النداء أخذ النص <code>"Omar"</code>.</p>
+<p>المعامل <code>name</code> نوعه <code>&amp;str</code>، أي نص، كما رأيت في <a href="variables.html">الفصل الثاني: المتغيّرات والأنواع</a>. وعند النداء أخذ النص <code>"Omar"</code>.</p>
 <p>لا سهم بعد القوسين، فالدالة لا تعيد قيمة إلى <code>main</code>. هي تطبع، ثم تنتهي. لذلك لم نكتب <code>let</code> قبل ندائها.</p>
 
 <div class="ask"><strong>سؤال:</strong> هل أستطيع أن أحفظ نتيجة <code>greet</code> في متغيّر؟</div>
@@ -226,7 +226,7 @@ hello Omar</div>
 <h2 id="blocks">القسم 3. الكتل والتعبيرات<a class="anchor" href="#blocks" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا الفاصلة المنقوطة في آخر الدالة تغيّر النتيجة من عدد إلى لا شيء.</p>
 
-<p>في فصل أول برنامج عرفت التعليمة: أمر كامل، وكثير منه ينتهي بفاصلة منقوطة. وهنا تحتاج اسمًا ثانيًا.</p>
+<p>في <a href="first-program.html">الفصل الأول: أول برنامج، سطرًا سطرًا</a>: أمر كامل، وكثير منه ينتهي بفاصلة منقوطة. وهنا تحتاج اسمًا ثانيًا.</p>
 <p>التعبير (expression) قطعة كود تعطي قيمة. <b><code>2 + 3</code> تعبير، لأن له ناتجًا، وهو 5.</b></p>
 <p>والتعليمة (statement) أمر ينفَّذ، ولا يعطيك قيمة تستخدمها بعد ذلك. <code>let x = 5;</code> تعليمة: هي تحفظ، ولا ترجع ناتجًا تضعه في مكان آخر.</p>
 
@@ -374,7 +374,7 @@ For more information about this error, try `rustc --explain E0308`.</div>
 </details>
 <details class="hint">
   <summary>حل التمرين الرابع</summary>
-  <p>هذا الحل يستخدم <code>if</code>، وهي تُشرح في <a href="control-flow.html">فصل التحكّم في المسار</a>. معناها هنا: إن كان <code>a</code> أكبر من <code>b</code> فأعد <code>a</code>، وإلا فأعد <code>b</code>.</p>
+  <p>هذا الحل يستخدم <code>if</code>، وهي تُشرح في <a href="control-flow.html"><a href="control-flow.html">الفصل الرابع: التحكّم في المسار</a></a>. معناها هنا: إن كان <code>a</code> أكبر من <code>b</code> فأعد <code>a</code>، وإلا فأعد <code>b</code>.</p>
   <pre class="snippet"><code>fn max(a: i32, b: i32) -> i32 {
     if a > b { a } else { b }
 }</code></pre>

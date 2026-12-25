@@ -71,7 +71,7 @@
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
   <p>تحتاج <code>generics</code> (التعميم) من <a href="generics.html">الفصل السابق</a>: الزاوية بعد الاسم، والشرط الذي ظهر عند المقارنة.</p>
-  <p>وتحتاج <code>struct</code> ثم <code>impl</code> ثم <code>&amp;self</code> من <a href="structs.html">فصل struct</a>.</p>
+  <p>وتحتاج <code>struct</code> ثم <code>impl</code> ثم <code>&amp;self</code> من <a href="structs.html"><a href="structs.html">الفصل الثامن: struct</a></a>.</p>
 </div>
 
 <h2 id="problem">القسم 1. نوعان لا يجمعهما شكل واحد<a class="anchor" href="#problem" aria-hidden="true">#</a></h2>
@@ -79,7 +79,7 @@
 
 <p>عندك مقال، وعندك رسالة قصيرة. لكل منهما بياناته الخاصة، ولا يجمعهما نوع واحد.</p>
 <p>وتحتاج دالة تطبع ملخّصًا: مرّة للمقال، ومرّة للرسالة.</p>
-<p>لو كتبت الدالة لتأخذ المقال فقط، لما قبلت الرسالة. ولو نسخت الدالة، لعاد التكرار الذي هربت منه في فصل <code>generics</code>.</p>
+<p>لو كتبت الدالة لتأخذ المقال فقط، لما قبلت الرسالة. ولو نسخت الدالة، لعاد التكرار الذي هربت منه في <a href="generics.html">الفصل الثالث عشر: generics</a>.</p>
 
 <p>ما يجمع المقال والرسالة ليس شكل البيانات. الذي يجمعهما عمل مشترك: كل منهما يعرف كيف يلخّص نفسه.</p>
 <p><b><code>trait</code> (السمة) قائمة أعمال بأسمائها. النوع الذي يريد الدخول في القائمة يكتب جسم كل عمل عنده.</b></p>
@@ -183,7 +183,7 @@ omar: أول <bdi>trait</bdi></div>
   <li>الاستدعاء <code>article.summarize()</code> يطلب العمل من القيمة. النوع هو الذي يعرف الجسم.</li>
 </ol>
 
-<p><code>format!</code> تجمع نصًا كما في <a href="collections.html">فصل المجموعات</a>. هنا تبني جملة الملخّص.</p>
+<p><code>format!</code> تجمع نصًا كما في <a href="collections.html"><a href="collections.html">الفصل الحادي عشر: المجموعات</a></a>. هنا تبني جملة الملخّص.</p>
 
 <div class="two">
   <div><b><bdi>trait</bdi></b><span>أسماء الأعمال وتوقيعاتها. بلا بيانات محفوظة.</span></div>
@@ -261,7 +261,7 @@ fn main() {
   <li>لذلك طُبع للملاحظة <code>ملاحظة: لا تنسَ التمرين</code>، بلا كلمة «اقرأ».</li>
 </ol>
 
-<p><code>clone</code> هنا تنسخ اسم المقال حتى تبقى القيمة كما هي. هذا من <a href="ownership.html">فصل ownership</a>.</p>
+<p><code>clone</code> هنا تنسخ اسم المقال حتى تبقى القيمة كما هي. هذا من <a href="ownership.html"><a href="ownership.html">الفصل السادس: ownership</a></a>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>

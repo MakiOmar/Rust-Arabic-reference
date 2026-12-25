@@ -72,9 +72,9 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج ثلاثة أشياء. الأول: <code>thread</code> من <a href="concurrency.html">فصل concurrency</a>، أي عامل ينفّذ عملًا وقد ينتظر.</p>
-  <p>الثاني: <code>Result</code> وعلامة <code>?</code> من <a href="error-handling.html">فصل معالجة الأخطاء</a>.</p>
-  <p>الثالث: <code>Box</code> من <a href="smart-pointers.html">فصل المؤشّرات الذكية</a>، لأنه يضع قيمة في مكان ثابت.</p>
+  <p>تحتاج ثلاثة أشياء. الأول: <code>thread</code> من <a href="concurrency.html"><a href="concurrency.html">الفصل الحادي والعشرين: concurrency</a></a>، أي عامل ينفّذ عملًا وقد ينتظر.</p>
+  <p>الثاني: <code>Result</code> وعلامة <code>?</code> من <a href="error-handling.html"><a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a></a>.</p>
+  <p>الثالث: <code>Box</code> من <a href="smart-pointers.html"><a href="smart-pointers.html">الفصل العشرين: smart pointers</a></a>، لأنه يضع قيمة في مكان ثابت.</p>
 </div>
 
 <h2 id="why">القسم 1. لماذا نحتاج انتظارًا آخر؟<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
@@ -84,7 +84,7 @@
 <p>في تلك الدقائق لا يقطّع الخضار، ولا يغسل الصحن. الوقت يمضي، والطبّاخ واقف.</p>
 <p>هذا ما يحدث حين ينتظر برنامجك ردّ الشبكة. الحساب توقف، ومع ذلك بقي عامل مشغولًا بالانتظار.</p>
 
-<p>في <a href="concurrency.html">فصل concurrency</a> رأيت <code>thread</code> (الخيط): عامل ينفّذه نظام التشغيل.</p>
+<p>في <a href="concurrency.html"><a href="concurrency.html">الفصل الحادي والعشرين: concurrency</a></a> رأيت <code>thread</code> (الخيط): عامل ينفّذه نظام التشغيل.</p>
 <p>إن انتظر هذا العامل الشبكة، بقي محجوزًا حتى يصل الرد. الانتظار صحيح، لكن ثمنه عامل كامل.</p>
 
 <p>هناك طريقة أخرى. الطبّاخ يضع القدر، ثم يذهب ليقطّع الخضار.</p>
@@ -125,7 +125,7 @@
 <h2 id="async-fn">القسم 2. استدعاء async fn لا يشغّل جسمها<a class="anchor" href="#async-fn" aria-hidden="true">#</a></h2>
 <p class="learn"><b>ماذا ستتعلّم:</b> ماذا يعيد استدعاء دالة تبدأ بـ <code>async</code>، ولماذا لا تظهر النتيجة فورًا.</p>
 
-<p>الدالة العادية، حين تستدعيها، تنفّذ جسمها ثم تعيد قيمة. هذا ما تعوّدته منذ <a href="functions.html">فصل الدوال</a>.</p>
+<p>الدالة العادية، حين تستدعيها، تنفّذ جسمها ثم تعيد قيمة. هذا ما تعوّدته منذ <a href="functions.html"><a href="functions.html">الفصل الثالث: الدوال والكتل</a></a>.</p>
 <p>الدالة التي تبدأ بـ <code>async fn</code> مختلفة. استدعاؤها لا ينفّذ الجسم. هو يجهّز العمل ويضعه جانبًا.</p>
 
 <pre class="snippet"><code>async fn double(n: u32) -&gt; u32 {
@@ -206,7 +206,7 @@ value: 42</div>
 
 <p>في أعلى الملف ترى <code>use std::future::Future;</code>.</p>
 <p>الكلمة <code>use</code> تجلب اسمًا من المكتبة حتى تستعمله بلا مسار طويل. والعلامتان <code>::</code> تفصلان أجزاء المسار.</p>
-<p><code>Future</code> هنا <code>trait</code> (السمة): قائمة بما يجب أن يقدر النوع على فعله حتى يُسأل. الشرح في <a href="traits.html">فصل traits</a>.</p>
+<p><code>Future</code> هنا <code>trait</code> (السمة): قائمة بما يجب أن يقدر النوع على فعله حتى يُسأل. الشرح في <a href="traits.html"><a href="traits.html">الفصل الرابع عشر: trait</a></a>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
@@ -219,7 +219,7 @@ value: 42</div>
   <p>المترجم يرفض ذلك، لأن الاستدعاء أعاد <code>Future</code> لا <code>u32</code>.</p>
 </div>
 
-<p>رسالة الرفض من نوع الرسالة التي رأيتها في <a href="variables.html">فصل المتغيّرات</a>: النوعان لا يتطابقان.</p>
+<p>رسالة الرفض من نوع الرسالة التي رأيتها في <a href="variables.html"><a href="variables.html">الفصل الثاني: المتغيّرات والأنواع</a></a>: النوعان لا يتطابقان.</p>
 <p>بعد كلمة expected تجد <code>u32</code>. وبعد كلمة found تجد future. أي أن المترجم انتظر عددًا، ووجد عملًا لم يكتمل.</p>
 
 <div class="predict" data-kind="concept">
@@ -250,7 +250,7 @@ value: 42</div>
   <li><code>Poll::Ready</code>: اكتمل العمل، وهذه قيمته.</li>
   <li><code>Poll::Pending</code>: لم يكتمل بعد. اسألني مرة أخرى لاحقًا.</li>
 </ul>
-<p><code>Poll</code> هنا <code>enum</code> (التعداد): قيمة واحدة من احتمالات معروفة. شرح ذلك في <a href="enums.html">فصل enums</a>.</p>
+<p><code>Poll</code> هنا <code>enum</code> (التعداد): قيمة واحدة من احتمالات معروفة. شرح ذلك في <a href="enums.html"><a href="enums.html">الفصل التاسع: enum، match</a></a>.</p>
 <p>والعلامتان <code>::</code> تصلان اسم الاحتمال باسم الـ <code>enum</code>، كما في <code>Poll::Ready</code>.</p>
 
 <p>لكن السؤال وحده لا يكفي إن كان العمل ينتظر الشبكة. لو سأل المشغّل بلا توقف، لأحرق وقت المعالج.</p>
@@ -435,7 +435,7 @@ fn main() {
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تعيد دالة <code>async</code> خطأً، وكيف يبقى الخطأ قيمة لا انهيارًا.</p>
 
 <p>تحويل نص إلى عدد قد يفشل. النص <code>"42"</code> ينجح، والنص <code>"no"</code> يفشل.</p>
-<p>في <a href="error-handling.html">فصل معالجة الأخطاء</a> جعلت الفشل قيمة من نوع <code>Result</code>، لا توقفًا للبرنامج.</p>
+<p>في <a href="error-handling.html"><a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a></a> جعلت الفشل قيمة من نوع <code>Result</code>، لا توقفًا للبرنامج.</p>
 <p>الدالة <code>async fn</code> تستطيع أن تعيد <code>Result</code> أيضًا. عندها تكون قيمة العمل بعد اكتماله هي <code>Result</code> نفسها.</p>
 
 <p>المشغّل لا يفرّق بين نجاح وخطأ. هو يسأل حتى يكتمل العمل، ثم يعيد ما اكتمل.</p>

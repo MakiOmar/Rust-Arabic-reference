@@ -71,9 +71,9 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج ثلاثة أشياء. الأول: <code>reference</code> (المرجع) من <a href="ownership.html">فصل ownership</a>. هو استعمال قيمة بلا أخذها.</p>
-  <p>الثاني: <code>closure</code> (الدالة المُغلَقة) من <a href="iterators.html">فصل iterators</a>. هي دالة بلا اسم، وقد تحمل قيمًا معها.</p>
-  <p>الثالث: <code>trait</code> (السمة) من <a href="oop.html">فصل OOP</a>، ثم <code>Box</code> من <a href="smart-pointers.html">فصل المؤشّرات الذكية</a>.</p>
+  <p>تحتاج ثلاثة أشياء. الأول: <code>reference</code> (المرجع) من <a href="ownership.html"><a href="ownership.html">الفصل السادس: ownership</a></a>. هو استعمال قيمة بلا أخذها.</p>
+  <p>الثاني: <code>closure</code> (الدالة المُغلَقة) من <a href="iterators.html"><a href="iterators.html">الفصل الثامن عشر: iterators، closures</a></a>. هي دالة بلا اسم، وقد تحمل قيمًا معها.</p>
+  <p>الثالث: <code>trait</code> (السمة) من <a href="oop.html">فصل OOP</a>، ثم <code>Box</code> من <a href="smart-pointers.html"><a href="smart-pointers.html">الفصل العشرين: smart pointers</a></a>.</p>
 </div>
 
 <h2 id="unsafe">القسم 1. ماذا تعني unsafe، وماذا لا تغيّر؟<a class="anchor" href="#unsafe" aria-hidden="true">#</a></h2>
@@ -274,7 +274,7 @@ op 1: 9</div>
   <li><code>apply(double, 5)</code> مرّرت دالة المضاعفة بلا قوسين، ثم العدد 5. طُبع <code>double: 10</code>.</li>
   <li><code>apply(square, 5)</code> مرّرت دالة التربيع. 5 ضرب 5 يساوي 25. طُبع <code>square: 25</code>.</li>
   <li>الـ <code>array</code> (المصفوفة) واسمها <code>operations</code> تحمل دالتين من النوع نفسه. وُضعت فيها <code>double</code> ثم <code>square</code>.</li>
-  <li>الحلقة تمر على الدالتين. <code>enumerate</code> تعطي رقمًا يبدأ من 0 مع كل دالة. شرح العدّ في <a href="iterators.html">فصل iterators</a>.</li>
+  <li>الحلقة تمر على الدالتين. <code>enumerate</code> تعطي رقمًا يبدأ من 0 مع كل دالة. شرح العدّ في <a href="iterators.html"><a href="iterators.html">الفصل الثامن عشر: iterators، closures</a></a>.</li>
   <li><code>operation(3)</code> تستدعي الدالة الحالية على 3. الأولى تطبع 6، والثانية تطبع 9.</li>
 </ol>
 
@@ -532,7 +532,7 @@ fn main() {
   <li><b><code>move</code> تنقل ما تحتاجه الـ <code>closure</code>.</b><span>واستعملها حين تخرج الدالة الصغيرة من مكان ميلادها.</span></li>
 </ol>
 
-<p>في الفصل الأخير تجمع ما تعلّمته في خادم صغير: عمال ينتظرون عملًا، وطلب يصل نصًا، وردّ يُكتب. هذا في <a href="final-project.html">الفصل التالي</a>.</p>
+<p>في ال<a href="final-project.html">الفصل الثامن والعشرين: المشروع الأخير</a>: عمال ينتظرون عملًا، وطلب يصل نصًا، وردّ يُكتب. هذا في <a href="final-project.html">الفصل التالي</a>.</p>
 
 </main>
 <nav class="rail" aria-label="محتويات الصفحة" data-label="محتويات الفصل">

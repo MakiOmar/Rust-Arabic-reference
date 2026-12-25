@@ -70,8 +70,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج من <a href="first-program.html">فصل أول برنامج</a> أن المشروع مجلد فيه <code>Cargo.toml</code>، وأنك تشغّله بـ <code>cargo run</code>.</p>
-  <p>وتحتاج من <a href="functions.html">فصل الدوال</a> كيف تعرّف دالة وتناديها. ومن <a href="structs.html">فصل <code>struct</code></a> شكل النوع، لأن بعض التمارين تضع نوعًا داخل وحدة.</p>
+  <p>تحتاج من <a href="first-program.html"><a href="first-program.html">الفصل الأول: أول برنامج، سطرًا سطرًا</a></a> أن المشروع مجلد فيه <code>Cargo.toml</code>، وأنك تشغّله بـ <code>cargo run</code>.</p>
+  <p>وتحتاج من <a href="functions.html"><a href="functions.html">الفصل الثالث: الدوال والكتل</a></a> كيف تعرّف دالة وتناديها. ومن <a href="structs.html"><a href="structs.html">الفصل الثامن: struct</a></a> شكل النوع، لأن بعض التمارين تضع نوعًا داخل وحدة.</p>
 </div>
 
 <h2 id="why">القسم 1. لماذا تُقسَّم الشيفرة؟<a class="anchor" href="#why" aria-hidden="true">#</a></h2>
@@ -257,7 +257,7 @@ staff = 3</div>
   </details>
   <details>
     <summary>يرفض المترجم البرنامج، لأن الوحدة خاصّة.</summary>
-    <p>نعم. الخطأ من عائلة الخصوصية، ورقمه <code>E0603</code>. الرسالة تقول إن الوحدة خاصّة. وستقرأ رسالة قريبة في الدرس التالي.</p>
+    <p>نعم. الخطأ من عائلة الخصوصية، ورقمه <code>E0603</code>. الرسالة تقول إن الوحدة خاصّة. وستقرأ رسالة قريبة في القسم <a href="#error">4</a> (رسالة الخطأ: وحدة خاصّة).</p>
   </details>
   <details>
     <summary>يعمل البرنامج مع تحذير فقط.</summary>
@@ -325,23 +325,23 @@ For more information about this error, try `rustc --explain E0603`.</div>
 
 <p>حاول أولًا دون أن تفتح الحلول.</p>
 
-<p>التمرين الأول:</p>
-<pre class="snippet"><code>mod a {
+
+<p>التمرين الثالث يعيد كود رسالة الخطأ في القسم <a href="#error">الرابع</a>: وحدة <code>hosting</code> خاصّة، والنداء من <code>main</code>.</p>
+
+<ol class="ladder">
+  <li><b>توقّع</b><span>هل يعمل الكود التالي؟ إن رفضه المترجم، فما الاسم المغلق؟</span>
+    <pre class="snippet"><code>mod a {
     fn f() {}
 }
 fn main() {
     a::f();
 }</code></pre>
-
-<p>التمرين الثالث يعيد كود رسالة الخطأ في القسم <a href="#error">الرابع</a>: وحدة <code>hosting</code> خاصّة، والنداء من <code>main</code>.</p>
-
-<ol class="ladder">
-  <li><b>توقّع</b><span>هل يعمل كود التمرين الأول؟ إن رفضه المترجم، فما الاسم المغلق؟</span></li>
+  </li>
   <li><b>اشرح</b><span>لماذا توجد الخصوصية؟ ما الذي تمنعه لو صار كل اسم ظاهرًا للجميع؟ أجب بجملة من عندك.</span></li>
   <li><b>أصلح</b><span>كود التمرين الثالث بأقل تغيير. لا تغيّر اسم الدالة، ولا مكان النداء.</span></li>
-  <li><b>ابنِ</b><span>ابنِ وحدة <code>store</code>. داخلها وحدة <code>items</code> فيها دالة <code>names</code> تعيد اسمين: <code>pen</code>، <code>book</code>. وفي <code>store</code> دالة <code>count</code> تعيد عدد تلك الأسماء. من <code>main</code> اطبع الأسماء، ثم اطبع العدد.</span></li>
-  <li><b>انقل</b><span>ابنِ وحدة <code>outer</code> داخلها <code>inner</code>. في <code>inner</code> دالة <code>value</code> تعيد 7، ودالة <code>doubled</code> تستدعي دالة خاصّة في الأب بـ <code>super</code> وتعيد ضعفها. أعد تصدير <code>value</code> بـ <code>pub use</code>. اطبع <code>value</code> من المسار القصير، واطبع <code>doubled</code>، ثم اطبع <code>value</code> مرة ثالثة بعد <code>use</code> للوحدة الداخلية.</span></li>
-  <li><b>انقل</b><span>قسّم برنامجًا صغيرًا إلى وحدتين داخل <code>app</code>: وحدة <code>storage</code> فيها نوع <code>Store</code>، ووحدة <code>logic</code> فيها <code>add</code>، <code>count</code>. استورد ما تحتاجه في <code>main</code> بـ <code>use</code>. أضف اسمين، ثم اطبع العدد والأسماء.</span></li>
+  <li><b>ابنِ</b><span>وحدة <code>store</code>. داخلها وحدة <code>items</code> فيها دالة <code>names</code> تعيد اسمين: <code>pen</code>، <code>book</code>. وفي <code>store</code> دالة <code>count</code> تعيد عدد تلك الأسماء. من <code>main</code> اطبع الأسماء، ثم اطبع العدد.</span></li>
+  <li><b>ابنِ</b><span>وحدة <code>outer</code> داخلها <code>inner</code>. في <code>inner</code> دالة <code>value</code> تعيد 7، ودالة <code>doubled</code> تستدعي دالة خاصّة في الأب بـ <code>super</code> وتعيد ضعفها. أعد تصدير <code>value</code> بـ <code>pub use</code>. اطبع <code>value</code> من المسار القصير، واطبع <code>doubled</code>، ثم اطبع <code>value</code> مرة ثالثة بعد <code>use</code> للوحدة الداخلية.</span></li>
+  <li><b>قسّم</b><span>برنامجًا صغيرًا إلى وحدتين داخل <code>app</code>: وحدة <code>storage</code> فيها نوع <code>Store</code>، ووحدة <code>logic</code> فيها <code>add</code>، <code>count</code>. استورد ما تحتاجه في <code>main</code> بـ <code>use</code>. أضف اسمين، ثم اطبع العدد والأسماء.</span></li>
 </ol>
 
 <details class="hint">
@@ -367,7 +367,7 @@ fn main() {
 
 <details data-fwd="Vec, vec!">
   <summary>حل التمرين الرابع: <code>store</code></summary>
-  <p>نوع القائمة هنا <code>Vec</code>. تفصيله في <a href="collections.html">الفصل التالي</a>. المطلوب الآن أن ترى <code>pub</code> والمسار.</p>
+  <p>نوع القائمة هنا <code>Vec</code>. تفصيله في <a href="collections.html">الفصل الحادي عشر: المجموعات</a>. المطلوب الآن أن ترى <code>pub</code> والمسار.</p>
   <figure class="code" id="block-ex9-modules" data-sample="exercises/ex9-modules.rs">
   <div class="code__bar"><span class="code__name">ex9-modules.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod store {
@@ -441,7 +441,7 @@ direct: 7</div>
 
 <details data-fwd="Vec">
   <summary>حل التمرين السادس: <code>storage</code>، <code>logic</code></summary>
-  <p>هنا أيضًا <code>Vec</code>، تفصيله في <a href="collections.html">فصل المجموعات</a>، و <code>borrow</code> (الاستعارة) حين تأخذ الدالة <code>&amp;Store</code> أو <code>&amp;mut Store</code>. تذكّر: <code>borrow</code> تقرأ أو تعدّل دون أن تأخذ المخزن.</p>
+  <p>هنا أيضًا <code>Vec</code>، تفصيله في <a href="collections.html"><a href="collections.html">الفصل الحادي عشر: المجموعات</a></a>، و <code>borrow</code> (الاستعارة) حين تأخذ الدالة <code>&amp;Store</code> أو <code>&amp;mut Store</code>. تذكّر: <code>borrow</code> تقرأ أو تعدّل دون أن تأخذ المخزن.</p>
   <figure class="code" id="block-ex41-crate" data-sample="exercises/ex41-crate.rs">
   <div class="code__bar"><span class="code__name">ex41-crate.rs</span><span class="spacer"></span><button class="code__copy" type="button">نسخ</button></div>
   <pre><code>mod app {
@@ -508,7 +508,7 @@ items: ["first", "second"]</div>
   <li><b>الوحدة الخاصّة توقف البناء.</b><span>الخطأ <code>E0603</code> يسمّي الدرجة المغلقة.</span></li>
 </ol>
 
-<p>في الفصل القادم تحفظ أكثر من قيمة واحدة: قائمة تنمو، ونصًّا يطول، وجدولًا يربط اسمًا بقيمة. <a href="collections.html">الفصل التالي</a>.</p>
+<p>في <a href="collections.html">الفصل الحادي عشر: المجموعات</a> تحفظ أكثر من قيمة واحدة: قائمة تنمو، ونصًّا يطول، وجدولًا يربط اسمًا بقيمة.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="enums.html"><small>السابق</small><strong>enum، match</strong></a>

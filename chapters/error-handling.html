@@ -70,8 +70,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج <code>Option</code> ثم <code>match</code> من <a href="enums.html">فصل enum</a>. وتحتاج <code>expect</code> كما ظهرت في <a href="guessing-game.html">لعبة التخمين</a>.</p>
-  <p>وتحتاج تمرير <code>&amp;mut</code> إلى دالة، كما في <a href="ownership.html">فصل ownership</a>.</p>
+  <p>تحتاج <code>Option</code> ثم <code>match</code> من <a href="enums.html"><a href="enums.html">الفصل التاسع: enum، match</a></a>. وتحتاج <code>expect</code> كما ظهرت في <a href="guessing-game.html">لعبة التخمين</a>.</p>
+  <p>وتحتاج تمرير <code>&amp;mut</code> إلى دالة، كما في <a href="ownership.html"><a href="ownership.html">الفصل السادس: ownership</a></a>.</p>
 </div>
 
 <h2 id="two">القسم 1. نوعان من الخطأ<a class="anchor" href="#two" aria-hidden="true">#</a></h2>
@@ -115,7 +115,7 @@
 <p><b><code>Result</code> قيمة لها حالتان: نجحت العملية، أو فشلت ومعها سبب الفشل.</b></p>
 <p>تخيّلها ظرفًا مغلقًا. تجد فيه الجواب، أو ورقة تقول لماذا غاب الجواب.</p>
 
-<p><code>Result</code> نوع من أنواع <code>enum</code> في <a href="enums.html">فصل enum</a>. لذلك تعمل عليها <code>match</code> كما عملت على <code>Option</code>.</p>
+<p><code>Result</code> نوع من أنواع <code>enum</code> في <a href="enums.html"><a href="enums.html">الفصل التاسع: enum، match</a></a>. لذلك تعمل عليها <code>match</code> كما عملت على <code>Option</code>.</p>
 <p><code>Option</code> تقول إن القيمة وُجدت أو لم توجد. أما <code>Result</code> فتقول إن العمل نجح، أو فشل ولهذا السبب.</p>
 
 <pre class="snippet"><code>fn half(n: i32) -&gt; Result&lt;i32, String&gt; {
@@ -192,7 +192,7 @@ final name = Omar</div>
   <li><code>self</code> هنا تجلب الوحدة <code>io</code>، حتى نكتب <code>io::stdin</code>.</li>
   <li><code>Read</code> اسم قائمة أعمال. بدون جلبها لا يعرف المترجم <code>read_to_string</code>.</li>
 </ol>
-<p>كلمة <code>trait</code> (السمة) تُشرح في <a href="traits.html">فصل trait</a>. هنا يكفي أن <code>Read</code> يجب أن تُجلب.</p>
+<p>كلمة <code>trait</code> (السمة) تُشرح في <a href="traits.html"><a href="traits.html">الفصل الرابع عشر: trait</a></a>. هنا يكفي أن <code>Read</code> يجب أن تُجلب.</p>
 
 <p>ثم الدالة <code>read_name</code>:</p>
 <ol>
@@ -345,7 +345,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
     .map_err(|e| e.to_string())?;</code></pre>
 <ol>
   <li><code>map_err</code> تعمل إن كانت النتيجة <code>Err</code>. عند النجاح تترك القيمة كما هي.</li>
-  <li>الجزء <code>|e|</code> يستقبل الخطأ. هذا شكل دالة بلا اسم، ويُشرح في <a href="iterators.html">فصل iterator</a>.</li>
+  <li>الجزء <code>|e|</code> يستقبل الخطأ. هذا شكل دالة بلا اسم، ويُشرح في <a href="iterators.html"><a href="iterators.html">الفصل الثامن عشر: iterators، closures</a></a>.</li>
   <li><code>to_string</code> تصنع نصًا من رسالة الخطأ، فيصير نوع الخطأ <code>String</code>.</li>
   <li>بعدها تجد <code>?</code> النوع الذي وعد به التوقيع، فتقبله.</li>
 </ol>
@@ -363,7 +363,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
 </div>
 
 <p>قراءة ملف قد يغيب: أعد <code>Result</code>، فقد يُكتب اسم آخر. أما فهرس خارج القائمة، والفهرس مكتوب في الكود، فالتوقف يكشف الغلطة.</p>
-<p>ويمكن قراءة الفهرس بلا توقف بـ <code>get</code> من <a href="collections.html">فصل المجموعات</a>، لأنها تعيد <code>Option</code>.</p>
+<p>ويمكن قراءة الفهرس بلا توقف بـ <code>get</code> من <a href="collections.html"><a href="collections.html">الفصل الحادي عشر: المجموعات</a></a>، لأنها تعيد <code>Option</code>.</p>
 
 <div class="note note--rule">
   <span class="note__label">القاعدة</span>
@@ -532,7 +532,7 @@ bad number: number too large to fit in target type</div>
     <li>النص <code>port=abc</code> فشل عدده، فطبعت <code>is_err</code> القيمة <code>true</code>.</li>
     <li>النص <code>port=99999</code> أكبر من حدّ <code>u16</code>، فطُبعت رسالة التحويل.</li>
   </ol>
-  <p><code>#[derive(Debug)]</code> تسمح بالطباعة بـ <code>{:?}</code>، كما في <a href="structs.html">فصل struct</a>.</p>
+  <p><code>#[derive(Debug)]</code> تسمح بالطباعة بـ <code>{:?}</code>، كما في <a href="structs.html"><a href="structs.html">الفصل الثامن: struct</a></a>.</p>
 </details>
 
 <div class="mastery">

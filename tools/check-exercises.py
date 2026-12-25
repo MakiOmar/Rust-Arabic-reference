@@ -45,7 +45,8 @@ for page in sorted(pages):
     seen = set()
     for m in EX.finditer(text):
         checked += 1
-        label, body = plain(m.group(1)), plain(m.group(2))
+        # both sides lose their diacritics: «ابنِ» and «ابن» are one word
+        label, body = plain(m.group(1)).translate(DIACRITICS), plain(m.group(2))
         words = WORD.findall(body.translate(DIACRITICS))
         if words and words[0] == label:
             problems.append((page.stem, "label and text both start with «%s»" % label, body[:60]))

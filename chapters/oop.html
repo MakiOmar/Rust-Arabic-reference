@@ -71,7 +71,7 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>من <a href="structs.html">فصل الـ struct</a> (الهيكل): النوع يجمع بيانات، والـ <code>method</code> (الدالة التابعة) تعيش في <code>impl</code>. ومن <a href="traits.html">فصل الـ trait</a> (السمة): قائمة أعمال ينفّذها أكثر من نوع.</p>
+  <p>من <a href="structs.html"><a href="structs.html">الفصل الثامن: struct</a></a> (الهيكل): النوع يجمع بيانات، والـ <code>method</code> (الدالة التابعة) تعيش في <code>impl</code>. ومن <a href="traits.html"><a href="traits.html">الفصل الرابع عشر: trait</a></a> (السمة): قائمة أعمال ينفّذها أكثر من نوع.</p>
   <p>ومن <a href="modules.html">فصل الوحدات</a>: <code>pub</code> يفتح الباب، وما دونه يبقى داخل وحدته. ومن <a href="smart-pointers.html">فصل Box</a>: <code>Box</code> يضع قيمة في مكان بحجم معروف.</p>
 </div>
 
@@ -205,7 +205,7 @@ fn main() {
 <p class="learn"><b>ماذا ستتعلّم:</b> لماذا لا تجمع <code>Vec</code> دائرة ومربعًا مباشرة، وكيف يجمعهما شكل واحد وقت التشغيل.</p>
 
 <p>عندك دائرة ومربع. تريد قائمة واحدة تمرّ عليها، وتطبع اسم كل شكل ومساحته.</p>
-<p><code>Vec&lt;Circle&gt;</code> تقبل دوائر فقط. والمربع نوع آخر، فالقائمة ترفضه. النوع الواحد للقائمة كلها شرط تعرفه من فصل المجموعات.</p>
+<p><code>Vec&lt;Circle&gt;</code> تقبل دوائر فقط. والمربع نوع آخر، فالقائمة ترفضه. النوع الواحد للقائمة كلها شرط تعرفه من <a href="collections.html">الفصل الحادي عشر: المجموعات</a>.</p>
 <p>نحتاج عنصرًا يقول: أنا أي قيمة تنفّذ <code>Shape</code>، ولا يهم اسم نوعها الحقيقي هنا.</p>
 
 <p>هذا العنصر اسمه <code>trait object</code> (كائن السمة). <b>هو قيمة يُنظر إليها من خلال الـ <bdi>trait</bdi> فقط، ونوعها الحقيقي يُعرف والبرنامج يعمل.</b></p>
@@ -274,7 +274,7 @@ square: 4.00</div>
 <p>اختيار الدالة وقت التشغيل اسمه <code>dynamic dispatch</code> (اختيار متأخر). <b>النداء لا يُربط بدالة نوع واحد عند الترجمة، بل يُنظر إلى النوع الحقيقي عند الوصول إليه.</b></p>
 <p>القيمة تحمل معها قائمة <code>address</code> لدوال الـ <bdi>trait</bdi>. عند النداء يقرأ البرنامج الـ <code>address</code> المناسب ويستدعيه. لذلك يعمل النداء نفسه على شكلين.</p>
 
-<p><code>&amp;'static str</code> نص يعيش مدة البرنامج كلها. رأيته في <a href="lifetimes.html">فصل lifetime</a>. هنا اسم الشكل مكتوب في الشيفرة، فيصلح هذا العمر.</p>
+<p><code>&amp;'static str</code> نص يعيش مدة البرنامج كلها. رأيته في <a href="lifetimes.html"><a href="lifetimes.html">الفصل الخامس عشر: lifetime</a></a>. هنا اسم الشكل مكتوب في الشيفرة، فيصلح هذا العمر.</p>
 <p>و <code>{:.2}</code> يطلب عددًا عشريًا بخانتين بعد الفاصلة. لذلك ظهرت <code>3.14</code> ثم <code>4.00</code>.</p>
 
 <div class="wrong">
@@ -319,7 +319,7 @@ square: 4.00</div>
 <pre class="snippet"><code>fn show_now&lt;S: Shape&gt;(shape: &amp;S) { /* ... */ }
 fn show_later(shape: &amp;dyn Shape) { /* ... */ }</code></pre>
 
-<p>السطر الأول قيد من <a href="generics.html">فصل الـ generics</a> (التعميم): <code>S</code> نوع واحد في كل استدعاء، ويجب أن ينفّذ <code>Shape</code>.</p>
+<p>السطر الأول قيد من <a href="generics.html"><a href="generics.html">الفصل الثالث عشر: generics</a></a> (التعميم): <code>S</code> نوع واحد في كل استدعاء، ويجب أن ينفّذ <code>Shape</code>.</p>
 <p>المترجم يرى الاستدعاء، فيكتب نسخة من الدالة لذلك النوع. هذا اسمه <code>static dispatch</code> (اختيار مبكر). الاختيار يحدث قبل التشغيل، والنداء مباشر.</p>
 
 <p>السطر الثاني يقبل <code>reference</code> إلى أي قيمة تنفّذ <code>Shape</code>. نسخة واحدة من الدالة في البرنامج. واختيار <code>area</code> يتأخر كما في الدرس السابق.</p>
@@ -448,7 +448,7 @@ published</div>
 </figure>
 
 <ol>
-  <li><code>Draft</code> ثم <code>Review</code> ثم <code>Published</code> أنواع بلا بيانات. وجود النوع نفسه هو الحالة. هذا <code>unit struct</code> (الهيكل الفارغ) من فصل الـ <bdi>struct</bdi>.</li>
+  <li><code>Draft</code> ثم <code>Review</code> ثم <code>Published</code> أنواع بلا بيانات. وجود النوع نفسه هو الحالة. هذا <code>unit struct</code> (الهيكل الفارغ) من <a href="structs.html">الفصل الثامن: struct</a>.</li>
   <li><code>next</code> في المسودة تعيد مراجعة. وفي المراجعة تعيد نشرًا. وفي النشر تعيد النشر نفسه، لذلك بقي السطر الأخير <code>published</code>.</li>
   <li><code>Post::new</code> يبدأ بـ <code>Draft</code>، فطُبع <code>draft</code> أولًا.</li>
   <li><code>advance</code> تستبدل الحالة بنتيجة <code>next</code>. بعد أول نداء طُبع <code>review</code>، وبعد الثاني <code>published</code>.</li>

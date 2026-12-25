@@ -71,8 +71,8 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>من <a href="enums.html">فصل enum</a>: القيمة قد تكون واحدة من عدة حالات، و <code>match</code> تعطي جوابًا لكل حالة. ثم إن <code>Option</code> إمّا <code>Some</code> وإمّا <code>None</code>.</p>
-  <p>من <a href="structs.html">فصل structs</a>: الـ <code>struct</code> يجمع قيم <code>field</code> بأسماء. ومن <a href="variables.html">فصل variables</a>: <code>let</code> تنشئ متغيّرًا.</p>
+  <p>من <a href="enums.html"><a href="enums.html">الفصل التاسع: enum، match</a></a>: القيمة قد تكون واحدة من عدة حالات، و <code>match</code> تعطي جوابًا لكل حالة. ثم إن <code>Option</code> إمّا <code>Some</code> وإمّا <code>None</code>.</p>
+  <p>من <a href="structs.html"><a href="structs.html">الفصل الثامن: struct</a></a>: الـ <code>struct</code> يجمع قيم <code>field</code> بأسماء. ومن <a href="variables.html">فصل variables</a>: <code>let</code> تنشئ متغيّرًا.</p>
 </div>
 
 <h2 id="idea">القسم 1. pattern في كل مكان<a class="anchor" href="#idea" aria-hidden="true">#</a></h2>
@@ -83,7 +83,7 @@
 
 <p>هذا السؤال اسمه <code>pattern</code> (النمط). <b><code>pattern</code> يبيّن شكل القيمة، وقد يعطي أسماء لأجزائها.</b></p>
 <p>تخيّله قالبًا تضعه فوق القيمة. إن وافق الشكل، دخلت الأجزاء في الأسماء التي كتبتها. إن لم يوافق، فشل القالب.</p>
-<p>التشبيه يتوقف هنا: القالب لا ينسخ الورق. وفي البرنامج، بعض القوالب تنقل القيمة، وبعضها يقرأها فقط. هذا يتبع قواعد <a href="ownership.html">فصل ownership</a>.</p>
+<p>التشبيه يتوقف هنا: القالب لا ينسخ الورق. وفي البرنامج، بعض القوالب تنقل القيمة، وبعضها يقرأها فقط. هذا يتبع قواعد <a href="ownership.html"><a href="ownership.html">الفصل السادس: ownership</a></a>.</p>
 
 <p>السطر <code>let x = 5;</code> فيه <code>pattern</code> اسمه <code>x</code>. هذا الاسم يوافق أي قيمة. لذلك ينجح <code>let</code> دائمًا مع اسم وحده.</p>
 <p>والسطر <code>let (a, b) = pair;</code> قالب من جزأين. يفكّ الـ <code>tuple</code> (الصف)، ويسمّي كل جزء. <code>tuple</code> تعني قيمًا مرتّبة في موضع ثابت.</p>
@@ -193,7 +193,7 @@ first: 3</div>
 let Some(n) = maybe; // rejected</code></pre>
 
 <p>يرفض المترجم السطر الثاني. الرسالة تقول إن القالب قابل للرفض، وإن الحالة <code>None</code> غير مغطاة. رقم الخطأ <code>E0005</code>.</p>
-<p>الحل أداة تقبل الفشل: <code>if let</code>، أو <code>match</code> كاملة. <code>if let</code> رأيتها في فصل <bdi>enum</bdi>: تنفّذ الجسم إن وافق الشكل، وتتجاهله إن فشل.</p>
+<p>الحل أداة تقبل الفشل: <code>if let</code>، أو <code>match</code> كاملة. <code>if let</code> رأيتها في <a href="enums.html">الفصل التاسع: enum، match</a>: تنفّذ الجسم إن وافق الشكل، وتتجاهله إن فشل.</p>
 
 <p>هذا برنامج كامل. يحسب مساحة شكل، ويطبع نصف القطر إن كان الشكل دائرة، ثم يضاعف عددًا داخل <code>Some</code>.</p>
 
@@ -254,7 +254,7 @@ value: 14</div>
 <p class="learn"><b>ماذا ستتعلّم:</b> كيف تكرّر العمل حتى يعيد الاستدعاء قيمة فارغة.</p>
 
 <p>عندك قائمة أرقام. تسحب الأعلى، وتطبعه، وتعيد ذلك حتى تفرغ القائمة.</p>
-<p><code>pop</code> تعيد <code>Some</code> ما دام في القائمة عنصر، وتعيد <code>None</code> حين تفرغ. رأيت <code>Vec</code> في فصل collections.</p>
+<p><code>pop</code> تعيد <code>Some</code> ما دام في القائمة عنصر، وتعيد <code>None</code> حين تفرغ. رأيت <code>Vec</code> في <a href="collections.html">الفصل الحادي عشر: المجموعات</a>.</p>
 <p><b><code>while let</code> تكرّر الجسم ما دام القالب يوافق، وتتوقف عند أول فشل.</b></p>
 
 <figure class="code" id="block-122-while-let" data-sample="chapters/122-while-let.rs">

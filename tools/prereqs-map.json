@@ -178,7 +178,7 @@
   "ex5-rectangle": "structs",
   "ex6-inventory": "structs",
   "ex7-traffic": "enums",
-  "ex8-find": "enums",
+  "ex8-find": "collections",
   "ex9-modules": "modules",
   "slice-boundary": "memory"
  }
