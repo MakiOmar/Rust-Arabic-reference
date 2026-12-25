@@ -249,7 +249,7 @@ fn main() {
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ما أكبر مربّع في مخرجات هذا المثال؟ <a class="ref-block" href="#block-180-thread-pool">(انظر الكتلة <code>code/chapters/180-thread-pool.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ما أكبر مربّع في مخرجات هذا المثال؟ <a class="ref-block" href="#block-180-thread-pool">(انظر الكتلة <code>180-thread-pool.rs</code>&#8288;)</a></p>
   <details>
     <summary>3، لأنه أكبر عدد أُرسل.</summary>
     <p>لا. العدد 3 أُرسل إلى عامل ليحسب مربّعه. المربّع هو 3 ضرب 3، أي 9.</p>
@@ -374,7 +374,7 @@ let method = line.split_whitespace().next().unwrap();</code></pre>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا تعيد <code>parse</code> إن وصلها النص <code>GET /hello</code> بلا رقم القواعد؟ <a class="ref-block" href="#block-181-request">(انظر الكتلة <code>code/chapters/181-request.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا تعيد <code>parse</code> إن وصلها النص <code>GET /hello</code> بلا رقم القواعد؟ <a class="ref-block" href="#block-181-request">(انظر الكتلة <code>181-request.rs</code>&#8288;)</a></p>
   <details>
     <summary>طلبًا فيه <code>GET</code> ثم <code>/hello</code>، لأن الكلمتين المهمتين موجودتان.</summary>
     <p>لا. الدالة تطلب كلمة ثالثة تبدأ بـ <code>HTTP/</code>. غيابها يجعل النص ناقصًا.</p>
@@ -491,7 +491,7 @@ body: hello</div>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا يطبع العميل في جسم الرد إن أرسل طلب <code>/hello</code>؟ <a class="ref-block" href="#block-182-server">(انظر الكتلة <code>code/chapters/182-server.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يطبع العميل في جسم الرد إن أرسل طلب <code>/hello</code>؟ <a class="ref-block" href="#block-182-server">(انظر الكتلة <code>182-server.rs</code>&#8288;)</a></p>
   <details>
     <summary><code>home</code>، لأن الخادم يرد بالصفحة الأولى دائمًا.</summary>
     <p>لا. الدالة تنظر إلى أول السطر. طلب <code>/hello</code> يجعل الجسم <code>hello</code>.</p>

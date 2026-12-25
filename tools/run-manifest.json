@@ -98,7 +98,7 @@
 "50-trait-basic": "كيف تعمل الملكية (سارة)\nomar: أول trait\n",
 "51-trait-default": "اقرأ: الـ traits\nملاحظة: لا تنسَ التمرين\n",
 "52-trait-bound": "جديد: تقرير\nعاجل!\nجديد: أول\nجديد: ثانٍ\n",
-"53-trait-bound-largest": "أكبر عدد: 100\nآخر كلمة: تفاح\n",
+"53-trait-bound-largest": "أكبر عدد: 100\nأكبر كلمة ترتيبًا: تفاح\n",
 "60-lifetime-longest": "طويل جدًا\n",
 "61-lifetime-struct": "في البدء كان النص\n",
 "70-test-basic": "\nrunning 2 tests\ntest tests::adds_negatives ... ok\ntest tests::adds_two_numbers ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",

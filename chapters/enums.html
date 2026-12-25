@@ -166,7 +166,7 @@ color 120,40,19</div>
 <p>لأن الاسم <code>Quit</code> قد يوجد في نوع آخر. كتابة <code>Message::Quit</code> تخبر المترجم أي نوع تقصد.</p>
 
 <div class="predict">
-  <p class="q">توقّع: كم يتسع حجم قيمة <code>Message</code> في الذاكرة؟ <a class="ref-block" href="#block-30-enum-basic">(انظر الكتلة <code>code/chapters/30-enum-basic.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: كم يتسع حجم قيمة <code>Message</code> في الذاكرة؟ <a class="ref-block" href="#block-30-enum-basic">(انظر الكتلة <code>30-enum-basic.rs</code>&#8288;)</a></p>
   <details>
     <summary>يتسع لأكبر <code>variant</code> فيه، مع مكان صغير يميّز الشكل الحاضر.</summary>
     <p>نعم. القيمة تحمل شكلًا واحدًا في كل لحظة، لكن النوع يجب أن يتسع لأي شكل قد يأتي. لذلك يُحسب الحجم على أكبرها، لا على مجموعها.</p>
@@ -378,7 +378,7 @@ len = 5</div>
 <p>استخدم <code>if let</code> حين يهمّك شكل واحد، والشكل الآخر لا يحتاج عملًا. وإن احتجت جوابًا مختلفًا لكل شكل، فـ <code>match</code> أوضح، والمترجم يطالبك بها كلها.</p>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو نسيت حالة <code>None</code> في <code>match</code> على نتيجة <code>first_word</code>؟ <a class="ref-block" href="#block-32-option">(انظر الكتلة <code>code/chapters/32-option.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يحدث لو نسيت حالة <code>None</code> في <code>match</code> على نتيجة <code>first_word</code>؟ <a class="ref-block" href="#block-32-option">(انظر الكتلة <code>32-option.rs</code>&#8288;)</a></p>
   <details>
     <summary>يعمل البرنامج، ولا يُطبع شيء في تلك الحالة.</summary>
     <p>لا. لا تترك Rust شكلًا بلا جواب. البرنامج لا يُبنى أصلًا، فلا يصل إلى الطباعة.</p>

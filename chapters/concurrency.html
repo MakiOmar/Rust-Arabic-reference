@@ -170,7 +170,7 @@ answer: 42</div>
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو أزلت <code>join</code> من هذا المثال؟ <a class="ref-block" href="#block-110-thread">(انظر الكتلة <code>code/chapters/110-thread.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يحدث لو أزلت <code>join</code> من هذا المثال؟ <a class="ref-block" href="#block-110-thread">(انظر الكتلة <code>110-thread.rs</code>&#8288;)</a></p>
   <details>
     <summary>قد لا تظهر النتيجة، لأن لا أحد ينتظر الـ thread.</summary>
     <p>نعم. <code>main</code> قد ينتهي بعد <code>waiting</code>، فيُقطع الـ thread قبل أن يعيد 42 إلى <code>main</code>.</p>
@@ -408,7 +408,7 @@ numbers still here: [1, 2, 3, 4]</div>
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: لماذا بقيت <code>numbers</code> قابلة للطباعة بعد الـ <bdi>scope</bdi>؟ <a class="ref-block" href="#block-113-scoped">(انظر الكتلة <code>code/chapters/113-scoped.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: لماذا بقيت <code>numbers</code> قابلة للطباعة بعد الـ <bdi>scope</bdi>؟ <a class="ref-block" href="#block-113-scoped">(انظر الكتلة <code>113-scoped.rs</code>&#8288;)</a></p>
   <details>
     <summary>لأن القائمة نُسخت إلى الـ thread.</summary>
     <p>لا نسخة في هذا البرنامج. الـ thread قرأ القائمة نفسها، ثم انتهى قبل نهاية الـ <bdi>scope</bdi>.</p>

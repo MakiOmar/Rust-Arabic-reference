@@ -207,7 +207,7 @@ fn main() {
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا يحدث عند <code>square_all!(1, "two")</code>؟ <a class="ref-block" href="#block-140-macro-rule">(انظر الكتلة <code>code/chapters/140-macro-rule.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يحدث عند <code>square_all!(1, "two")</code>؟ <a class="ref-block" href="#block-140-macro-rule">(انظر الكتلة <code>140-macro-rule.rs</code>&#8288;)</a></p>
   <details>
     <summary>يعمل، ويطبع نصًا بدل عدد.</summary>
     <p>لا. الشيفرة المكتوبة تضرب <code>"two"</code> في نفسه. النص لا يُضرب هكذا، فالترجمة تقف.</p>
@@ -299,7 +299,7 @@ text hi</div>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: في المثال ذي القاعدتين، أي قاعدة يطابقها <code>describe!(text "hi")</code>؟ <a class="ref-block" href="#block-141-macro-multi">(انظر الكتلة <code>code/chapters/141-macro-multi.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: في المثال ذي القاعدتين، أي قاعدة يطابقها <code>describe!(text "hi")</code>؟ <a class="ref-block" href="#block-141-macro-multi">(انظر الكتلة <code>141-macro-multi.rs</code>&#8288;)</a></p>
   <details>
     <summary>القاعدة الأولى، لأنها تُجرَّب أولًا وتنجح دائمًا.</summary>
     <p>لا. الأولى تنتظر كلمة <code>number</code> في أول النداء. هذا النداء يبدأ بـ <code>text</code>، فلا يطابقها.</p>
@@ -391,7 +391,7 @@ impl Counter {
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا لو ناديت <code>make_counter!(3)</code> بدل <code>make_counter!(Counter)</code>؟ <a class="ref-block" href="#block-142-macro-scope">(انظر الكتلة <code>code/chapters/142-macro-scope.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا لو ناديت <code>make_counter!(3)</code> بدل <code>make_counter!(Counter)</code>؟ <a class="ref-block" href="#block-142-macro-scope">(انظر الكتلة <code>142-macro-scope.rs</code>&#8288;)</a></p>
   <details>
     <summary>يُنشأ نوع اسمه 3.</summary>
     <p>لا. اسم النوع لا يكون عددًا. والقاعدة طلبت <code>ident</code>، والعدد ليس اسمًا.</p>

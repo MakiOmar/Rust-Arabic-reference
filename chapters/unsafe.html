@@ -209,7 +209,7 @@ number: 2</div>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا تحضر النجمة في <code>*pointer</code> داخل هذا المثال؟ <a class="ref-block" href="#block-170-unsafe-raw">(انظر الكتلة <code>code/chapters/170-unsafe-raw.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا تحضر النجمة في <code>*pointer</code> داخل هذا المثال؟ <a class="ref-block" href="#block-170-unsafe-raw">(انظر الكتلة <code>170-unsafe-raw.rs</code>&#8288;)</a></p>
   <details>
     <summary>رقم المكان في الذاكرة.</summary>
     <p>لا. الرقم محفوظ في <code>pointer</code> نفسه. النجمة تذهب إلى ذلك المكان وتحضر القيمة.</p>
@@ -288,7 +288,7 @@ op 1: 9</div>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا يحدث لو كتبت <code>apply(double(5), 5)</code> بدل <code>apply(double, 5)</code>؟ <a class="ref-block" href="#block-171-fn-pointer">(انظر الكتلة <code>code/chapters/171-fn-pointer.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يحدث لو كتبت <code>apply(double(5), 5)</code> بدل <code>apply(double, 5)</code>؟ <a class="ref-block" href="#block-171-fn-pointer">(انظر الكتلة <code>171-fn-pointer.rs</code>&#8288;)</a></p>
   <details>
     <summary>تعمل كما في المثال، وتُطبع 10.</summary>
     <p>لا. <code>double(5)</code> استدعاء. هو يعيد العدد 10، لا الدالة. أما <code>apply</code> فتنتظر دالة في مكانها الأول.</p>
@@ -388,7 +388,7 @@ second: 2</div>
 <p><code>move</code> تلزم حين تخرج الدالة الصغيرة من المكان الذي وُلدت فيه قيمها.</p>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لماذا تحتاج <code>count</code> كلمة <code>mut</code> عند إنشائها؟ <a class="ref-block" href="#block-172-closure-trait">(انظر الكتلة <code>code/chapters/172-closure-trait.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: لماذا تحتاج <code>count</code> كلمة <code>mut</code> عند إنشائها؟ <a class="ref-block" href="#block-172-closure-trait">(انظر الكتلة <code>172-closure-trait.rs</code>&#8288;)</a></p>
   <details>
     <summary>لأن كل <code>closure</code> تحتاج <code>mut</code>، حتى لو كانت تقرأ فقط.</summary>
     <p>لا. <code>add_ten</code> تقرأ خطوتها فقط، واستُدعيت بلا <code>mut</code> على اسمها.</p>

@@ -250,7 +250,7 @@ staff = 3</div>
 <p>بعد هذا السطر، ينادي الخارج <code>outer::value()</code>، ولا يحتاج أن يذكر <code>inner</code>. الدالة ما زالت مكتوبة في الداخل. أما <code>pub use</code> فقد أعاد تصدير اسمها إلى مستوى الأب. سترى هذا في تمرين لاحق.</p>
 
 <div class="predict">
-  <p class="q">توقّع: لو نسيت <code>pub</code> على وحدة <code>staff</code> وحدها، ماذا يحدث؟ <a class="ref-block" href="#block-06-paths">(انظر الكتلة <code>code/chapters/06-paths.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: لو نسيت <code>pub</code> على وحدة <code>staff</code> وحدها، ماذا يحدث؟ <a class="ref-block" href="#block-06-paths">(انظر الكتلة <code>06-paths.rs</code>&#8288;)</a></p>
   <details>
     <summary>يعمل البرنامج، لأن الدالة داخلها معلنة <code>pub</code>.</summary>
     <p>لا. المسار يقف عند أول باب مغلق. إن كانت <code>staff</code> خاصّة، فلن يصل <code>main</code> إلى <code>count</code>، حتى لو كانت <code>count</code> عامة.</p>

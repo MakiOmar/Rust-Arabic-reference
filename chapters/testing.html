@@ -170,7 +170,7 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: كم اختبارًا يشغّل الملف في <a class="ref-block" href="#block-70-test-basic">(انظر الكتلة <code>code/tests/70-test-basic.rs</code>&#8288;)</a>، ولماذا هذا العدد؟</p>
+  <p class="q">توقّع: كم اختبارًا يشغّل الملف في <a class="ref-block" href="#block-70-test-basic">(انظر الكتلة <code>70-test-basic.rs</code>&#8288;)</a>، ولماذا هذا العدد؟</p>
   <details>
     <summary>اختبار واحد، لأن الدالة <code>add</code> واحدة.</summary>
     <p>لا. عدد الاختبارات هو عدد الدوال التي فوقها <code>#[test]</code>، لا عدد الدوال التي نفحصها.</p>
@@ -216,7 +216,7 @@ assert_eq!(add(2, 3), 5);</code></pre>
 <p>في الملف الأول استُخدم <code>assert_eq!</code> في الاختبارين، فيظهر الرقمان إن فشل أحدهما.</p>
 
 <div class="predict" data-kind="concept" data-value="none">
-  <p class="q">الملف المعروض يتوقع أن <code>add(2, 3)</code> تساوي 5، فينجح. توقّع: ماذا يحدث لو صار المتوقع 6؟ <a class="ref-block" href="#block-70-test-basic">(انظر الكتلة <code>code/tests/70-test-basic.rs</code>&#8288;)</a></p>
+  <p class="q">الملف المعروض يتوقع أن <code>add(2, 3)</code> تساوي 5، فينجح. توقّع: ماذا يحدث لو صار المتوقع 6؟ <a class="ref-block" href="#block-70-test-basic">(انظر الكتلة <code>70-test-basic.rs</code>&#8288;)</a></p>
   <details>
     <summary>يفشل، ويعرض القيمة التي جاءت والقيمة المتوقّعة.</summary>
     <p>نعم. الدالة تعيد 5، والاختبار طلب 6. <code>assert_eq!</code> يعرض الرقمين، فتعرف أين الخلاف.</p>

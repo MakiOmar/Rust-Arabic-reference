@@ -173,7 +173,7 @@ fn main() {
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا يحدث لو نفّذت <code>Store</code> لـ <code>Names</code> مرتين، بـ <code>Item = String</code> ثم <code>Item = i32</code>؟ <a class="ref-block" href="#block-130-assoc-type">(انظر الكتلة <code>code/chapters/130-assoc-type.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يحدث لو نفّذت <code>Store</code> لـ <code>Names</code> مرتين، بـ <code>Item = String</code> ثم <code>Item = i32</code>؟ <a class="ref-block" href="#block-130-assoc-type">(انظر الكتلة <code>130-assoc-type.rs</code>&#8288;)</a></p>
   <details>
     <summary>يعمل، وتصير نسختان من الـ <bdi>trait</bdi>.</summary>
     <p>لا. النسختان تحتاجان معامل نوع. هنا الخانة مربوطة بالتنفيذ، والتنفيذ واحد.</p>
@@ -274,7 +274,7 @@ println!("{:?}", a); // needs Copy, or a is gone</code></pre>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لماذا بقي <code>a</code> صالحًا بعد <code>a + b</code>؟ <a class="ref-block" href="#block-131-operator">(انظر الكتلة <code>code/chapters/131-operator.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: لماذا بقي <code>a</code> صالحًا بعد <code>a + b</code>؟ <a class="ref-block" href="#block-131-operator">(انظر الكتلة <code>131-operator.rs</code>&#8288;)</a></p>
   <details>
     <summary>لأن الجمع لا يأخذ الطرفين أبدًا.</summary>
     <p>لا. <code>add</code> هنا تأخذ <code>self</code> بالقيمة. في نوع بلا <code>Copy</code> ينتقل الطرف الأيسر.</p>
@@ -374,7 +374,7 @@ fn main() {
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لماذا يعمل <code>{self}</code> داخل <code>label</code>؟ <a class="ref-block" href="#block-133-supertrait">(انظر الكتلة <code>code/chapters/133-supertrait.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: لماذا يعمل <code>{self}</code> داخل <code>label</code>؟ <a class="ref-block" href="#block-133-supertrait">(انظر الكتلة <code>133-supertrait.rs</code>&#8288;)</a></p>
   <details>
     <summary>لأن كل نوع يعرف الطباعة بـ <code>{}</code>.</summary>
     <p>لا. نوعك لا يعرف <code>{}</code> حتى ينفّذ <code>Display</code>. لذلك كُتب التنفيذ لـ <code>User</code>.</p>
@@ -455,7 +455,7 @@ fn main() {
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: لماذا قُبل التنفيذ على <code>Wrapper</code> ورُفض على <code>Vec&lt;String&gt;</code>؟ <a class="ref-block" href="#block-132-newtype">(انظر الكتلة <code>code/chapters/132-newtype.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: لماذا قُبل التنفيذ على <code>Wrapper</code> ورُفض على <code>Vec&lt;String&gt;</code>؟ <a class="ref-block" href="#block-132-newtype">(انظر الكتلة <code>132-newtype.rs</code>&#8288;)</a></p>
   <details>
     <summary>لأن اسم <code>Wrapper</code> أقصر.</summary>
     <p>لا. القاعدة تنظر إلى صاحب الـ <bdi>trait</bdi> وصاحب النوع، لا إلى طول الاسم.</p>

@@ -13,5 +13,5 @@ fn main() {
     println!("أكبر عدد: {}", largest(&numbers));
 
     let words = vec![String::from("برتقال"), String::from("تفاح")];
-    println!("آخر كلمة: {}", largest(&words));
+    println!("أكبر كلمة ترتيبًا: {}", largest(&words));
 }

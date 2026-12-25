@@ -199,7 +199,7 @@ total: 3
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يحدث لو حذفت <code>Box</code> من تعريف <code>List</code>؟ <a class="ref-block" href="#block-100-box">(انظر الكتلة <code>code/chapters/100-box.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يحدث لو حذفت <code>Box</code> من تعريف <code>List</code>؟ <a class="ref-block" href="#block-100-box">(انظر الكتلة <code>100-box.rs</code>&#8288;)</a></p>
   <details>
     <summary>يعمل البرنامج، ويكون الحجم أصغر.</summary>
     <p>الحجم لا يصغر. الـ <code>variant</code> المسماة <code>Item</code> كانت ستحتوي <code>List</code> كاملة، وتلك تحتوي <code>List</code> أخرى بلا حدّ.</p>
@@ -508,7 +508,7 @@ fn main() {
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: ماذا يصير العدد لو حرّرت <code>a</code> بعد آخر طباعة في هذا البرنامج؟ <a class="ref-block" href="#block-104-rc">(انظر الكتلة <code>code/chapters/104-rc.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يصير العدد لو حرّرت <code>a</code> بعد آخر طباعة في هذا البرنامج؟ <a class="ref-block" href="#block-104-rc">(انظر الكتلة <code>104-rc.rs</code>&#8288;)</a></p>
   <details>
     <summary>يبقى 3، لأن النص لم يتغيّر.</summary>
     <p>العدد لا يتبع شكل النص. هو يتبع من بقي من <code>owner</code>. وتحرير <code>a</code> ينقص واحدًا.</p>
@@ -730,7 +730,7 @@ child sees parent</div>
 </div>
 
 <div class="predict">
-  <p class="q">توقّع: كم يصير العدّاد في الطرفين لو صار الرابطان <code>Rc</code> بدل <code>Weak</code>؟ <a class="ref-block" href="#block-107-weak">(انظر الكتلة <code>code/chapters/107-weak.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: كم يصير العدّاد في الطرفين لو صار الرابطان <code>Rc</code> بدل <code>Weak</code>؟ <a class="ref-block" href="#block-107-weak">(انظر الكتلة <code>107-weak.rs</code>&#8288;)</a></p>
   <details>
     <summary>يبقى 1، لأن الرابط لا يُحسب.</summary>
     <p>هذا يصحّ لـ <code>Weak</code> فقط. كل <code>Rc</code> جديد يُحسب <code>owner</code>، فيزيد العدد.</p>

@@ -223,7 +223,7 @@ value: 42</div>
 <p>بعد كلمة expected تجد <code>u32</code>. وبعد كلمة found تجد future. أي أن المترجم انتظر عددًا، ووجد عملًا لم يكتمل.</p>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا يُطبع أولًا في هذا المثال، وهل يُحسب 42 قبل ذلك السطر؟ <a class="ref-block" href="#block-160-async-first">(انظر الكتلة <code>code/chapters/160-async-first.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يُطبع أولًا في هذا المثال، وهل يُحسب 42 قبل ذلك السطر؟ <a class="ref-block" href="#block-160-async-first">(انظر الكتلة <code>160-async-first.rs</code>&#8288;)</a></p>
   <details>
     <summary>يُطبع 42 أولًا، لأن الضرب يحدث عند الاستدعاء.</summary>
     <p>لا. الاستدعاء جهّز العمل فقط. سطر الإنشاء يُطبع قبل أن تظهر 42.</p>
@@ -360,7 +360,7 @@ fn main() {
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: من يسأل العمل في مثال <code>double</code>، ومتى تظهر 42؟ <a class="ref-block" href="#block-160-async-first">(انظر الكتلة <code>code/chapters/160-async-first.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: من يسأل العمل في مثال <code>double</code>، ومتى تظهر 42؟ <a class="ref-block" href="#block-160-async-first">(انظر الكتلة <code>160-async-first.rs</code>&#8288;)</a></p>
   <details>
     <summary>الدالة <code>double</code> تحسب 42 قبل أن يعود الاستدعاء.</summary>
     <p>لا. الاستدعاء جهّز العمل فقط. الحساب ينتظر من يسأل.</p>
@@ -416,7 +416,7 @@ fn main() {
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: داخل <code>report</code>، متى يبدأ <code>fetch(2)</code>؟ <a class="ref-block" href="#block-161-async-await">(انظر الكتلة <code>code/chapters/161-async-await.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: داخل <code>report</code>، متى يبدأ <code>fetch(2)</code>؟ <a class="ref-block" href="#block-161-async-await">(انظر الكتلة <code>161-async-await.rs</code>&#8288;)</a></p>
   <details>
     <summary>يبدأ مع <code>fetch(1)</code> في اللحظة نفسها.</summary>
     <p>لا. السطر الثاني فيه <code>.await</code> بعد أن انتهى السطر الأول. الانتظار هنا بالترتيب.</p>
@@ -503,7 +503,7 @@ Err("empty")</div>
 </div>
 
 <div class="predict" data-kind="concept">
-  <p class="q">توقّع: ماذا يحدث للبرنامج حين تعيد <code>first_number</code> خطأً؟ <a class="ref-block" href="#block-ex23-async-result">(انظر الكتلة <code>code/exercises/ex23-async-result.rs</code>&#8288;)</a></p>
+  <p class="q">توقّع: ماذا يحدث للبرنامج حين تعيد <code>first_number</code> خطأً؟ <a class="ref-block" href="#block-ex23-async-result">(انظر الكتلة <code>ex23-async-result.rs</code>&#8288;)</a></p>
   <details>
     <summary>يتوقف البرنامج، لأن الخطأ داخل <code>async</code> انهيار.</summary>
     <p>لا. الخطأ قيمة. المشغّل يعيدها، و <code>println!</code> تطبعها، ثم ينتقل النداء التالي.</p>
