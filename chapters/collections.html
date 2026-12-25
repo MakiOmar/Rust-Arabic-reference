@@ -310,7 +310,7 @@ Omar: 90
 Sara: 85</div>
 </figure>
 
-<p>الكتابة <code>HashMap&lt;String, u32&gt;</code> تعني: المفتاح <code>String</code>، والقيمة <code>u32</code>. القوسان <code>&lt; &gt;</code> هنا يحدّدان النوعين. شرحهما العام في فصل قادم.</p>
+<p>الكتابة <code>HashMap&lt;String, u32&gt;</code> تعني: المفتاح <code>String</code>، والقيمة <code>u32</code>. القوسان <code>&lt; &gt;</code> هنا يحدّدان النوعين. شرحهما العام في <a href="generics.html">الفصل الثالث عشر: generics</a>.</p>
 
 <ol>
   <li>أنشأنا جدولًا فارغًا، وكتبنا <code>mut</code> لأننا سنضيف.</li>
@@ -409,9 +409,9 @@ For more information about this error, try `rustc --explain E0502`.</div>
   <li><b>توقّع</b><span>ماذا يطبع هذا السطر؟ <code>let v = vec![1, 2];</code> ثم <code>println!("{:?}", v.get(2));</code></span></li>
   <li><b>اشرح</b><span>لماذا تعيد <code>get</code> قيمة من نوع <code>Option</code>، بينما <code>v[0]</code> تعطي العدد مباشرة؟ أجب بجملة من عندك.</span></li>
   <li><b>أصلح</b><span>كود رسالة الخطأ في القسم <a href="#error">الرابع</a> بأقل تغيير، حتى يُطبع العدد الأول ثم تُضاف القيمة 4. لا تحذف الطباعة.</span></li>
-  <li><b>ابنِ</b><span>ابدأ من النص <code>a b a c a</code>. احفظ في <code>HashMap</code> عدد مرات كل كلمة. زد العدد بـ <code>entry</code>. ثم رتّب الأزواج واطبعها. بعد ذلك خذ النص <code>  alpha beta  </code>. اطبعه بعد حذف فراغ الطرفين. ثم اطبع أجزاءه، وحروفه الكبيرة. واطبع هل يحتوي <code>beta</code>. ثم اطبعه بعد تبديل <code>beta</code> بـ <code>gamma</code>.</span></li>
-  <li><b>انقل</b><span>ابدأ من <code>String</code> فيها <code>alpha</code>. أضف <code> beta</code> ثم <code>!</code>. اطبع النص، وعدد حروفه، وعدد بايتاته، وأول حرف. ثم اقسمه عند الفراغ، واطبع الأجزاء، والنص بحروف كبيرة، والعدد 42 بعد تحويله وزيادة 1، والأجزاء موصولة بشرطة.</span></li>
-  <li><b>انقل</b><span>أعد تمرين العدّ: لكل كلمة في جملة قصيرة، زد عدّادها في <code>HashMap</code> بـ <code>entry</code>. اطبع النتيجة بعد الترتيب حتى لا يعتمد الخرج على ترتيب الجدول.</span></li>
+  <li><b>ابنِ</b><span>عدّادًا يبدأ من النص <code>a b a c a</code>. احفظ في <code>HashMap</code> عدد مرات كل كلمة. زد العدد بـ <code>entry</code>. ثم رتّب الأزواج واطبعها. بعد ذلك خذ النص <code>  alpha beta  </code>. اطبعه بعد حذف فراغ الطرفين. ثم اطبع أجزاءه، وحروفه الكبيرة. واطبع هل يحتوي <code>beta</code>. ثم اطبعه بعد تبديل <code>beta</code> بـ <code>gamma</code>.</span></li>
+  <li><b>اكتب</b><span>برنامجًا يبدأ من <code>String</code> فيها <code>alpha</code>. أضف <code> beta</code> ثم <code>!</code>. اطبع النص، وعدد حروفه، وعدد بايتاته، وأول حرف. ثم اقسمه عند الفراغ، واطبع الأجزاء، والنص بحروف كبيرة، والعدد 42 بعد تحويله وزيادة 1، والأجزاء موصولة بشرطة.</span></li>
+  <li><b>أعد</b><span>تمرين العدّ: لكل كلمة في جملة قصيرة، زد عدّادها في <code>HashMap</code> بـ <code>entry</code>. اطبع النتيجة بعد الترتيب حتى لا يعتمد الخرج على ترتيب الجدول.</span></li>
 </ol>
 
 <details class="hint">
@@ -558,7 +558,7 @@ joined: alpha-beta!</div>
   <li><b>لا تعدّل المجموعة وأنت تمسك عنصرًا منها.</b><span>هذا الخطأ <code>E0502</code>. أنهِ القراءة أولًا.</span></li>
 </ol>
 
-<p>في الفصل القادم تتعامل مع الفشل كقيمة: الدالة تقول نجحت أو تشرح الخطأ، بدل أن يتوقّف البرنامج فجأة. <a href="error-handling.html">الفصل التالي</a>.</p>
+<p>في <a href="error-handling.html">الفصل الثاني عشر: معالجة الأخطاء</a> تتعامل مع الفشل كقيمة: الدالة تقول نجحت أو تشرح الخطأ، بدل أن يتوقّف البرنامج فجأة.</p>
 
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="modules.html"><small>السابق</small><strong>الحزم والوحدات</strong></a>
