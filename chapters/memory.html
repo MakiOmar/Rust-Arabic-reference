@@ -439,6 +439,18 @@ println!("first = {}", &amp;s[..1]);</code></pre>
   <p>وإعادة <code>&amp;s[..i]</code> تربط الناتج بالنص الأصلي، فلا نسخ، ويبقى المترجم قادرًا على منع تعديل النص ما دام الـ <code>slice</code> مستخدمًا.</p>
 </details>
 
+<h2 id="summary">القسم 5. خلاصة الفصل<a class="anchor" href="#summary" aria-hidden="true">#</a></h2>
+<p class="learn"><b>ماذا ستتعلّم:</b> جمل قصيرة تحمل الفصل كله.</p>
+
+<ol class="rules">
+  <li><b>حجم القيمة يُحسب من نوعها قبل التشغيل.</b><span>لهذا يعرف المترجم كم بايتًا يحجز، ويعرف موضع كل جزء.</span></li>
+  <li><b><code>String</code> ثلاثة أجزاء: <code>address</code> (العنوان)، والطول، والسعة.</b><span>والحروف نفسها على الـ <bdi>heap</bdi>، فالنص في مكانين.</span></li>
+  <li><b>الـ <bdi>slice</bdi> إشارة إلى جزء من نص، بلا نسخ.</b><span>تكتب <code>&amp;s[..i]</code>، فتشير إلى الحروف نفسها ولا تنسخها.</span></li>
+  <li><b>الفهرس بايت، لا حرف.</b><span>القطع يقع على حدّ حرف صالح، وإلا رفض المترجم.</span></li>
+</ol>
+
+<p>في <a href="structs.html">الفصل الثامن: struct</a> تجمع عدة قيم في نوع واحد، اسمه <code>struct</code>، فتصير القيم التي مرّت هنا كلها في يدك.</p>
+
 <nav class="pager" aria-label="التنقل بين الصفحات">
   <a href="ownership.html"><small>السابق</small><strong>ownership: من يملك البيانات</strong></a>
   <a href="structs.html"><small>التالي</small><strong>struct: بيانات لها اسم واحد</strong></a>
@@ -452,6 +464,7 @@ println!("first = {}", &amp;s[..1]);</code></pre>
     <li><a href="#string"><span class="rail__n">2.</span><span class="rail__t">لماذا حروف String في مكانين؟</span></a></li>
     <li><a href="#slices"><span class="rail__n">3.</span><span class="rail__t">كيف تقرأ جزءًا من نص دون نسخه</span></a></li>
     <li><a href="#exercises"><span class="rail__n">4.</span><span class="rail__t">تمارين على سلّم واحد</span></a></li>
+    <li><a href="#summary"><span class="rail__n">5.</span><span class="rail__t">خلاصة الفصل</span></a></li>
   </ol>
 </nav>
 </div>

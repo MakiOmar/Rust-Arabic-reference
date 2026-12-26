@@ -47,7 +47,11 @@ checked = 0
 for page in sorted(pages):
     text = page.read_text(encoding="utf-8")
     seen = set()
-    for m in EX.finditer(text):
+    # only the ladder's items are exercises: the chapter summary uses the same
+    # <li><b>…</b><span>… shape, and counting those inflated the total
+    ladder = re.search(r'(?is)<ol class="ladder">(.*?)</ol>', text)
+    scope = ladder.group(1) if ladder else ""
+    for m in EX.finditer(scope):
         checked += 1
         # both sides lose their diacritics: «ابنِ» and «ابن» are one word
         label, body = plain(m.group(1)).translate(DIACRITICS), plain(m.group(2))

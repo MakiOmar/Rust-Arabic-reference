@@ -57,6 +57,17 @@ NAMES |= {"الوحدات", "التزامن", "الأنواع", "الملكية"
 for _page in (ROOT / "chapters").glob("*.html"):
     NAMES.add(_page.stem.replace("-", " "))
 
+# A link to a chapter is not proof that the reader sees a number: three
+# hand-written ones read «فصل التحكم في المسار», «فصل الـ match» and «فصل
+# المؤشرات». Any link whose text starts with «فصل» must carry the number.
+ORDINALS = ("صفر|الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر"
+            "|الحادي عشر|الثاني عشر|الثالث عشر|الرابع عشر|الخامس عشر|السادس عشر"
+            "|السابع عشر|الثامن عشر|التاسع عشر|العشرين|الحادي والعشرين|الثاني والعشرين"
+            "|الثالث والعشرين|الرابع والعشرين|الخامس والعشرين|السادس والعشرين"
+            "|السابع والعشرين|الثامن والعشرين|التاسع والعشرين")
+NUMBERED = re.compile(r"^الفصل\s+(" + ORDINALS + r")\s*:")
+LINKLABEL = re.compile(r'<a\b[^>]*>(.*?)</a>', re.S)
+
 MENTION = re.compile(r"فصل\s+([^<،.:؛]{2,30})")
 LINK = re.compile(r"<a\b[^>]*>.*?</a>", re.S)
 
@@ -72,6 +83,12 @@ for page in sorted(pages):
     body = main.group(0) if main else text
     body = re.sub(r"(?is)<(pre|code)\b.*?</\1>", " ", body)
     linked_spans = [m.span() for m in LINK.finditer(body)]
+    for lm in LINKLABEL.finditer(body):
+        label = html.unescape(re.sub(r"<[^>]+>", "", lm.group(1))).strip()
+        if label.startswith("فصل") and not NUMBERED.match(label):
+            findings.append((page.stem, label, "a link names a chapter without its number"))
+            problems.append((page.stem, label, "a chapter link carries no number"))
+
     plain = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body)))
     for m in MENTION.finditer(plain):
         name = m.group(1).strip()

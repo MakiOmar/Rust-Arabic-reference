@@ -70,7 +70,7 @@
 
 <div class="note">
   <span class="note__label">قبل أن تبدأ</span>
-  <p>تحتاج <code>Option</code> ثم <code>match</code> من <a href="enums.html">الفصل التاسع: enum، match</a>. وتحتاج <code>expect</code> كما ظهرت في <a href="guessing-game.html">لعبة التخمين</a>.</p>
+  <p>تحتاج <code>Option</code> ثم <code>match</code> من <a href="enums.html">الفصل التاسع: enum، match</a>. وتحتاج <code>expect</code> كما ظهرت في <a href="guessing-game.html">الفصل الخامس: لعبة التخمين</a>.</p>
   <p>وتحتاج تمرير <code>&amp;mut</code> إلى دالة، كما في <a href="ownership.html">الفصل السادس: ownership</a>.</p>
 </div>
 
@@ -84,7 +84,7 @@
 <p><b>النوع الأول اسمه <code>panic</code> (الانهيار): يعلن البرنامج أنه لا يستطيع الإكمال، ثم يتوقف.</b></p>
 <p><b>والنوع الثاني قيمة تعود من الدالة: نجاح أو فشل.</b> اسم هذه القيمة <code>Result</code>، وشرحها في القسم <a href="#result">2</a> (Result: نجاح أو خطأ).</p>
 
-<p>في <a href="guessing-game.html">لعبة التخمين</a> استخدمنا <code>expect</code>. إن فشل تحويل النص إلى عدد، توقف البرنامج بعد رسالة.</p>
+<p>في <a href="guessing-game.html">الفصل الخامس: لعبة التخمين</a> استخدمنا <code>expect</code>. إن فشل تحويل النص إلى عدد، توقف البرنامج بعد رسالة.</p>
 <p>كان ذلك مؤقتًا. <code>expect</code> تعلن التوقف، ولا تترك لمن نادى الدالة فرصة ليصلح الأمر.</p>
 
 <div class="note note--rule">
@@ -370,7 +370,7 @@ For more information about this error, try `rustc --explain E0277`.</div>
   <p>أعد الخطأ حين يكون لمن ناداك قرار. وأعلن التوقف حين يكون الاستمرار نفسه غير صحيح.</p>
 </div>
 
-<p>في لعبة التخمين كان <code>expect</code> مقبولًا لأن الفصل يعلّم القراءة فقط. إن استعمل اللعبة شخص آخر، فأعد السؤال بدل إيقافها.</p>
+<p>في <a href="guessing-game.html">الفصل الخامس: لعبة التخمين</a> كان <code>expect</code> مقبولًا لأن الفصل يعلّم القراءة فقط. إن استعمل اللعبة شخص آخر، فأعد السؤال بدل إيقافها.</p>
 
 <div class="predict" data-kind="concept">
   <p class="q">توقّع: دالة تحوّل نص المستخدم إلى عدد. قد يكتب حروفًا. ماذا تعيد الدالة؟</p>
