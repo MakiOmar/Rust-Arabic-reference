@@ -543,15 +543,13 @@ Err("empty")</div>
 <ol class="ladder">
   <li><b>توقّع</b><span>ما نوع القيمة التي يعيدها <code>work()</code> إن كان التوقيع <code>async fn work() -&gt; u32</code>؟</span></li>
   <li><b>اشرح</b><span>لماذا يحتاج السؤال عن الاكتمال تثبيت المكان، ولا تحتاج الدالة العادية هذا التثبيت؟</span></li>
-  <li><b>أصلح</b><span>الشيفرة تحت هذا السلّم تكتب <code>.await</code> داخل <code>main</code>. أصلحها حتى تُطبع 7.</span>
-    <p>التمرين الثالث، بشيفرته المرفوضة:</p>
-    
+  <li><b>أصلح</b><span>هذه الشيفرة تكتب <code>.await</code> داخل <code>main</code>. غيّرها حتى تُطبع 7.</span>
     <pre class="snippet"><code>async fn work() -&gt; u32 { 7 }
-    
-    fn main() {
-        let value = work().await;
-        println!("{value}");
-    }</code></pre>
+
+fn main() {
+    let value = work().await;
+    println!("{value}");
+}</code></pre>
   </li>
   <li><b>عدّل</b><span>اجعل <code>report</code> تطبع كل نتيجة قبل أن تبدأ الانتظار التالي. اطبع <code>item 1</code> ثم <code>item 2</code> ثم <code>42</code>، ثم السطر المجموع.</span></li>
   <li><b>ابنِ</b><span>اكتب دالة <code>async</code> اسمها <code>total</code> تجمع قائمة أعداد. شغّلها على 3 ثم 4 ثم 5، واطبع <code>total: 12</code>.</span></li>

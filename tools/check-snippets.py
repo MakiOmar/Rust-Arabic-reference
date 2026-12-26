@@ -21,7 +21,13 @@ if not pages:
 problems = []
 for page in pages:
     text = page.read_text(encoding="utf-8")
-    for m in re.finditer(r'<ol class="ladder">.*?</ol>', text, re.S):
+    for m in re.finditer(r'<ol class="ladder">(.*?)</ol>', text, re.S):
+        # a snippet can also sit between two items, inside the list itself
+        inner = m.group(1)
+        stripped = re.sub(r"<li\b.*?</li>", " ", inner, flags=re.S)
+        for s in re.finditer(r'<pre class="snippet">', stripped):
+            problems.append((page.stem + " (between items)",
+                             stripped[s.start():s.start() + 120]))
         tail = text[m.end():]
         # the ladder is followed by hints and solutions; a snippet that appears
         # before the first <details> belongs to an item and was left outside it

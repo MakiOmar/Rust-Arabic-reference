@@ -46,6 +46,13 @@ for page in pages:
         NAMES.add(head)
 NAMES |= {"ownership", "struct", "enum", "cargo", "traits", "lifetimes", "generics",
           "iterators", "modules", "collections", "concurrency", "macros", "async"}
+# The short forms the prose actually used. Each one was found in a live mention
+# («فصل الوحدات» for «الحزم والوحدات», «فصل التزامن» for concurrency, «فصل الأنواع»
+# for «المتغيّرات والأنواع»), not guessed — a list of plausible synonyms would
+# flag good prose, and a guard that fails on good prose is worse than none.
+NAMES |= {"الوحدات", "التزامن", "الأنواع", "الملكية", "التعداد", "السمات",
+          "الدوال", "الذاكرة", "الاختبارات", "المجموعات"}
+
 # Every slug, with its hyphens read as spaces: «control flow», «advanced traits».
 for _page in (ROOT / "chapters").glob("*.html"):
     NAMES.add(_page.stem.replace("-", " "))

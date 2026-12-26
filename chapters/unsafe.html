@@ -73,7 +73,7 @@
   <span class="note__label">قبل أن تبدأ</span>
   <p>تحتاج ثلاثة أشياء. الأول: <code>reference</code> (المرجع) من <a href="ownership.html">الفصل السادس: ownership</a>. هو استعمال قيمة بلا أخذها.</p>
   <p>الثاني: <code>closure</code> (الدالة المُغلَقة) من <a href="iterators.html">الفصل الثامن عشر: iterators، closures</a>. هي دالة بلا اسم، وقد تحمل قيمًا معها.</p>
-  <p>الثالث: <code>trait</code> (السمة) من <a href="oop.html">فصل OOP</a>، ثم <code>Box</code> من <a href="smart-pointers.html">الفصل العشرين: smart pointers</a>.</p>
+  <p>الثالث: <code>trait</code> (السمة) من <a href="oop.html">الفصل الخامس والعشرين: OOP في Rust</a>، ثم <code>Box</code> من <a href="smart-pointers.html">الفصل العشرين: smart pointers</a>.</p>
 </div>
 
 <h2 id="unsafe">القسم 1. ماذا تعني unsafe، وماذا لا تغيّر؟<a class="anchor" href="#unsafe" aria-hidden="true">#</a></h2>
@@ -321,7 +321,7 @@ op 1: 9</div>
 <p>جسمها <code>f(f(n))</code>: طبّق الدالة على <code>n</code>، ثم طبّقها مرة ثانية على الناتج.</p>
 
 <p>إعادة <code>closure</code> من دالة أصعب من استدعائها. كل <code>closure</code> لها نوع خاص، حتى لو تشابه الجسم.</p>
-<p>لذلك لا يكفي أن تقول: سأعيد دالة. تحتاج أن تخفي النوع الخاص. أحد الطريقين <code>Box&lt;dyn Fn(...)&gt;</code>، وقد رأيته في <a href="oop.html">فصل OOP</a>.</p>
+<p>لذلك لا يكفي أن تقول: سأعيد دالة. تحتاج أن تخفي النوع الخاص. أحد الطريقين <code>Box&lt;dyn Fn(...)&gt;</code>، وقد رأيته في <a href="oop.html">الفصل الخامس والعشرين: OOP في Rust</a>.</p>
 <p>الطريق الآخر <code>impl Fn(...)</code>: أعد نوعًا يحقّق هذا الشرط، بلا أن تكتب اسمه الخاص.</p>
 <p><code>Box</code> هنا يضع القيمة في مكان ثابت الحجم، لأن حجم الـ <code>closure</code> الخاصة غير معروف للدالة التي تستقبلها.</p>
 
@@ -411,7 +411,7 @@ second: 2</div>
 <ol class="ladder">
   <li><b>توقّع</b><span>هل يقبل المترجم هذا السطرين؟ <code>let p = &amp;5 as *const i32;</code> ثم <code>let v = *p;</code></span></li>
   <li><b>اشرح</b><span>لماذا لا يكفي أن تكتب <code>unsafe</code> حتى يصير الكود الخاطئ صحيحًا؟ أجب بجملة من عندك.</span></li>
-  <li><b>أصلح</b><span>هذه الدالة تعيد <code>closure</code> تقرأ <code>step</code>. أصلحها بأقل تغيير، حتى تطبع 6.</span>
+  <li><b>أصلح</b><span>هذه الدالة تعيد <code>closure</code> تقرأ <code>step</code>. غيّرها بأقل تغيير، حتى تطبع 6.</span>
     <pre class="snippet"><code>fn make_adder(step: i32) -&gt; impl Fn(i32) -&gt; i32 {
         |n| n + step
     }
@@ -425,10 +425,6 @@ second: 2</div>
   <li><b>ابنِ</b><span>اكتب دالة آمنة تقسم قائمة أعداد نصفين، وتعيد نصفين قابلين للتعديل. ضع <code>unsafe</code> في الداخل فقط. على <code>1 2 3 4 5</code> غيّر أول اليسار إلى 10 وأول اليمين إلى 40، ثم اطبع القائمة.</span></li>
   <li><b>انقل</b><span>اكتب دالة تعيد <code>closure</code> تعدّ من رقم تعطيه. ابدأ من 10، واستدع العدّاد ثلاث مرات، واطبع 11 ثم 12 ثم 13.</span></li>
 </ol>
-
-<p>التمرين الثالث، بشيفرته المرفوضة:</p>
-
-
 
 <details class="hint">
   <summary>تلميح أول: من أين أبدأ في التمرين الثالث؟</summary>
